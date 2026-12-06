@@ -254,14 +254,19 @@ function parentBody(body){const L=allCards();
    ${typeof syncSection==='function'?syncSection():''}
    <div class="sec">Fix a mistake</div><p class="hint">Added a card by accident? Remove it here.</p>
    <div class="rmlist">${L.slice(0,200).map(c=>`<div class="rm"><img src="${c.photo||esc(c.img)||ART(c.no)}" alt=""><span><b>${esc(c.name)}</b><br><small>${esc(c.set)}${c.number?' · '+esc(c.number):''}</small></span><button class="ghost rm-btn" data-rm="${c.no}:${esc(c.id)}">Remove</button></div>`).join('')||'<p class="hint">No cards yet.</p>'}</div>
-   <div class="sec">Start again</div><p class="hint">Deletes every card, pack and photo on this device. Save a backup first.</p><button class="ghost danger" id="pReset">Delete everything</button>
+   <div class="sec">Start fresh</div><p class="hint">Makes the app brand new on this device: every card, photo, pack, name, XP level, trophy, badge and game score is wiped, and it opens at the welcome adventure. Save a backup first if you might want it back.</p><button class="ghost danger" id="pReset">Start fresh</button>
    <div class="sec">About</div><p class="hint">Pokémon details and artwork from PokéAPI. Card pictures and data from the Pokémon TCG API. Pokémon and all related names are trademarks of Nintendo, Creatures and GAME FREAK. This is a private, non-commercial family app. No ads, no purchases, no chat, and nothing about your child leaves this device unless you turn on family sync.</p>`;
   body.querySelector('#pExport').addEventListener('click',exportBackup);
   body.querySelector('#pImport').addEventListener('change',importBackup);
   body.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Yes, remove';return}
       const [no,id]=b.dataset.rm.split(/:(.*)/s);own[no]=(own[no]||[]).filter(c=>c.id!==id);if(!own[no].length){delete own[no];delete fav[no]}save();refreshSheet();toast('Card removed')}
-    const r=e.target.closest('#pReset');if(r){if(!r.classList.contains('sure')){r.classList.add('sure');r.textContent='Tap again to delete everything';return}
-      own={};fav={};wish={};packs=[];pack=null;save();save2();refreshSheet();toast('Everything deleted')}})}
+    const r=e.target.closest('#pReset');if(r){if(!r.classList.contains('sure')){r.classList.add('sure');r.textContent='Tap again to wipe everything';return}
+      startFresh()}})}
+// a true fresh start: wipe his cards, name, XP, trophies, games and sync link on this device, then reopen at the welcome adventure.
+// Card picture/price caches stay, they hold nothing about him. Family sync's cloud copy is not touched.
+function startFresh(){const K=['pokedex.v1','pokedex.extra.v1','pokedex.play.v1','pokedex.battle.v1','pokedex.sync.v1','pokedex.name'];
+  try{K.forEach(k=>localStorage.removeItem(k));const st=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(K.includes(k))return;return st.call(this,k,v)}}catch(e){}
+  toast('Fresh start! Opening the welcome…');setTimeout(()=>location.replace(location.pathname),600)}
 function exportBackup(){const blob=new Blob([JSON.stringify({app:'pokedex',v:2,saved:new Date().toISOString(),own,fav,wish,extra:{prof,packs,pack,seenTiers,celebrated}})],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`pokedex-backup-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
   lastBackup=new Date().toISOString();save2();refreshSheet();renderHome();toast('Backup saved')}
