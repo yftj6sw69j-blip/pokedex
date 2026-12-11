@@ -169,7 +169,9 @@ async function tcg(q,tries=2){const url=`${TCG}?q=${encodeURIComponent(q)}&order
     try{const r=await fetch(url,{signal:ctl.signal});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();return (j.data||[]).filter(c=>c.supertype==='Pokémon'&&c.nationalPokedexNumbers?.length)}
     catch(e){if(i>=tries)throw e;$('#resTitle').textContent='Still looking… the card library is waking up'}
     finally{clearTimeout(to)}}}
-function cardTile(c,i){const p=byNo(c.nationalPokedexNumbers[0]);const own1=has(p?.no);const t=tierOf(c.rarity);
+/* 'In your Pokédex' only for the exact card he has (same set + number), not every card of that Pokémon */
+function ownsCard(c){return (c.nationalPokedexNumbers||[]).some(n=>(own[n]||[]).some(x=>x.id===c.id))}
+function cardTile(c,i){const p=byNo(c.nationalPokedexNumbers[0]);const own1=ownsCard(c);const t=tierOf(c.rarity);
   return `<button class="pick" data-i="${i}" aria-label="${esc(c.name)}, ${esc(c.set.name)} ${esc(c.number)}/${esc(c.set.printedTotal)}">
    <span class="pimg"><img src="${esc(c.images.small)}" alt="" loading="lazy" decoding="async"><span class="ball sm" aria-hidden="true"></span></span>
    <span class="pt1">${esc(c.name)}</span><span class="pt2">${esc(c.set.name)} · ${esc(c.number)}/${esc(c.set.printedTotal)}</span>
@@ -345,7 +347,7 @@ done.addEventListener('click',async e=>{e.stopPropagation();if(!catching||busy)r
   (own[p.no]=own[p.no]||[]).push(card);(card.also||[]).forEach(n=>{if(byNo(n)&&!(own[n]||[]).some(c=>sameCard(c,card)))(own[n]=own[n]||[]).push({...card,no:n,also:[]})});
   delete wish[p.no];save();if(typeof showUndo==='function')showUndo(p,card);
   if(gen&&gen!==p.gen){gen=p.gen;renderGens()}if(!['all','caught'].includes(filt)&&!p.types.includes(filt)){filt='all';renderFilters()}
-  renderHome();renderGrid();$('#results').querySelectorAll('.pick').forEach(el=>{const c=found[+el.dataset.i];if(c&&c.nationalPokedexNumbers.includes(p.no)&&!el.querySelector('.have'))el.insertAdjacentHTML('beforeend','<span class="have">In your Pokédex</span>')});
+  renderHome();renderGrid();$('#results').querySelectorAll('.pick').forEach(el=>{const c=found[+el.dataset.i];if(c&&c.id===card.id&&!el.querySelector('.have'))el.insertAdjacentHTML('beforeend','<span class="have">In your Pokédex</span>')});
   catching=null;busy=false;
   const levelAfter=lvOf(xpOf(albums()));
   if(typeof afterCatch==='function'&&await afterCatch(p,card,levelBefore,levelAfter))return;
