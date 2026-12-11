@@ -212,7 +212,7 @@ function sayDex(p){if(!('speechSynthesis' in window)){toast('Reading aloud isn\'
 /* ---------- camera scanning: read the number in the card's bottom corner ---------- */
 let scanStream=null,ocr=null,scanTimer=0;
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
-async function openScanner(){let ov=$('#scanner');if(!ov){ov=document.createElement('div');ov.id='scanner';ov.className='scanner';
+async function openScanner(){clearTimeout(scanTimer);if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}let ov=$('#scanner');if(!ov){ov=document.createElement('div');ov.id='scanner';ov.className='scanner';
     ov.innerHTML=`<video playsinline muted autoplay></video><div class="sc-frame"><div class="sc-card"><span class="sc-corner l"></span><span class="sc-corner r"></span></div></div>
      <div class="sc-msg" id="scMsg">Getting the camera ready…</div><div class="sc-tip">Fit the card in the box. Keep the bottom corner number sharp and out of glare.</div>
      <button class="sc-close" aria-label="Close camera">×</button><button class="sc-type ghost">Type it instead</button>`;document.body.appendChild(ov);
@@ -241,7 +241,9 @@ async function readCorner(v){const vw=v.videoWidth,vh=v.videoHeight;if(!vw)retur
     const {data}=await ocr.recognize(cv);const m=(data.text||'').replace(/\s+/g,'').match(/(\d{1,3})\/(\d{2,3})/);if(m&&+m[1]>0&&+m[2]>=20)return `${m[1].padStart(3,'0')}/${m[2]}`}
   return null}
 async function closeScanner(){clearTimeout(scanTimer);const ov=$('#scanner');if(!ov||ov.hidden)return;if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}
-  ov.style.transition='clip-path 240ms var(--exit)';ov.style.clipPath='circle(0% at 50% 50%)';await wait(240);ov.hidden=true}
+  ov.style.transition='clip-path 240ms var(--exit)';ov.style.clipPath='circle(0% at 50% 50%)';await wait(240);ov.hidden=true;
+  // throw the old camera view away: on iPhone a reused <video> came back with black bars and never scanned until a refresh
+  const v=ov.querySelector('video');if(v){try{v.pause()}catch(e){}v.srcObject=null}if(!scanStream)ov.remove()}
 
 /* ---------- welcome adventure (first launch) ---------- */
 function startWelcome(){const ov=document.createElement('div');ov.className='welcome';ov.id='welcome';document.body.appendChild(ov);let step=0,pick={name:'',fav:'',partner:0};

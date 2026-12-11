@@ -35,7 +35,7 @@ async function rankBySig(cards,sig){if(!sig||cards.length<2)return null;const L=
   if(!ok)return null;const R=L.map((c,i)=>({c,d:D[i]??9})).sort((a,b)=>a.d-b.d).map(x=>x.c);return R.concat(cards.slice(36))}
 
 /* ---------- the scanner, upgraded ---------- */
-const _osW=openScanner;openScanner=async function(){nameVotes=[];const r=_osW();await wait(30);const ov=$('#scanner');
+const _osW=openScanner;openScanner=async function(){nameVotes=[];numVotes=[];const r=_osW();await wait(30);const ov=$('#scanner');
   if(ov&&!ov.querySelector('.sc-name')){ov.querySelector('.sc-card').insertAdjacentHTML('afterbegin','<span class="sc-name"></span>');
     const tip=ov.querySelector('.sc-tip');if(tip)tip.textContent='Hold the whole card in the box, in good light. I\'ll read its name.';
     ov.insertAdjacentHTML('beforeend','<button class="sc-torch" hidden aria-label="Torch">🔦</button>');
