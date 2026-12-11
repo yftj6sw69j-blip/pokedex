@@ -148,7 +148,7 @@ function showMatches(t){const [nm,o,s,w]=t.slice(7).split('|');const theirOwn=se
 /* ================= 5 · Dream packs ================= */
 const DREAM_KEY='pokedex.dream.v1',DSET_KEY='pokedex.dreamset.v1';let DREAM={cards:{},lvUsed:0,day:'',opened:0};try{DREAM={...DREAM,...JSON.parse(localStorage.getItem(DREAM_KEY)||'{}')}}catch(e){}
 const saveDream=()=>{try{localStorage.setItem(DREAM_KEY,JSON.stringify(DREAM))}catch(e){}};
-const lvNow=()=>Math.floor(xpOf(albums())/LV)+1;
+const lvNow=()=>lvOf(xpOf(albums()));
 const dreamPacks=()=>Math.max(0,lvNow()-1-DREAM.lvUsed)+(DREAM.day!==today()?1:0);
 async function dreamSet(id){let C={};try{C=JSON.parse(localStorage.getItem(DSET_KEY)||'{}')}catch(e){}if(C[id]&&Date.now()-C[id].t<6048e5)return C[id].L;
   const L=[];for(let page=1;page<=2;page++){const j=await tcgTry(`${TCG}?q=${encodeURIComponent(`set.id:${id}`)}&pageSize=250&page=${page}&select=id,name,rarity,number,supertype,nationalPokedexNumbers`,4);if(!j)return null;

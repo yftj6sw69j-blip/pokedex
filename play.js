@@ -136,10 +136,10 @@ function showGot(card){const p=byNo(card.no);openSheet('A card from your friend'
   body.innerHTML=`<div class="best"><div class="mask"><span class="tag">TRADE</span></div>${card.img?`<img src="${esc(card.imgL||card.img)}" alt="${esc(card.name)}">`:`<img class="partart" src="${ART(card.no)}" alt="">`}<div class="mask"><span class="pf-name">${esc(card.name)}</span></div><div class="mask"><span class="muted">${esc(card.set)}${card.number?' · '+esc(card.number):''}${has(card.no)?'':' · a new Pokémon!'}</span></div></div>
    <button class="cta" id="gotYes">Add it to my Pokédex</button><button class="ghost" id="gotNo">Not now</button>`;
   body.querySelector('#gotNo').onclick=()=>closeSheet(true);
-  body.querySelector('#gotYes').onclick=()=>{const lb=Math.floor(xpOf(albums())/LV)+1;if(typeof snapTiers==='function')snapTiers();card.wasNew=!has(card.no);
+  body.querySelector('#gotYes').onclick=()=>{const lb=lvOf(xpOf(albums()));if(typeof snapTiers==='function')snapTiers();card.wasNew=!has(card.no);
     (own[card.no]=own[card.no]||[]).push(card);(card.also||[]).forEach(n=>{if(byNo(n))(own[n]=own[n]||[]).push({...card,no:n,also:[]})});delete wish[card.no];save();
     sfx?.('catch');renderHome();renderGrid();closeSheet(true);toast(`Traded! ${card.name} joined your Pokédex`);
-    const la=Math.floor(xpOf(albums())/LV)+1;setTimeout(()=>celebrateAfter(lb,la),400)}})}
+    const la=lvOf(xpOf(albums()));setTimeout(()=>celebrateAfter(lb,la),400)}})}
 
 /* =====================================================================
    4. Weekly challenges
@@ -167,9 +167,9 @@ function challengeHTML(compact){const S=challengeState();
      ${c.ready?`<button class="wk-claim" data-claim="${c.id}">+${CHALLENGE_XP} XP</button>`:`<span class="wk-n">${c.claimed?'Done':c.have+'/'+c.need}</span>`}</div>`).join('')}</div>`}
 function openChallenges(){openSheet('Weekly challenges',body=>{body.innerHTML=`<p class="sub">New challenges every Monday. Finish one, then tap it to collect your XP.</p>${challengeHTML(false)}
    <div class="sec">Earned so far</div><p class="hint">${Object.values(PLAY.claimed).reduce((s,w)=>s+w.length,0)} challenges done · ${Object.values(PLAY.claimed).reduce((s,w)=>s+w.length*CHALLENGE_XP,0)} XP</p>`})}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-claim]');if(!b)return;const w=weekId(),lb=Math.floor(xpOf(albums())/LV)+1;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-claim]');if(!b)return;const w=weekId(),lb=lvOf(xpOf(albums()));
   (PLAY.claimed[w]=PLAY.claimed[w]||[]).push(b.dataset.claim);savePlay();sfx?.('bingo');buzz?.([20,30,20]);toast(`Challenge done! +${CHALLENGE_XP} XP`);
-  renderHome();if(typeof refreshSheet==='function'&&!$('#sheet')?.hidden)refreshSheet();const la=Math.floor(xpOf(albums())/LV)+1;if(la>lb)setTimeout(()=>celebrateAfter(lb,la),300)});
+  renderHome();if(typeof refreshSheet==='function'&&!$('#sheet')?.hidden)refreshSheet();const la=lvOf(xpOf(albums()));if(la>lb)setTimeout(()=>celebrateAfter(lb,la),300)});
 
 /* =====================================================================
    wiring: home, albums and the Trainer tab

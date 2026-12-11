@@ -20,7 +20,7 @@ function tdxMap(c,no){const img=c.image?c.image+'/low.webp':'',big=c.image?c.ima
   const out={id:`tdx-${lang}-${c.id}`,name:c.name,number:c.localId||'',rarity:rarOf(c.rarity),supertype:'Pokémon',_lang:lang,
     images:{small:img||ART(no),large:big||ART(no)},set:{id:`tdx-${lang}-${c.set?.id||''}`,name:c.set?.name||'',printedTotal:c.set?.cardCount?.official||''},
     nationalPokedexNumbers:(c.dexId&&c.dexId.length?c.dexId:[no])};
-  const e=c.pricing?.cardmarket?.trend||c.pricing?.cardmarket?.avg;if(e&&typeof priceSet==='function')priceSet(out.id,Math.round(e*EUR_GBP*100)/100);return out}
+  const e=c.pricing?.cardmarket?.trend||c.pricing?.cardmarket?.avg;if(typeof priceSet==='function'){if(e)priceSet(out.id,Math.round(e*EUR_GBP*100)/100);else if(!PRICES[out.id]||PRICES[out.id].e){const g=estOf(out.rarity,'');if(g!=null)priceSet(out.id,g,true)}}return out}
 async function worldCards(no){let L=await tdx(`/cards?dexId=eq:${no}`);
   if(!Array.isArray(L)||!L.length){const nm=await localName(no);if(nm)L=await tdx(`/cards?name=${encodeURIComponent(nm)}`)}
   if(!Array.isArray(L))return null;L=L.slice(-40).reverse();const out=[];let k=0;

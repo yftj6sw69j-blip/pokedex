@@ -19,8 +19,8 @@ function sampleSet(sid){if(sampling.has(sid))return;sampling.add(sid);const im=n
 
 /* ---------- binder covers, unlocked by level ---------- */
 const COVERS=[['classic',1,'Classic'],['leather',3,'Leather'],['holo',6,'Holo'],['type',10,'My type'],['gold',15,'Gold']];
-function levelNow(){return Math.floor(xpOf(albums())/LV)+1}
-function coverPicker(){const lv=levelNow(),cur=prof.cover||'classic';
+function levelNow(){return lvOf(xpOf(albums()))}
+function coverPicker(){const lv=Math.max(levelNow(),keepLv()),cur=prof.cover||'classic';
   return `<div class="covers" role="radiogroup" aria-label="Binder cover">${COVERS.map(([k,need,l])=>`<button class="cover cv-${k} ${cur===k?'on':''}" data-cover="${k}" ${lv<need?'disabled':''} role="radio" aria-checked="${cur===k}"><i></i><span>${lv<need?'🔒 Level '+need:l}</span></button>`).join('')}</div>`}
 function applyCover(root){const b=root.querySelector('.binder');if(!b)return;b.className='binder bc-'+(prof.cover||'classic');if(prof.fav)b.style.setProperty('--tc',tc(prof.fav)[0])}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-cover]');if(!c||c.disabled)return;prof.cover=c.dataset.cover;save2();

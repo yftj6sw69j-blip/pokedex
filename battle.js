@@ -84,7 +84,7 @@ async function resolve(body,st){B.busy=true;const me=byNo(B.team[B.round]),foe=b
   const over=B.me===2||B.them===2||B.round>=3;
   body.querySelector('#btAfter').innerHTML=`<button class="cta">${over?'See who won':'Next round'}</button>`;
   body.querySelector('#btAfter .cta').onclick=()=>{B.busy=false;if(over)endBattle(body);else{if(B.round>=3)endBattle(body);else nextRound(body)}}}
-function endBattle(body){const won=B.me>B.them,r=B.r,lb=Math.floor(xpOf(albums())/LV)+1;let gained=0,champNow=false;
+function endBattle(body){const won=B.me>B.them,r=B.r,lb=lvOf(xpOf(albums()));let gained=0,champNow=false;
   if(won){BT.wins++;if(!BT.beaten.includes(r.id))BT.beaten.push(r.id);if(BT.day!==new Date().toISOString().slice(0,10)){BT.day=new Date().toISOString().slice(0,10);BT.xpToday=0}
     if(BT.xpToday<BATTLE_CAP){gained=Math.min(BATTLE_XP,BATTLE_CAP-BT.xpToday);BT.xpToday+=gained;BT.xp+=gained}
     if(r.id==='champ'&&!BT.champ){BT.champ=true;champNow=true}saveBT()}
@@ -95,7 +95,7 @@ function endBattle(body){const won=B.me>B.them,r=B.r,lb=Math.floor(xpOf(albums()
   if(won)sfx?.('level');
   // swap pages in place so Back always goes straight to the rivals list
   body.querySelector('#btAgain').onclick=()=>pickTeam(B.ri,true);body.querySelector('#btLadder').onclick=()=>closeSheet();
-  renderHome();const la=Math.floor(xpOf(albums())/LV)+1;
+  renderHome();const la=lvOf(xpOf(albums()));
   if(champNow)celebQ.push({kind:'trophy',a:{name:'Pokémon Champion! +'+CHAMP_XP+' XP'},t:'gold'});
   if(champNow||la>lb)setTimeout(()=>celebrateAfter(lb,la),500)}
 

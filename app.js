@@ -70,7 +70,12 @@ const tierName={c:'Common',r:'Rare',u:'Ultra rare'};
 function xpOf(A){let x=0;for(const n in own){own[n].forEach((c,i)=>{x+=(i===0?100:20)+(c.tier==='r'?150:c.tier==='u'?400:0)+(c.photo?25:0)})}
   if(A)x+=[...A.gen,...A.type,...A.mini,...A.set].filter(a=>a.p>=1).length*500;
   if(typeof packXP==='function')x+=packXP();return x}
-const LV=500; // XP per level
+// levels get steadily harder: level n needs 300 more XP than the last step, plus 150 more each time
+const XP_AT=n=>n<=1?0:300*(n-1)+75*(n-1)*(n-2); // total XP needed to reach level n
+// things already unlocked under the old levels (card designs, binder covers) stay unlocked
+const keepLv=()=>(typeof prof!=='undefined'&&prof.oldLv)||1;
+function lvOf(xp){let n=1;while(n<99&&xp>=XP_AT(n+1))n++;return n}
+const xpInto=xp=>{const l=lvOf(xp),a=XP_AT(l),b=XP_AT(l+1);return {lv:l,into:xp-a,need:b-a,left:b-xp,p:(xp-a)/(b-a)}};
 
 /* ---------- albums ---------- */
 const STARTERS=[1,4,7,152,155,158,252,255,258,387,390,393,495,498,501,650,653,656,722,725,728,810,813,816,906,909,912];
@@ -101,9 +106,9 @@ function titleOf(A){const best=[...A.type].sort((a,b)=>b.have-a.have)[0];if(!bes
 /* ---------- renderers ---------- */
 const $=s=>document.querySelector(s);
 function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;t.classList.remove('in');void t.offsetWidth;t.classList.add('in');clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},2800)}
-function renderHome(){const A=albums(),xp=xpOf(A),lv=Math.floor(xp/LV)+1,into=xp%LV,n=Object.keys(own).filter(has).length;
-  $('#lvlChip').innerHTML=`Level <b>${lv}</b>`;$('#xpbar').style.setProperty('--p',into/LV);
-  $('#xpl1').textContent=`${xp.toLocaleString()} XP`;$('#xpl2').textContent=`${LV-into} XP to level ${lv+1}`;
+function renderHome(){const A=albums(),xp=xpOf(A),lv=lvOf(xp),X=xpInto(xp),n=Object.keys(own).filter(has).length;
+  $('#lvlChip').innerHTML=`Level <b>${lv}</b>`;$('#xpbar').style.setProperty('--p',X.p);
+  $('#xpl1').textContent=`${xp.toLocaleString()} XP`;$('#xpl2').textContent=`${X.left.toLocaleString()} XP to level ${lv+1}`;
   $('#sCaught').textContent=n;$('#sCards').textContent=Object.values(own).reduce((s,a)=>s+a.length,0);
   const all=[...A.gen,...A.type,...A.mini,...A.set];$('#sTro').textContent=all.filter(a=>a.p>=.1).length;
   $('#ttitle').textContent=n?titleOf(A):'Tap your name to change it';
@@ -315,7 +320,7 @@ nope.addEventListener('click',async e=>{e.stopPropagation();if(!catching||busy)r
 done.addEventListener('click',async e=>{e.stopPropagation();if(!catching||busy)return;busy=true;const {p,C,orb,card,isNew,xp}=catching;done.hidden=true;nope.hidden=true;
   words.innerHTML=`<div class="mask"><span class="big ${card.tier==='u'?'gold':''}">${isNew?'Gotcha!':'Another one!'}</span></div><div class="mask"><span class="small">${isNew?esc(p.name)+' joined your Pokédex':'A new '+esc(p.name)+' card'} · +${xp} XP</span></div>`;
   words.classList.remove('rise');void words.offsetWidth;words.classList.add('rise');[...words.querySelectorAll('.mask>span')].forEach((s,i)=>s.style.setProperty('--i',i));await wait(900);words.hidden=true;
-  const levelBefore=Math.floor(xpOf(albums())/LV)+1;if(typeof snapTiers==='function')snapTiers();
+  const levelBefore=lvOf(xpOf(albums()));if(typeof snapTiers==='function')snapTiers();
   const tr=$('#tabDex').getBoundingClientRect(),b={x:tr.left+tr.width/2,y:tr.top+14};
   stage.style.setProperty('--ox',b.x+'px');stage.style.setProperty('--oy',b.y+'px');stage.classList.remove('on');
   // travel to the Pokédex tab: anticipation, arc, shrink to a point (Hand-off)
@@ -326,7 +331,7 @@ done.addEventListener('click',async e=>{e.stopPropagation();if(!catching||busy)r
   if(gen&&gen!==p.gen){gen=p.gen;renderGens()}if(!['all','caught'].includes(filt)&&!p.types.includes(filt)){filt='all';renderFilters()}
   renderHome();renderGrid();$('#results').querySelectorAll('.pick').forEach(el=>{const c=found[+el.dataset.i];if(c&&c.nationalPokedexNumbers.includes(p.no)&&!el.querySelector('.have'))el.insertAdjacentHTML('beforeend','<span class="have">In your Pokédex</span>')});
   catching=null;busy=false;
-  const levelAfter=Math.floor(xpOf(albums())/LV)+1;
+  const levelAfter=lvOf(xpOf(albums()));
   if(typeof afterCatch==='function'&&await afterCatch(p,card,levelBefore,levelAfter))return;
   await go(1);await wait(240);const el=$(`.tile[data-no="${p.no}"]`);if(el){el.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});await wait(380);
     // ring of light opens out of the tile's centre (a mask, not a fade)

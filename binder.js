@@ -168,5 +168,5 @@ function openBinder(n){bLayout();if(n){BD.cur=n;if(BD.hist[0]!==n)BD.hist=[n,...
     h.innerHTML='<span class="bi" aria-hidden="true">📒</span><span><b>Where does it go?</b><small>Find any card\'s page and pocket in the binder</small></span><span class="chev" aria-hidden="true">›</span>';
     h.addEventListener('click',()=>openBinder());cta.after(h)}})();
 if(typeof afterCatch==='function'){const _acB=afterCatch;afterCatch=async function(p,card,lb,la){const r=await _acB(p,card,lb,la);
-  try{if((own[p.no]||[]).length===1){bLayout();const w=bWhere(p.no);setTimeout(()=>toast(`Binder: ${bBinders()>1?'binder '+w.b+', ':''}page ${w.p}, pocket ${w.slot}`),1500)}}catch(e){}
+  // binder2.js shows the page and pocket in a slip with a Show me button
   return r}}

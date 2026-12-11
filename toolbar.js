@@ -18,7 +18,7 @@ function iconMove(i){const t=document.querySelector(`.tab[data-tab="${i}"]`);if(
 function onTab(i,prev){$('#tabs').classList.remove('tucked');$('#tabs').style.setProperty('--glow',GLOWS[i]);placePill(i);iconMove(i);if(i===4)renderTrainer()}
 
 /* Trainer tab: his card, rank progress, and doors into everything he owns */
-function renderTrainer(){const A=albums(),xp=xpOf(A),lv=Math.floor(xp/LV)+1,nr=nextRank(lv),cards=Object.values(own).reduce((s,a)=>s+a.length,0);
+function renderTrainer(){const A=albums(),xp=xpOf(A),lv=lvOf(xp),nr=nextRank(lv),cards=Object.values(own).reduce((s,a)=>s+a.length,0);
   const all=[...A.gen,...A.type,...A.mini,...A.set],tro=all.filter(a=>tier(a.p)!=='none').length;
   const doors=[['openLevels','Levels and ranks',`Level ${lv} · ${rankOf(lv)}`,'lv'],['openTrophies','Trophy room',`${tro} trophies won`,'tr'],['openMyCards','All my cards',`${cards} cards`,'cd'],
     ['openPacks','My packs',`${packs.length} packs opened`,'pk'],['openSpares','Got spare',`${spares().length} to trade`,'sp'],['openWish','Wish list',`${Object.keys(wish).filter(n=>!has(+n)).length} wanted`,'wi'],['openProfile','Change my trainer card','Name, partner and favourite type','pf'],['toggleSound','Sounds',typeof soundOn!=='undefined'&&soundOn?'On · tap to turn off':'Off · tap to turn on','snd']];
