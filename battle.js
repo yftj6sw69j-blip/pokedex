@@ -40,13 +40,13 @@ function openBattles(){openSheet('Card battles',body=>{const mine=DEX.filter(p=>
 
 /* ---------- pick a team ---------- */
 function boost(no){const o=topCard(no);return o?.tier==='u'?1.25:o?.tier==='r'?1.1:1}
-function pickTeam(ri){const team=[];openSheet('Pick your team',body=>{const mine=DEX.filter(p=>has(p.no)).sort((a,b)=>(b.hp+b.atk)*boost(b.no)-(a.hp+a.atk)*boost(a.no));
+function pickTeam(ri,rep){const team=[];openSheet('Pick your team',body=>{const mine=DEX.filter(p=>has(p.no)).sort((a,b)=>(b.hp+b.atk)*boost(b.no)-(a.hp+a.atk)*boost(a.no));
   const draw=()=>{body.innerHTML=`<p class="sub">Choose 3 Pokémon to battle ${RIVALS[ri].name}. Strongest are first.</p>
     <div class="team-slots">${[0,1,2].map(i=>team[i]?`<div class="slot-on"><img src="${ART(team[i])}" alt=""><span>${esc(byNo(team[i]).name)}</span></div>`:'<div class="slot-off">?</div>').join('')}</div>
     <div class="cgrid">${mine.map(p=>{const o=topCard(p.no),on=team.includes(p.no);return `<button class="cthumb pickme ${on?'on':''} ${o?.tier==='u'?'foil':''}" data-pk="${p.no}">${o?.img||o?.photo?`<img src="${o.photo||esc(o.img)}" alt="">`:`<img class="partart" src="${ART(p.no)}" alt="">`}<span>${esc(p.name)} · ${p.hp} HP</span></button>`}).join('')}</div>
     <button class="cta go-battle" ${team.length===3?'':'disabled'}>${team.length===3?'Battle!':`Pick ${3-team.length} more`}</button>`};
   draw();body.addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(b){const n=+b.dataset.pk,i=team.indexOf(n);if(i>=0)team.splice(i,1);else if(team.length<3)team.push(n);sfx?.('tap');draw();return}
-    if(e.target.closest('.go-battle')&&team.length===3)startBattle(ri,[...team])})})}
+    if(e.target.closest('.go-battle')&&team.length===3)startBattle(ri,[...team])})},{replace:!!rep})}
 
 /* ---------- the battle ---------- */
 let B=null;
@@ -56,7 +56,7 @@ function startBattle(ri,team){const r=RIVALS[ri];B={ri,r,team,foe:rivalTeam(r),r
     <div class="arena" id="arena"><div class="bcard me" id="bMe"></div><div class="vs">VS</div><div class="bcard foe" id="bFoe"></div></div>
     <div class="mask"><span class="bt-say" id="btSay">Pick a stat to battle with!</span></div>
     <div class="bt-stats" id="btStats"></div><div id="btAfter"></div>`;
-    nextRound(body)})}
+    nextRound(body)},{replace:true})}
 function cardFace(p,mine){const c=tc(p.types[0]),o=mine?topCard(p.no):null,b=mine?boost(p.no):1;
   return `<div class="bc-in" style="--c:${c[0]};--d:${c[1]}"><div class="fx fx-${c[2]}"></div>${b>1?`<span class="bc-boost">${b===1.25?'ULTRA POWER UP':'RARE POWER UP'}</span>`:''}
    <img src="${ART(p.no)}" alt=""><b>${esc(p.name)}</b><span class="bc-types">${p.types.map(t=>tc(t)[3]).join(' · ')}</span></div>`}
@@ -93,7 +93,8 @@ function endBattle(body){const won=B.me>B.them,r=B.r,lb=Math.floor(xpOf(albums()
    <div class="mask"><span class="muted">${won?(gained?`+${gained} XP`:'No more battle XP today, but great battling!')+(champNow?` · +${CHAMP_XP} XP Champion bonus`:'')+(B.ri<3&&!champNow?' · next rival unlocked!':''):'Try a different team, or pick another stat.'}</span></div>
    <button class="cta" id="btAgain">${won?'Battle again':'Try again'}</button><button class="ghost" id="btLadder">Back to rivals</button></div>`;riseIn(body);
   if(won)sfx?.('level');
-  body.querySelector('#btAgain').onclick=()=>pickTeam(B.ri);body.querySelector('#btLadder').onclick=()=>openBattles();
+  // swap pages in place so Back always goes straight to the rivals list
+  body.querySelector('#btAgain').onclick=()=>pickTeam(B.ri,true);body.querySelector('#btLadder').onclick=()=>closeSheet();
   renderHome();const la=Math.floor(xpOf(albums())/LV)+1;
   if(champNow)celebQ.push({kind:'trophy',a:{name:'Pokémon Champion! +'+CHAMP_XP+' XP'},t:'gold'});
   if(champNow||la>lb)setTimeout(()=>celebrateAfter(lb,la),500)}
