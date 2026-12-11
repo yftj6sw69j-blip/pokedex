@@ -49,7 +49,7 @@ function bSearch(raw){if(!BKEYS)BKEYS=DEX.map(p=>bNorm(p.name));const t=bNorm(ra
 /* ---------- pieces ---------- */
 const bVars=n=>{const p=byNo(n),c=tc(p.types[0]);return `--c:${c[0]};--d:${c[1]}`};
 function bPocket(n,hit){const p=byNo(n),got=has(n);
-  return `<button class="bd-pk ${got?'':'missing'} ${hit?'hit':''}" data-bn="${n}" style="${bVars(n)}" aria-label="${got?esc(p.name):'Not caught yet'}, number ${n}${hit?', this card':''}">
+  return `<button class="bd-pk ${got?'opencard':'missing'} ${hit?'hit':''}" data-bn="${n}" ${got?`data-no="${n}"`:''} style="${bVars(n)}" aria-label="${got?esc(p.name):'Not caught yet'}, number ${n}${hit?', this card':''}">
   <img class="art" src="${ART(n)}" alt="" loading="lazy" decoding="async"><span class="bd-no">${n}</span><span class="bd-nm">${got?esc(p.name):'???'}</span></button>`}
 let bTap=null,bView=null,bSlide=0,bLast=-1,bHits=[],bSel=0;
 
@@ -60,7 +60,7 @@ function bRender(body){if(!body)return;body.innerHTML=`
   <div class="sec">Your open binder</div>
   <div class="bd-nav"><button id="bdPv" aria-label="Previous pages">‹</button><span id="bdLbl"></span><button id="bdNx" aria-label="Next pages">›</button></div>
   <div class="bd-spread" id="bdSpread"></div>
-  <p class="hint">Tap a pocket to see who lives there. Gold ring: this card. Silhouette: still to catch.</p>
+  <p class="hint">Tap a card to pick it up and turn it over. Gold ring: this card. Silhouette: still to catch.</p>
   <div class="sec">Sort a pile of new cards</div>
   <p class="hint" style="margin-top:0">Look up each new card and tap <b>Add to pile</b>. They line up in binder order, so you go through the binder once, front to back.</p>
   <ul class="bd-pile" id="bdPile"></ul><div class="bd-prow" id="bdPileBtns"></div>
