@@ -3,7 +3,8 @@
    chips toggle on SNAP; nothing fades. */
 
 /* ================= shiny and special cards ================= */
-const SPECIAL={shiny:['✨','Shiny',100],fullart:['🖼️','Full art',100],first:['①','1st edition',150],reverse:['🔁','Reverse holo',25],promo:['🎖️','Promo',50]};
+// XP for specials he ticks himself is modest, so levels come mostly from real cards
+const SPECIAL={shiny:['✨','Shiny',50],fullart:['🖼️','Full art',50],first:['①','1st edition',75],reverse:['🔁','Reverse holo',15],promo:['🎖️','Promo',25]};
 function autoSp(c){const r=(c.rarity||'')+' '+(c.set||'');const s=[];
   if(/shiny/i.test(r))s.push('shiny');if(/illustration|full art|secret|hyper|rainbow/i.test(r))s.push('fullart');if(/promo/i.test(r))s.push('promo');return s}
 function spOf(c){if(!c)return [];if(!c.spSet){c.sp=[...new Set([...(c.sp||[]),...autoSp(c)])];c.spSet=1}return c.sp||[]}
@@ -26,14 +27,14 @@ const _backS=backHTML;backHTML=function(p){const h=_backS(p),list=own[p.no]||[];
   return h.includes('<label class="ghost act-photo">')?h.replace('<label class="ghost act-photo">',row+'<label class="ghost act-photo">'):h+row};
 $('#stage').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b)return;e.stopPropagation();
   const no=+b.dataset.no,k=b.dataset.sp,list=own[no];if(!list||!list.length)return;const f=Math.min(fav[no]||0,list.length-1),c=list[f];
-  const lb=Math.floor(xpOf(albums())/LV)+1;const sp=spOf(c),on=!sp.includes(k);
+  const lb=lvOf(xpOf(albums()));const sp=spOf(c),on=!sp.includes(k);
   const next=on?[...sp,k]:sp.filter(x=>x!==k);
   for(const n in own)own[n].forEach(x=>{if(x.id===c.id){x.sp=next;x.spSet=1}});save();
   b.setAttribute('aria-pressed',on);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
   if(on){if(typeof sfx==='function')sfx('bingo');if(typeof buzz==='function')buzz(15);toast(`${SPECIAL[k][0]} ${SPECIAL[k][1]}! +${SPECIAL[k][2]} XP`)}
   // refresh the front face and the tile without turning the card
   const fr=$('#front'),p=byNo(no),o=topCard(no);fr.innerHTML=frontHTML(p,o);refreshTile(no);renderHome();
-  const la=Math.floor(xpOf(albums())/LV)+1;if(la>lb&&typeof celebrateAfter==='function')setTimeout(()=>celebrateAfter(lb,la),300)},true);
+  const la=lvOf(xpOf(albums()));if(la>lb&&typeof celebrateAfter==='function')setTimeout(()=>celebrateAfter(lb,la),300)},true);
 
 /* ================= duplicates helper ================= */
 const TIER_V={c:1,r:2,u:3};

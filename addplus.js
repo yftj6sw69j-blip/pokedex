@@ -31,7 +31,7 @@ const _osP=openScanner;openScanner=async function(){const first=!$('#scanner');a
   if(ov&&!ov.querySelector('.pl-toggle')){ov.insertAdjacentHTML('beforeend',`<button class="pl-toggle" aria-pressed="false"><i></i><span><b>Pile mode</b><small>Keep scanning card after card</small></span></button><div class="pl-tray" hidden></div><div class="pl-count" hidden></div>`);
     ov.querySelector('.pl-toggle').addEventListener('click',e=>{pileOn=!pileOn;e.currentTarget.setAttribute('aria-pressed',pileOn);toast(pileOn?'Pile mode on: scan one card after another':'Pile mode off')})}
   ov.querySelector('.pl-toggle').hidden=scanMode!=='add';ov.querySelector('.pl-toggle').setAttribute('aria-pressed',pileOn);
-  if(scanMode==='add'&&pileOn&&!pileList.length)pileLb=Math.floor(xpOf(albums())/LV)+1;
+  if(scanMode==='add'&&pileOn&&!pileList.length)pileLb=lvOf(xpOf(albums()));
   return p};
 scanLoop=async function(){const ov=$('#scanner');if(!ov||ov.hidden||!scanStream)return;if(pileWait){scanTimer=setTimeout(scanLoop,350);return}const v=ov.querySelector('video');
   try{const hit=await readCorner(v);
@@ -66,4 +66,4 @@ function pileSummary(){const L=pileList.slice();pileList=[];const lb=pileLb||1;r
   const xp=L.reduce((s,x)=>s+x.xp,0),nw=L.filter(x=>x.isNew).length;
   openSheet('Pile added!',body=>{body.innerHTML=`<div class="dp-sum"><b>${L.length}</b><span>card${L.length===1?'':'s'} added</span><b>${nw}</b><span>new Pokémon</span><b>+${xp}</b><span>XP</span></div>
     ${cardThumbs(L.map(x=>({...x.card,no:x.p.no})))}`});
-  setTimeout(()=>{if(typeof celebrateAfter==='function')celebrateAfter(lb,Math.floor(xpOf(albums())/LV)+1);if(typeof treasureCheck==='function')L.forEach(x=>treasureCheck(x.card))},500)}
+  setTimeout(()=>{if(typeof celebrateAfter==='function')celebrateAfter(lb,lvOf(xpOf(albums())));if(typeof treasureCheck==='function')L.forEach(x=>treasureCheck(x.card))},500)}

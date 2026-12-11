@@ -101,12 +101,14 @@ document.addEventListener('click',e=>{const al=e.target.closest('[data-album]');
 
 /* ---------- trainer profile, levels and ranks ---------- */
 function partnerArt(){return prof.partner?`<img src="${ART(prof.partner)}" alt="">`:esc((prof.name||'T')[0].toUpperCase())}
-function openLevels(){openSheet('Levels and ranks',body=>{const A=albums(),xp=xpOf(A),lv=Math.floor(xp/LV)+1,nr=nextRank(lv);
+function openLevels(){openSheet('Levels and ranks',body=>{const A=albums(),xp=xpOf(A),lv=lvOf(xp),nr=nextRank(lv);
   const rows=[['A new Pokémon','100 XP'],['Another card of a Pokémon you have','20 XP'],['Rare card bonus','+150 XP'],['Ultra rare bonus','+400 XP'],['Your own photo of a card','+25 XP'],['Each Pack Bingo line','+50 XP'],['Pack Bingo full house','+300 XP'],['Finishing an album','+500 XP']];
-  body.innerHTML=`<div class="lv-hero"><div class="lv-badge"><span>LEVEL</span><b>${lv}</b></div><div><div class="mask"><span class="lv-rank">${rankOf(lv)}</span></div><div class="mask"><span class="muted">${xp.toLocaleString()} XP · ${LV-xp%LV} XP to level ${lv+1}</span></div>${nr?`<div class="mask"><span class="muted">Reach level ${nr[0]} to become <b>${nr[1]}</b></span></div>`:''}</div></div>
+  body.innerHTML=`<div class="lv-hero"><div class="lv-badge"><span>LEVEL</span><b>${lv}</b></div><div><div class="mask"><span class="lv-rank">${rankOf(lv)}</span></div><div class="mask"><span class="muted">${xp.toLocaleString()} XP · ${xpInto(xp).left.toLocaleString()} XP to level ${lv+1}</span></div>${nr?`<div class="mask"><span class="muted">Reach level ${nr[0]} to become <b>${nr[1]}</b></span></div>`:''}</div></div>
+   <button class="cta rw-lvbtn" data-fn="openRoad">🎁 Reward road${typeof rwReady==='function'&&rwReady(lv)?` · ${rwReady(lv)} to open`:''}</button>
+   <p class="hint">Every level needs a bit more XP than the one before, and every level has a prize on the Reward road.</p>
    <div class="sec">How to earn XP</div><div class="rules">${rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>
    <div class="sec">Ranks</div><div class="ranks">${RANKS.map(r=>`<div class="${lv>=r[0]?'got':''}"><b>Level ${r[0]}</b><span>${r[1]}</span>${lv>=r[0]?'<i>✓</i>':''}</div>`).join('')}</div>`})}
-function openProfile(){openSheet('My trainer card',body=>{const A=albums(),xp=xpOf(A),lv=Math.floor(xp/LV)+1;
+function openProfile(){openSheet('My trainer card',body=>{const A=albums(),xp=xpOf(A),lv=lvOf(xp);
   body.innerHTML=`<div class="pf-card"><div class="avatar big">${partnerArt()}</div><div class="mask"><span class="pf-name">${esc(prof.name||'Trainer')}</span></div><div class="mask"><span class="muted">${rankOf(lv)} · ${titleOf(A)}</span></div></div>
    <label class="fl">My name<input id="pfName" maxlength="20" value="${esc(prof.name||'')}" placeholder="Type your name"></label>
    <div class="sec">My partner Pokémon</div><div class="partners">${PARTNERS.map(n=>`<button class="partner ${prof.partner===n?'on':''}" data-pn="${n}"><img src="${ART(n)}" alt="">${esc(byNo(n).name)}</button>`).join('')}</div>

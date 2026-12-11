@@ -6,12 +6,34 @@
 
 const EUR_GBP=.85,USD_GBP=.79,PRICE_KEY='pokedex.price.v1';
 let PRICES={};try{PRICES=JSON.parse(localStorage.getItem(PRICE_KEY)||'{}')}catch(e){}
-function gbpOf(c){const cm=c.cardmarket?.prices,tp=c.tcgplayer?.prices;
-  const e=cm&&(cm.trendPrice||cm.averageSellPrice||cm.avg7);if(e)return Math.round(e*EUR_GBP*100)/100;
-  if(tp){const v=Object.values(tp).map(x=>x&&(x.market||x.mid)).filter(Boolean);if(v.length)return Math.round(Math.max(...v)*USD_GBP*100)/100}
+function gbpOf(c){const cm=c.cardmarket?.prices,tp=c.tcgplayer?.prices,ok=v=>typeof v==='number'&&v>0;
+  // Cardmarket first (UK/EU), any of its averages, then TCGplayer (US), then Cardmarket's lowest listing
+  const e=cm&&[cm.trendPrice,cm.avg7,cm.avg30,cm.averageSellPrice,cm.avg1,cm.reverseHoloTrend].find(ok);if(e)return Math.round(e*EUR_GBP*100)/100;
+  if(tp){const v=Object.values(tp).map(x=>x&&[x.market,x.mid,x.low].find(ok)).filter(Boolean);if(v.length)return Math.round(Math.max(...v)*USD_GBP*100)/100}
+  if(cm&&ok(cm.lowPrice))return Math.round(cm.lowPrice*1.2*EUR_GBP*100)/100;
   return null}
-let _psT=0;function priceSet(id,g){PRICES[id]={g:g==null?null:g,t:Date.now()};clearTimeout(_psT);_psT=setTimeout(()=>{try{localStorage.setItem(PRICE_KEY,JSON.stringify(PRICES))}catch(e){}},400)}
-const priceFresh=id=>PRICES[id]&&Date.now()-PRICES[id].t<6048e5;
+/* when no shop has a price yet (brand-new sets, double rares…), give a rough estimate from the rarity
+   and how old the set is. Shown as "about £X · estimate" so nobody mistakes it for a real price. */
+const EST_GBP=[[/special illustration/i,15],[/hyper|rainbow|secret|gold|crown/i,8],[/shiny ultra/i,4],[/illustration/i,4],[/amazing/i,3],
+  [/ultra|full art|vmax|vstar/i,3],[/ace spec/i,1.5],[/radiant|shiny/i,1.5],[/double|holo v|\bv\b|\bex\b|\bgx\b|break|prime|legend|star/i,1],
+  [/promo/i,1],[/holo/i,.5],[/rare/i,.25],[/uncommon/i,.1],[/common/i,.05]];
+function estOf(rarity,setId){const r=rarity||'';const hit=EST_GBP.find(x=>x[0].test(r));if(!hit)return null;let g=hit[1];const sid=setId||'';
+  if(/^(base|gym|neo|si1|lc|ecard)/.test(sid)&&/rare|holo/i.test(r))g*=8;else if(/^(ex\d|pop|np|dp|pl)/.test(sid)&&/rare|holo/i.test(r))g*=3;
+  return Math.round(g*100)/100}
+const ownedCard=id=>{for(const n in own){const c=own[n].find(x=>x.id===id);if(c)return c}return null};
+/* real price from TCGdex (also Cardmarket data) for cards the first price source doesn't cover */
+async function tdxPriceEN(c){if(!c||!c.name||!c.number)return null;const base='https://api.tcgdex.net/v2/en/cards';
+  const get=async u=>{try{const r=await fetch(u);return r.ok?await r.json():null}catch(e){return null}};
+  const L=await get(`${base}?name=eq:${encodeURIComponent(c.name)}&localId=eq:${encodeURIComponent(c.number)}`);if(!Array.isArray(L)||!L.length)return null;
+  for(const b of L.slice(0,4)){const d=await get(`${base}/${encodeURIComponent(b.id)}`);if(!d)continue;
+    if(L.length>1&&c.set&&d.set?.name&&d.set.name.toLowerCase()!==String(c.set).toLowerCase())continue;
+    const cm=d.pricing?.cardmarket,tp=d.pricing?.tcgplayer,ok=v=>typeof v==='number'&&v>0;
+    const e=cm&&[cm.trend,cm.avg7,cm.avg30,cm.avg,cm['trend-holo'],cm.low].find(ok);if(e)return Math.round(e*EUR_GBP*100)/100;
+    if(tp){const v=Object.values(tp).map(x=>x&&typeof x==='object'&&[x.marketPrice,x.midPrice,x.lowPrice].find(ok)).filter(Boolean);if(v.length)return Math.round(Math.max(...v)*USD_GBP*100)/100}}
+  return null}
+let _psT=0;function priceSet(id,g,est){PRICES[id]=est?{g,t:Date.now(),e:1}:{g:g==null?null:g,t:Date.now()};clearTimeout(_psT);_psT=setTimeout(()=>{try{localStorage.setItem(PRICE_KEY,JSON.stringify(PRICES))}catch(e){}},400)}
+// real prices are kept a week; estimates and blanks are checked again after a day
+const priceFresh=id=>PRICES[id]&&Date.now()-PRICES[id].t<(PRICES[id].g==null||PRICES[id].e?864e5:6048e5);
 
 // rarity colour bands
 const RAR_BANDS=[['gold',/illustration|secret|hyper|rainbow|shiny|gold|crown|ace spec/i,'Super rare'],['purple',/ultra|double|holo v|vmax|vstar|\bex\b|\bgx\b|amazing|radiant|legend|break|prime|star/i,'Ultra rare'],
@@ -20,9 +42,10 @@ function rarBand(r){r=r||'';const b=RAR_BANDS.find(x=>x[1].test(r));return b?{k:
 const coinsOf=g=>g==null?0:g<.5?1:g<2?2:g<10?3:g<40?4:5;
 const showGBP=()=>prof.showPrice!==false;
 const fmtGBP=g=>g==null?'no price yet':g<1?Math.round(g*100)+'p':'£'+(g<100?g.toFixed(2):Math.round(g).toLocaleString('en-GB'));
-function valueHTML(rarity,id,g){const b=rarBand(rarity);if(g===undefined)g=PRICES[id]?.g;const known=PRICES[id]||g!=null,n=coinsOf(g);
+function valueHTML(rarity,id,g){const b=rarBand(rarity);let est=false;if(g===undefined){g=PRICES[id]?.g;est=!!PRICES[id]?.e}const known=PRICES[id]||g!=null;
+  if(known&&g==null){const oc=ownedCard(id);g=estOf(rarity||oc?.rarity,oc?.setId||String(id||'').split('-')[0]);est=g!=null}const n=coinsOf(g);
   const val=!known?'<em class="vl-wait">checking value…</em>':g==null?'<em>Value: not known yet</em>':
-    `<span class="vl-coins" aria-label="Value ${n} of 5">${'🪙'.repeat(n)}<i>${'🪙'.repeat(5-n)}</i></span>${showGBP()?`<b class="vl-gbp">about ${fmtGBP(g)}</b>`:''}`;
+    `<span class="vl-coins" aria-label="Value ${n} of 5">${'🪙'.repeat(n)}<i>${'🪙'.repeat(5-n)}</i></span>${showGBP()?`<b class="vl-gbp">about ${fmtGBP(g)}${est?' <small class="vl-est">estimate</small>':''}</b>`:''}`;
   return `<span class="vl rb-${b.k}" data-pv="${esc(id||'')}"><span class="vl-r"><i></i>${esc(b.l)}</span><span class="vl-v">${val}</span></span>`}
 
 // batch-fetch prices for cards he owns (20 at a time), then patch any value rows on screen
@@ -31,7 +54,11 @@ async function fetchPrices(ids){ids=[...new Set(ids)].filter(id=>id&&!/^t\d|^x\d
   try{for(let i=0;i<ids.length;i+=20){const part=ids.slice(i,i+20),q=part.map(id=>`id:"${id}"`).join(' OR ');
       const url=`${TCG}?q=${encodeURIComponent(q)}&pageSize=50&select=id,rarity,cardmarket,tcgplayer`;let j=null;
       for(let a=0;a<3&&!j;a++){try{const r=await fetch(url);if(!r.ok)throw 0;j=await r.json()}catch(e){await new Promise(r=>setTimeout(r,900*(a+1)))}}
-      if(!j)break;const got=new Set();(j.data||[]).forEach(c=>{got.add(c.id);priceSet(c.id,gbpOf(c))});part.forEach(id=>{if(!got.has(id))priceSet(id,null)});patchValues()}}
+      if(!j){part.forEach(id=>{const oc=ownedCard(id);if(oc&&!PRICES[id]){const e=estOf(oc.rarity,oc.setId);if(e!=null)priceSet(id,e,true)}});patchValues();break}const got=new Set();const miss=[];(j.data||[]).forEach(c=>{got.add(c.id);const g=gbpOf(c);if(g!=null)priceSet(c.id,g);else miss.push([c.id,c.rarity])});part.forEach(id=>{if(!got.has(id))miss.push([id,''])});
+      // no price from the first source: try TCGdex, then fall back to a rarity estimate
+      for(const [id,rar] of miss){const oc=ownedCard(id);let g=await tdxPriceEN(oc);if(g!=null){priceSet(id,g);continue}
+        const e=estOf(rar||oc?.rarity,oc?.setId||id.split('-')[0]);priceSet(id,e,e!=null)}
+      patchValues()}}
   finally{priceBusy=false}}
 function patchValues(){document.querySelectorAll('.vl[data-pv]').forEach(el=>{const id=el.dataset.pv;if(!PRICES[id]||!el.querySelector('.vl-wait'))return;
   const r=el.querySelector('.vl-r').textContent;const tmp=document.createElement('div');

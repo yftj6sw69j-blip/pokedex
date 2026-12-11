@@ -11,7 +11,7 @@ function wrapData(){const now=new Date();let y=now.getFullYear();const all=allCa
   const rk=c=>({u:3,r:2,c:1}[c.tier]||0)*1e4+(PRICES[c.id]?.g||0);const best=L.slice().sort((a,b)=>rk(b)-rk(a))[0];
   const val=L.filter(c=>PRICES[c.id]?.g!=null).sort((a,b)=>PRICES[b.id].g-PRICES[a.id].g)[0];
   const R=GENS.map(([g,n])=>({n,h:DEX.filter(p=>p.gen===g&&has(p.no)).length,t:DEX.filter(p=>p.gen===g).length})).sort((a,b)=>b.h/b.t-a.h/a.t);
-  const lv=Math.floor(xpOf(albums())/LV)+1;
+  const lv=lvOf(xpOf(albums()));
   return {y,allTime,L,first:byDate[0],newMon,M,favT,best,val,R,lv,wins:typeof BT!=='undefined'?BT.wins||0:0,ach:Object.keys(prof.ach||{}).length}}
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const wImg=c=>c.imgL||c.img||c.photo?`<img class="wr-card" src="${c.photo||esc(c.imgL||c.img)}" alt="">`:`<img class="wr-art" src="${ART(c.no)}" alt="">`;

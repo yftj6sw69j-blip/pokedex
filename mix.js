@@ -67,12 +67,12 @@ function renderGift(){const g=$('#giftBox');if(!g)return;g.innerHTML=DEX.length&
 const _rhG=renderHomeExtra;renderHomeExtra=function(A,xp,lv){renderGift();_rhG(A,xp,lv);
   if(prof.giftDay!==today()&&!renderGift._fronted&&typeof tdDeckFront==='function'){const s=$('.td-slide[data-for="giftBox"]');if(s&&!s.classList.contains('empty')){renderGift._fronted=1;tdDeckFront(s)}}};
 document.addEventListener('click',async e=>{const b=e.target.closest('.gf-go');if(!b)return;e.stopPropagation();if(prof.giftDay===today())return;b.disabled=true;
-  const lb=Math.floor(xpOf(albums())/LV)+1,i=Math.floor(Math.random()*GIFT_SEG.length),seg=360/GIFT_SEG.length,rot=360*5+(360-(i*seg+seg/2))+((Math.random()-.5)*seg*.6);
+  const lb=lvOf(xpOf(albums())),i=Math.floor(Math.random()*GIFT_SEG.length),seg=360/GIFT_SEG.length,rot=360*5+(360-(i*seg+seg/2))+((Math.random()-.5)*seg*.6);
   const wh=b.closest('.gift').querySelector('.gf-wheel');if(typeof sfx==='function')sfx('ball');wh.style.setProperty('--rot',rot+'deg');wh.classList.add('spin');
   const p=DEX[Math.floor(Math.random()*DEX.length)],fact=`Did you know? ${esc(p.name)}: ${esc(FLAV[p.no-1]||'is a '+T[p.types[0]][3]+'-type Pokémon.')}`;
   await wait(RM?0:3300);prof.giftDay=today();prof.giftXP=(prof.giftXP||0)+GIFT_SEG[i];prof.giftLast=GIFT_SEG[i];prof.giftRot=rot%360;prof.giftFact=fact;save2();
   if(typeof buzz==='function')buzz([20,40,20]);if(typeof sfx==='function')sfx('bingo');toast(`🎁 +${GIFT_SEG[i]} XP!`);renderHome();
-  const la=Math.floor(xpOf(albums())/LV)+1;if(la>lb&&typeof celebrateAfter==='function')setTimeout(()=>celebrateAfter(lb,la),400)},true);
+  const la=lvOf(xpOf(albums()));if(la>lb&&typeof celebrateAfter==='function')setTimeout(()=>celebrateAfter(lb,la),400)},true);
 
 /* ================= 5 · Printable checklists ================= */
 const _oaC=openAlbum;openAlbum=function(id){_oaC(id);setTimeout(()=>{const b=$('#sheet .sh-body'),sg=b&&b.querySelector('.seg');if(sg&&!b.querySelector('.ck-btn'))sg.insertAdjacentHTML('afterend',`<button class="ghost ck-btn" data-ck="${esc(id)}">🖨️ Print a checklist for my binder</button>`)},40)};

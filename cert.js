@@ -11,7 +11,7 @@ function certHTML(id,preview){const c=certFor(id,preview);if(!c)return '';const 
   return `<div class="cert ${preview?'locked':''}" style="--c:${col[0]}"><div class="ct-in">${preview?`<div class="ct-lock"><b>🔒 Not earned yet</b><span>${a.tot-a.have} more to go</span></div>`:''}
     <div class="ct-ball"></div><div class="ct-k">Official Pokédex</div><div class="ct-t">Certificate of Completion</div>
     <div class="ct-s">This certifies that</div><div class="ct-name">${esc(prof.name||'Trainer')}</div>
-    <div class="ct-w">has ${what}</div><div class="ct-n">${a.tot} of ${a.tot} · ${rankOf(Math.floor(xpOf(albums())/LV)+1)}</div>
+    <div class="ct-w">has ${what}</div><div class="ct-n">${a.tot} of ${a.tot} · ${rankOf(lvOf(xpOf(albums())))}</div>
     <div class="ct-arts">${arts.filter(Boolean).map(n=>`<img src="${ART(n)}" alt="">`).join('')}</div>
     <div class="ct-foot"><div><span class="ct-line">${d}</span><small>Date</small></div><div class="ct-seal"><span>★</span></div><div><span class="ct-line"></span><small>Signed by a grown-up</small></div></div></div></div>`}
 function openCert(id){if(!certFor(id))return;prof.certs=prof.certs||{};if(!prof.certs[id]){prof.certs[id]=new Date().toISOString().slice(0,10);save2()}
