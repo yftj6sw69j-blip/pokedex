@@ -487,3 +487,30 @@ button.vt-row{width:100%;text-align:left;transition:transform var(--sp-snap-ms) 
 .spt-bars{display:grid;gap:8px;margin:14px 0;text-align:left}.spt-bars div{display:grid;grid-template-columns:100px 1fr;gap:10px;align-items:center;font-size:13px}
 .spt-bars i{height:10px;border-radius:5px;background:#ffffff14;position:relative;overflow:hidden}
 .spt-bars i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#3fa8ff,#ffd23f);transform-origin:left;transform:scaleX(var(--p));border-radius:5px}
+
+/* ---------- What is my card? ---------- */
+.bn-bt{display:grid;gap:6px;flex:none}.bn-what{padding:7px 10px;border-radius:12px;font:700 12px var(--display);background:#ffffff1a;color:#fff}
+.vl-ver{background:#ffd23f33;color:#ffe27a}
+.ci-top{display:flex;gap:14px;align-items:center;margin:4px 0 6px}
+.ci-img{width:96px;border-radius:8px;box-shadow:0 8px 20px #0009}.ci-img.art{aspect-ratio:63/88;object-fit:contain;background:#ffffff0d}
+.ci-nm{display:block;font:700 24px/1.1 var(--display)}
+.ci-facts{display:grid;gap:8px}
+.ci-f{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:#ffffff0a;border:1px solid #ffffff14}
+.ci-f>span:nth-child(2){flex:1;font-size:15px}.ci-f small{display:block;color:#ffffffa0;font-size:12.5px}
+.ci-f em{font-style:normal;color:#4fd16b;font-weight:800}
+.ci-fi{flex:none;width:40px;text-align:center;font-size:22px}
+.rs{font-size:15px;letter-spacing:-1px;padding:3px 6px;border-radius:8px;background:#fff;display:inline-block;line-height:1}
+.rs-black{color:#111}.rs-silver{color:#9aa6b8;background:#1a1d28;text-shadow:0 0 1px #fff}.rs-gold{color:#e9a800;background:#1a1d28;text-shadow:0 0 4px #ffd23f}
+.ci-chk{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:#ffffff0a;border:1px solid #ffd23f33;margin-bottom:10px}
+.ci-mock{flex:none;width:86px}.ci-mock .spg-card{width:100%}
+.ci-stamp{left:12%;top:51%;width:15%;aspect-ratio:1;height:auto!important;border-radius:50%!important;background:#111;color:#fff;font:800 8px/1 var(--display);font-style:normal;display:grid!important;place-items:center;box-shadow:0 0 0 3px #ff4656,0 0 12px #ff4656;animation:rwBob calc(var(--L)/3) var(--glide) infinite}
+.ci-sh{display:grid;grid-template-columns:1fr 1fr;gap:2px}.ci-sh img{width:100%;aspect-ratio:1;object-fit:contain}
+.ci-q{flex:1;min-width:0;font-size:14.5px}.ci-q small{display:block;color:#ffffffa0;font-size:12.5px;margin-top:3px}
+.ci-link{color:#ffe27a;text-decoration:underline;font-size:12.5px}
+.ci-yn{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.ci-yn button{padding:8px;border-radius:10px;font:700 13px var(--display);background:#ffffff12;border:1px solid #ffffff22;transition:transform var(--sp-snap-ms) var(--sp-snap)}
+.ci-yn button:active{transform:scale(.94)}.ci-y.on{background:#4fd16b33;border-color:#4fd16b;color:#c8f7d3}.ci-n.on{background:#ffffff26;border-color:#ffffff55}
+.ci-vals{display:grid;gap:6px}
+.ci-v{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;background:#ffffff0a;border:1px solid #ffffff14;font-size:15px}
+.ci-v.on{background:linear-gradient(90deg,#ffd23f26,#ffd23f0d);border-color:#ffd23f88}.ci-v em{font-style:normal;font:800 10px var(--display);letter-spacing:.1em;text-transform:uppercase;background:#ffd23f;color:#3a2800;padding:2px 6px;border-radius:6px;margin-left:6px}
+.ci-v b{font:700 17px var(--display);color:#ffe27a}.ci-v i{color:#ffffff70;font-size:13px}
