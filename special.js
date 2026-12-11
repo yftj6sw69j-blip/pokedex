@@ -29,7 +29,7 @@ $('#stage').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');i
   const no=+b.dataset.no,k=b.dataset.sp,list=own[no];if(!list||!list.length)return;const f=Math.min(fav[no]||0,list.length-1),c=list[f];
   const lb=lvOf(xpOf(albums()));const sp=spOf(c),on=!sp.includes(k);
   const next=on?[...sp,k]:sp.filter(x=>x!==k);
-  for(const n in own)own[n].forEach(x=>{if(x.id===c.id){x.sp=next;x.spSet=1}});save();
+  for(const n in own)own[n].forEach(x=>{if(sameCard(x,c)){x.sp=next;x.spSet=1}});save();
   b.setAttribute('aria-pressed',on);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
   if(on){if(typeof sfx==='function')sfx('bingo');if(typeof buzz==='function')buzz(15);toast(`${SPECIAL[k][0]} ${SPECIAL[k][1]}! +${SPECIAL[k][2]} XP`)}
   // refresh the front face and the tile without turning the card

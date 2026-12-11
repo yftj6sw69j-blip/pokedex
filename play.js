@@ -113,7 +113,7 @@ async function showGiveCode(no,id){const c=(own[no]||[]).find(x=>x.id===id);if(!
      <p class="sub" style="text-align:center">Your friend taps <b>Get a card</b> and scans this code. Then hand over the real card.</p>
      <button class="ghost danger" id="gaveIt">My friend has it now</button>`;
     body.querySelector('#gaveIt').addEventListener('click',e=>{const b=e.target;if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent=`Tap again to take ${c.name} out of my Pokédex`;return}
-      own[no]=(own[no]||[]).filter(x=>x.id!==id);(c.also||[]).forEach(n=>{own[n]=(own[n]||[]).filter(x=>x.id!==id);if(!own[n].length)delete own[n]});if(!own[no].length){delete own[no];delete fav[no]}
+      dropCard(no,c);(c.also||[]).forEach(n=>dropCard(n,c))
       save();renderHome();renderGrid();toast(`Traded away ${c.name}. Enjoy your new card!`);closeSheet(true)})})}
 let tradeStream=null,tradeTimer=0;
 async function openGet(){let ov=$('#qrScan');if(!ov){ov=document.createElement('div');ov.id='qrScan';ov.className='scanner';

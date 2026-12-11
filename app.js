@@ -73,6 +73,10 @@ function xpOf(A){let x=0;for(const n in own){own[n].forEach((c,i)=>{x+=(i===0?10
 // levels get steadily harder: level n needs 300 more XP than the last step, plus 150 more each time
 const XP_AT=n=>n<=1?0:300*(n-1)+75*(n-1)*(n-2); // total XP needed to reach level n
 // things already unlocked under the old levels (card designs, binder covers) stay unlocked
+// the same card twice: each copy keeps its own number, so a reverse holo copy and a normal copy stay apart
+const sameCard=(a,b)=>!!a&&!!b&&a.id===b.id&&(a.copy||0)===(b.copy||0);
+// drop one copy of a card (and its twin under any other Pokémon number) without touching other copies
+function dropCard(n,card){const L=own[n]||[],i=L.findIndex(c=>sameCard(c,card));if(i>=0)L.splice(i,1);if(!L.length){delete own[n];delete fav[n]}}
 const keepLv=()=>(typeof prof!=='undefined'&&prof.oldLv)||1;
 function lvOf(xp){let n=1;while(n<99&&xp>=XP_AT(n+1))n++;return n}
 const xpInto=xp=>{const l=lvOf(xp),a=XP_AT(l),b=XP_AT(l+1);return {lv:l,into:xp-a,need:b-a,left:b-xp,p:(xp-a)/(b-a)}};
@@ -277,8 +281,18 @@ function rings(cx,cy,t0,t,col,rare){[[r1,0],[r2,120]].forEach(([r,dl],i)=>{if(i=
   if(u<=0||u>=1){r.hidden=true;return}r.hidden=false;const s=lerp(.6,4.2,GLIDE(u));r.style.setProperty('--rc',col);
   r.style.borderWidth=(10*(1-GLIDE(u)))+'px';r.style.transform=`translate(${cx-60}px,${cy-60}px) scale(${s})`})}
 function preload(src){return new Promise(res=>{if(!src)return res();const i=new Image();const to=setTimeout(res,4000);i.onload=i.onerror=()=>{clearTimeout(to);res()};i.src=src})}
+/* he already has this exact print: ask what's different, then add it as another copy */
+function askCopy(src,card){const p=byNo(card.no),n=(own[p.no]||[]).filter(c=>c.id===card.id).length;
+  openSheet('You have this card already',body=>{body.innerHTML=`<div class="cp-top">${card.img?`<img src="${esc(card.img)}" alt="">`:''}<div><b>${esc(card.name)}</b><small>${esc(card.set||'')}${card.number?' · '+esc(card.number)+(card.total?'/'+esc(card.total):''):''}</small><small>You have ${n} of this card</small></div></div>
+    <p class="sub">Is your new one different in any way?</p>
+    <div class="cp-opts"><button class="cp-o" data-cp="reverse"><span>🔁</span><b>It's a reverse holo</b><small>Everything shines except the picture</small></button>
+     ${typeof FIRST_ED!=='undefined'&&FIRST_ED.includes(card.setId)?`<button class="cp-o" data-cp="first"><span>①</span><b>It's 1st edition</b><small>Black "Edition 1" stamp under the picture</small></button>`:''}
+     <button class="cp-o" data-cp="same"><span>🃏</span><b>It's exactly the same</b><small>Add it as a spare for trading</small></button></div>
+    <p class="hint">Is it a different card altogether (another set or number)? Go back and tap the other picture instead.</p>`;
+    body.onclick=async e=>{const o=e.target.closest('[data-cp]');if(!o)return;const k=o.dataset.cp;await closeSheet(true);
+      const c2={...card,copy:Math.max(0,...(own[p.no]||[]).filter(c=>c.id===card.id).map(c=>c.copy||0))+1,_dupOk:true};if(k!=='same'){c2.sp=[k];c2.spSet=1}catchCard(src,c2)}})}
 async function catchCard(src,card){if(busy||catching)return;const p=byNo(card.no);if(!p)return;
-  if((own[p.no]||[]).some(c=>c.id===card.id)){toast('That exact card is already in your Pokédex');return}
+  if(!card._dupOk&&(own[p.no]||[]).some(c=>c.id===card.id)){askCopy(src,card);return}delete card._dupOk;
   busy=true;const isNew=!has(p.no);const pre=preload(card.imgL);
   const orb=src.querySelector('.ball')||src,r=orb.getBoundingClientRect(),a={x:r.left+r.width/2,y:r.top+r.height/2},C=cardRect(),B={x:C.x,y:C.y};
   const c=tc(p.types[0]),rare=card.tier!=='c',ultra=card.tier==='u';catching=p;
@@ -326,7 +340,7 @@ done.addEventListener('click',async e=>{e.stopPropagation();if(!catching||busy)r
   // travel to the Pokédex tab: anticipation, arc, shrink to a point (Hand-off)
   await play(620,t=>{const u=t/620,e=HAND(u)+antic(u)*(1-u);const pt=arcPoint({x:C.x,y:C.y},b,clamp01(e),.2);setHero(pt.x,pt.y,C.w,C.h,14,Math.max(0.02,1-clamp01(e)))});
   hero.hidden=true;orb.style.visibility='';const tab=$('#tabDex');tab.classList.remove('pop');void tab.offsetWidth;tab.classList.add('pop');
-  (own[p.no]=own[p.no]||[]).push(card);(card.also||[]).forEach(n=>{if(byNo(n)&&!(own[n]||[]).some(c=>c.id===card.id))(own[n]=own[n]||[]).push({...card,no:n,also:[]})});
+  (own[p.no]=own[p.no]||[]).push(card);(card.also||[]).forEach(n=>{if(byNo(n)&&!(own[n]||[]).some(c=>sameCard(c,card)))(own[n]=own[n]||[]).push({...card,no:n,also:[]})});
   delete wish[p.no];save();if(typeof showUndo==='function')showUndo(p,card);
   if(gen&&gen!==p.gen){gen=p.gen;renderGens()}if(!['all','caught'].includes(filt)&&!p.types.includes(filt)){filt='all';renderFilters()}
   renderHome();renderGrid();$('#results').querySelectorAll('.pick').forEach(el=>{const c=found[+el.dataset.i];if(c&&c.nationalPokedexNumbers.includes(p.no)&&!el.querySelector('.have'))el.insertAdjacentHTML('beforeend','<span class="have">In your Pokédex</span>')});

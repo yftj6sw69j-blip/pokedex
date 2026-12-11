@@ -70,7 +70,7 @@ async function versionCheck(card,force){if(!card||!FIRST_ED.includes(card.setId)
     <p class="hint">Not sure? Ask a grown-up to have a look, or show it at a card shop.</p>`;
     body.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;prof.vchk={...(prof.vchk||{}),[card.id]:prof.vchk?.[card.id]||{}};const r=prof.vchk[card.id];
       if(a==='first1'||a==='first0')r.first=a==='first1';if(a==='sh1'||a==='sh0')r.shadowless=a==='sh1';save2();b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
-      if(a==='first1'){for(const n in own)own[n].forEach(c=>{if(c.id===card.id){c.sp=[...new Set([...(c.sp||[]),'first'])]}});save();toast('Wow! A 1st Edition card! ⭐');sfx?.('bingo')}
+      if(a==='first1'){for(const n in own)own[n].forEach(c=>{if(sameCard(c,card)){c.sp=[...new Set([...(c.sp||[]),'first'])]}});save();toast('Wow! A 1st Edition card! ⭐');sfx?.('bingo')}
       if(a==='sh1'){toast('A Shadowless card! Keep it super safe 🛡️');sfx?.('bingo')}})})}
 function oldCardsToCheck(){const seen=new Set(),L=[];for(const n in own)own[n].forEach(c=>{if(FIRST_ED.includes(c.setId)&&!seen.has(c.id)){seen.add(c.id);L.push({...c,no:+n})}});return L}
 const _wowacW=afterCatch;afterCatch=async function(p,card,lb,la){const r=await _wowacW(p,card,lb,la);versionCheck(card);return r};
