@@ -271,13 +271,13 @@ function parentBody(body){const L=allCards();
    <div class="backup"><button class="photo-btn" id="pExport">Save a backup file</button><label class="ghost">Load a backup file<input type="file" accept="application/json,.json" id="pImport"></label></div>
    ${typeof syncSection==='function'?syncSection():''}
    <div class="sec">Fix a mistake</div><p class="hint">Added a card by accident? Remove it here.</p>
-   <div class="rmlist">${L.slice(0,200).map(c=>`<div class="rm"><img src="${c.photo||esc(c.img)||ART(c.no)}" alt=""><span><b>${esc(c.name)}</b><br><small>${esc(c.set)}${c.number?' · '+esc(c.number):''}</small></span><button class="ghost rm-btn" data-rm="${c.no}:${esc(c.id)}">Remove</button></div>`).join('')||'<p class="hint">No cards yet.</p>'}</div>
+   <div class="rmlist">${L.slice(0,200).map(c=>`<div class="rm"><img src="${c.photo||esc(c.img)||ART(c.no)}" alt=""><span><b>${esc(c.name)}</b><br><small>${esc(c.set)}${c.number?' · '+esc(c.number):''}</small></span><button class="ghost rm-btn" data-rm="${c.no}:${c.copy||0}:${esc(c.id)}">Remove</button></div>`).join('')||'<p class="hint">No cards yet.</p>'}</div>
    <div class="sec">Start fresh</div><p class="hint">Makes the app brand new on this device: every card, photo, pack, name, XP level, trophy, badge and game score is wiped, and it opens at the welcome adventure. Save a backup first if you might want it back.</p><button class="ghost danger" id="pReset">Start fresh</button>
    <div class="sec">About</div><p class="hint">Pokémon details and artwork from PokéAPI. Card pictures and data from the Pokémon TCG API. Pokémon and all related names are trademarks of Nintendo, Creatures and GAME FREAK. This is a private, non-commercial family app. No ads, no purchases, no chat, and nothing about your child leaves this device unless you turn on family sync.</p>`;
   body.querySelector('#pExport').addEventListener('click',exportBackup);
   body.querySelector('#pImport').addEventListener('change',importBackup);
   body.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Yes, remove';return}
-      const [no,id]=b.dataset.rm.split(/:(.*)/s);own[no]=(own[no]||[]).filter(c=>c.id!==id);if(!own[no].length){delete own[no];delete fav[no]}save();refreshSheet();toast('Card removed')}
+      const m=b.dataset.rm.match(/^(\d+):(\d+):(.*)$/s),no=m[1],tgt={id:m[3],copy:+m[2]};const hit=(own[no]||[]).find(c=>sameCard(c,tgt));dropCard(no,tgt);(hit?.also||[]).forEach(n=>dropCard(n,tgt));save();refreshSheet();toast('Card removed')}
     const r=e.target.closest('#pReset');if(r){if(!r.classList.contains('sure')){r.classList.add('sure');r.textContent='Tap again to wipe everything';return}
       startFresh()}})}
 // a true fresh start: wipe his cards, name, XP, trophies, games and sync link on this device, then reopen at the welcome adventure.
@@ -308,7 +308,7 @@ function initFeatures(){load2();
 let undoTimer=0;
 function showUndo(p,card){let u=$('#undo');if(!u){u=document.createElement('div');u.id='undo';u.className='undo';document.body.appendChild(u)}
   clearTimeout(undoTimer);u.innerHTML=`<span>Added ${esc(card.name||p.name)}</span><button id="undoBtn">Undo</button><i></i>`;u.hidden=false;u.classList.remove('in');void u.offsetWidth;u.classList.add('in');
-  u.querySelector('#undoBtn').onclick=()=>{const rm=n=>{own[n]=(own[n]||[]).filter(c=>c.id!==card.id);if(!own[n].length){delete own[n];delete fav[n]}};rm(p.no);(card.also||[]).forEach(rm);
+  u.querySelector('#undoBtn').onclick=()=>{const rm=n=>dropCard(n,card);rm(p.no);(card.also||[]).forEach(rm);
     if(pack){pack.cards=pack.cards.filter(id=>id!==card.id);save2();renderPackBar()}save();renderHome();renderGrid();
     $('#results').querySelectorAll('.pick .have').forEach(h=>h.remove());hideUndo();toast(`${card.name||p.name} taken out`)};
   undoTimer=setTimeout(hideUndo,8000)}

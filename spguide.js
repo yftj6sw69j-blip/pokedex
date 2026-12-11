@@ -11,7 +11,7 @@ const _backSpg=backHTML;backHTML=function(p){const h=_backSpg(p);if(!h.includes(
 $('#stage').addEventListener('click',e=>{const b=e.target.closest('[data-spg]');if(!b)return;e.stopPropagation();openCardId(+b.dataset.spg)},true);
 
 function spMark(no,k,on){const list=own[no];if(!list||!list.length)return;const f=Math.min(fav[no]||0,list.length-1),c=list[f],sp=spOf(c);
-  const next=on?[...new Set([...sp,k])]:sp.filter(x=>x!==k);const lb=lvOf(xpOf(albums()));for(const n in own)own[n].forEach(x=>{if(x.id===c.id){x.sp=next;x.spSet=1}});save();
+  const next=on?[...new Set([...sp,k])]:sp.filter(x=>x!==k);const lb=lvOf(xpOf(albums()));for(const n in own)own[n].forEach(x=>{if(sameCard(x,c)){x.sp=next;x.spSet=1}});save();
   if(typeof refreshTile==='function')refreshTile(no);if($('#front')&&typeof frontHTML==='function'){const p=byNo(no);$('#front').innerHTML=frontHTML(p,topCard(no))}renderHome();
   if(on){toast(`${SPECIAL[k][0]} ${SPECIAL[k][1]}! +${SPECIAL[k][2]} XP`);if(typeof sfx==='function')sfx('bingo')}
   const la=lvOf(xpOf(albums()));if(la>lb&&typeof celebrateAfter==='function')setTimeout(()=>celebrateAfter(lb,la),300)}

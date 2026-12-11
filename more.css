@@ -514,3 +514,10 @@ button.vt-row{width:100%;text-align:left;transition:transform var(--sp-snap-ms) 
 .ci-v{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;background:#ffffff0a;border:1px solid #ffffff14;font-size:15px}
 .ci-v.on{background:linear-gradient(90deg,#ffd23f26,#ffd23f0d);border-color:#ffd23f88}.ci-v em{font-style:normal;font:800 10px var(--display);letter-spacing:.1em;text-transform:uppercase;background:#ffd23f;color:#3a2800;padding:2px 6px;border-radius:6px;margin-left:6px}
 .ci-v b{font:700 17px var(--display);color:#ffe27a}.ci-v i{color:#ffffff70;font-size:13px}
+
+/* ---------- a second copy of the same card ---------- */
+.cp-top{display:flex;gap:14px;align-items:center;margin:4px 0 10px}.cp-top img{width:84px;border-radius:7px;box-shadow:0 8px 20px #0009}
+.cp-top b{display:block;font:700 20px var(--display)}.cp-top small{display:block;color:#ffffffa0;font-size:13px}
+.cp-opts{display:grid;gap:8px;margin:10px 0}
+.cp-o{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:12px 14px;border-radius:16px;background:#ffffff0d;border:1px solid #ffffff1f;transition:transform var(--sp-snap-ms) var(--sp-snap)}
+.cp-o:active{transform:scale(.97)}.cp-o span{grid-row:span 2;font-size:26px;text-align:center}.cp-o b{font:600 16px var(--display)}.cp-o small{color:#ffffffa0;font-size:12.5px}

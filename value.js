@@ -22,11 +22,11 @@ function variantsOf(c){const cm=c.cardmarket?.prices,tp=c.tcgplayer?.prices||{},
   return Object.keys(out).length?out:null}
 const VER_NAME={n:'Normal',r:'Reverse holo',f:'1st edition'};
 // the price for the version he actually has (ticked 1st edition or reverse holo), else the normal price
-function cardGBP(id){const P=PRICES[id];if(!P)return {g:undefined};const oc=ownedCard(id),sp=oc&&typeof spOf==='function'?spOf(oc):[],v=P.v||{};
+function cardGBP(id,card){const P=PRICES[id];if(!P)return {g:undefined};const oc=card||ownedCard(id),sp=oc&&typeof spOf==='function'?spOf(oc):[],v=P.v||{};
   if(sp.includes('first')&&v.f)return {g:v.f,ver:'f'};if(sp.includes('reverse')&&v.r)return {g:v.r,ver:'r'};
   if(sp.includes('first')&&P.g!=null&&!v.f)return {g:Math.round(P.g*3*100)/100,ver:'f',est:true}; // no 1st edition price listed: rough ×3
   return {g:P.g,est:!!P.e}}
-const gOf=id=>cardGBP(id).g;
+const gOf=(id,card)=>cardGBP(id,card).g;
 /* when no shop has a price yet (brand-new sets, double rares…), give a rough estimate from the rarity
    and how old the set is. Shown as "about £X · estimate" so nobody mistakes it for a real price. */
 const EST_GBP=[[/special illustration/i,15],[/hyper|rainbow|secret|gold|crown/i,8],[/shiny ultra/i,4],[/illustration/i,4],[/amazing/i,3],
@@ -57,7 +57,7 @@ function rarBand(r){r=r||'';const b=RAR_BANDS.find(x=>x[1].test(r));return b?{k:
 const coinsOf=g=>g==null?0:g<.5?1:g<2?2:g<10?3:g<40?4:5;
 const showGBP=()=>prof.showPrice!==false;
 const fmtGBP=g=>g==null?'no price yet':g<1?Math.round(g*100)+'p':'£'+(g<100?g.toFixed(2):Math.round(g).toLocaleString('en-GB'));
-function valueHTML(rarity,id,g){const b=rarBand(rarity);let est=false,ver='';if(g===undefined){const cg=cardGBP(id);g=cg.g;est=!!cg.est;ver=cg.ver||''}const known=PRICES[id]||g!=null;
+function valueHTML(rarity,id,g,card){const b=rarBand(rarity);let est=false,ver='';if(g===undefined){const cg=cardGBP(id,card);g=cg.g;est=!!cg.est;ver=cg.ver||''}const known=PRICES[id]||g!=null;
   if(known&&g==null){const oc=ownedCard(id);g=estOf(rarity||oc?.rarity,oc?.setId||String(id||'').split('-')[0]);est=g!=null}const n=coinsOf(g);
   const val=!known?'<em class="vl-wait">checking value…</em>':g==null?'<em>Value: not known yet</em>':
     `<span class="vl-coins" aria-label="Value ${n} of 5">${'🪙'.repeat(n)}<i>${'🪙'.repeat(5-n)}</i></span>${showGBP()?`<b class="vl-gbp">about ${fmtGBP(g)}${ver?` <small class="vl-est vl-ver">${VER_NAME[ver]}</small>`:''}${est?' <small class="vl-est">estimate</small>':''}</b>`:''}`;
@@ -84,7 +84,7 @@ const ownedIds=()=>Object.values(own).flat().map(c=>c.id);
 // on the back of every card he owns
 const _backVal=backHTML;backHTML=function(p){const h=_backVal(p),list=own[p.no]||[];if(!list.length)return h;
   const f=Math.min(fav[p.no]||0,list.length-1),o=list[f];setTimeout(()=>fetchPrices(list.map(c=>c.id)),50);
-  const row=`<div class="vl-row"><div class="mch">This card</div>${valueHTML(o.rarity,o.id)}</div>`;
+  const row=`<div class="vl-row"><div class="mch">This card</div>${valueHTML(o.rarity,o.id,undefined,o)}</div>`;
   return h.includes('<button class="vr-door"')?h.replace('<button class="vr-door"',row+'<button class="vr-door"'):h.includes('<div class="sp-row">')?h.replace('<div class="sp-row">',row+'<div class="sp-row">'):h+row};
 
 // on every version tile
@@ -93,7 +93,7 @@ const _ovV=openVersions;openVersions=function(no){_ovV(no);setTimeout(()=>fetchP
 
 // Grown-ups corner: switch £ on, see the whole collection's guide value
 const _pbV=parentBody;parentBody=function(body){_pbV(body);
-  const tot=()=>{let s=0,n=0,miss=0;const seen=new Set();for(const k in own)own[k].forEach(c=>{const g=gOf(c.id);if(g!=null){s+=g;n++}else miss++});return {s,n,miss}};
+  const tot=()=>{let s=0,n=0,miss=0;const seen=new Set();for(const k in own)own[k].forEach(c=>{const g=gOf(c.id,c);if(g!=null){s+=g;n++}else miss++});return {s,n,miss}};
   const t=tot();body.insertAdjacentHTML('afterbegin',`<div class="sec">Card values</div><label class="vl-sw"><input type="checkbox" id="pPrice" ${prof.showPrice!==false?'checked':''}><span><b>Show £ prices on cards</b><small>On: cards show a 1 to 5 coin value and "about £X". Off: coins only.</small></span></label>
     <p class="hint" id="pTot">Collection guide value: <b>about ${fmtGBP(t.s)}</b> from ${t.n} priced card${t.n===1?'':'s'}${t.miss?` (${t.miss} still checking or without a price)`:''}. Prices are Cardmarket averages for near-mint cards, converted to pounds, so treat them as a rough guide.</p>`);
   body.querySelector('#pPrice').addEventListener('change',e=>{prof.showPrice=e.target.checked;save2();toast(prof.showPrice?'£ prices are on':'£ prices are off')});

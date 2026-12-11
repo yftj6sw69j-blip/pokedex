@@ -15,7 +15,7 @@ function newCode(){const a=new Uint32Array(4);crypto.getRandomValues(a);return `
 function snapshot(){const strip=o=>{const r={};for(const n in o)r[n]=o[n].map(c=>{const {photo,...rest}=c;return rest});return r};
   return {own:strip(own),fav,wish,extra:{prof,packs,seenTiers,celebrated}}}
 // merge: every card from both sides (matched by id, keeping a local photo), wish/fav from both, packs from both, newest profile
-function mergeIn(d){if(!d||!d.own)return;for(const n in d.own){const mine=own[n]||[];d.own[n].forEach(c=>{if(!mine.some(m=>m.id===c.id))mine.push(c)});own[n]=mine}
+function mergeIn(d){if(!d||!d.own)return;for(const n in d.own){const mine=own[n]||[];d.own[n].forEach(c=>{if(!mine.some(m=>sameCard(m,c)))mine.push(c)});own[n]=mine}
   fav={...(d.fav||{}),...fav};wish={...(d.wish||{}),...wish};
   const ex=d.extra||{};const seen=new Set(packs.map(p=>p.date));(ex.packs||[]).forEach(p=>{if(!seen.has(p.date))packs.push(p)});packs.sort((a,b)=>b.date.localeCompare(a.date));
   if(ex.prof&&ex.prof.name&&(!prof.name||prof.name==='Trainer'))prof={...prof,...ex.prof,onboarded:true};

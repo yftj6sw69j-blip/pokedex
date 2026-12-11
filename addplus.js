@@ -49,15 +49,15 @@ async function pileFound(hit,pre){pileWait=true;const ov=$('#scanner'),tray=ov.q
   if(!L.length){msg.textContent=`Couldn't find ${hit}. Try again, or close and type it`;pileWait=false;return}
   let i=0;const show=()=>{const c=L[i],p=byNo(c.nationalPokedexNumbers[0]),dupe=(own[p?.no]||[]).some(x=>x.id===c.id);
     tray.innerHTML=`<div class="pl-card"><img src="${esc(c.images.small)}" alt=""><div class="pl-tx"><b>${esc(c.name)}</b><small>${esc(c.set.name)} · ${esc(c.number)}/${esc(c.set.printedTotal)}</small>
-      <small>${dupe?'Already in your Pokédex':!has(p?.no)?'✨ A new Pokémon!':'Another '+esc(p?.name||'')+' card'}</small></div></div>
+      <small>${dupe?'You have this card already. Adding it makes a spare':!has(p?.no)?'✨ A new Pokémon!':'Another '+esc(p?.name||'')+' card'}</small></div></div>
       ${L.length>1?`<div class="pl-alt">${L.map((x,k)=>`<button class="${k===i?'on':''}" data-k="${k}"><img src="${esc(x.images.small)}" alt="${esc(x.set.name)}"></button>`).join('')}</div>`:''}
-      <div class="pl-btns"><button class="ghost pl-skip">Skip</button><button class="cta pl-add" ${dupe?'disabled':''}>${dupe?'Got it already':'Yes, add it!'}</button></div>`;
+      <div class="pl-btns"><button class="ghost pl-skip">Skip</button><button class="cta pl-add">${dupe?'Add another one':'Yes, add it!'}</button></div>`;
     tray.hidden=false;tray.classList.remove('rise');void tray.offsetWidth;tray.classList.add('rise')};
   show();msg.textContent=L.length>1?'Which one is it? Tap the right picture':'Is this your card?';
   tray.onclick=e=>{const k=e.target.closest('[data-k]');if(k){i=+k.dataset.k;show();return}
     if(e.target.closest('.pl-skip')){tray.hidden=true;pileWait=false;msg.textContent='Next card!';return}
     const a=e.target.closest('.pl-add');if(a&&!a.disabled){pileAdd(L[i]);tray.hidden=true;pileWait=false;msg.textContent='Added! Next card…'}}}
-function pileAdd(c){const card=toEntry(c),p=byNo(card.no);if(!p||(own[p.no]||[]).some(x=>x.id===card.id))return;const isNew=!has(p.no);
+function pileAdd(c){const card=toEntry(c),p=byNo(card.no);if(!p)return;const cn=(own[p.no]||[]).filter(x=>x.id===card.id).length;if(cn)card.copy=cn;const isNew=!has(p.no);
   (own[p.no]=own[p.no]||[]).push(card);(card.also||[]).forEach(n=>{if(byNo(n)&&!(own[n]||[]).some(x=>x.id===card.id))(own[n]=own[n]||[]).push({...card,no:n,also:[]})});
   delete wish[p.no];card.wasNew=isNew;save();if(pack){pack.cards.push(card.id);save2();renderPackBar()}
   const xp=(isNew?100:20)+(card.tier==='r'?150:card.tier==='u'?400:0);pileList.push({card,p,isNew,xp});if(typeof sfx==='function')sfx(card.tier==='c'?'pop':'catch');
