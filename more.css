@@ -310,3 +310,10 @@ button.vt-row{width:100%;text-align:left;transition:transform var(--sp-snap-ms) 
 /* ===== collection report (print) ===== */
 @media print{.ckprint.rp h2{font-size:15px;margin:14px 0 6px}.ckprint.rp table{width:100%;border-collapse:collapse;font-size:10.5px}.ckprint.rp th,.ckprint.rp td{text-align:left;padding:3px 5px;border-bottom:1px solid #ddd}.ckprint.rp th{background:#f2f2f2}.ckprint.rp .rp-note{color:#666;margin-top:10px}}
 .rp-btn{width:100%;padding:13px;border-radius:16px;font:600 15px var(--display)}
+
+/* ===== card language switch ===== */
+.lang-sw{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:16px;background:var(--panel);border:1px solid var(--line);margin:0 0 8px}
+.lang-sw button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 4px;border-radius:12px;font:600 13px var(--display);color:var(--muted);transition:color .2s}
+.lang-sw button span{font-size:16px}.lang-sw button[aria-checked=true]{color:#111}
+.lang-sw i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:12px;background:var(--fg);transform:translateX(var(--x,0%));transition:transform var(--sp-snap-ms) var(--sp-snap)}
+.lang-hint{margin:0 0 10px}
