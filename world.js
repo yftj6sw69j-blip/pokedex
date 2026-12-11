@@ -36,7 +36,7 @@ async function worldCards(no){let L=await tdx(`/cards?dexId=eq:${no}`);
   sw.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b||b.dataset.l===CARD_LANG)return;CARD_LANG=b.dataset.l;try{localStorage.setItem('pokedex.lang',CARD_LANG)}catch(err){}paint();sfx?.('tap');
     $('#results').innerHTML='';$('#resTitle').hidden=true;const v=$('#search').value.trim();if(v)find(v)});paint()})();
 
-const _findW=find;find=async function(qs){if(CARD_LANG==='en')return _findW(qs);const q=parseQuery(qs),out=$('#results'),title=$('#resTitle'),L=WLANG[CARD_LANG][1];
+const _findW=find;find=async function(qs){if(CARD_LANG==='en'){await _findW(qs);const q=parseQuery(qs);if(q.kind==='dex')enMore(q.no,qs);return}const q=parseQuery(qs),out=$('#results'),title=$('#resTitle'),L=WLANG[CARD_LANG][1];
   if(q.kind!=='dex'){title.hidden=true;out.innerHTML=`<p class="hint">For ${L} cards, type the Pokémon's name in English, like <b>Pikachu</b>.</p>`;return}
   title.hidden=false;title.textContent=`Looking for ${L} cards…`;out.innerHTML='<div class="loading"><span class="ball"></span></div>';
   const R=await worldCards(q.no);if(!out.isConnected)return;
@@ -49,3 +49,14 @@ const _fpW=fetchPrices;fetchPrices=function(ids){return _fpW((ids||[]).filter(id
 // a flag on the card back for non-English cards
 const _bhL=backHTML;backHTML=function(p){const h=_bhL(p),L=own[p.no]||[],o=L[Math.min(fav[p.no]||0,L.length-1)];
   return o&&o.lang&&WLANG[o.lang]?h.replace('<div class="cinfo">',`<div class="cinfo">${WLANG[o.lang][0]} ${WLANG[o.lang][1]} card · `):h};
+
+/* English cards from brand-new sets can be missing from the main card library for a while.
+   TCGdex lists them sooner, so any print it has that isn't already shown is added to the results. */
+const normNum=n=>String(n||'').replace(/^0+/,'').toLowerCase();
+async function enMore(no,qs){const out=$('#results');let more=null;try{more=await worldCards(no)}catch(e){}
+  if(!more||!more.length||CARD_LANG!=='en'||(qs!==undefined&&$('#search').value.trim()!==String(qs).trim()))return;
+  const key=c=>(c.set?.name||'').toLowerCase()+'|'+normNum(c.number);const have=new Set((found||[]).map(key));
+  const add=more.filter(c=>!have.has(key(c)));if(!add.length)return;
+  let picks=out.querySelector('.picks');if(!picks){out.innerHTML=`<div class="picks"></div>${manualHTML(no)}`;picks=out.querySelector('.picks');const t=$('#resTitle');t.hidden=false;t.textContent=`${byNo(no).name} cards · tap yours`}
+  const start=found.length;found.push(...add);picks.insertAdjacentHTML('beforeend',add.map((c,i)=>cardTile(c,start+i).replace('<span class="pt1">','<span class="new-tag">Newer set</span><span class="pt1">')).join(''))}
+if(typeof findScanned==='function'){const _fsW=findScanned;findScanned=async function(no,sig){await _fsW(no,sig);if(CARD_LANG==='en')enMore(no)}}

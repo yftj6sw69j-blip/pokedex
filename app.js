@@ -287,9 +287,11 @@ function askCopy(src,card){const p=byNo(card.no),n=(own[p.no]||[]).filter(c=>c.i
     <p class="sub">Is your new one different in any way?</p>
     <div class="cp-opts"><button class="cp-o" data-cp="reverse"><span>🔁</span><b>It's a reverse holo</b><small>Everything shines except the picture</small></button>
      ${typeof FIRST_ED!=='undefined'&&FIRST_ED.includes(card.setId)?`<button class="cp-o" data-cp="first"><span>①</span><b>It's 1st edition</b><small>Black "Edition 1" stamp under the picture</small></button>`:''}
-     <button class="cp-o" data-cp="same"><span>🃏</span><b>It's exactly the same</b><small>Add it as a spare for trading</small></button></div>
-    <p class="hint">Is it a different card altogether (another set or number)? Go back and tap the other picture instead.</p>`;
+     <button class="cp-o" data-cp="same"><span>🃏</span><b>It's exactly the same</b><small>Add it as a spare for trading</small></button>
+     <button class="cp-o" data-cp="other"><span>🆕</span><b>It's a different card, but it isn't in the list</b><small>Add it now without the picture. You can add your own photo of it later</small></button></div>
+    <p class="hint">Is it from another set or has another number? Go back and tap that picture instead. Newer sets show at the end of the list.</p>`;
     body.onclick=async e=>{const o=e.target.closest('[data-cp]');if(!o)return;const k=o.dataset.cp;await closeSheet(true);
+      if(k==='other'){catchCard(src,{id:'manual-'+card.no+'-'+Date.now(),name:card.name,no:card.no,number:'',set:'Added by hand',setId:'',total:0,rarity:'',tier:'c',img:'',imgL:'',date:new Date().toISOString()});return}
       const c2={...card,copy:Math.max(0,...(own[p.no]||[]).filter(c=>c.id===card.id).map(c=>c.copy||0))+1,_dupOk:true};if(k!=='same'){c2.sp=[k];c2.spSet=1}catchCard(src,c2)}})}
 async function catchCard(src,card){if(busy||catching)return;const p=byNo(card.no);if(!p)return;
   if(!card._dupOk&&(own[p.no]||[]).some(c=>c.id===card.id)){askCopy(src,card);return}delete card._dupOk;

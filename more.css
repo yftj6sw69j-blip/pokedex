@@ -521,3 +521,5 @@ button.vt-row{width:100%;text-align:left;transition:transform var(--sp-snap-ms) 
 .cp-opts{display:grid;gap:8px;margin:10px 0}
 .cp-o{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:12px 14px;border-radius:16px;background:#ffffff0d;border:1px solid #ffffff1f;transition:transform var(--sp-snap-ms) var(--sp-snap)}
 .cp-o:active{transform:scale(.97)}.cp-o span{grid-row:span 2;font-size:26px;text-align:center}.cp-o b{font:600 16px var(--display)}.cp-o small{color:#ffffffa0;font-size:12.5px}
+.pick .new-tag{position:absolute;top:6px;left:6px;z-index:2;font:800 9.5px var(--display);letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:99px;background:#ffd23f;color:#3a2800}
+.pick{position:relative}
