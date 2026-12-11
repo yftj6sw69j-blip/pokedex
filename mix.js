@@ -27,7 +27,7 @@ const _ops=openPackSummary;openPackSummary=function(pk,fresh){_ops(pk,fresh);set
 async function packValue(pk,fresh){const b=$('#sheet .sh-body');if(!b||b.querySelector('.pv'))return;const cards=bingoHits(pk).cards,ids=cards.map(c=>c.id);if(!ids.length)return;
   b.insertAdjacentHTML('afterbegin',`<div class="pv"><span class="pv-k">This pack is worth about</span><b class="pv-n">…</b><span class="pv-s">Checking card prices…</span></div>`);
   await waitPrices(ids);const box=b.querySelector('.pv');if(!box||!box.isConnected)return;
-  const vals=cards.map(c=>({c,g:PRICES[c.id]?.g})).filter(x=>x.g!=null);const tot=vals.reduce((s,x)=>s+x.g,0);
+  const vals=cards.map(c=>({c,g:gOf(c.id)})).filter(x=>x.g!=null);const tot=vals.reduce((s,x)=>s+x.g,0);
   if(!vals.length){box.querySelector('.pv-n').textContent='?';box.querySelector('.pv-s').textContent='No prices for these cards yet.';return}
   const best=vals.sort((x,y)=>y.g-x.g)[0];box.querySelector('.pv-s').innerHTML=`Most valuable: <b>${esc(best.c.name)}</b> · ${'🪙'.repeat(coinsOf(best.g))}${showGBP()?' about '+fmtGBP(best.g):''}`;
   const nEl=box.querySelector('.pv-n');if(showGBP())countUp(nEl,tot,v=>fmtGBP(v));else nEl.textContent='🪙'.repeat(coinsOf(tot));
@@ -36,8 +36,8 @@ async function packValue(pk,fresh){const b=$('#sheet .sh-body');if(!b||b.querySe
   const bp=b.querySelector('.best img');if(bp&&best.c.img){bp.src=best.c.img;const nm=b.querySelector('.best .pf-name');if(nm)nm.textContent=best.c.name}}
 
 /* ================= 3 · Collection worth ================= */
-function worthNow(){let s=0,n=0,best=null;for(const k in own)own[k].forEach(c=>{const p=PRICES[c.id];
-  if(p&&p.g!=null){s+=p.g;n++;if(!best||p.g>best.g)best={c:{...c,no:+k},g:p.g}}});return {s:Math.round(s*100)/100,n,best}}
+function worthNow(){let s=0,n=0,best=null;for(const k in own)own[k].forEach(c=>{const g=gOf(c.id);
+  if(g!=null){s+=g;n++;if(!best||g>best.g)best={c:{...c,no:+k},g}}});return {s:Math.round(s*100)/100,n,best}}
 function worthLog(){const w=worthNow();if(!w.n)return;prof.worth=prof.worth||{};const d=today();if(prof.worth[d]!==w.s){prof.worth[d]=w.s;const ks=Object.keys(prof.worth).sort();while(ks.length>120)delete prof.worth[ks.shift()];save2()}}
 let _wT=0;const _rhW=renderHomeExtra;renderHomeExtra=function(A,xp,lv){_rhW(A,xp,lv);clearTimeout(_wT);_wT=setTimeout(async()=>{await waitPrices(ownedIds());worthLog()},2500)};
 function worthChart(){const E=Object.entries(prof.worth||{}).sort((a,b)=>a[0].localeCompare(b[0]));if(E.length<2)return `<div class="wc-empty">📈 Your chart starts today. Come back after adding more cards to watch it grow!</div>`;
@@ -52,7 +52,7 @@ function openWorth(){openSheet('My collection\'s worth',async body=>{body.innerH
   W.querySelector('.wo-s').textContent=`${w.n} card${w.n===1?'':'s'} with a price · a rough guide, not a shop price`;
   W.querySelector('.wo-chart').innerHTML=worthChart();
   if(w.best){const c=w.best.c;W.querySelector('.wo-spot').innerHTML=`<div class="sec">My most valuable card</div><button class="wo-sp opencard" data-no="${c.no}"><span class="wo-img"><img src="${esc(c.photo||c.img||ART(c.no))}" alt=""><i></i></span><span class="wo-tx"><b>${esc(c.name)}</b><small>${esc(c.set||'')}</small>${valueHTML(c.rarity,c.id,w.best.g)}</span></button>`}
-  const L=[];for(const k in own)own[k].forEach(c=>{const p=PRICES[c.id];if(p&&p.g!=null)L.push({c:{...c,no:+k},g:p.g})});L.sort((a,b)=>b.g-a.g);
+  const L=[];for(const k in own)own[k].forEach(c=>{const g=gOf(c.id);if(g!=null)L.push({c:{...c,no:+k},g})});L.sort((a,b)=>b.g-a.g);
   if(L.length>1)W.querySelector('.wo-top').innerHTML=`<div class="sec">Top 5</div><div class="vt-list">${L.slice(0,5).map((x,i)=>`<div class="vt-row"><span class="vt-rank">${i+1}</span><button class="vt-th opencard" data-no="${x.c.no}"><img src="${esc(x.c.photo||x.c.img||ART(x.c.no))}" alt=""></button><span class="vt-tx"><b>${esc(x.c.name)}</b><small>${esc(x.c.set||'')}</small>${valueHTML(x.c.rarity,x.c.id,x.g)}</span></div>`).join('')}</div>`})}
 
 /* ================= 4 · Daily gift ================= */

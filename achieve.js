@@ -37,7 +37,7 @@ const ACH=[
   ['photo','📸','Photographer','Use your own photo for a card',()=>cardsAll().some(c=>c.photo)],
   ['streak','🔥','Daily habit','Spin the daily gift 7 days in a row',()=>giftStreak()>=7],
   ['vers','🥉','Super collector','Win a version badge (5 versions of one Pokémon)',()=>typeof verAllCounts==='function'&&Object.values(verAllCounts()).some(v=>v>=5)],
-  ['worth10','💰','Treasure!','Own a card worth £10 or more',()=>typeof PRICES!=='undefined'&&cardsAll().some(c=>(PRICES[c.id]?.g||0)>=10)],
+  ['worth10','💰','Treasure!','Own a card worth £10 or more',()=>typeof PRICES!=='undefined'&&cardsAll().some(c=>(gOf(c.id)||0)>=10)],
   ['worth100','🏦','Treasure chest','Collection worth £100 or more',()=>typeof worthNow==='function'&&worthNow().s>=100]];
 const achWon=()=>prof.ach||{};
 const _xpA=xpOf;xpOf=function(A){return _xpA(A)+Object.keys(achWon()).length*ACH_XP};

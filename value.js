@@ -9,9 +9,24 @@ let PRICES={};try{PRICES=JSON.parse(localStorage.getItem(PRICE_KEY)||'{}')}catch
 function gbpOf(c){const cm=c.cardmarket?.prices,tp=c.tcgplayer?.prices,ok=v=>typeof v==='number'&&v>0;
   // Cardmarket first (UK/EU), any of its averages, then TCGplayer (US), then Cardmarket's lowest listing
   const e=cm&&[cm.trendPrice,cm.avg7,cm.avg30,cm.averageSellPrice,cm.avg1,cm.reverseHoloTrend].find(ok);if(e)return Math.round(e*EUR_GBP*100)/100;
-  if(tp){const v=Object.values(tp).map(x=>x&&[x.market,x.mid,x.low].find(ok)).filter(Boolean);if(v.length)return Math.round(Math.max(...v)*USD_GBP*100)/100}
+  // TCGplayer: the ordinary print's price, not the 1st edition or reverse holo one
+  if(tp){const pick=['normal','holofoil','unlimitedHolofoil','unlimited'].map(k=>tp[k]).find(x=>x&&[x.market,x.mid].find(ok))||Object.values(tp).find(x=>x&&[x.market,x.mid,x.low].find(ok));
+    const v=pick&&[pick.market,pick.mid,pick.low].find(ok);if(v)return Math.round(v*USD_GBP*100)/100}
   if(cm&&ok(cm.lowPrice))return Math.round(cm.lowPrice*1.2*EUR_GBP*100)/100;
   return null}
+/* separate prices for each version of the same card: n normal/holo, r reverse holo, f 1st edition */
+function variantsOf(c){const cm=c.cardmarket?.prices,tp=c.tcgplayer?.prices||{},ok=v=>typeof v==='number'&&v>0,u=x=>x&&[x.market,x.mid].find(ok),out={};
+  const usd=(k,...ks)=>{for(const t of ks){const v=u(tp[t]);if(v){out[k]=Math.round(v*USD_GBP*100)/100;return}}};
+  usd('f','1stEditionHolofoil','1stEditionNormal','1stEdition');usd('r','reverseHolofoil');usd('n','normal','holofoil','unlimitedHolofoil','unlimited');
+  const er=cm&&[cm.reverseHoloTrend,cm.reverseHoloAvg30,cm.reverseHoloAvg7].find(ok);if(er)out.r=Math.round(er*EUR_GBP*100)/100;
+  return Object.keys(out).length?out:null}
+const VER_NAME={n:'Normal',r:'Reverse holo',f:'1st edition'};
+// the price for the version he actually has (ticked 1st edition or reverse holo), else the normal price
+function cardGBP(id){const P=PRICES[id];if(!P)return {g:undefined};const oc=ownedCard(id),sp=oc&&typeof spOf==='function'?spOf(oc):[],v=P.v||{};
+  if(sp.includes('first')&&v.f)return {g:v.f,ver:'f'};if(sp.includes('reverse')&&v.r)return {g:v.r,ver:'r'};
+  if(sp.includes('first')&&P.g!=null&&!v.f)return {g:Math.round(P.g*3*100)/100,ver:'f',est:true}; // no 1st edition price listed: rough ×3
+  return {g:P.g,est:!!P.e}}
+const gOf=id=>cardGBP(id).g;
 /* when no shop has a price yet (brand-new sets, double rares…), give a rough estimate from the rarity
    and how old the set is. Shown as "about £X · estimate" so nobody mistakes it for a real price. */
 const EST_GBP=[[/special illustration/i,15],[/hyper|rainbow|secret|gold|crown/i,8],[/shiny ultra/i,4],[/illustration/i,4],[/amazing/i,3],
@@ -31,9 +46,9 @@ async function tdxPriceEN(c){if(!c||!c.name||!c.number)return null;const base='h
     const e=cm&&[cm.trend,cm.avg7,cm.avg30,cm.avg,cm['trend-holo'],cm.low].find(ok);if(e)return Math.round(e*EUR_GBP*100)/100;
     if(tp){const v=Object.values(tp).map(x=>x&&typeof x==='object'&&[x.marketPrice,x.midPrice,x.lowPrice].find(ok)).filter(Boolean);if(v.length)return Math.round(Math.max(...v)*USD_GBP*100)/100}}
   return null}
-let _psT=0;function priceSet(id,g,est){PRICES[id]=est?{g,t:Date.now(),e:1}:{g:g==null?null:g,t:Date.now()};clearTimeout(_psT);_psT=setTimeout(()=>{try{localStorage.setItem(PRICE_KEY,JSON.stringify(PRICES))}catch(e){}},400)}
+let _psT=0;function priceSet(id,g,est,v){PRICES[id]=est?{g,t:Date.now(),e:1}:{g:g==null?null:g,t:Date.now(),...(v?{v}:{})};clearTimeout(_psT);_psT=setTimeout(()=>{try{localStorage.setItem(PRICE_KEY,JSON.stringify(PRICES))}catch(e){}},400)}
 // real prices are kept a week; estimates and blanks are checked again after a day
-const priceFresh=id=>PRICES[id]&&Date.now()-PRICES[id].t<(PRICES[id].g==null||PRICES[id].e?864e5:6048e5);
+const priceFresh=id=>PRICES[id]&&Date.now()-PRICES[id].t<(PRICES[id].g==null||PRICES[id].e?864e5:6048e5)&&(PRICES[id].v!==undefined||PRICES[id].vv||PRICES[id].e||PRICES[id].g==null||/^tdx-/.test(id));
 
 // rarity colour bands
 const RAR_BANDS=[['gold',/illustration|secret|hyper|rainbow|shiny|gold|crown|ace spec/i,'Super rare'],['purple',/ultra|double|holo v|vmax|vstar|\bex\b|\bgx\b|amazing|radiant|legend|break|prime|star/i,'Ultra rare'],
@@ -42,10 +57,10 @@ function rarBand(r){r=r||'';const b=RAR_BANDS.find(x=>x[1].test(r));return b?{k:
 const coinsOf=g=>g==null?0:g<.5?1:g<2?2:g<10?3:g<40?4:5;
 const showGBP=()=>prof.showPrice!==false;
 const fmtGBP=g=>g==null?'no price yet':g<1?Math.round(g*100)+'p':'£'+(g<100?g.toFixed(2):Math.round(g).toLocaleString('en-GB'));
-function valueHTML(rarity,id,g){const b=rarBand(rarity);let est=false;if(g===undefined){g=PRICES[id]?.g;est=!!PRICES[id]?.e}const known=PRICES[id]||g!=null;
+function valueHTML(rarity,id,g){const b=rarBand(rarity);let est=false,ver='';if(g===undefined){const cg=cardGBP(id);g=cg.g;est=!!cg.est;ver=cg.ver||''}const known=PRICES[id]||g!=null;
   if(known&&g==null){const oc=ownedCard(id);g=estOf(rarity||oc?.rarity,oc?.setId||String(id||'').split('-')[0]);est=g!=null}const n=coinsOf(g);
   const val=!known?'<em class="vl-wait">checking value…</em>':g==null?'<em>Value: not known yet</em>':
-    `<span class="vl-coins" aria-label="Value ${n} of 5">${'🪙'.repeat(n)}<i>${'🪙'.repeat(5-n)}</i></span>${showGBP()?`<b class="vl-gbp">about ${fmtGBP(g)}${est?' <small class="vl-est">estimate</small>':''}</b>`:''}`;
+    `<span class="vl-coins" aria-label="Value ${n} of 5">${'🪙'.repeat(n)}<i>${'🪙'.repeat(5-n)}</i></span>${showGBP()?`<b class="vl-gbp">about ${fmtGBP(g)}${ver?` <small class="vl-est vl-ver">${VER_NAME[ver]}</small>`:''}${est?' <small class="vl-est">estimate</small>':''}</b>`:''}`;
   return `<span class="vl rb-${b.k}" data-pv="${esc(id||'')}"><span class="vl-r"><i></i>${esc(b.l)}</span><span class="vl-v">${val}</span></span>`}
 
 // batch-fetch prices for cards he owns (20 at a time), then patch any value rows on screen
@@ -54,7 +69,7 @@ async function fetchPrices(ids){ids=[...new Set(ids)].filter(id=>id&&!/^t\d|^x\d
   try{for(let i=0;i<ids.length;i+=20){const part=ids.slice(i,i+20),q=part.map(id=>`id:"${id}"`).join(' OR ');
       const url=`${TCG}?q=${encodeURIComponent(q)}&pageSize=50&select=id,rarity,cardmarket,tcgplayer`;let j=null;
       for(let a=0;a<3&&!j;a++){try{const r=await fetch(url);if(!r.ok)throw 0;j=await r.json()}catch(e){await new Promise(r=>setTimeout(r,900*(a+1)))}}
-      if(!j){part.forEach(id=>{const oc=ownedCard(id);if(oc&&!PRICES[id]){const e=estOf(oc.rarity,oc.setId);if(e!=null)priceSet(id,e,true)}});patchValues();break}const got=new Set();const miss=[];(j.data||[]).forEach(c=>{got.add(c.id);const g=gbpOf(c);if(g!=null)priceSet(c.id,g);else miss.push([c.id,c.rarity])});part.forEach(id=>{if(!got.has(id))miss.push([id,''])});
+      if(!j){part.forEach(id=>{const oc=ownedCard(id);if(oc&&!PRICES[id]){const e=estOf(oc.rarity,oc.setId);if(e!=null)priceSet(id,e,true)}});patchValues();break}const got=new Set();const miss=[];(j.data||[]).forEach(c=>{got.add(c.id);const g=gbpOf(c);if(g!=null){priceSet(c.id,g,false,variantsOf(c));PRICES[c.id].vv=1}else miss.push([c.id,c.rarity])});part.forEach(id=>{if(!got.has(id))miss.push([id,''])});
       // no price from the first source: try TCGdex, then fall back to a rarity estimate
       for(const [id,rar] of miss){const oc=ownedCard(id);let g=await tdxPriceEN(oc);if(g!=null){priceSet(id,g);continue}
         const e=estOf(rar||oc?.rarity,oc?.setId||id.split('-')[0]);priceSet(id,e,e!=null)}
@@ -78,7 +93,7 @@ const _ovV=openVersions;openVersions=function(no){_ovV(no);setTimeout(()=>fetchP
 
 // Grown-ups corner: switch £ on, see the whole collection's guide value
 const _pbV=parentBody;parentBody=function(body){_pbV(body);
-  const tot=()=>{let s=0,n=0,miss=0;const seen=new Set();for(const k in own)own[k].forEach(c=>{const p=PRICES[c.id];if(p&&p.g!=null){s+=p.g;n++}else miss++});return {s,n,miss}};
+  const tot=()=>{let s=0,n=0,miss=0;const seen=new Set();for(const k in own)own[k].forEach(c=>{const g=gOf(c.id);if(g!=null){s+=g;n++}else miss++});return {s,n,miss}};
   const t=tot();body.insertAdjacentHTML('afterbegin',`<div class="sec">Card values</div><label class="vl-sw"><input type="checkbox" id="pPrice" ${prof.showPrice!==false?'checked':''}><span><b>Show £ prices on cards</b><small>On: cards show a 1 to 5 coin value and "about £X". Off: coins only.</small></span></label>
     <p class="hint" id="pTot">Collection guide value: <b>about ${fmtGBP(t.s)}</b> from ${t.n} priced card${t.n===1?'':'s'}${t.miss?` (${t.miss} still checking or without a price)`:''}. Prices are Cardmarket averages for near-mint cards, converted to pounds, so treat them as a rough guide.</p>`);
   body.querySelector('#pPrice').addEventListener('change',e=>{prof.showPrice=e.target.checked;save2();toast(prof.showPrice?'£ prices are on':'£ prices are off')});

@@ -4,7 +4,7 @@
    Motion (MeFit): podium cards rise in behind masks, the treasure card bursts out of its centre on SNAP
    with rays turning on the --L clock, the trade meter needle swings on a spring. Nothing fades. */
 
-const priceOf=id=>PRICES[id]?.g;
+const priceOf=id=>gOf(id);
 function myValued(){const seen=new Set(),L=[];for(const n in own)own[n].forEach(c=>{if(seen.has(c.id))return;seen.add(c.id);const g=priceOf(c.id);if(g!=null)L.push({...c,no:+n,g})});return L.sort((a,b)=>b.g-a.g)}
 const cardImg=(c,no)=>c.photo||c.img?`<img src="${c.photo||esc(c.img)}" alt="" loading="lazy">`:`<img class="partart" src="${ART(no||c.no)}" alt="">`;
 const gbpOrCoins=g=>showGBP()?fmtGBP(g):'🪙'.repeat(coinsOf(g));

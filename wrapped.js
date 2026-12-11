@@ -8,8 +8,8 @@ function wrapData(){const now=new Date();let y=now.getFullYear();const all=allCa
   const byDate=L.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')),newMon=new Set(L.map(c=>c.no)).size;
   const M=Array(12).fill(0);L.forEach(c=>{const m=+(c.date||'').slice(5,7);if(m)M[m-1]++});
   const TC={};L.forEach(c=>{const p=byNo(c.no);if(p)TC[p.types[0]]=(TC[p.types[0]]||0)+1});const favT=Object.entries(TC).sort((a,b)=>b[1]-a[1])[0];
-  const rk=c=>({u:3,r:2,c:1}[c.tier]||0)*1e4+(PRICES[c.id]?.g||0);const best=L.slice().sort((a,b)=>rk(b)-rk(a))[0];
-  const val=L.filter(c=>PRICES[c.id]?.g!=null).sort((a,b)=>PRICES[b.id].g-PRICES[a.id].g)[0];
+  const rk=c=>({u:3,r:2,c:1}[c.tier]||0)*1e4+(gOf(c.id)||0);const best=L.slice().sort((a,b)=>rk(b)-rk(a))[0];
+  const val=L.filter(c=>gOf(c.id)!=null).sort((a,b)=>gOf(b.id)-gOf(a.id))[0];
   const R=GENS.map(([g,n])=>({n,h:DEX.filter(p=>p.gen===g&&has(p.no)).length,t:DEX.filter(p=>p.gen===g).length})).sort((a,b)=>b.h/b.t-a.h/a.t);
   const lv=lvOf(xpOf(albums()));
   return {y,allTime,L,first:byDate[0],newMon,M,favT,best,val,R,lv,wins:typeof BT!=='undefined'?BT.wins||0:0,ach:Object.keys(prof.ach||{}).length}}
