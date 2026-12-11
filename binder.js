@@ -89,8 +89,12 @@ function bHero(){const h=$('#bdHero');if(!h)return;const n=BD.cur;
     <div class="bd-stats">${bx?`<div class="stat"><b>${w.b}</b><span>Binder</span></div>`:''}<div class="stat"><b>${w.p}</b><span>Page</span></div><div class="stat"><b>${w.slot}</b><span>Pocket</span></div>${bx?'':`<div class="stat"><b>${bSide(w.p)==='left'?'Left':'Right'}</b><span>Side</span></div>`}</div></div></div>
    <p class="bd-say">${bx?`Binder <b>${w.b}</b>, page`:'Page'} <b>${w.p}</b> is the <b>${bSide(w.p)}-hand</b> page. It goes in the <b>${bSpot(w)}</b> pocket.</p>
    <p class="bd-status ${got?'got':''}">${got?'★ Already in your Pokédex, so a second card is a spare':'Not in your Pokédex yet. Add the card to catch it!'}</p>
+   <button class="cta bd-addbtn" id="bdAddCard"><span class="ball" style="width:24px;height:24px" aria-hidden="true"></span>${got?`Add another ${esc(p.name)} card`:`Add my ${esc(p.name)} card`}</button>
    <button class="bd-pilebtn" id="bdPileAdd">${inPile?'In the pile ✓':'+ Add to pile'}</button>`;
   $('#bdPileAdd').onclick=()=>{if(!BD.pile.some(x=>x.n===n)){BD.pile.push({n,done:false});bSave();bHero();bPile()}else $('#bdPile').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})};
+  // straight from the binder to adding the real card: close the sheet, open Add and find his cards
+  $('#bdAddCard').onclick=async()=>{if(typeof sfx==='function')sfx('tap');await closeSheet(true);await go(2);
+    const s=$('#search');if(s)s.value=p.name;find(p.name)};
   bFlick();bRecent()}
 function bFlick(){const f=$('#bdFlick');if(!f)return;const H=BD.hist;
   if(H.length<2||H[0]!==BD.cur){f.hidden=true;return}f.hidden=false;
