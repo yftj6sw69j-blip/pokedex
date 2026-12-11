@@ -79,8 +79,24 @@ function albumBinder(a){const items=a.isSet?setSlots(a).map(s=>s.hit?{own:true,n
   return `<div class="binder">${pages.map((pg,pi)=>`<div class="bpage" aria-label="Page ${pi+1} of ${pages.length}">${pg.map(it=>it.own?
      `<button class="pocket full opencard ${it.u?'foil':''}" data-no="${it.no}">${it.img?`<img src="${esc(it.img)}" alt="${esc(it.label)}" loading="lazy">`:`<img class="partart" src="${ART(it.no)}" alt="${esc(it.label)}" loading="lazy">`}</button>`:
      `<div class="pocket">${it.no?`<img class="ghostart" src="${ART(it.no)}" alt="" loading="lazy">`:''}<span class="pk-n">${esc(it.label)}</span></div>`).join('')}${'<div class="pocket blank"></div>'.repeat(9-pg.length)}</div>`).join('')}</div>
-   <div class="bdots">${pages.length>1?`Page <b class="bcur">1</b> of ${pages.length} · swipe for more`:''}</div>`}
-function binderDots(root){const b=root.querySelector('.binder'),cur=root.querySelector('.bcur');if(!b||!cur)return;b.addEventListener('scroll',()=>{cur.textContent=Math.round(b.scrollLeft/b.clientWidth)+1},{passive:true})}
+   <div class="bdots">${pages.length>1?`<button class="bturn" data-bd="-1" aria-label="Previous page" disabled>‹</button><span>Page <b class="bcur">1</b> of ${pages.length}</span><button class="bturn" data-bd="1" aria-label="Next page">›</button>`:''}</div>`}
+// the app turns the pages itself: exactly one page per swipe or tap, however hard the flick (phones skated 5-12 pages with native scrolling)
+function binderDots(root){const b=root.querySelector('.binder'),cur=root.querySelector('.bcur');if(!b||!cur)return;
+  const N=b.querySelectorAll('.bpage').length,pv=root.querySelector('[data-bd="-1"]'),nx=root.querySelector('[data-bd="1"]');let pg=0,x0=0,y0=0,s0=0,drag=null,anim=0;
+  const W=()=>b.clientWidth;
+  const show=()=>{cur.textContent=pg+1;if(pv)pv.disabled=pg===0;if(nx)nx.disabled=pg===N-1};
+  const slide=(to,ms=380)=>{cancelAnimationFrame(anim);const from=b.scrollLeft,t0=performance.now();
+    if(RM){b.scrollLeft=to;return}
+    const step=now=>{const u=Math.min(1,(now-t0)/ms),e=1-Math.pow(1-u,3);b.scrollLeft=from+(to-from)*e;if(u<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)};
+  const turn=d=>{const n=Math.max(0,Math.min(N-1,pg+d));pg=n;show();slide(pg*W());if(d&&typeof sfx==='function')sfx('tap')};
+  b.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;cancelAnimationFrame(anim);const t=e.touches[0];x0=t.clientX;y0=t.clientY;s0=b.scrollLeft;drag=null},{passive:true});
+  b.addEventListener('touchmove',e=>{const t=e.touches[0],dx=t.clientX-x0,dy=t.clientY-y0;
+    if(drag===null&&(Math.abs(dx)>8||Math.abs(dy)>8))drag=Math.abs(dx)>Math.abs(dy);
+    if(drag){e.preventDefault();const lo=Math.max(0,(pg-1)*W()),hi=Math.min((N-1)*W(),(pg+1)*W());b.scrollLeft=Math.max(lo,Math.min(hi,s0-dx))}},{passive:false});
+  b.addEventListener('touchend',e=>{if(!drag){drag=null;return}const dx=e.changedTouches[0].clientX-x0;drag=null;
+    turn(Math.abs(dx)>W()*.18||Math.abs(dx)>50?(dx<0?1:-1):0)});
+  root.querySelectorAll('[data-bd]').forEach(k=>k.addEventListener('click',()=>turn(+k.dataset.bd)));
+  b.scrollLeft=0;show()}
 document.addEventListener('click',e=>{const al=e.target.closest('[data-album]');if(al)openAlbum(al.dataset.album)});
 
 /* ---------- trainer profile, levels and ranks ---------- */
