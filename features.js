@@ -280,7 +280,7 @@ function parentBody(body){const L=allCards();
       startFresh()}})}
 // a true fresh start: wipe his cards, name, XP, trophies, games and sync link on this device, then reopen at the welcome adventure.
 // Card picture/price caches stay, they hold nothing about him. Family sync's cloud copy is not touched.
-function startFresh(){const K=['pokedex.v1','pokedex.extra.v1','pokedex.play.v1','pokedex.battle.v1','pokedex.sync.v1','pokedex.name'];
+function startFresh(){const K=['pokedex.v1','pokedex.extra.v1','pokedex.play.v1','pokedex.battle.v1','pokedex.sync.v1','pokedex.name','pokedex.decks.v1','pokedex.mem.v1','pokedex.dream.v1'];
   try{K.forEach(k=>localStorage.removeItem(k));const st=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(K.includes(k))return;return st.call(this,k,v)}}catch(e){}
   toast('Fresh start! Opening the welcome…');setTimeout(()=>location.replace(location.pathname),600)}
 function exportBackup(){const blob=new Blob([JSON.stringify({app:'pokedex',v:2,saved:new Date().toISOString(),own,fav,wish,extra:{prof,packs,pack,seenTiers,celebrated}})],{type:'application/json'});

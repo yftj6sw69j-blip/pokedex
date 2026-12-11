@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pokémon wish list</title>
+<meta name="theme-color" content="#0a0c13">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* A shared wish list for family. Motion (MeFit): cards rise in behind masks 3 frames apart; nothing fades. */
+:root{--bg:#0a0c13;--panel:#171b2a;--line:#2a3048;--fg:#f3f5fb;--muted:#9aa2b9;--gold:#FFE27A;--display:"Inter Tight","Inter",system-ui,sans-serif;--lift:cubic-bezier(0.05,0.7,0.1,1)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#2a1030,var(--bg) 60%);color:var(--fg);font:15px/1.45 "Inter",system-ui,sans-serif;min-height:100vh}
+main{max-width:760px;margin:0 auto;padding:28px 16px 60px}
+h1{font:700 32px/1.05 var(--display);letter-spacing:-.02em;margin:6px 0 8px}h1 span{color:var(--gold)}
+.lead{color:var(--muted);margin:0 0 18px}
+.tip{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:14px;color:var(--muted);margin-bottom:18px}.tip b{color:var(--fg)}
+.mon{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px;margin-bottom:12px;overflow:hidden;clip-path:inset(0 0 100% 0);transform:translateY(16px);transition:clip-path 600ms var(--lift),transform 600ms var(--lift);transition-delay:calc(var(--i)*50ms)}
+.mon.in{clip-path:inset(0 0 0 0);transform:none}
+.mh{display:flex;align-items:center;gap:12px}.mh img{width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 6px 10px #0009)}
+.mh b{font:600 20px var(--display);display:block}.mh small{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.c{background:#0d1019;border-radius:14px;padding:6px;text-align:center;font-size:12px;color:var(--muted)}
+.c img{width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:8px;display:block;margin-bottom:6px;background:#1e2335}
+.c b{display:block;color:var(--fg);font-size:13px}.c em{font-style:normal;color:var(--gold);font-weight:600}
+.wait{color:var(--muted);font-size:13px;margin-top:10px}
+.got{margin-left:auto;border:1.5px solid var(--line);background:none;color:var(--muted);border-radius:999px;padding:8px 12px;font:600 13px var(--display)}
+.got[aria-pressed=true]{background:#1f9d5a;border-color:#7be0a3;color:#fff}
+.mon.bought{opacity:1}.mon.bought .mh img{filter:grayscale(1) drop-shadow(0 6px 10px #0009)}
+footer{color:#6b7390;font-size:12px;margin-top:24px;text-align:center}
+@media print{body{background:#fff;color:#000}.mon{clip-path:none;transform:none;break-inside:avoid;background:#fff;border-color:#ccc}.tip,.got{display:none}.c{background:#fff}.mh small,.lead{color:#333}h1 span{color:#b07c00}}
+@media (prefers-reduced-motion:reduce){.mon{transition:none;clip-path:none;transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="ttl">A Pokémon <span>wish list</span></h1>
+  <p class="lead" id="lead">Loading…</p>
+  <div class="tip"><b>Buying a card?</b> Any card of these Pokémon will do. The cards below are recent ones with rough prices (for a perfect copy). Card shops, supermarkets and online shops sell single cards and packs. Tap <b>I've got this</b> so you remember what you've bought (it only saves on your phone).</div>
+  <div id="list"></div>
+  <footer>Made with a family Pokédex app. Prices are guides from Cardmarket. Pokémon is a trademark of Nintendo, Creatures and GAME FREAK.</footer>
+</main>
+<script>
+'use strict';
+const ART=no=>`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${no}.png`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=new URLSearchParams(location.hash.slice(1)),name=(P.get('n')||'').slice(0,30),W=(P.get('w')||'').split('.').map(Number).filter(n=>n>0&&n<2000).slice(0,60);
+const GKEY='pokedex.wishgot.'+name;let got={};try{got=JSON.parse(localStorage.getItem(GKEY)||'{}')}catch(e){}
+const gbp=c=>{const e=c.cardmarket?.prices?.trendPrice||c.cardmarket?.prices?.averageSellPrice;if(e)return e*.85;const t=c.tcgplayer?.prices;if(t){const v=Object.values(t).map(x=>x&&(x.market||x.mid)).filter(Boolean);if(v.length)return Math.min(...v)*.79}return null};
+const fmt=g=>g<1?Math.round(g*100)+'p':'£'+(g<100?g.toFixed(2):Math.round(g));
+async function tryJ(u){for(let a=0;a<4;a++){try{const r=await fetch(u);if(r.ok)return await r.json()}catch(e){}await new Promise(r=>setTimeout(r,900*(a+1)))}return null}
+(async()=>{document.getElementById('ttl').innerHTML=name?`${esc(name)}'s Pokémon <span>wish list</span>`:'A Pokémon <span>wish list</span>';
+  if(!W.length){document.getElementById('lead').textContent='This wish list is empty.';return}
+  const dex=(await (await fetch('dex.txt?v=1')).text()).trim().split('\n').map(l=>l.split('|')[0]);
+  document.getElementById('lead').textContent=`${W.length} Pokémon ${name?esc(name)+' would':'they\'d'} love to find.`;
+  const list=document.getElementById('list');
+  list.innerHTML=W.map((n,i)=>`<section class="mon ${got[n]?'bought':''}" style="--i:${i}" data-n="${n}"><div class="mh"><img src="${ART(n)}" alt=""><div><b>${esc(dex[n-1]||'#'+n)}</b><small>#${String(n).padStart(4,'0')}</small></div><button class="got" aria-pressed="${!!got[n]}">${got[n]?'✓ Got it':"I've got this"}</button></div><div class="wait">Finding cards…</div></section>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>list.querySelectorAll('.mon').forEach(m=>m.classList.add('in'))));
+  list.addEventListener('click',e=>{const b=e.target.closest('.got');if(!b)return;const m=b.closest('.mon'),n=m.dataset.n;got[n]=!got[n];if(!got[n])delete got[n];try{localStorage.setItem(GKEY,JSON.stringify(got))}catch(e){}
+    b.setAttribute('aria-pressed',!!got[n]);b.textContent=got[n]?'✓ Got it':"I've got this";m.classList.toggle('bought',!!got[n])});
+  let k=0;const work=async()=>{while(k<W.length){const n=W[k++],box=list.querySelector(`[data-n="${n}"] .wait`);
+    const j=await tryJ(`https://api.pokemontcg.io/v2/cards?q=nationalPokedexNumbers:${n}&orderBy=-set.releaseDate&pageSize=12&select=id,name,number,rarity,set,images,cardmarket,tcgplayer`);
+    const L=(j?.data||[]).map(c=>({c,g:gbp(c)})).filter(x=>x.g!=null).sort((a,b)=>a.g-b.g).slice(0,3);
+    box.outerHTML=L.length?`<div class="cards">${L.map(({c,g})=>`<div class="c"><img src="${esc(c.images?.small)}" alt="" loading="lazy"><b>${esc(c.set?.name)}</b>${esc(c.number)}/${esc(c.set?.printedTotal)} · <em>about ${fmt(g)}</em></div>`).join('')}</div>`:`<div class="wait">${j?'No priced cards found. Any card of this Pokémon will do!':'Couldn\'t load cards right now.'}</div>`}};
+  await Promise.all([work(),work(),work()])})();
+</script>
+</body>
+</html>
