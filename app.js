@@ -233,7 +233,8 @@ function backHTML(p){const list=own[p.no]||[],tp=p.types.map(t=>`<span class="tp
   <div class="evo">${esc(evoLine(p))}${p.leg?' · Legendary':''}${p.myth?' · Mythical':''}</div>
   <div class="mycards"><div class="mch">My cards (${list.length})</div><div class="thumbs">${list.map((c,i)=>`<button class="thumb act ${i===f?'on':''}" data-act="fav" data-no="${p.no}" data-i="${i}" aria-label="${esc(c.set)} ${esc(c.number)}">${c.photo||c.img?`<img src="${c.photo||esc(c.img)}" alt="">`:`<span>${esc(c.set)}</span>`}</button>`).join('')}</div>
   <div class="cinfo">${esc(o.set)}${o.number?` · ${esc(o.number)}/${esc(o.total)}`:''} · ${esc(o.rarity||tierName[o.tier])}</div></div>
-  <label class="ghost act-photo">${o.photo?'Change the photo of this card':'Use my own photo for this card'}<input type="file" accept="image/*" capture="environment" data-no="${p.no}" data-i="${f}"></label>`}
+  <label class="ghost act-photo">${o.photo?'Change the photo of this card':'Use my own photo for this card'}<input type="file" accept="image/*" capture="environment" data-no="${p.no}" data-i="${f}"></label>
+  <div class="rmc" data-rmc><button class="ghost act rmc-go" data-act="rmcard" data-no="${p.no}" data-i="${f}">Added by mistake? Remove this card</button></div>`}
 function paint(p){const o=topCard(p.no),c=tc(p.types[0]);hero.style.setProperty('--c',c[0]);hero.style.setProperty('--d',c[1]);
   front.className='face front'+(o?'':' missing')+(o&&(o.photo||o.imgL)?' has-photo':'');front.style.transform='';front.innerHTML=frontHTML(p,o);back.innerHTML=backHTML(p)}
 
@@ -261,8 +262,19 @@ stage.addEventListener('click',e=>{if(!open||e.target===done)return;const act=e.
     if(act.dataset.act==='wish'){if(wish[no])delete wish[no];else wish[no]=1;save();act.textContent=wish[no]?'★ On your wish list':'☆ Add to my wish list';refreshTile(no);return}
     if(act.dataset.act==='fav'){fav[no]=+act.dataset.i;save();paint(byNo(no));refreshTile(no);turnCard();return}
     if(act.dataset.act==='say'){sayDex(byNo(no));return}
+    if(act.dataset.act==='rmcard'){rmCardAsk(act,no,+act.dataset.i);return}
+    if(act.dataset.act==='rmyes'){rmCardDo(act,no,+act.dataset.i);return}
+    if(act.dataset.act==='rmno'){paint(byNo(no));return}
     if(act.dataset.act==='findit'){closeTile().then(()=>{go(2).then(()=>{$('#search').value=byNo(no).name;find(byNo(no).name)})});return}}
-  if(e.target.closest('.act-photo,input'))return;if(e.target.closest('#hero'))turnCard();else closeTile()});
+  if(e.target.closest('.act-photo,input,[data-rmc]'))return;if(e.target.closest('#hero'))turnCard();else closeTile()});
+/* remove the card shown on the back (a grown-up sum first, so it isn't tapped by accident) */
+function rmCardAsk(btn,no,i){const o=(own[no]||[])[i];if(!o)return;const a=6+Math.floor(Math.random()*4),b=6+Math.floor(Math.random()*4);const box=btn.closest('[data-rmc]');box.dataset.ans=a*b;
+  box.innerHTML=`<p class="rmc-q">Remove <b>${esc(o.set||'')}${o.number?' · '+esc(o.number):''}</b>? Grown-up check: what is ${a} × ${b}?</p><div class="rmc-row"><input class="search rmc-in" inputmode="numeric" placeholder="Answer" aria-label="Answer"><button class="photo-btn act" data-act="rmyes" data-no="${no}" data-i="${i}">Remove</button><button class="ghost act" data-act="rmno" data-no="${no}">Keep</button></div><p class="hint rmc-msg"></p>`;box.querySelector('input').focus()}
+function rmCardDo(btn,no,i){const box=btn.closest('[data-rmc]'),inp=box.querySelector('input');if(+inp.value!==+box.dataset.ans){box.querySelector('.rmc-msg').textContent='Not quite. Ask a grown-up to help.';return}
+  const o=(own[no]||[])[i];if(!o)return;const tgt={id:o.id,copy:o.copy||0};dropCard(no,tgt);(o.also||[]).forEach(n=>dropCard(n,tgt));if(own[no]&&fav[no]>=own[no].length)fav[no]=0;save();
+  if(typeof hideUndo==='function')hideUndo();renderHome();renderGrid();refreshTile(no);toast(`${o.name||byNo(no).name} card removed`);
+  $('#results')?.querySelectorAll('.pick').forEach(el=>{const c=found[+el.dataset.i];if(c&&c.id===o.id&&!(own[no]||[]).some(x=>x.id===o.id))el.querySelector('.have')?.remove()});
+  if(own[no])paint(byNo(no));else closeTile()}
 hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');hero.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});
 function refreshTile(no){document.querySelectorAll(`.tile[data-no="${no}"]`).forEach(el=>{const tmp=document.createElement('div');tmp.innerHTML=tileHTML(byNo(no)).trim();const nu=tmp.firstChild;nu.style.visibility=el.style.visibility;el.replaceWith(nu);if(open&&open.el===el)open.el=nu})}
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filt=b.dataset.f;document.querySelectorAll('#filters .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));regrid()});
