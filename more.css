@@ -561,3 +561,18 @@ button.vt-row{width:100%;text-align:left;transition:transform var(--sp-snap-ms) 
 .sb-trno{font:800 26px/1.1 ui-monospace,Menlo,monospace;display:block}.sb-trno small{font-size:13px;opacity:.7}
 .sb-askrow>button{flex:0 0 auto;width:auto;margin:0;padding:12px 18px;align-self:stretch}.sb-askrow .search{flex:1 1 auto;width:auto}
 .sb-acts>*{margin:0;min-height:52px}
+/* ---------- put-away list by binder ---------- */
+.bd-pile li[style*="--bc"]{box-shadow:inset 4px 0 0 var(--bc)}
+.b3-b{display:inline-block;font-style:normal;font-weight:800;font-size:11px;padding:2px 6px;border-radius:6px;background:var(--bc);color:#0b0f1d;margin-right:4px}
+.bd-pile li.b3-stacks{flex-direction:column;align-items:stretch;gap:8px;background:linear-gradient(150deg,#232b4d,#151a30)}
+.b3-sr{display:flex;gap:8px;flex-wrap:wrap}.b3-st{flex:1 1 80px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:14px;background:color-mix(in srgb,var(--bc) 22%,transparent);box-shadow:inset 0 0 0 2px var(--bc)}
+.b3-st i{font-style:normal;font:800 26px/1 var(--display);color:var(--bc)}.b3-st em{font-style:normal;font-size:12px;font-weight:700}
+.bd-pile li.b3-h{background:none;border:0;box-shadow:none;padding:10px 2px 0;justify-content:space-between;font-size:12px;color:var(--muted)}
+.b3-hb{font:800 14px var(--display);padding:5px 12px;border-radius:999px;background:var(--bc);color:#0b0f1d}
+.b3-dh span:first-child{font:700 13px var(--display);color:var(--muted)}
+.b3-grp{border-radius:16px;padding:10px;margin-bottom:10px;background:color-mix(in srgb,var(--bc) 12%,transparent);box-shadow:inset 0 0 0 2px var(--bc)}
+.b3-gh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.b3-gh small{opacity:.75}
+.b3-gi{display:grid;grid-template-columns:36px 1fr auto;gap:8px;align-items:center;padding:4px 0}.b3-gi img{width:36px;height:36px;object-fit:contain}.b3-gi span{font-size:13px;font-weight:700}
+.b3-go{width:100%;margin-top:4px}
+.bd-open.b3-has{position:relative}.bd-open.b3-has::after{content:attr(data-n);position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#ff5a5f;color:#fff;font:800 11px/18px var(--display);text-align:center}
+.ci-done{margin-top:6px;font:700 13px var(--display);color:#9ff0b4}

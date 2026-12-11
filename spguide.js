@@ -36,7 +36,8 @@ function openCardId(no){openSheet('What is my card?',body=>{const p=byNo(no),lis
   if(sp.includes('fullart'))facts.push(['🖼️','<b>Full art</b>','The picture covers the whole card.']);
   if(sp.includes('promo')||/promo/i.test(r+' '+(c.set||'')))facts.push(['🎖️','<b>Promo</b>','It came from a tin, box, event or magazine, not a normal pack.']);
   if(old)facts.push(['🏛️','<b>An old card from 1999 to 2002</b>','These can be 1st edition. Check below!']);
-  const yn=k=>`<div class="ci-yn"><button class="ci-y ${sp.includes(k)?'on':''}" data-cik="${k}" data-on="1">Yes</button><button class="ci-n ${sp.includes(k)?'':'on'}" data-cik="${k}" data-on="0">No</button></div>`;
+  const ak=no+'|'+c.id+'|'+(c.copy||0),A=CI_ANS[ak]=CI_ANS[ak]||{};
+  const yn=k=>{const done=k in A,y=sp.includes(k);return `<div class="ci-yn"><button class="ci-y ${done&&y?'on':''}" data-cik="${k}" data-on="1">Yes</button><button class="ci-n ${done&&!y?'on':''}" data-cik="${k}" data-on="0">No</button></div>${done?`<div class="ci-done">✓ ${CI_SAY[k][y?1:0]}</div>`:''}`};
   const pr=(k,base)=>{const g=k==='n'?(v.n??P.g):v[k];return g!=null?`<b>${fmtGBP(g)}</b>`:base?'':'<i>no price yet</i>'};
   const checks=[];
   if(old)checks.push(`<div class="ci-chk"><div class="ci-mock"><div class="spg-card"><i class="spg-art"></i><i class="ci-stamp">1</i><i class="spg-txt"></i><i class="spg-txt s"></i></div></div>
@@ -54,7 +55,10 @@ function openCardId(no){openSheet('What is my card?',body=>{const p=byNo(no),lis
    <div class="sec">What it's worth</div><div class="ci-vals">${vers.map(([k,l])=>`<div class="ci-v ${now===k?'on':''}"><span>${l}${now===k?' <em>yours</em>':''}</span>${pr(k)}</div>`).join('')}</div>
    <p class="hint">Prices are a rough guide for a card in perfect condition. ${old?'1st edition old cards are worth much more, so check the stamp carefully!':vers.some(x=>x[0]==='r')?'Reverse holos are often worth a bit more than the normal card.':''}</p>`;
   riseIn(body.querySelector('.ci-top'));spTilt.no=no;
-  body.onclick=e=>{const b=e.target.closest("[data-cik]");if(!b)return;const k=b.dataset.cik,on=b.dataset.on==='1';if(spOf(c).includes(k)!==on)spMark(no,k,on);refreshSheet()}})}
+  body.onclick=e=>{const b=e.target.closest("[data-cik]");if(!b)return;const k=b.dataset.cik,on=b.dataset.on==='1';A[k]=on;if(spOf(c).includes(k)!==on)spMark(no,k,on);sfx?.('tap');toast('Got it: '+CI_SAY[k][on?1:0]);refreshSheet()}})}
+// answers given on the "What is my card?" page (per card, while the app is open), and what each answer means
+const CI_ANS={};
+const CI_SAY={first:['no stamp, so it\'s unlimited (the usual one)','1st edition! These are worth much more'],reverse:['not a reverse holo','a reverse holo'],shiny:['normal colours, so not shiny','a shiny Pokémon!']};
 const openSpGuide=openCardId;
 /* ---------- tilt test: compare flashes in the picture box with flashes in the rest of the card ---------- */
 async function spTilt(){const no=spTilt.no;let stream;try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280}},audio:false})}
