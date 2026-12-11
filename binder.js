@@ -51,7 +51,7 @@ const bVars=n=>{const p=byNo(n),c=tc(p.types[0]);return `--c:${c[0]};--d:${c[1]}
 function bPocket(n,hit){const p=byNo(n),got=has(n);
   return `<button class="bd-pk ${got?'':'missing'} ${hit?'hit':''}" data-bn="${n}" style="${bVars(n)}" aria-label="${got?esc(p.name):'Not caught yet'}, number ${n}${hit?', this card':''}">
   <img class="art" src="${ART(n)}" alt="" loading="lazy" decoding="async"><span class="bd-no">${n}</span><span class="bd-nm">${got?esc(p.name):'???'}</span></button>`}
-let bView=null,bSlide=0,bLast=-1,bHits=[],bSel=0;
+let bTap=null,bView=null,bSlide=0,bLast=-1,bHits=[],bSel=0;
 
 function bRender(body){if(!body)return;body.innerHTML=`
   <div class="bd-find"><span class="ball" aria-hidden="true"></span><input class="bd-q" id="bdQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="Type a Pokémon or the name on the card" aria-label="Pokémon name or number"><ul class="bd-list" id="bdList" role="listbox"></ul></div>
@@ -143,14 +143,17 @@ function bWire(body){const q=body.querySelector('#bdQ');
     else if(e.key==='ArrowUp'){bSel=Math.max(bSel-1,0);bShowList();e.preventDefault()}
     else if(e.key==='Enter'){bHits=bSearch(q.value);if(bHits.length){bPick(bHits[bSel]||bHits[0]);q.blur()}}
     else if(e.key==='Escape')$('#bdList').innerHTML=''});
-  body.addEventListener('click',e=>{
+  // the sheet's body is shared by every sheet, so swap our one tap handler in (adding a new one on each open made ‹ › turn several pages per tap)
+  if(bTap)body.removeEventListener('click',bTap);
+  bTap=e=>{if(!body.querySelector('#bdSpread'))return;
     if(!e.target.closest('.bd-find'))$('#bdList').innerHTML='';
     const t=e.target.closest('[data-bt]');if(t){const it=BD.pile.find(x=>x.n===+t.dataset.bt);if(it){it.done=!it.done;bSave();bPile()}return}
     if(e.target.closest('#bdClrDone')){BD.pile=BD.pile.filter(x=>!x.done);bSave();bHero();bPile();return}
     if(e.target.closest('#bdClrAll')){BD.pile=[];bSave();bHero();bPile();return}
     if(e.target.closest('#bdPv')){bStep(-1);return}if(e.target.closest('#bdNx')){bStep(1);return}
     const sp=e.target.closest('#bdSegP button');if(sp){BD.pockets=+sp.dataset.p;bLayout();bView=null;bSave();bAll();return}
-    const b=e.target.closest('[data-bn]');if(b){const inSp=!!b.closest('#bdSpread');bPick(+b.dataset.bn,inSp);if(!inSp){q.value='';$('#sheet').scrollTo({top:0,behavior:RM?'auto':'smooth'})}}});
+    const b=e.target.closest('[data-bn]');if(b){const inSp=!!b.closest('#bdSpread');bPick(+b.dataset.bn,inSp);if(!inSp){q.value='';$('#sheet').scrollTo({top:0,behavior:RM?'auto':'smooth'})}}};
+  body.addEventListener('click',bTap);
   body.querySelector('#bdPpb').addEventListener('change',e=>{BD.ppb=Math.max(0,Math.min(999,parseInt(e.target.value,10)||0));bView=null;bSave();bAll()});
   body.querySelector('#bdGb').addEventListener('change',e=>{BD.gb=e.target.checked;bLayout();bView=null;bSave();bAll()});
   body.querySelector('#bdP1r').addEventListener('change',e=>{BD.p1r=e.target.checked;bView=null;bSave();bAll()})}
