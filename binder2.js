@@ -35,7 +35,7 @@ async function photoFind(file){const out=$('#results'),title=$('#resTitle');titl
 
 /* ---------- after a catch: binder slip, or straight to the binder page when it came from there ---------- */
 function bnSlip(no){const w=bWhere(no),first=(own[no]||[]).length===1;document.querySelector('.bn-slip')?.remove();const s=document.createElement('div');s.className='bn-slip';
-  s.innerHTML=`<span class="bi">📒</span><span class="mask"><span><b>${first?'Binder':'Already in your binder'}:</b> ${bBinders()>1?'binder '+w.b+', ':''}page ${w.p}, pocket ${w.slot}<small>${first?bSpot(w)+' · '+bSide(w.p)+' page':'This one is a spare, or swap it if it\'s better'}</small></span></span><span class="bn-bt"><button class="bn-show">Show me</button><button class="bn-what">What is it?</button></span>`;
+  s.innerHTML=`<span class="bi">📒</span><span class="mask"><span><b>${first?'Binder':'Same pocket'}:</b> ${bBinders()>1?'binder '+w.b+', ':''}page ${w.p}, pocket ${w.slot}<small>${first?bSpot(w)+' · '+bSide(w.p)+' page':'Same pocket as your other '+esc(byNo(no).name)+': one pocket per Pokémon. Put your favourite in front, the other behind it'}</small></span></span><span class="bn-bt"><button class="bn-show">Show me</button><button class="bn-what">What is it?</button></span>`;
   document.body.appendChild(s);void s.offsetWidth;s.classList.add('in');riseIn(s);
   const bye=()=>{s.classList.remove('in');s.classList.add('out');setTimeout(()=>s.remove(),RM?0:400)};
   s.querySelector('.bn-show').addEventListener('click',()=>{bye();openBinder(no)},{once:true});s.querySelector('.bn-what').addEventListener('click',()=>{bye();openCardId(no)},{once:true});setTimeout(bye,9000)}

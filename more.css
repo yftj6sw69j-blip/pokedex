@@ -523,3 +523,7 @@ button.vt-row{width:100%;text-align:left;transition:transform var(--sp-snap-ms) 
 .cp-o:active{transform:scale(.97)}.cp-o span{grid-row:span 2;font-size:26px;text-align:center}.cp-o b{font:600 16px var(--display)}.cp-o small{color:#ffffffa0;font-size:12.5px}
 .pick .new-tag{position:absolute;top:6px;left:6px;z-index:2;font:800 9.5px var(--display);letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:99px;background:#ffd23f;color:#3a2800}
 .pick{position:relative}
+/* remove a card added by mistake (card back) */
+.rmc{margin-top:8px}.rmc-go{width:100%;font-size:12px;opacity:.75}
+.rmc-q{font-size:13px;margin:4px 0 6px;line-height:1.35}.rmc-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.rmc-row .search{flex:1 1 100%;min-width:0;padding:10px 12px;box-sizing:border-box}
+.rmc-row button{flex:1;padding:10px 12px;font-size:13px;white-space:nowrap}.rmc-msg{margin:4px 0 0;color:#ff8ad0}
