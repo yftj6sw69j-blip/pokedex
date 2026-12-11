@@ -43,8 +43,8 @@ scanLoop=async function(){const ov=$('#scanner');if(!ov||ov.hidden||!scanStream)
 const _csP=closeScanner;closeScanner=async function(){const r=await _csP();if(scanMode==='check'){scanMode='add';scanCheckCb=null}pileWait=false;
   const tray=$('#scanner .pl-tray');if(tray)tray.hidden=true;if(pileList.length)pileSummary();return r};
 
-async function pileFound(hit){pileWait=true;const ov=$('#scanner'),tray=ov.querySelector('.pl-tray'),msg=$('#scMsg');msg.textContent=`Found ${hit}! Looking it up…`;
-  const q=parseQuery(hit);let L=[];try{L=await tcg(`number:"${q.num}" set.printedTotal:${q.tot}`);if(!L.length)L=await tcg(`number:"${q.num}" set.total:${q.tot}`)}catch(e){}
+async function pileFound(hit,pre){pileWait=true;const ov=$('#scanner'),tray=ov.querySelector('.pl-tray'),msg=$('#scMsg');msg.textContent=`Found ${hit}! Looking it up…`;
+  let L=pre||[];if(!pre){const q=parseQuery(hit);try{L=await tcg(`number:"${q.num}" set.printedTotal:${q.tot}`);if(!L.length)L=await tcg(`number:"${q.num}" set.total:${q.tot}`)}catch(e){}}
   if(!ov.isConnected||ov.hidden)return;
   if(!L.length){msg.textContent=`Couldn't find ${hit}. Try again, or close and type it`;pileWait=false;return}
   let i=0;const show=()=>{const c=L[i],p=byNo(c.nationalPokedexNumbers[0]),dupe=(own[p?.no]||[]).some(x=>x.id===c.id);
