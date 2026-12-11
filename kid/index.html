@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<script>/* Second Pokédex on the same phone: everything this copy saves goes under its own "kid:" keys,
+   so it never reads or changes the first Pokédex's collection. Same app files, separate save. */
+(function(){var P='kid:',S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem,f=function(k){k=String(k);return k.indexOf('pokedex')===0?P+k:k};
+S.getItem=function(k){return g.call(this,f(k))};S.setItem=function(k,v){return s.call(this,f(k),v)};S.removeItem=function(k){return r.call(this,f(k))}})();</script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pokédex</title>
+<meta name="theme-color" content="#0a0c13">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="My Pokédex">
+<link rel="manifest" href="kid/manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=24">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand"><span class="lens" aria-hidden="true"></span><h1>Pokédex</h1></div>
+    <button class="lvl" id="lvlChip" aria-label="Levels and ranks">Level <b>1</b></button>
+  </header>
+
+  <main class="views" id="views">
+    <section class="view" id="v-home" aria-label="Home">
+      <div class="trainer">
+        <button class="trow" aria-label="My trainer card">
+          <div class="avatar" aria-hidden="true">T</div>
+          <div class="tw"><div class="tname" id="tname">Trainer</div><div class="tmeta" id="ttitle">Rookie</div></div>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+        <button class="xp-tap" aria-label="Levels and ranks"><div class="xp"><i id="xpbar"></i></div>
+        <div class="xpl"><span id="xpl1">0 XP</span><span id="xpl2">to level 2</span></div></button>
+        <div class="stats">
+          <button class="stat" id="stCaught"><b id="sCaught">0</b><span>Pokémon</span></button>
+          <button class="stat" id="stCards"><b id="sCards">0</b><span>Cards</span></button>
+          <button class="stat" id="stTro"><b id="sTro">0</b><span>Trophies</span></button>
+        </div>
+      </div>
+      <button class="cta" data-go="2"><span class="ball" style="width:26px;height:26px" aria-hidden="true"></span>Add a card</button>
+      <button class="nag" id="backupNag" hidden><b>Time for a backup!</b> Ask a grown-up to save one so your cards stay safe.</button>
+      <div class="trade">
+        <button class="tc-btn" id="openSpares"><b id="spareN">0</b><span>Got spare</span></button>
+        <button class="tc-btn" id="openWish"><b id="wishN">0</b><span>Wish list</span></button>
+        <button class="tc-btn" id="openPacks"><b id="packN">0</b><span>My packs</span></button>
+      </div>
+      <div id="weekBox"></div>
+      <div id="homeBody">
+        <div class="sec">Nearly there</div>
+        <div class="near" id="near"></div>
+        <div class="sec">Latest catches</div>
+        <div class="latest" id="latest"></div>
+      </div>
+      <div class="empty" id="homeEmpty" hidden>
+        <div class="empty-orb" aria-hidden="true"></div>
+        <p><b>Your Pokédex is empty.</b><br>Grab a card, tap <b>Add a card</b> and type the number from its bottom corner.</p>
+      </div>
+    </section>
+
+    <section class="view" id="v-dex" aria-label="Pokédex" hidden>
+      <h2 class="h2"><span class="mask"><span id="genTitle">Generation 1 · Kanto</span></span></h2>
+      <p class="sub"><span class="mask"><span style="--i:1">Tap any Pokémon to flip its card.</span></span></p>
+      <div class="filters gens" id="gens" role="toolbar" aria-label="Generation"></div>
+      <div class="filters" id="filters" role="toolbar" aria-label="Filters"></div>
+      <div class="rowctl">
+        <span class="count" id="count"></span>
+        <select id="sort" aria-label="Sort">
+          <option value="no">Pokédex number</option>
+          <option value="atk">Strongest attack</option>
+          <option value="hp">Highest HP</option>
+          <option value="az">A to Z</option>
+          <option value="new">Newest catch</option>
+        </select>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="view" id="v-add" aria-label="Add a card" hidden>
+      <h2 class="h2"><span class="mask"><span>Add a card</span></span></h2>
+      <p class="sub"><span class="mask"><span style="--i:1">Find your exact card, then tap it.</span></span></p>
+      <div id="packBar"></div>
+      <button class="scanbtn" id="scanBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/></svg>Scan with camera</button>
+      <div class="or"><span>or type it</span></div>
+      <div class="howto" aria-hidden="true">
+        <div class="mini-card"><span class="corner">025/198</span></div>
+        <p>Look at the <b>bottom corner</b> of the card for a number like <b>025/198</b>, and type it in. Or type the Pokémon's name.</p>
+      </div>
+      <form id="findForm" class="find" autocomplete="off">
+        <input class="search" id="search" placeholder="025/198 or Pikachu" inputmode="text" enterkeyhint="search" aria-label="Card number or Pokémon name">
+        <button class="go" type="submit">Find</button>
+      </form>
+      <div class="sec" id="resTitle" hidden>Cards</div>
+      <div id="results"></div>
+    </section>
+
+    <section class="view" id="v-albums" aria-label="Albums" hidden>
+      <h2 class="h2"><span class="mask"><span>Albums</span></span></h2>
+      <p class="sub"><span class="mask"><span style="--i:1">Fill a generation, a type, or a fun mini collection.</span></span></p>
+      <div class="sec">Card sets</div>
+      <div class="near" id="setAlb"></div>
+      <div class="sec">Evolution families</div>
+      <div class="near" id="famAlb"></div>
+      <div class="sec">Generations</div>
+      <div class="near" id="genAlb"></div>
+      <div class="sec">Type albums</div>
+      <div class="near" id="typeAlb"></div>
+      <div class="sec">Mini collections</div>
+      <div class="near" id="miniAlb"></div>
+      <div class="sec">For grown-ups</div>
+      <button class="album" id="openGrown"><div class="ic gic" aria-hidden="true"></div><div class="tx"><div class="t1">Grown-ups corner</div><div class="t2">Backups, fix a mistake, start again</div></div><span class="chev" aria-hidden="true">›</span></button>
+    </section>
+    <section class="view" id="v-trainer" aria-label="Trainer" hidden>
+      <div id="trainerBody"></div>
+    </section>
+  </main>
+</div>
+
+<div class="tabs" id="tabs"><nav aria-label="Main">
+  <span class="pill" id="pill" aria-hidden="true"></span>
+  <button class="tab" data-tab="0" data-ic="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path class="roof" d="M3 11l9-7 9 7"/><path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"/></svg><span>Home</span></button>
+  <button class="tab" data-tab="1" data-ic="dex" id="tabDex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect class="q q1" x="3" y="3" width="7" height="7" rx="2"/><rect class="q q2" x="14" y="3" width="7" height="7" rx="2"/><rect class="q q3" x="3" y="14" width="7" height="7" rx="2"/><rect class="q q4" x="14" y="14" width="7" height="7" rx="2"/></svg><span>Pokédex</span></button>
+  <button class="tab add" data-tab="2" aria-label="Add a card. Hold to scan with the camera"><span class="ballbtn"><span class="bb-top"></span><span class="bb-btn"></span></span><span>Add</span></button>
+  <button class="tab" data-tab="3" data-ic="albums"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g class="cup"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M17 5h3a3 3 0 0 1-3 4M7 5H4a3 3 0 0 0 3 4"/></g></svg><span>Albums</span></button>
+  <button class="tab" data-tab="4" data-ic="trainer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/><path class="hand" d="M19 4l2-2"/></svg><span>Trainer</span></button>
+</nav></div>
+
+<div class="stage" id="stage">
+  <div class="dimmer" id="dimmer"></div>
+  <div class="ring" id="ring1" hidden></div>
+  <div class="ring" id="ring2" hidden></div>
+  <div class="hero" id="hero" hidden><div class="flip" id="flip"><div class="face front" id="front"></div><div class="face back" id="back"></div></div></div>
+  <div class="words" id="words" hidden></div>
+  <button class="done" id="done" hidden>Add to my Pokédex</button>
+  <button class="nope" id="nope" hidden>Not this one</button>
+  <div class="close-hint" id="closeHint" hidden></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="app.js?v=9"></script>
+<script src="features.js?v=8"></script>
+<script src="sync.js?v=5"></script>
+<script src="toolbar.js?v=9"></script>
+<script src="polish.js?v=10"></script>
+<script src="play.js?v=10"></script>
+<script src="battle.js?v=11"></script>
+<script src="dexui.js?v=7"></script>
+<script src="extras.js?v=4"></script>
+<script src="cardup.js?v=3"></script>
+<script src="today.js?v=2"></script>
+<script src="special.js?v=3"></script>
+<script src="cert.js?v=3"></script>
+<script src="suggest.js?v=1"></script>
+<script src="deck.js?v=2"></script>
+<script src="versions.js?v=3"></script>
+<script src="value.js?v=1"></script>
+<script src="vault.js?v=2"></script>
+<script src="mix.js?v=1"></script>
+<script src="achieve.js?v=1"></script>
+<script src="binder.js?v=1"></script>
+</body>
+</html>
