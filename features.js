@@ -12,7 +12,9 @@
 const KEY2='pokedex.extra.v1';
 let prof={name:'',partner:0,fav:'',onboarded:false},packs=[],pack=null,lastBackup='',seenTiers={},celebrated={lv:1};
 function load2(){try{const s=JSON.parse(localStorage.getItem(KEY2)||'{}');prof={...prof,...(s.prof||{})};packs=s.packs||[];pack=s.pack||null;lastBackup=s.lastBackup||'';seenTiers=s.seenTiers||{};celebrated=s.celebrated||{lv:1}}catch(e){}}
-function save2(){try{localStorage.setItem(KEY2,JSON.stringify({prof,packs,pack,lastBackup,seenTiers,celebrated}))}catch(e){}}
+function save2(){try{localStorage.setItem(KEY2,JSON.stringify({prof,packs,pack,lastBackup,seenTiers,celebrated}));
+  // his name and partner are also kept on their own, so the trainer card can always get them back
+  const nm=(prof.name||'').trim();if(nm&&nm!=='Trainer')localStorage.setItem('pokedex.name',nm);if(prof.partner)localStorage.setItem('pokedex.partner',String(prof.partner))}catch(e){}}
 
 /* ---------- ranks by level ---------- */
 const RANKS=[[1,'Rookie'],[3,'Pokémon Trainer'],[6,'Ace Trainer'],[10,'Gym Challenger'],[15,'Gym Leader'],[22,'Elite Four'],[30,'Champion'],[45,'Pokémon Master']];
@@ -284,7 +286,7 @@ function parentBody(body){const L=allCards();
       startFresh()}})}
 // a true fresh start: wipe his cards, name, XP, trophies, games and sync link on this device, then reopen at the welcome adventure.
 // Card picture/price caches stay, they hold nothing about him. Family sync's cloud copy is not touched.
-function startFresh(){const K=['pokedex.v1','pokedex.extra.v1','pokedex.play.v1','pokedex.battle.v1','pokedex.sync.v1','pokedex.name','pokedex.decks.v1','pokedex.mem.v1','pokedex.dream.v1','pokedex.sale.v1'];
+function startFresh(){const K=['pokedex.v1','pokedex.extra.v1','pokedex.play.v1','pokedex.battle.v1','pokedex.sync.v1','pokedex.name','pokedex.partner','pokedex.decks.v1','pokedex.mem.v1','pokedex.dream.v1','pokedex.sale.v1'];
   try{K.forEach(k=>localStorage.removeItem(k));const st=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(K.includes(k))return;return st.call(this,k,v)}}catch(e){}
   toast('Fresh start! Opening the welcome…');setTimeout(()=>location.replace(location.pathname),600)}
 function exportBackup(){const blob=new Blob([JSON.stringify({app:'pokedex',v:2,saved:new Date().toISOString(),own,fav,wish,extra:{prof,packs,pack,seenTiers,celebrated}})],{type:'application/json'});
@@ -296,7 +298,8 @@ async function importBackup(e){const f=e.target.files[0];if(!f)return;try{const 
 
 /* ---------- wiring ---------- */
 function initFeatures(){load2();
-  if(!prof.name){try{const nm=localStorage.getItem('pokedex.name');if(nm)prof.name=nm}catch(e){}}
+  try{const nm=localStorage.getItem('pokedex.name'),pt=+localStorage.getItem('pokedex.partner');let fix=0;
+    if((!prof.name||prof.name==='Trainer')&&nm){prof.name=nm;fix=1}if(!prof.partner&&pt>0&&pt<=1025){prof.partner=pt;fix=1}if(fix)save2()}catch(e){}
   const on=(sel,fn)=>document.addEventListener('click',e=>{if(e.target.closest(sel))fn(e)});
   on('#lvlChip',openLevels);on('.xp-tap',openLevels);on('.trow',openProfile);on('#stCaught',()=>{filt='caught';renderFilters();gen=0;renderGens();renderGrid();go(1)});
   on('#stCards',openMyCards);on('#stTro',openTrophies);on('#openSpares',openSpares);on('#openWish',openWish);on('#openPacks',openPacks);on('#openGrown',openGrownups);on('#backupNag',openGrownups);
