@@ -576,3 +576,10 @@ button.vt-row{width:100%;text-align:left;transition:transform var(--sp-snap-ms) 
 .b3-go{width:100%;margin-top:4px}
 .bd-open.b3-has{position:relative}.bd-open.b3-has::after{content:attr(data-n);position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#ff5a5f;color:#fff;font:800 11px/18px var(--display);text-align:center}
 .ci-done{margin-top:6px;font:700 13px var(--display);color:#9ff0b4}
+/* evolution families: same-width picture tray on every row, so names, bars and XP pills line up */
+.fam .fam-chain{flex:0 0 120px;width:120px;max-width:none;height:52px;justify-content:center;gap:0;border-radius:14px;background:#ffffff08;box-shadow:inset 0 0 0 1px #ffffff0d;padding:0 4px;box-sizing:border-box}
+.fam .fam-chain img{flex:0 1 32px;width:32px;height:32px;min-width:0}
+.fam .fam-chain i{flex:0 0 10px;text-align:center;font-size:11px}
+.fam .fam-chain span{flex:none;font-size:10px}
+.fam .tx .t1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fam .tro{flex:0 0 74px;text-align:center;box-sizing:border-box}
