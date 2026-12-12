@@ -1,4 +1,4 @@
-/* rewards.js: the Reward Road. Every level from 2 to 50 has a prize in a chest: league badges,
+/* rewards.js: the Reward Road. Every level from 2 to 99 has a prize in a chest: league badges,
    legendary partner Pokémon, trainer-card auras, titles and bonus Dream packs. Levels are harder now
    (see XP_AT in app.js); his XP is kept and everything he unlocked before stays unlocked.
    Motion (MeFit): the chest drops in on a spring, the lid flies off on HAND, the prize rises on LIFT,
@@ -12,12 +12,14 @@ const RW_BADGES=[[4,'spark','Spark Badge',['#fff3a0','#ffb300','#8a5200'],'M13 2
   [25,'shadow','Shadow Badge',['#e6d2ff','#7b4bd1','#231040'],'M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z','shield'],
   [30,'dragon','Dragon Badge',['#ffd0c4','#e8323f','#5a0a14'],'M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 1 3 3 4 0-4-1-6 0-9z','hex'],
   [35,'legend','Legend Badge',['#fffbe0','#ffd23f','#8a6200'],'M12 2l3 7 7 .6-5.4 4.7 1.7 7.1L12 17.6 5.7 21.4l1.7-7.1L2 9.6 9 9z','star']];
-const RW_PARTNERS=[[10,151,'Mew'],[18,249,'Lugia'],[26,384,'Rayquaza'],[34,493,'Arceus'],[40,890,'Eternatus'],[48,1007,'Koraidon']];
+const RW_PARTNERS=[[10,151,'Mew'],[18,249,'Lugia'],[26,384,'Rayquaza'],[34,493,'Arceus'],[40,890,'Eternatus'],[48,1007,'Koraidon'],
+  [52,251,'Celebi'],[56,385,'Jirachi'],[60,494,'Victini'],[64,490,'Manaphy'],[68,492,'Shaymin'],[72,386,'Deoxys'],[76,647,'Keldeo'],[80,649,'Genesect'],[84,719,'Diancie'],[88,720,'Hoopa'],[92,801,'Magearna'],[96,802,'Marshadow']];
 const RW_AURAS=[[5,'sparkle','Sparkle aura','Stars twinkle all over your trainer card'],[14,'flame','Flame aura','Your trainer card burns with fire'],
   [22,'storm','Lightning aura','Electric sparks race round your card'],[32,'galaxy','Galaxy aura','Your card turns into outer space'],[45,'rainbow','Rainbow aura','The rarest look of all']];
 const RW_TITLES=[[2,'Card Hunter'],[9,'Holo Seeker'],[13,'Shiny Spotter'],[19,'Rare Card Ranger'],[23,'Binder Boss'],[27,'Vault Keeper'],
-  [31,'Master Collector'],[38,'Living Legend'],[44,'Pokédex Hero'],[50,'Grand Master']];
-const RW_MAX=50;
+  [31,'Master Collector'],[38,'Living Legend'],[44,'Pokédex Hero'],[50,'Grand Master'],
+  [55,'Mythic Seeker'],[62,'Gym Leader'],[70,'Elite Four'],[78,'Champion'],[86,'World Champion'],[94,'Pokémon Professor'],[99,'Pokémon Master']];
+const RW_MAX=99;
 // one main prize per level, in this order of importance; any gaps get bonus Dream packs
 function rwBuild(){const R={};
   RW_BADGES.forEach(b=>R[b[0]]={kind:'badge',key:b[1],name:b[2],tier:'epic',b});
