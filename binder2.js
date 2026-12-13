@@ -23,7 +23,7 @@ async function photoFind(file){const out=$('#results'),title=$('#resTitle');titl
     // the card usually fills most of the photo: try a few framings of the name strip, best match wins
     const W=im.naturalWidth,H=im.naturalHeight,crops=[[.05,.025,.74,.11],[.08,.06,.74,.15],[.1,.1,.72,.2],[.04,0,.8,.08]],w=await nameWorker();let best=null;
     for(const [x0,y0,x1,y1] of crops){const cv=document.createElement('canvas');cv.width=720;cv.height=Math.max(8,Math.round(720*(y1-y0)*H/((x1-x0)*W)));
-      const g=cv.getContext('2d');g.filter='grayscale(1) contrast(1.6)';g.drawImage(im,x0*W,y0*H,(x1-x0)*W,(y1-y0)*H,0,0,cv.width,cv.height);
+      const g=cv.getContext('2d');g.filter='grayscale(1) contrast(1.6)';g.drawImage(im,x0*W,y0*H,(x1-x0)*W,(y1-y0)*H,0,0,cv.width,cv.height);if(typeof inkUp==='function')inkUp(cv);
       const {data}=await w.recognize(cv),m=matchName(data.text);if(m&&(!best||m.d<best.d))best=m;if(best&&best.d===0)break}
     const sig=sigOf(im,0,0,W,H);URL.revokeObjectURL(url);
     if(!best){title.textContent='I couldn\'t read the name';out.innerHTML='<p class="hint">Try a photo with the whole card filling the picture and the name easy to see, or type the name above.</p>';return}
