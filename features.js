@@ -213,6 +213,11 @@ function sayDex(p){if(!('speechSynthesis' in window)){toast('Reading aloud isn\'
 
 /* ---------- camera scanning: read the number in the card's bottom corner ---------- */
 let scanStream=null,ocr=null,scanTimer=0;
+// one shared text reader for every scanner. Phones (iPhones most of all) ran out of memory when each part of the
+// scanner started its own copy, and the page reloaded mid-scan. Sparse mode finds words anywhere in the picture.
+let ocrP=null;
+function ocrWorker(){return ocrP||(ocrP=(async()=>{if(!window.Tesseract)await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+  const w=await Tesseract.createWorker('eng');await w.setParameters({tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzé'.-/0123456789 ",tessedit_pageseg_mode:'11'});return w})().catch(e=>{ocrP=null;throw e}))}
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
 async function openScanner(){clearTimeout(scanTimer);if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}let ov=$('#scanner');if(!ov){ov=document.createElement('div');ov.id='scanner';ov.className='scanner';
     ov.innerHTML=`<video playsinline muted autoplay></video><div class="sc-frame"><div class="sc-card"><span class="sc-corner l"></span><span class="sc-corner r"></span></div></div>
@@ -226,8 +231,7 @@ async function openScanner(){clearTimeout(scanTimer);if(scanStream){scanStream.g
   try{scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}},audio:false});const v=ov.querySelector('video');v.srcObject=scanStream;await v.play()}
   catch(e){msg.textContent='The camera isn\'t available. Allow camera access in your settings, or type the number instead.';return}
   msg.textContent='Loading the number reader…';
-  try{if(!window.Tesseract)await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
-    if(!ocr){ocr=await Tesseract.createWorker('eng');await ocr.setParameters({tessedit_char_whitelist:'0123456789/ ',tessedit_pageseg_mode:'7'})}}
+  try{ocr=await ocrWorker()}
   catch(e){msg.textContent='Couldn\'t load the number reader. Check the internet, or type the number instead.';return}
   msg.textContent='Looking for the number…';scanLoop()}
 async function scanLoop(){const ov=$('#scanner');if(!ov||ov.hidden||!scanStream)return;const v=ov.querySelector('video');
