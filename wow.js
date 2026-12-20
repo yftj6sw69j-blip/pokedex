@@ -159,7 +159,23 @@ function buildPack(L){const pick=A=>A[Math.floor(Math.random()*A.length)];const 
   const out=[];for(let i=0;i<4;i++)out.push(pick(C.length?C:L));for(let i=0;i<3;i++)out.push(pick(U.length?U:L));for(let i=0;i<2;i++)out.push(pick(Math.random()<.85?[...C,...U]:R.length?R:L));
   const pools=RARE_W.map(([re,w])=>[R.filter(c=>re.test(c[2])),w]).filter(p=>p[0].length),tot=pools.reduce((s,p)=>s+p[1],0);let r=Math.random()*tot,rare=null;
   for(const [p,w] of pools){if((r-=w)<=0){rare=pick(p);break}}out.push(rare||pick(R.length?R:L));return out}
-const dImg=id=>{const [s,n]=id.split(/-(?=[^-]+$)/);return `https://images.pokemontcg.io/${s}/${n}.png`};
+const dImgPT=id=>{const [s,n]=id.split(/-(?=[^-]+$)/);return `https://images.pokemontcg.io/${s}/${n}.png`};
+// the card library shows a plain card back for cards it has no picture of yet (newest sets), so each
+// dream card's picture is checked, and TCGdex (another free card library) fills any gaps.
+const dImg=id=>DREAM.img?.[id]||dImgPT(id);
+const dImgBig=id=>{const u=dImg(id);return /tcgdex/.test(u)?u.replace(/\/low\.webp$/,'/high.webp'):u.replace(/\.png$/,'_hires.png')};
+// a missing picture comes back as 404 with a card back in it, so ask for the status (HEAD skips the picture cache)
+async function dPicOK(u){try{const r=await fetch(u,{method:'HEAD',mode:'cors',cache:'no-store'});return r.status!==404}catch(e){return true}}
+const DTDX_KEY='pokedex.dreamtdx.v1';
+async function dTdxSet(name){let C={};try{C=JSON.parse(localStorage.getItem(DTDX_KEY)||'{}')}catch(e){}if(C[name]&&Date.now()-C[name].t<6048e5)return C[name].M;
+  const get=async u=>{try{const r=await fetch(u);return r.ok?await r.json():null}catch(e){return null}};
+  const L=await get(`https://api.tcgdex.net/v2/en/sets?name=eq:${encodeURIComponent(name)}`);if(!Array.isArray(L)||!L.length)return null;
+  const d=await get(`https://api.tcgdex.net/v2/en/sets/${encodeURIComponent(L[L.length-1].id)}`);if(!d||!Array.isArray(d.cards))return null;
+  const M={};d.cards.forEach(c=>{if(c.image)M[String(parseInt(c.localId,10)||c.localId)]=c.image+'/low.webp'});
+  C[name]={t:Date.now(),M};try{localStorage.setItem(DTDX_KEY,JSON.stringify(C))}catch(e){}return M}
+async function dreamPics(s,P){DREAM.img=DREAM.img||{};const ids=[...new Set(P.map(c=>c[0]))].filter(id=>!DREAM.img[id]);let Mp;
+  await Promise.all(ids.map(async id=>{if(await dPicOK(dImgPT(id)))return;
+    Mp=Mp||dTdxSet(s.name);const M=await Mp,n=id.split(/-(?=[^-]+$)/)[1],u=M&&(M[String(parseInt(n,10)||n)]);if(u)DREAM.img[id]=u}));saveDream()}
 const dBig=c=>!/^(common|uncommon|rare)$/i.test(c[2]);
 function openDream(){openSheet('Dream packs',async body=>{const n=dreamPacks(),got=Object.keys(DREAM.cards).length;
   body.innerHTML=`<div class="dr-hero"><div class="dr-pack sm"><i></i></div><div><b>${n} dream pack${n===1?'':'s'} to open</b><small>You get one every day, and one for every level. Dream cards go in your Dream binder, not your real Pokédex.</small></div></div>
@@ -169,7 +185,8 @@ function openDream(){openSheet('Dream packs',async body=>{const n=dreamPacks(),g
   box.innerHTML=`<div class="dr-sets">${S.slice(0,8).map(s=>`<button class="dr-set" data-s="${esc(s.id)}" ${n?'':'disabled'}>${s.logo?`<img src="${esc(s.logo)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(s.name).replace(/'/g,'')}'))">`:esc(s.name)}<small>${esc(s.name)}</small></button>`).join('')}</div>${n?'':'<p class="hint">No packs right now. Come back tomorrow, or level up to earn one!</p>'}`;
   box.onclick=async e=>{const b=e.target.closest('.dr-set');if(!b||b.disabled)return;b.classList.add('busy');const s=S.find(x=>x.id===b.dataset.s),L=await dreamSet(s.id);b.classList.remove('busy');
     if(!L||!L.length){toast('Couldn\'t open that set. Try another');return}if(!dreamPacks())return;
-    if(DREAM.day!==today())DREAM.day=today();else DREAM.lvUsed++;DREAM.opened++;const P=buildPack(L);saveDream();dreamOpen(s,P)}})}
+    b.classList.add('busy');const P=buildPack(L);await dreamPics(s,P);b.classList.remove('busy');if(!dreamPacks())return;
+    if(DREAM.day!==today())DREAM.day=today();else DREAM.lvUsed++;DREAM.opened++;saveDream();dreamOpen(s,P)}})}
 function dreamOpen(s,P){const ov=document.createElement('div');ov.className='dr-ov';ov.innerHTML=`<div class="dr-rays"></div><div class="dr-pack big" style="--logo:url('${esc(s.logo)}')"><span class="dr-top"></span><i></i><b>${esc(s.name)}</b></div><p class="dr-hint">Tap the pack to open it!</p>`;
   document.body.appendChild(ov);void ov.offsetWidth;ov.classList.add('on');let k=-1;const newOnes=new Set();
   const step=async()=>{if(k===-1){k=-2;ov.querySelector('.dr-pack').classList.add('torn');sfx?.('ball');await wait(RM?0:560);ov.querySelector('.dr-pack').remove();ov.querySelector('.dr-hint').textContent='Tap to see each card';
@@ -183,8 +200,14 @@ function dreamOpen(s,P){const ov=document.createElement('div');ov.className='dr-
     ov.querySelector('#drDone').onclick=ev=>{ev.stopPropagation();ov.classList.add('off');setTimeout(()=>{ov.remove();refreshSheet()},RM?0:260)}};
   ov.addEventListener('click',e=>{if(k===99)return;step()})}
 function openDreamBinder(){openSheet('My Dream binder',body=>{const ids=Object.keys(DREAM.cards);
-  body.innerHTML=`<p class="sub">${ids.length} dream cards from ${DREAM.opened} packs. These are pretend cards for fun, separate from your real Pokédex.</p>${ids.length?`<div class="cgrid">${ids.map(id=>`<button class="cthumb" data-vbig="${dImg(id).replace('.png','_hires.png')}"><img src="${dImg(id)}" alt="" loading="lazy">${DREAM.cards[id]>1?`<span>×${DREAM.cards[id]}</span>`:''}</button>`).join('')}</div>`:'<p class="hint">Open a dream pack to start your binder!</p>'}`;
-  body.addEventListener('click',e=>{const b=e.target.closest('[data-vbig]');if(b)vaultZoom(b.dataset.vbig)})})}
+  body.innerHTML=`<p class="sub">${ids.length} dream cards from ${DREAM.opened} packs. These are pretend cards for fun, separate from your real Pokédex.</p>${ids.length?`<div class="cgrid">${ids.map(id=>`<button class="cthumb" data-vbig="${dImgBig(id)}"><img src="${dImg(id)}" alt="" loading="lazy">${DREAM.cards[id]>1?`<span>×${DREAM.cards[id]}</span>`:''}</button>`).join('')}</div>`:'<p class="hint">Open a dream pack to start your binder!</p>'}`;
+  body.addEventListener('click',e=>{const b=e.target.closest('[data-vbig]');if(b)vaultZoom(b.dataset.vbig)});dreamMend(ids)})}
+// cards opened before the picture check: find their real pictures once, then redraw the binder
+let _dMend=false;async function dreamMend(ids){if(_dMend)return;const todo=ids.filter(id=>!DREAM.img?.[id]&&!DREAM.ok?.[id]);if(!todo.length)return;_dMend=true;
+  try{const S=await recentSets()||[];const by={};todo.forEach(id=>{const sid=id.split(/-(?=[^-]+$)/)[0];(by[sid]=by[sid]||[]).push([id])});let fixed=0;
+    for(const sid in by){const s=S.find(x=>x.id===sid);if(!s)continue;const before=Object.keys(DREAM.img||{}).length;await dreamPics(s,by[sid]);
+      DREAM.ok=DREAM.ok||{};by[sid].forEach(([id])=>{if(!DREAM.img[id])DREAM.ok[id]=1});fixed+=Object.keys(DREAM.img).length-before}
+    saveDream();if(fixed&&sheetStack[sheetStack.length-1]?.title==='My Dream binder')refreshSheet()}finally{_dMend=false}}
 
 /* ================= 6 · Collection report (grown-ups) ================= */
 async function printReport(){toast('Making the report…');await Promise.race([waitPrices(ownedIds()),wait(8000)]);const seen=new Set(),L=[];
