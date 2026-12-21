@@ -188,23 +188,7 @@ function celebrateAfter(lb,la){const A=albums(),order=['none','bronze','silver',
   [...A.gen,...A.type,...A.mini,...A.set].forEach(a=>{const was=seenTiers[a.id]||'none',now=tier(a.p);if(order.indexOf(now)>order.indexOf(was))celebQ.push({kind:'trophy',a,t:now})});
   snapTiers();save2();runCeleb()}
 async function runCeleb(){if(celebBusy||!celebQ.length)return;celebBusy=true;const it=celebQ.shift();
-  let ov=$('#celeb');if(!ov){ov=document.createElement('div');ov.id='celeb';ov.className='celeb';document.body.appendChild(ov)}
-  const from=(it.kind==='level'?$('#lvlChip'):$('.tab[data-tab="3"]')).getBoundingClientRect();
-  const col=it.kind==='level'?'#FFE27A':{gold:'#FFE27A',silver:'#e8eaf0',bronze:'#f0b27a'}[it.t];
-  ov.innerHTML=`<div class="cb-dim"></div><div class="cb-badge" style="--col:${col}">${it.kind==='level'?`<span>LEVEL</span><b>${it.lv}</b>`:`<svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#3a2a00" stroke-width="1.8"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M17 5h3a3 3 0 0 1-3 4M7 5H4a3 3 0 0 0 3 4"/></svg>`}</div>
-   <div class="cb-words"><div class="mask"><span class="big ${it.kind==='level'||it.t==='gold'?'gold':''}">${it.kind==='level'?'Level up!':tierLabel[it.t]+' trophy!'}</span></div>
-   <div class="mask"><span class="small">${it.kind==='level'?`You're now level ${it.lv} · ${rankOf(it.lv)}`:esc(it.a.name)}</span></div><div class="mask"><span class="small muted">Tap to carry on</span></div></div>`;
-  ov.hidden=false;const bd=ov.querySelector('.cb-badge'),cx=innerWidth/2,cy=innerHeight*0.4,fx=from.left+from.width/2,fy=from.top+from.height/2;
-  // badge is born at the chip it belongs to and travels on an arc to centre (LIFT), growing as it goes
-  await play(700,t=>{const p=springX(t/1000,SP.lift.T,SP.lift.b),pt=arcPoint({x:fx,y:fy},{x:cx,y:cy},clamp01(p),.2);bd.style.transform=`translate(${pt.x-70}px,${pt.y-70}px) scale(${lerp(.15,1,p)})`});
-  const w=ov.querySelector('.cb-words');w.style.top=(cy+90)+'px';riseIn(w);ov.querySelector('.cb-dim').classList.add('on');
-  // ring of light
-  const rg=document.createElement('div');rg.className='ring';rg.style.setProperty('--rc',col);ov.appendChild(rg);
-  play(700,t=>{const u=t/700,s=lerp(.6,3.6,GLIDE(u));rg.style.borderWidth=(10*(1-GLIDE(u)))+'px';rg.style.transform=`translate(${cx-60}px,${cy-60}px) scale(${s})`}).then(()=>rg.remove());
-  await new Promise(r=>ov.addEventListener('click',r,{once:true}));
-  ov.querySelector('.cb-dim').classList.remove('on');w.innerHTML='';
-  await play(420,t=>{const e=HAND(t/420),pt=arcPoint({x:cx,y:cy},{x:fx,y:fy},e,-.2);bd.style.transform=`translate(${pt.x-70}px,${pt.y-70}px) scale(${lerp(1,0.02,e)})`});
-  ov.hidden=true;celebBusy=false;runCeleb()}
+  try{await celebShow(it)}catch(e){console.error(e)}celebBusy=false;runCeleb()} // the medal scene lives in fx.js
 
 /* ---------- read aloud ---------- */
 function sayDex(p){if(!('speechSynthesis' in window)){toast('Reading aloud isn\'t available on this device');return}speechSynthesis.cancel();
