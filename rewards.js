@@ -167,11 +167,7 @@ function rwBlurb(r){if(r.kind==='badge'){const i=RW_BADGES.findIndex(b=>b[1]===r
   if(r.kind==='title')return 'A new title to show under your name. Wear it on the Reward road.';
   return `Find them in Dream packs on the Trainer page.`}
 function rwRevealBtn(r){if(r.kind==='partner')return `<button class="cta ghost rw-eq">Make ${esc(r.name.replace(' partner',''))} my partner</button>`;return ''}
-function rwConfetti(box,tier){if(RM||!box)return;const cols={common:['#7fd8ff','#ffffff','#2f8bff'],rare:['#b07cff','#ff8ad8','#ffffff'],epic:['#ffd23f','#ff9d00','#ffffff'],legend:['#ffd23f','#ff4656','#4fd16b','#3fa8ff','#b07cff']}[tier];
-  const N=tier==='legend'?70:tier==='epic'?54:36,P=[];
-  for(let i=0;i<N;i++){const s=document.createElement('i');s.style.background=cols[i%cols.length];if(i%3===0)s.style.borderRadius='50%';box.appendChild(s);
-    const a=-Math.PI/2+(Math.random()-.5)*2.2,v=520+Math.random()*560;P.push({s,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*720-360,w:.6+Math.random()*.8})}
-  const cx=innerWidth/2,cy=innerHeight*.46;play(2400,t=>{const s=t/1000;P.forEach(p=>{const x=cx+p.vx*s*.6,y=cy+p.vy*s+900*s*s;p.s.style.transform=`translate(${x}px,${y}px) rotate(${p.r*s}deg) scale(${p.w},${p.w*(.6+.4*Math.cos(s*9+p.r))})`})}).then(()=>box.innerHTML='')}
+// rwConfetti lives in fx.js
 
 /* ---------- after a level up: the level badge first, then a chest for each new level ---------- */
 const _caRw=celebrateAfter;celebrateAfter=function(lb,la){if(la>lb){for(let l=Math.max(2,lb+1);l<=Math.min(la,RW_MAX);l++)if(!rwState().claimed[l]&&!celebQ.some(x=>x.kind==='chest'&&x.l===l))celebQ.push({kind:'chest',l})}_caRw(lb,la)};

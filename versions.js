@@ -58,7 +58,7 @@ if(typeof renderTrainer==='function'){const _rtV=renderTrainer;renderTrainer=fun
 
 // celebrate a new version badge once
 const _rhV=renderHomeExtra;renderHomeExtra=function(A,xp,lv){_rhV(A,xp,lv);const C=verAllCounts(),first=prof.verSeen===undefined;prof.verSeen=prof.verSeen||{};let ch=false;
-  for(const k in C){const i=VER_TIERS.filter(t=>C[k]>=t[0]).length;if(i>(prof.verSeen[k]||0)){if(!first&&byNo(+k)){const t=VER_TIERS[i-1];toast(`${t[2]} ${t[1]} badge! ${t[0]} different ${byNo(+k).name} cards. +${t[3]} XP`);if(typeof sfx==='function')sfx('bingo')}prof.verSeen[k]=i;ch=true}}
+  for(const k in C){const i=VER_TIERS.filter(t=>C[k]>=t[0]).length;if(i>(prof.verSeen[k]||0)){if(!first&&byNo(+k)){const t=VER_TIERS[i-1];celebLater({kind:'ver',no:+k,vt:t})}prof.verSeen[k]=i;ch=true}}
   if(ch||first)save2()};
 
 // the Trophy room gets a shelf of version badges, so every reward lives in one place
