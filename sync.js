@@ -20,12 +20,15 @@ function mergeIn(d){if(!d||!d.own)return;for(const n in d.own){const mine=own[n]
   fav={...(d.fav||{}),...fav};wish={...(d.wish||{}),...wish};
   const ex=d.extra||{};const seen=new Set(packs.map(p=>p.date));(ex.packs||[]).forEach(p=>{if(!seen.has(p.date))packs.push(p)});packs.sort((a,b)=>b.date.localeCompare(a.date));
   if(ex.prof&&ex.prof.name&&(!prof.name||prof.name==='Trainer'))prof={...prof,...ex.prof,onboarded:true};
-  save0();save2()}
-let save0=null;
-async function syncNow(quiet){if(!syncOn()||!sync.code||syncBusy)return;syncBusy=true;
-  try{const got=await rpc('pokedex_get',{p_code:sync.code});if(got&&got.data)mergeIn(got.data);
-    const at=await rpc('pokedex_put',{p_code:sync.code,p_data:snapshot()});sync.at=at||new Date().toISOString();saveSync();
-    applyProfile();renderHome();if(!$('#v-dex').hidden)renderGrid();if(!quiet)toast('Synced with the family')}
+  save0();save20()}
+let save0=null,save20=null; // the plain saves: merging must never queue another sync, or it loops forever and drains the battery
+// same data = same text, whatever order the server hands the keys back in
+const flat=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(x=>[x,v[x]])):v);
+async function syncNow(quiet){if(!syncOn()||!sync.code)return;if(syncBusy){queueSync();return}syncBusy=true;
+  try{const got=await rpc('pokedex_get',{p_code:sync.code});const was=flat(snapshot());if(got&&got.data)mergeIn(got.data);
+    const now=flat(snapshot());let at='';if(!got||!got.data||flat(got.data)!==now)at=await rpc('pokedex_put',{p_code:sync.code,p_data:snapshot()}); // only send when something is different
+    sync.at=at||new Date().toISOString();saveSync();
+    if(now!==was||!quiet){applyProfile();renderHome();if(!$('#v-dex').hidden)renderGrid()}if(!quiet)toast('Synced with the family')}
   catch(e){if(!quiet)toast('Couldn\'t sync. Check the internet and try again')}finally{syncBusy=false}}
 function queueSync(){if(!syncOn()||!sync.code)return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncNow(true),2500)}
 function syncSection(){if(!syncOn())return '';
@@ -41,6 +44,6 @@ document.addEventListener('click',async e=>{
   if(e.target.closest('#syOff')){const b=e.target.closest('#syOff');if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap again to unlink';return}sync={code:'',at:''};saveSync();refreshSheet();toast('This device is unlinked')}});
 document.addEventListener('submit',async e=>{if(e.target.id!=='syForm')return;e.preventDefault();const c=$('#syCode').value.trim().toLowerCase();
   if(c.length<12){toast('That code looks too short');return}sync.code=c;saveSync();await syncNow();refreshSheet()});
-function initSync(){if(!syncOn())return;save0=save;save=function(){save0();queueSync()};const s2=save2;save2=function(){s2();queueSync()};
+function initSync(){if(!syncOn())return;save0=save;save=function(){save0();queueSync()};save20=save2;save2=function(){save20();queueSync()};
   addEventListener('online',()=>syncNow(true));document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow(true)});
   if(sync.code)syncNow(true)}
