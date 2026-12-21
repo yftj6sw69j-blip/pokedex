@@ -12,6 +12,7 @@
 const KEY2='pokedex.extra.v1';
 let prof={name:'',partner:0,fav:'',onboarded:false},packs=[],pack=null,lastBackup='',seenTiers={},celebrated={lv:1};
 function load2(){try{const s=JSON.parse(localStorage.getItem(KEY2)||'{}');prof={...prof,...(s.prof||{})};packs=s.packs||[];pack=s.pack||null;lastBackup=s.lastBackup||'';seenTiers=s.seenTiers||{};celebrated=s.celebrated||{lv:1}}catch(e){}}
+load2(); // read it before anything can save: later files may redraw Home (which saves) before initFeatures runs, and that wiped his name, partner and prizes
 function save2(){try{localStorage.setItem(KEY2,JSON.stringify({prof,packs,pack,lastBackup,seenTiers,celebrated}));
   // his name and partner are also kept on their own, so the trainer card can always get them back
   const nm=(prof.name||'').trim();if(nm&&nm!=='Trainer')localStorage.setItem('pokedex.name',nm);if(prof.partner)localStorage.setItem('pokedex.partner',String(prof.partner))}catch(e){}}
