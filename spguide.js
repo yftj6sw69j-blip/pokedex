@@ -8,14 +8,9 @@ const SPG_SHINY=no=>`https://raw.githubusercontent.com/PokeAPI/sprites/master/sp
 // a "What is my card?" button under the special chips on the back of a card
 const _backSpg=backHTML;backHTML=function(p){const h=_backSpg(p);if(!h.includes('class="sp-row"'))return h;
   return h.replace('<div class="sp-chips">',`<button class="sp-how" data-spg="${p.no}">🔍 What is my card? Find out</button><div class="sp-chips">`)};
-$('#stage').addEventListener('click',e=>{const b=e.target.closest('[data-spg]');if(!b)return;e.stopPropagation();openCardId(+b.dataset.spg)},true);
-
-function spMark(no,k,on){const list=own[no];if(!list||!list.length)return;const f=Math.min(fav[no]||0,list.length-1),c=list[f],sp=spOf(c);
-  const next=on?[...new Set([...sp,k])]:sp.filter(x=>x!==k);const lb=lvOf(xpOf(albums()));for(const n in own)own[n].forEach(x=>{if(sameCard(x,c)){x.sp=next;x.spSet=1}});save();
-  if(typeof refreshTile==='function')refreshTile(no);if($('#front')&&typeof frontHTML==='function'){const p=byNo(no);$('#front').innerHTML=frontHTML(p,topCard(no))}renderHome();
-  if(on){toast(`${SPECIAL[k][0]} ${SPECIAL[k][1]}! +${SPECIAL[k][2]} XP`);if(typeof sfx==='function')sfx('bingo')}
-  const la=lvOf(xpOf(albums()));if(la>lb&&typeof celebrateAfter==='function')setTimeout(()=>celebrateAfter(lb,la),300)}
-
+$('#stage').addEventListener('click',e=>{const b=e.target.closest('[data-spg]');if(!b)return;e.stopPropagation();const no=+b.dataset.spg;
+  // put the card down first, or the page opens underneath it
+  if(typeof open!=='undefined'&&open&&typeof closeTile==='function'){closeTile();setTimeout(()=>openCardId(no),380)}else openCardId(no)},true);
 
 /* the little symbol printed at the bottom of modern cards that tells you the rarity */
 function rarSym(r,setId){r=r||'';const sv=/^(sv|me|zsv|rsv)/.test(setId||'');const S=(n,c)=>`<span class="rs rs-${c}">${'★'.repeat(n)}</span>`;
@@ -37,14 +32,14 @@ function openCardId(no){openSheet('What is my card?',body=>{const p=byNo(no),lis
   if(sp.includes('promo')||/promo/i.test(r+' '+(c.set||'')))facts.push(['🎖️','<b>Promo</b>','It came from a tin, box, event or magazine, not a normal pack.']);
   if(old)facts.push(['🏛️','<b>An old card from 1999 to 2002</b>','These can be 1st edition. Check below!']);
   const ak=no+'|'+c.id+'|'+(c.copy||0),A=CI_ANS[ak]=CI_ANS[ak]||{};
-  const yn=k=>{const done=k in A,y=sp.includes(k);return `<div class="ci-yn"><button class="ci-y ${done&&y?'on':''}" data-cik="${k}" data-on="1">Yes</button><button class="ci-n ${done&&!y?'on':''}" data-cik="${k}" data-on="0">No</button></div>${done?`<div class="ci-done">✓ ${CI_SAY[k][y?1:0]}</div>`:''}`};
+  const yn=k=>{const y=sp.includes(k),done=k in A||y;return `<div class="ci-yn"><button class="ci-y ${done&&y?'on':''}" data-cik="${k}" data-on="1">Yes</button><button class="ci-n ${done&&!y?'on':''}" data-cik="${k}" data-on="0">No</button></div>${done?`<div class="ci-done">✓ ${CI_SAY[k][y?1:0]}</div>`:''}`};
   const pr=(k,base)=>{const g=k==='n'?(v.n??P.g):v[k];return g!=null?`<b>${fmtGBP(g)}</b>`:base?'':'<i>no price yet</i>'};
   const checks=[];
   if(old)checks.push(`<div class="ci-chk"><div class="ci-mock"><div class="spg-card"><i class="spg-art"></i><i class="ci-stamp">1</i><i class="spg-txt"></i><i class="spg-txt s"></i></div></div>
      <div class="ci-q"><b>Is there a black circle saying "Edition 1" just under the picture, on the left?</b><small>No circle means unlimited (the usual one).</small>${yn('first')}</div></div>`);
   if(!old&&!foil)checks.push(`<div class="ci-chk"><div class="ci-mock"><div class="spg-card rev"><i class="spg-art"></i><i class="spg-txt"></i><i class="spg-txt s"></i><b class="spg-all"></b></div></div>
      <div class="ci-q"><b>Tilt it. Does everything shine except the picture?</b><small>That's a reverse holo. Not sure? <button class="ci-link" data-fn="spTilt">Do the camera tilt test</button></small>${yn('reverse')}</div></div>`);
-  if(!(sp.includes('shiny')||/shiny/i.test(r)))checks.push(`<div class="ci-chk"><div class="ci-mock ci-sh"><img src="${ART(no)}" alt=""><img src="${SPG_SHINY(no)}" alt="" onerror="this.remove()"></div>
+  if(!/shiny/i.test(r))checks.push(`<div class="ci-chk"><div class="ci-mock ci-sh"><img src="${ART(no)}" alt=""><img src="${SPG_SHINY(no)}" alt="" onerror="this.remove()"></div>
      <div class="ci-q"><b>Is your ${esc(p.name)} coloured like the second picture?</b><small>Left: normal colours. Right: shiny colours.</small>${yn('shiny')}</div></div>`);
   const vers=[['n',old?'Unlimited (normal)':foil||/holo/i.test(r)?'This card':'Normal']];if(v.r||(!old&&!foil))vers.push(['r','Reverse holo']);if(old)vers.push(['f','1st edition']);
   const now=cardGBP(c.id).ver||'n';

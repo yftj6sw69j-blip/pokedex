@@ -1,5 +1,5 @@
 /* achieve.js: special one-off trophies in a cabinet at the top of the Trophy room.
-   Each is worth +50 XP. New ones are celebrated once with a toast and sound.
+   Each is worth +50 XP. New ones are celebrated once with a medal (fx.js).
    Motion (MeFit): won trophies stamp in on SNAP, the info panel rises behind a mask. */
 
 const ACH_XP=50;
@@ -43,10 +43,10 @@ const achWon=()=>prof.ach||{};
 const _xpA=xpOf;xpOf=function(A){return _xpA(A)+Object.keys(achWon()).length*ACH_XP};
 function achCheck(silent){if(!DEX.length)return;if(!cardsAll().length&&prof.ach&&Object.keys(prof.ach).length){prof.ach={};save2();return} // a fresh start (Grown-ups: delete everything) clears trophies too
   const W=achWon(),first=prof.ach===undefined,neu=[];
-  ACH.forEach(([id,,name,,t])=>{if(W[id])return;let ok=false;try{ok=t()}catch(e){}if(ok){W[id]=today();neu.push(name)}});
+  ACH.forEach(([id,,name,,t])=>{if(W[id])return;let ok=false;try{ok=t()}catch(e){}if(ok){W[id]=today();neu.push(ACH.find(x=>x[0]===id))}});
   if(prof.giftDay===today()){prof.giftLog=prof.giftLog||[];if(!prof.giftLog.includes(today())){prof.giftLog.push(today());prof.giftLog=prof.giftLog.slice(-30);neu.length||save2()}}
   if(!neu.length&&!first)return;prof.ach=W;save2();
-  if(!first&&!silent){neu.forEach((n,i)=>setTimeout(()=>{toast(`🏆 New trophy: ${n}! +${ACH_XP} XP`);if(typeof sfx==='function')sfx('bingo');if(typeof buzz==='function')buzz([20,30,20])},i*1800))}}
+  if(!first&&!silent){if(neu.length)celebLater({kind:'ach',list:neu})}}
 let _acT=0;const _rhA=renderHomeExtra;renderHomeExtra=function(A,xp,lv){_rhA(A,xp,lv);clearTimeout(_acT);_acT=setTimeout(()=>achCheck(),1200)};
 
 function achCabinet(){const W=achWon(),n=Object.keys(W).length;

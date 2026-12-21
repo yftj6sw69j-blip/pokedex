@@ -20,21 +20,29 @@ const _frontS=frontHTML;frontHTML=function(p,o){const h=_frontS(p,o),sp=spOf(o);
 if(typeof hofCard==='function'){const _hcS=hofCard;hofCard=function(c,i,pin){const sp=spOf((own[c.no]||[]).find(x=>x.id===c.id)||c);const h=_hcS(c,i,pin);
   return sp.length?h.replace('<i class="hf-shine"></i>',`<i class="hf-shine"></i><i class="sp-fx ${spCls(sp)}"></i>${spBadge(sp)}`):h}}
 
+// one tag: "+50" while it's off, "✕" while it's on so it's clear a tap takes it off
+const spChip=(k,no,on,pop)=>{const [ic,l,xp]=SPECIAL[k];return `<button class="sp-chip${pop?' pop':''}" data-sp="${k}" data-no="${no}" aria-pressed="${on}"><span>${ic}</span>${l}<em>${on?'✕':'+'+xp}</em></button>`};
+// write the tags onto every entry of this exact card. spAt lets family sync keep the newest change, ticked or unticked
+function spWrite(c,next){const at=Date.now();for(const n in own)own[n].forEach(x=>{if(sameCard(x,c)){x.sp=next;x.spSet=1;x.spAt=at}});save()}
+/* tick or untick one tag on the card he's showing. XP is worked out from the tags he has now, so
+   unticking gives the XP back and ticking again can't earn it twice. */
+let spHi=0; // highest level he dropped from by unticking, so ticking back doesn't replay the level up
+function spMark(no,k,on){const list=own[no];if(!list||!list.length)return false;const c=list[Math.min(fav[no]||0,list.length-1)],sp=spOf(c),lb=lvOf(xpOf(albums()));
+  spWrite(c,on?[...new Set([...sp,k])]:sp.filter(x=>x!==k));
+  // refresh the front face and the tile without turning the card
+  refreshTile(no);const fr=$('#front');if(fr&&open&&open.p.no===no){fr.innerHTML=frontHTML(byNo(no),topCard(no));
+    const ch=$(`#back [data-sp="${k}"]`);if(ch)ch.outerHTML=spChip(k,no,on,true)}renderHome();
+  const [ic,l,xp]=SPECIAL[k];if(typeof sfx==='function')sfx(on?'bingo':'tap');if(typeof buzz==='function')buzz(on?15:8);
+  toast(on?`${ic} ${l}! +${xp} XP`:`${l} taken off. ${xp} XP goes back`);
+  const la=lvOf(xpOf(albums()));if(la<lb)spHi=Math.max(spHi,lb);if(la>lb&&la>spHi&&typeof celebrateAfter==='function')setTimeout(()=>celebrateAfter(lb,la),300);return true}
+
 // on the back of a card he owns: "Is this card special?"
 const _backS=backHTML;backHTML=function(p){const h=_backS(p),list=own[p.no]||[];if(!list.length)return h;
   const f=Math.min(fav[p.no]||0,list.length-1),sp=spOf(list[f]);
-  const row=`<div class="sp-row"><div class="mch">Is this card special?</div><div class="sp-chips">${Object.entries(SPECIAL).map(([k,[ic,l,xp]])=>`<button class="sp-chip" data-sp="${k}" data-no="${p.no}" aria-pressed="${sp.includes(k)}"><span>${ic}</span>${l}<em>+${xp}</em></button>`).join('')}</div></div>`;
+  const row=`<div class="sp-row"><div class="mch">Is this card special?</div><div class="sp-chips">${Object.keys(SPECIAL).map(k=>spChip(k,p.no,sp.includes(k))).join('')}</div><p class="sp-tip">Ticked one by mistake? Tap it again to take it off.</p></div>`;
   return h.includes('<label class="ghost act-photo">')?h.replace('<label class="ghost act-photo">',row+'<label class="ghost act-photo">'):h+row};
 $('#stage').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b)return;e.stopPropagation();
-  const no=+b.dataset.no,k=b.dataset.sp,list=own[no];if(!list||!list.length)return;const f=Math.min(fav[no]||0,list.length-1),c=list[f];
-  const lb=lvOf(xpOf(albums()));const sp=spOf(c),on=!sp.includes(k);
-  const next=on?[...sp,k]:sp.filter(x=>x!==k);
-  for(const n in own)own[n].forEach(x=>{if(sameCard(x,c)){x.sp=next;x.spSet=1}});save();
-  b.setAttribute('aria-pressed',on);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
-  if(on){if(typeof sfx==='function')sfx('bingo');if(typeof buzz==='function')buzz(15);toast(`${SPECIAL[k][0]} ${SPECIAL[k][1]}! +${SPECIAL[k][2]} XP`)}
-  // refresh the front face and the tile without turning the card
-  const fr=$('#front'),p=byNo(no),o=topCard(no);fr.innerHTML=frontHTML(p,o);refreshTile(no);renderHome();
-  const la=lvOf(xpOf(albums()));if(la>lb&&typeof celebrateAfter==='function')setTimeout(()=>celebrateAfter(lb,la),300)},true);
+  spMark(+b.dataset.no,b.dataset.sp,b.getAttribute('aria-pressed')!=='true')},true);
 
 /* ================= duplicates helper ================= */
 const TIER_V={c:1,r:2,u:3};

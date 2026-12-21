@@ -14,8 +14,9 @@ const WORDS=['pika','char','bulba','squirt','eevee','snor','gengar','lucario','m
 function newCode(){const a=new Uint32Array(4);crypto.getRandomValues(a);return `${WORDS[a[0]%WORDS.length]}-${WORDS[a[1]%WORDS.length]}-${WORDS[a[2]%WORDS.length]}-${String(a[3]%10000).padStart(4,'0')}`}
 function snapshot(){const strip=o=>{const r={};for(const n in o)r[n]=o[n].map(c=>{const {photo,...rest}=c;return rest});return r};
   return {own:strip(own),fav,wish,extra:{prof,packs,seenTiers,celebrated}}}
-// merge: every card from both sides (matched by id, keeping a local photo), wish/fav from both, packs from both, newest profile
-function mergeIn(d){if(!d||!d.own)return;for(const n in d.own){const mine=own[n]||[];d.own[n].forEach(c=>{if(!mine.some(m=>sameCard(m,c)))mine.push(c)});own[n]=mine}
+// merge: every card from both sides (matched by id, keeping a local photo), the newest shiny/holo ticks, wish/fav from both, packs from both, newest profile
+function mergeIn(d){if(!d||!d.own)return;for(const n in d.own){const mine=own[n]||[];d.own[n].forEach(c=>{const m=mine.find(m=>sameCard(m,c));if(!m)mine.push(c);
+    else if((c.spAt||0)>(m.spAt||0)){m.sp=c.sp||[];m.spSet=1;m.spAt=c.spAt}});own[n]=mine}
   fav={...(d.fav||{}),...fav};wish={...(d.wish||{}),...wish};
   const ex=d.extra||{};const seen=new Set(packs.map(p=>p.date));(ex.packs||[]).forEach(p=>{if(!seen.has(p.date))packs.push(p)});packs.sort((a,b)=>b.date.localeCompare(a.date));
   if(ex.prof&&ex.prof.name&&(!prof.name||prof.name==='Trainer'))prof={...prof,...ex.prof,onboarded:true};

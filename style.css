@@ -972,7 +972,7 @@ body.sheet-open{overflow:hidden}
 
 /* ---------- special cards ---------- */
 .sp-fx{position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:2}
-.sp-tag{position:absolute;right:6px;bottom:24px;z-index:4;font-size:12px;line-height:1;padding:3px 5px;border-radius:99px;background:#000a;box-shadow:0 0 0 1px #ffffff30;letter-spacing:1px}
+.sp-tag{pointer-events:none;position:absolute;right:6px;bottom:24px;z-index:4;font-size:12px;line-height:1;padding:3px 5px;border-radius:99px;background:#000a;box-shadow:0 0 0 1px #ffffff30;letter-spacing:1px}
 .face .sp-tag{right:12px;bottom:auto;top:12px;font-size:15px;padding:5px 8px}
 .sp-shiny .sp-fx,.sp-fx.sp-shiny{background:radial-gradient(circle at 18% 22%,#fff 0 1.4px,transparent 2.4px),radial-gradient(circle at 78% 30%,#fff 0 1.8px,transparent 3px),radial-gradient(circle at 60% 78%,#fff 0 1.2px,transparent 2.2px),radial-gradient(circle at 30% 65%,#fff9 0 1px,transparent 2px);
   box-shadow:inset 0 0 0 2px #ffffff55,inset 0 0 18px #9df3ff55;animation:spTw calc(var(--L)/3) var(--glide) infinite alternate}
@@ -988,6 +988,7 @@ body.sheet-open{overflow:hidden}
 .sp-chip em{font-style:normal;font-size:10px;color:#ffd23f}
 .sp-chip[aria-pressed="true"]{background:linear-gradient(135deg,#ffd23f,#ff9de0 60%,#9df3ff);color:#1a1020;border-color:transparent}
 .sp-chip[aria-pressed="true"] em{color:#1a1020}
+.sp-tip{margin:8px 0 0;font-size:12px;line-height:1.35;color:var(--muted,#aab)}
 .sp-chip.pop{animation:avPop var(--sp-snap-ms) var(--sp-snap)}
 /* ---------- trade helper ---------- */
 .dp-sum{display:grid;grid-template-columns:auto 1fr auto 1fr;align-items:center;gap:6px 8px;padding:14px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
