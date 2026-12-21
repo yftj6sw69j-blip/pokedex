@@ -22,6 +22,7 @@ S.getItem=function(k){return g.call(this,f(k))};S.setItem=function(k,v){return s
 <link rel="stylesheet" href="style.css?v=27">
 <link rel="stylesheet" href="more.css?v=14">
 <link rel="stylesheet" href="fx.css?v=1">
+<link rel="stylesheet" href="albums.css?v=1">
 </head>
 <body>
 <div class="app" id="app">
@@ -104,17 +105,9 @@ S.getItem=function(k){return g.call(this,f(k))};S.setItem=function(k,v){return s
 
     <section class="view" id="v-albums" aria-label="Albums" hidden>
       <h2 class="h2"><span class="mask"><span>Albums</span></span></h2>
-      <p class="sub"><span class="mask"><span style="--i:1">Fill a generation, a type, or a fun mini collection.</span></span></p>
-      <div class="sec">Card sets</div>
-      <div class="near" id="setAlb"></div>
-      <div class="sec">Evolution families</div>
-      <div class="near" id="famAlb"></div>
-      <div class="sec">Generations</div>
-      <div class="near" id="genAlb"></div>
-      <div class="sec">Type albums</div>
-      <div class="near" id="typeAlb"></div>
-      <div class="sec">Mini collections</div>
-      <div class="near" id="miniAlb"></div>
+      <div id="abSum"></div>
+      <div class="ab-cats" id="abCats" role="tablist" aria-label="Kind of album"></div>
+      <div id="abBody"></div>
       <div class="sec">For grown-ups</div>
       <button class="album" id="openGrown"><div class="ic gic" aria-hidden="true"></div><div class="tx"><div class="t1">Grown-ups corner</div><div class="t2">Backups, fix a mistake, start again</div></div><span class="chev" aria-hidden="true">›</span></button>
     </section>
@@ -144,12 +137,12 @@ S.getItem=function(k){return g.call(this,f(k))};S.setItem=function(k,v){return s
   <div class="close-hint" id="closeHint" hidden></div>
 </div>
 <div class="toast" id="toast" hidden></div>
-<script src="app.js?v=14"></script>
-<script src="features.js?v=17"></script>
+<script src="app.js?v=15"></script>
+<script src="features.js?v=18"></script>
 <script src="sync.js?v=7"></script>
 <script src="toolbar.js?v=11"></script>
-<script src="polish.js?v=11"></script>
-<script src="play.js?v=12"></script>
+<script src="polish.js?v=12"></script>
+<script src="play.js?v=13"></script>
 <script src="battle.js?v=13"></script>
 <script src="dexui.js?v=7"></script>
 <script src="extras.js?v=4"></script>
@@ -172,7 +165,7 @@ S.getItem=function(k){return g.call(this,f(k))};S.setItem=function(k,v){return s
 <script src="wrapped.js?v=3"></script>
 <script src="scan2.js?v=2"></script>
 <script src="wow.js?v=6"></script>
-<script src="world.js?v=3"></script>
+<script src="world.js?v=4"></script>
 <script src="rewards.js?v=2"></script>
 <script src="binder2.js?v=3"></script>
 <script src="binder3.js?v=1"></script>
@@ -181,5 +174,6 @@ S.getItem=function(k){return g.call(this,f(k))};S.setItem=function(k,v){return s
 <script src="sale.js?v=1"></script>
 <script src="mart.js?v=1"></script>
 <script src="fx.js?v=1"></script>
+<script src="albums.js?v=1"></script>
 </body>
 </html>
