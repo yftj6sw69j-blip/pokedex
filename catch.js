@@ -22,7 +22,9 @@ function rlDone(S){const t=setInterval(()=>{if(S.parts.length||S.draw)return;cle
 
 /* ---------- the ball, drawn so it can open ---------- */
 const CB_COL={poke:['#ff7a85','#e2283a','#8c0f1d'],great:['#7fb4ff','#2b6fe6','#123a86'],premier:['#ffffff','#e8eaf2','#a9afc2'],ultra:['#5a5d6b','#26272f','#0c0d12'],luxury:['#5b5248','#25211d','#0b0a08'],dusk:['#4fae72','#1f6b3a','#0b321a'],master:['#c89bff','#8437e0','#3f1280'],heal:['#ffd0ea','#ff6fb8','#a83274']};
-function cbDraw(g,b){const {x,y,r,rot=0,op=0,lit=0,col='#ffffff',sx=1,sy=1}=b;if(r<=0)return;const C=CB_COL[document.documentElement.dataset.ball]||CB_COL.poke;g.save();g.translate(x,y);g.rotate(rot);g.scale(sx,sy);
+// his ball from the Poké Mart, if he has one on
+function cbCol(){const k=document.documentElement.dataset.ball||'poke';if(CB_COL[k])return CB_COL[k];const m=typeof MT_BALLS!=='undefined'&&MT_BALLS.find(b=>b[0]===k);return m&&/^#[0-9a-f]{6}$/i.test(m[4])&&/^#[0-9a-f]{6}$/i.test(m[5])?[m[4],m[5],fxShade(m[5],.5)]:CB_COL.poke}
+function cbDraw(g,b){const {x,y,r,rot=0,op=0,lit=0,col='#ffffff',sx=1,sy=1}=b;if(r<=0)return;const C=cbCol();g.save();g.translate(x,y);g.rotate(rot);g.scale(sx,sy);
   const half=top=>{g.save();if(top){g.translate(-r,0);g.rotate(-op*1.05);g.translate(r,-op*r*.12)}else g.translate(0,op*r*.1);
     const l=g.createRadialGradient(-r*.35,top?-r*.5:r*.1,r*.1,0,0,r*1.15);if(top){l.addColorStop(0,C[0]);l.addColorStop(.5,C[1]);l.addColorStop(1,C[2])}else{l.addColorStop(0,'#ffffff');l.addColorStop(.6,'#e3e7f0');l.addColorStop(1,'#8f98ae')}
     g.fillStyle=l;g.beginPath();g.arc(0,0,r,top?Math.PI:0,top?TAU:Math.PI);g.closePath();g.fill();g.strokeStyle='#14151b';g.lineWidth=r*.05;g.stroke();g.fillStyle='#14151b';g.fillRect(-r,top?-r*.085:0,r*2,r*.085);

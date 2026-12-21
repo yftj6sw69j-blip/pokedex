@@ -58,9 +58,11 @@ function onTilt(e){const st=$('#stage');if(!st||!st.classList.contains('on'))ret
   const x=Math.max(-25,Math.min(25,(e.gamma||0))),y=Math.max(-25,Math.min(25,(e.beta||0)-40));
   hero.style.setProperty('--mx',(50+x*2)+'%');hero.style.setProperty('--my',(50+y*2)+'%');hero.style.rotate=`${-y} ${x} 0 ${Math.hypot(x,y)*.35}deg`}
 async function askTilt(){if(tiltAsked)return;tiltAsked=true;try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')return}
-  addEventListener('deviceorientation',onTilt);tiltOn=true}catch(e){}}
+  tiltOn=true;tiltWatch()}catch(e){}}
+// the motion sensor only runs while a card is open, never in the background
+function tiltWatch(){const on=tiltOn&&$('#stage').classList.contains('on');removeEventListener('deviceorientation',onTilt);if(on)addEventListener('deviceorientation',onTilt)}
 document.addEventListener('click',e=>{if(e.target.closest('.tile,.opencard'))askTilt()},true);
-new MutationObserver(()=>{const st=$('#stage');if(st&&!st.classList.contains('on'))$('#hero').style.rotate=''}).observe($('#stage'),{attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>{tiltWatch();const st=$('#stage');if(st&&!st.classList.contains('on'))$('#hero').style.rotate=''}).observe($('#stage'),{attributes:true,attributeFilter:['class']});
 
 /* ---------- his name in the title ("Sam's Pokédex") ---------- */
 function dexTitle(){const n=(prof.name||'').trim();return n&&n!=='Trainer'?`${n}${/s$/i.test(n)?"'":"'s"} Pokédex`:'Pokédex'}

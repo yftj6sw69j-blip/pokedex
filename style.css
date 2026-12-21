@@ -162,7 +162,7 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 .tabs.tucked{transform:translateY(calc(100% + 4px))}
 .tabs::before{content:"";position:absolute;inset:-30px 0 0;background:linear-gradient(180deg,#0a0c1300,#0a0c13cc 60%);pointer-events:none}
 .tabs nav{pointer-events:auto;position:relative;width:min(436px,100%);display:grid;grid-template-columns:repeat(5,1fr);align-items:end;padding:6px 6px 7px;border-radius:26px;
-  background:linear-gradient(180deg,#1b2033d9,#11141fe6);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  background:linear-gradient(180deg,#1b2033f7,#11141ffa);
   border:1px solid #ffffff17;box-shadow:0 18px 40px #000a, inset 0 1px 0 #ffffff14}
 .pill{position:absolute;left:0;top:6px;width:46px;height:46px;border-radius:16px;pointer-events:none;z-index:0;transform-origin:center;
   background:radial-gradient(circle at 50% 30%,color-mix(in oklab,var(--glow,#ff4656) 55%,#fff 0%),color-mix(in oklab,var(--glow,#ff4656) 30%,transparent) 70%);
@@ -226,7 +226,7 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 /* stage overlay */
 .stage{position:fixed;inset:0;z-index:40;pointer-events:none}
 .stage.on{pointer-events:auto}
-.dimmer{position:absolute;inset:0;background:#05060cdd;backdrop-filter:blur(6px);clip-path:circle(0% at var(--ox,50%) var(--oy,50%));transition:clip-path var(--sp-lift-ms) var(--sp-lift)}
+.dimmer{position:absolute;inset:0;background:#05060ce6;clip-path:circle(0% at var(--ox,50%) var(--oy,50%));transition:clip-path var(--sp-lift-ms) var(--sp-lift)}
 .stage.on .dimmer{clip-path:circle(150% at var(--ox,50%) var(--oy,50%))}
 .hero{position:fixed;left:0;top:0;transform-origin:center;will-change:transform;perspective:1200px}
 .hero[hidden]{display:none!important}
@@ -523,7 +523,7 @@ body.sheet-open{overflow:hidden}
 
 /* ===== premium layer ===== */
 .top{position:sticky;top:0;z-index:15;margin:0 -16px;padding:calc(8px + env(safe-area-inset-top,0px)) 16px 12px;
-  background:linear-gradient(180deg,#121522e6,#12152299);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid #ffffff0a}
+  background:linear-gradient(180deg,#121522fa,#121522f0);border-bottom:1px solid #ffffff0a}
 .stage{perspective:1100px}
 #hero{transition:rotate 140ms linear}
 /* live type backgrounds (new kinds) */
