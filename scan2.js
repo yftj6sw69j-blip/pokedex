@@ -32,7 +32,12 @@ function matchName(text){const W=(text||'').split(/[^A-Za-zé'.-]+/).map(w=>w.re
 async function readCard(v){const cv=boxCrop(v,-.1,-.06,1.1,1.06,1000,1);if(!cv)return {};const w=await ocrWorker();const {data}=await w.recognize(cv);
   const H=cv.height,W=(data.words||[]).filter(x=>x.confidence>20),txt=f=>W.filter(f).sort((a,b)=>a.bbox.y0-b.bbox.y0||a.bbox.x0-b.bbox.x0).map(x=>x.text).join(' ');
   const top=W.length?txt(x=>x.bbox.y1<H*.45):(data.text||'').split('\n').slice(0,4).join(' '),bot=W.length?txt(x=>x.bbox.y0>H*.55):(data.text||'');
-  return {nm:matchName(top)||null,hit:numFrom(bot)}}
+  let nm=matchName(top)||null,hit=numFrom(bot);
+  // shiny ex cards: the reader often gets the name right but marks it as a guess, so accept a guess only if it is spelt perfectly
+  if(!nm||!hit){const A=(data.words||[]).slice().sort((a,b)=>a.bbox.y0-b.bbox.y0||a.bbox.x0-b.bbox.x0),all=f=>A.filter(f).map(x=>x.text).join(' ');
+    if(!nm){const g=matchName(all(x=>x.bbox.y1<H*.45));if(g&&g.d===0&&g.len>=5)nm=g}
+    if(!hit)hit=numFrom(all(x=>x.bbox.y0>H*.55))}
+  return {nm,hit}}
 // "O25/165", "025 / 165", "l2/102" → "025/165". Card numbers sit at the bottom, never past 999
 function numFrom(t){const z=(t||'').replace(/\s*\/\s*/g,'/').replace(/[^\sA-Za-z0-9/]/g,'');
   for(const tok of z.split(/\s+/)){if(!tok.includes('/'))continue;const f=tok.replace(/[Oo]/g,'0').replace(/[Il|]/g,'1').replace(/S/g,'5').replace(/B/g,'8');
