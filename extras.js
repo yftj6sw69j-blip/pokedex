@@ -110,9 +110,10 @@ function openHall(){if(typeof askTilt==='function')askTilt();openSheet('Hall of 
     <div class="mask"><span class="hf-title">${esc((prof.name||'My').trim())}${prof.name?"'s":''} best cards</span></div>
     ${pins.length?`<div class="sec">Pinned by me</div>${shelves(pins,true)}`:''}
     ${best.length?`<div class="sec">${pins.length?'Rarest of the rest':'My rarest cards'}</div>${shelves(best,false,pins.length)}`:''}
-    <p class="hint">Tip: press and hold any Pokémon you own in your Pokédex to pin it here. ${CRY_OK?'':''}</p></div>`})}
+    <p class="hint">Tip: press and hold any Pokémon you own in your Pokédex to pin it here. ${CRY_OK?'':''}</p></div>`;setTimeout(()=>addEventListener('deviceorientation',hofSense),700)})}
 function hofTilt(x,y){const h=$('#sheet .hof');if(h){h.style.setProperty('--tx',x);h.style.setProperty('--ty',y)}}
-addEventListener('deviceorientation',e=>{if(!$('#sheet .hof'))return;hofTilt(Math.max(-1,Math.min(1,(e.gamma||0)/25)),Math.max(-1,Math.min(1,((e.beta||0)-40)/25)))});
+// the motion sensor starts with the Hall of Fame and stops itself once he leaves
+function hofSense(e){if(!$('#sheet:not([hidden]) .hof')){removeEventListener('deviceorientation',hofSense);return}hofTilt(Math.max(-1,Math.min(1,(e.gamma||0)/25)),Math.max(-1,Math.min(1,((e.beta||0)-40)/25)))}
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!$('#sheet .hof'))return;hofTilt(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1)},{passive:true});
 
 /* ================= 6. living region maps ================= */
