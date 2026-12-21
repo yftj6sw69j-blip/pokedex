@@ -181,24 +181,13 @@ function openDream(){openSheet('Dream packs',async body=>{const n=dreamPacks(),g
   body.innerHTML=`<div class="dr-hero"><div class="dr-pack sm"><i></i></div><div><b>${n} dream pack${n===1?'':'s'} to open</b><small>You get one every day, and one for every level. Dream cards go in your Dream binder, not your real Pokédex.</small></div></div>
     <div class="sec">Pick a set to open</div><div id="drSets"><p class="hint vt-load">Finding sets…</p></div>
     <button class="vr-door" data-fn="openDreamBinder"><span class="vr-di">📘</span><span><b>My Dream binder</b><small>${got} dream card${got===1?'':'s'} · ${DREAM.opened} packs opened</small></span><span class="chev">›</span></button>`;
-  const S=await recentSets(),box=body.querySelector('#drSets');if(!box.isConnected)return;if(!S){box.innerHTML='<p class="hint">Couldn\'t reach the card library. Try again in a moment.</p>';return}
+  const S=await recentSets(),box=body.querySelector('#drSets');if(!box?.isConnected)return;if(!S){box.innerHTML='<p class="hint">Couldn\'t reach the card library. Try again in a moment.</p>';return}
   box.innerHTML=`<div class="dr-sets">${S.slice(0,8).map(s=>`<button class="dr-set" data-s="${esc(s.id)}" ${n?'':'disabled'}>${s.logo?`<img src="${esc(s.logo)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(s.name).replace(/'/g,'')}'))">`:esc(s.name)}<small>${esc(s.name)}</small></button>`).join('')}</div>${n?'':'<p class="hint">No packs right now. Come back tomorrow, or level up to earn one!</p>'}`;
   box.onclick=async e=>{const b=e.target.closest('.dr-set');if(!b||b.disabled)return;b.classList.add('busy');const s=S.find(x=>x.id===b.dataset.s),L=await dreamSet(s.id);b.classList.remove('busy');
     if(!L||!L.length){toast('Couldn\'t open that set. Try another');return}if(!dreamPacks())return;
     b.classList.add('busy');const P=buildPack(L);await dreamPics(s,P);b.classList.remove('busy');if(!dreamPacks())return;
-    if(DREAM.day!==today())DREAM.day=today();else DREAM.lvUsed++;DREAM.opened++;saveDream();dreamOpen(s,P)}})}
-function dreamOpen(s,P){const ov=document.createElement('div');ov.className='dr-ov';ov.innerHTML=`<div class="dr-rays"></div><div class="dr-pack big" style="--logo:url('${esc(s.logo)}')"><span class="dr-top"></span><i></i><b>${esc(s.name)}</b></div><p class="dr-hint">Tap the pack to open it!</p>`;
-  document.body.appendChild(ov);void ov.offsetWidth;ov.classList.add('on');let k=-1;const newOnes=new Set();
-  const step=async()=>{if(k===-1){k=-2;ov.querySelector('.dr-pack').classList.add('torn');sfx?.('ball');await wait(RM?0:560);ov.querySelector('.dr-pack').remove();ov.querySelector('.dr-hint').textContent='Tap to see each card';
-      ov.insertAdjacentHTML('beforeend',`<div class="dr-stack">${P.map((c,i)=>({c,i})).reverse().map(({c,i})=>`<div class="dr-c ${dBig(c)?'big':''}" data-k="${i}" style="--i:${i}"><div class="dr-in"><span class="dr-back"></span><img src="${dImg(c[0])}" alt="${esc(c[1])}"></div></div>`).join('')}</div>`);k=0;return}
-    if(k<0||k>=P.length)return;const el=ov.querySelector(`.dr-c[data-k="${k}"]`),c=P[k];
-    if(!el.classList.contains('shown')){el.classList.add('shown');if(!DREAM.cards[c[0]]){DREAM.cards[c[0]]=1;newOnes.add(c[0])}else DREAM.cards[c[0]]++;saveDream();
-      if(dBig(c)){sfx?.('bingo');navigator.vibrate?.([30,40,30])}else sfx?.('tap');return}
-    el.classList.add('gone');k++;if(k<P.length)return;await wait(RM?0:300);
-    ov.querySelector('.dr-stack')?.remove();ov.querySelector('.dr-hint')?.remove();
-    ov.insertAdjacentHTML('beforeend',`<div class="dr-sum"><b>Your dream pack</b><div class="dr-grid">${P.map(c=>`<span class="${dBig(c)?'big':''}"><img src="${dImg(c[0])}" alt="">${newOnes.has(c[0])?'<em>NEW</em>':''}</span>`).join('')}</div><button class="cta" id="drDone">Done</button></div>`);
-    ov.querySelector('#drDone').onclick=ev=>{ev.stopPropagation();ov.classList.add('off');setTimeout(()=>{ov.remove();refreshSheet()},RM?0:260)}};
-  ov.addEventListener('click',e=>{if(k===99)return;step()})}
+    if(DREAM.day!==today())DREAM.day=today();else DREAM.lvUsed++;DREAM.opened++;saveDream();dreamOpen(s,P,b,L)}})}
+// dreamOpen (tearing the pack and turning the cards) lives in fx.js
 function openDreamBinder(){openSheet('My Dream binder',body=>{const ids=Object.keys(DREAM.cards);
   body.innerHTML=`<p class="sub">${ids.length} dream cards from ${DREAM.opened} packs. These are pretend cards for fun, separate from your real Pokédex.</p>${ids.length?`<div class="cgrid">${ids.map(id=>`<button class="cthumb" data-vbig="${dImgBig(id)}"><img src="${dImg(id)}" alt="" loading="lazy">${DREAM.cards[id]>1?`<span>×${DREAM.cards[id]}</span>`:''}</button>`).join('')}</div>`:'<p class="hint">Open a dream pack to start your binder!</p>'}`;
   body.addEventListener('click',e=>{const b=e.target.closest('[data-vbig]');if(b)vaultZoom(b.dataset.vbig)});dreamMend(ids)})}

@@ -58,7 +58,7 @@ async function treasureCheck(card){if(!card||!card.id||/^manual-/.test(card.id)|
   ov.innerHTML=`<div class="tz-rays"></div><div class="tz-card">${card.imgL||card.img?`<img src="${esc(card.imgL||card.img)}" alt="">`:`<img class="partart" src="${ART(card.no)}" alt="">`}</div>
     <div class="tz-words"><div class="mask"><span class="tz-tagl">${g>=20?'MEGA TREASURE!':'TREASURE FOUND!'}</span></div><div class="mask"><span class="tz-big">${esc(card.name)}</span></div>
     <div class="mask"><span class="tz-small">${showGBP()?'Worth about '+fmtGBP(g):'Worth '+'🪙'.repeat(coinsOf(g))} · +${xp} XP</span></div><div class="mask"><span class="tz-tip">Put it in a sleeve to keep it safe!</span></div></div><span class="tz-close">Tap to close</span>`;
-  document.body.appendChild(ov);void ov.offsetWidth;ov.classList.add('on');riseIn(ov.querySelector('.tz-words'));if(typeof sfx==='function')sfx('bingo');navigator.vibrate?.([30,60,30]);
+  document.body.appendChild(ov);void ov.offsetWidth;ov.classList.add('on');riseIn(ov.querySelector('.tz-words'));if(typeof sfx==='function')sfx('bingo');navigator.vibrate?.([30,60,30]);fxPop(ov,innerWidth/2,innerHeight*.42,g>=20?['#ffe27a','#ff4656','#ffffff','#b07cff']:['#ffe27a','#ffffff','#ffb300'],g>=20?90:54);
   ov.addEventListener('click',async()=>{ov.classList.add('off');await wait(RM?0:260);ov.remove();renderHome();if(typeof celebrateAfter==='function')celebrateAfter(lb,lvOf(xpOf(albums())))},{once:true})}
 const _acTz=afterCatch;afterCatch=async function(p,card,lb,la){const r=await _acTz(p,card,lb,la);treasureCheck(card);return r};
 
