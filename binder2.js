@@ -6,10 +6,6 @@
 let bnRoute=0;
 if(typeof openSheet==='function'){const _osB2=openSheet;openSheet=function(...a){document.querySelector('.bn-slip')?.remove();return _osB2(...a)}}
  // when a card was started from the binder sheet (counts for 5 minutes)
-function bnAddRow(){return `<div class="bn-add"><div class="bn-t">Add a card to your binder</div>
-  <div class="bn-btns"><button class="bn-b" data-fn="bnScan"><span>📷</span>Scan it</button><button class="bn-b" data-fn="bnPhoto"><span>🖼️</span>Photo</button><button class="bn-b" data-fn="bnType"><span>⌨️</span>Type it</button></div>
-  <p class="hint">It goes in your Pokédex too, then this binder opens on the right page and pocket.</p></div>`}
-const _bRenderB2=bRender;bRender=function(body){_bRenderB2(body);if(body&&!body.querySelector('.bn-add'))body.insertAdjacentHTML('afterbegin',bnAddRow())};
 async function bnLeave(){bnRoute=Date.now();if(typeof closeSheet==='function')await closeSheet(true);await go(2)}
 async function bnScan(){await bnLeave();if(typeof scanMode!=='undefined')scanMode='add';openScanner()}
 async function bnType(){await bnLeave();const s=$('#search');if(s){s.value='';s.focus()}toast('Type the name or number on the card')}
