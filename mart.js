@@ -48,10 +48,9 @@ const MT_EXTRAS=[['anim','Moving partner',600,5,'Your partner moves on your trai
 const MT_EGG=[447,175,446,172,173,174,440,246,443,147,610,633,371,374,280,438,227,123,212,302,355,425,479,607,686,722,725,728,808];
 const EGG_PRICE=300,EGG_CARDS=5,PACK_PRICE=120;
 const mtLv=()=>{try{return lvOf(xpOf(albums()))}catch(e){return 1}};
-// moving Pokémon: Showdown's animated sprites from the same PokeAPI library as the artwork; the still artwork stands in if one won't load
-const ANIM=(no,shiny)=>`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/${shiny?'shiny/':''}${no}.gif`;
+// every Pokémon uses the same sharp artwork as the rest of the app; the movement is CSS (.mv in more.css), so nothing is a small stretched GIF
 const ARTS=(no,shiny)=>shiny?`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/${no}.png`:ART(no);
-const animImg=(no,shiny,cls)=>`<img class="${cls||''} anim" src="${ANIM(no,shiny)}" alt="" onerror="this.onerror=null;this.classList.remove('anim');this.src='${ARTS(no,shiny)}'">`;
+const animImg=(no,shiny,cls)=>`<img class="${cls||''} mv" src="${ARTS(no,shiny)}" alt="" decoding="async" onerror="this.onerror=null;this.src='${ART(no)}'">`;
 const pName=no=>{try{return byNo(no)?.name||'#'+no}catch(e){return '#'+no}};
 // colours for the newer balls and themes are written into one style tag from the tables above
 (function mtCSS(){let c='';MT_BALLS.forEach(b=>{if(b[4]){const g=`linear-gradient(180deg,${b[4]} 0,${b[5]} 46%,#151515 46% 54%,${b[6]} 54%,${b[7]})`;c+=`.b-${b[0]},html[data-ball=${b[0]}] .ballbtn{--ball:${g};background:var(--ball)}`}});
@@ -172,9 +171,10 @@ function openBuddyPick(){openSheet('Choose your buddy',body=>{body.innerHTML=`<p
 // evolution: one object. The buddy glows white, spins edge-on, and the new form comes round the same spin
 function buddyEvolve(from,to,first){document.querySelector('.bdy-evo')?.remove();const ov=document.createElement('div');ov.className='bdy-evo';
   const sh=!!(MT().owned.xshiny&&MT().shinyOn!==false);ov.innerHTML=`<div class="be-c"><div class="be-mon">${animImg(from,sh)}</div><div class="mask"><span class="be-t">What? ${esc(byNo(from).name)} is evolving!</span></div><button class="cta" hidden>Brilliant!</button></div>`;
+  new Image().src=ARTS(to,sh); // fetched now, so it is ready for the swap
   document.body.appendChild(ov);void ov.offsetWidth;ov.classList.add('in');sfx?.('ball');const img=ov.querySelector('img'),mon=ov.querySelector('.be-mon');
   setTimeout(()=>{mon.classList.add('spin')},700);
-  setTimeout(()=>{img.onerror=()=>{img.onerror=null;img.classList.remove('anim');img.src=ARTS(to,sh)};img.classList.add('anim');img.src=ANIM(to,sh)},700+600); // the swap happens edge-on, halfway through the spin
+  setTimeout(()=>{img.onerror=()=>{img.onerror=null;img.src=ART(to)};img.src=ARTS(to,sh)},700+600); // the swap happens edge-on, halfway through the spin
   setTimeout(()=>{mon.classList.add('be-done');ov.querySelector('.be-t').textContent=`${first?'Your buddy grew up into':'It became'} ${byNo(to).name}!`;riseIn(ov.querySelector('.be-c'));const b=ov.querySelector('.cta');b.hidden=false;sfx?.('catch');
     b.onclick=()=>{ov.classList.remove('in');ov.classList.add('out');setTimeout(()=>{ov.remove();buddyRender()},RM?0:320)}},700+1200)}
 
