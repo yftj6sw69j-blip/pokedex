@@ -6,43 +6,44 @@ const B5_BALL='<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke
 const b5Color=b=>typeof bnCol==='function'?bnCol(b):'#ff5a5f';
 
 /* ---------- colour, tabs, page edges, page finder ---------- */
-function b5Dress(){const bk=$('#b5Bk'),map=$('#b5Map'),tabs=$('#b5Tabs');if(!bk||!bView)return;const {b,p}=bView,B=bBinders(),np=bPagesIn(b),i=bSpread(p),k=bSpread(np)?i/bSpread(np):0;
-  $('#b5Stage').style.setProperty('--bc',b5Color(b));bk.style.setProperty('--el',.25+k*.75);bk.style.setProperty('--er',1-k*.75);
-  $('#b5Stage').classList.toggle('solo',B<2);tabs.hidden=B<2;
-  if(B>1){tabs.innerHTML=Array.from({length:B},(_,j)=>{let h=0,t=0;for(let q=1;q<=bPagesIn(j+1);q++){const N=bNos(j+1,q);t+=N.length;h+=N.filter(has).length}
-    return `<button role="tab" data-b5="${j+1}" aria-selected="${j+1===b}" style="--bc:${b5Color(j+1)}">Binder ${j+1}<small>${h} of ${t}</small></button>`}).join('')}
-  const key=b+':'+np+':'+BD.pockets+':'+Object.keys(own).length;
-  if(map.dataset.key!==key){map.dataset.key=key;map.style.setProperty('--bc',b5Color(b));map.innerHTML=Array.from({length:np},(_,q)=>{const N=bNos(b,q+1),f=N.length?N.filter(has).length/N.length:0;return `<i class="${f===1?'full':''}" style="--f:${f}"></i>`}).join('')+'<u></u><em></em>'}
-  if(!map.classList.contains('drag'))b5Mark(i)}
-function b5Mark(i){const m=$('#b5Map'),np=bPagesIn(bView.b),W=m.clientWidth,P=bSpreadPages(i).filter(p=>p>=1&&p<=np),w=W/np;if(!P.length)return;
-  m.style.setProperty('--mw',W+'px');m.style.setProperty('--w',P.length*w+'px');m.style.setProperty('--x',Math.min((P[0]-1)*w,W-9)+'px');
-  m.querySelector('em').textContent=P.length>1?`Pages ${P[0]}–${P[1]}`:`Page ${P[0]}`;m.setAttribute('aria-valuemin',1);m.setAttribute('aria-valuemax',np);m.setAttribute('aria-valuenow',P[0]);m.setAttribute('aria-valuetext',m.querySelector('em').textContent)}
+// runs when the book is at rest; counts are only redone when his cards or the layout changed
+function b5Dress(){const st=$('#b5Stage'),bk=$('#b5Bk'),map=$('#b5Map'),tabs=$('#b5Tabs');if(!bk||!bView)return;const {b,p}=bView,B=bBinders(),np=bPagesIn(b),k=bSpread(np)?bSpread(p)/bSpread(np):0,own_=Object.keys(own).length;
+  st.style.setProperty('--bc',b5Color(b));bk.style.setProperty('--el',.25+k*.75);bk.style.setProperty('--er',1-k*.75);
+  st.classList.toggle('solo',B<2);tabs.hidden=B<2;const tk=[B,BD.pockets,BD.ppb,BD.gb,own_].join();
+  if(B>1&&tabs.dataset.key!==tk){tabs.dataset.key=tk;tabs.innerHTML=Array.from({length:B},(_,j)=>{let h=0,t=0;for(let q=1;q<=bPagesIn(j+1);q++){const N=bNos(j+1,q);t+=N.length;h+=N.filter(has).length}
+    return `<button role="tab" data-b5="${j+1}" style="--bc:${b5Color(j+1)}">Binder ${j+1}<small>${h} of ${t}</small></button>`}).join('')}
+  tabs.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-selected',j+1===b));
+  const key=[b,np,BD.pockets,BD.gb,own_].join();
+  if(map.dataset.key!==key){map.dataset.key=key;map.style.setProperty('--bc',b5Color(b));map.innerHTML='<span>'+Array.from({length:np},(_,q)=>{const N=bNos(b,q+1),f=N.length?N.filter(has).length/N.length:0;return `<i class="${f===1?'full':''}" style="--f:${f}"></i>`}).join('')+'</span><u></u>';b5Mark(bSpread(p))}}
+// the frame on the strip. While he drags, the drag code moves it with his finger instead.
+let b5W=0;
+function b5Mark(i){const m=$('#b5Map'),u=m?.querySelector('u');if(!u)return;const np=bPagesIn(bView.b),P=bSpreadPages(i).filter(p=>p>=1&&p<=np);if(!P.length)return;
+  const txt=P.length>1?`Pages ${P[0]}–${P[1]}`:`Page ${P[0]}`;m.setAttribute('aria-valuemin',1);m.setAttribute('aria-valuemax',np);m.setAttribute('aria-valuenow',P[0]);m.setAttribute('aria-valuetext',txt);
+  if(m.classList.contains('drag'))return;const W=b5W=m.clientWidth,w=W/np;u.style.width=Math.max(12,P.length*w)+'px';u.style.transform=`translateX(${Math.max(0,Math.min((P[0]-1)*w,W-12))}px)`}
 
 /* ---------- going to a page ---------- */
-let b5Want=null,b5Run=false,b5Tok=0;
-// one walker at a time: a new wish while pages are turning just changes where it's heading
-async function b5Go(w,fly){b5Want={b:w.b,p:w.p,fly};if(b5Run)return;b5Run=true;
-  try{for(;;){if(!$('#bdSpread'))break;while(PT.busy)await new Promise(r=>setTimeout(r,30));const t=b5Want;
-    if(!bView||t.b!==bView.b){bView={b:t.b,p:t.p};bSpreadDraw();await b5Open()}
-    else{const a=bSpread(bView.p),z=bSpread(t.p),d=Math.abs(z-a);
-      if(d&&RM){bView={b:t.b,p:t.p};bSpreadDraw()}
-      else if(d){const N=Math.min(4,d),dir=Math.sign(z-a); // at most 4 leaves turn, sharing the distance between them
-        for(let k=1;k<=N;k++){if(b5Want!==t||!$('#bdSpread'))break;const s=a+dir*Math.round(d*k/N),L=ptBegin(dir,{b:t.b,p:Math.max(1,bSpreadPages(s)[BD.p1r?1:0])});if(!L)break;
-          L.T=k<N?.24:.5;L.v=k>1?3:.6;ptPaint(L);await ptFinish(L,1)}}}
-    if(b5Want!==t)continue;bMark();if(t.fly)await b5Fly();if(b5Want===t)break}}
-  finally{b5Run=false}}
+let b5Tok=0,b5Trip=0;
+async function b5Go(w,fly){const t=++b5Trip;
+  if(!bView||w.b!==PT.b){bView={b:w.b,p:w.p};bSpreadDraw();await b5Open();if(!PT.busy)ptAhead()}
+  else{const i=bSpread(w.p);ptTo(i,Math.min(5,Math.abs(i-ptEnd())));await ptStill()} // up to 5 leaves share a long way
+  if(t!==b5Trip||!$('#bdSpread'))return;bMark();if(fly)await b5Fly()}
 
 /* ---------- the cover swings open ---------- */
+// he wants a page while the cover is still moving: the binder is simply open
+function b5Shut(){const st=$('#b5Stage'),l=st?.querySelector('.b5-lid');if(!l)return;b5Tok++;l.remove();st.style.transform='';$('#b5Bk').style.clipPath=''}
+// a copied canvas is empty: draw the page on the back of the cover, and again whenever one of its pictures arrives
+function b5Copy(){const z=document.querySelector('.b5-lid .pt-l canvas'),a=z&&$('#b5Bk .pt-l canvas');if(a&&a.width&&z.width)z.getContext('2d').drawImage(a,0,0)}
 async function b5Open(){const st=$('#b5Stage'),bk=$('#b5Bk');if(!st||!bk||RM)return;st.querySelector('.b5-lid')?.remove();const tok=++b5Tok,{b}=bView,N=bNos(b,1)[0],Z=bNos(b,bPagesIn(b)).slice(-1)[0];
   // the back of the cover is a copy of the left half of the open binder, so nothing changes when it lands
   const cp=bk.cloneNode(true);cp.removeAttribute('id');cp.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
+  cp.querySelector('.pt-r')?.replaceChildren();
   const lid=document.createElement('div');lid.className='b5-lid';lid.setAttribute('aria-hidden','true');lid.innerHTML=`<div class="b5-fr">${B5_BALL}<b>${esc(prof.name?prof.name+"'s binder":'My binder')}</b><small>${bBinders()>1?'Binder '+b+'<br>':''}${N} to ${Z}</small></div><div class="b5-bc"></div>`;
-  lid.lastChild.appendChild(cp);st.appendChild(lid);bk.style.clipPath='inset(-30px -30px -30px 50%)';
+  lid.lastChild.appendChild(cp);st.appendChild(lid);b5Copy();bk.style.clipPath='inset(-30px -30px -30px 50%)';
   const put=e=>{st.style.transform=`translateX(${-25*(1-e)}%)`;lid.style.transform=`rotateY(${-180*e}deg)`};put(0);
-  await wait(420);if(tok!==b5Tok)return;if(typeof ptPaper==='function')ptPaper();
-  // a spring (T .7, b 0) chasing a Hand-off eased target: no jolt at the start, no bounce past the table
-  let x=0,v=0,last=0;const T=.4,K=(2*Math.PI/T)**2,C=4*Math.PI/T;
-  await play(1150,t=>{const dt=Math.min(.032,(t-last)/1000);last=t;const goal=HAND(clamp01(t/700));for(let i=0;i<4;i++){v+=(-K*(x-goal)-C*v)*dt/4;x+=v*dt/4}put(t>=1150?1:clamp01(x))});
+  await wait(260);if(tok!==b5Tok)return;if(typeof ptPaper==='function')ptPaper();
+  // a spring (T .3, b 0) chasing a Hand-off eased target: no jolt at the start, no bounce past the table
+  let x=0,v=0,last=0;const T=.3,K=(2*Math.PI/T)**2,C=4*Math.PI/T;
+  await play(850,t=>{if(tok!==b5Tok)return;const dt=Math.min(.032,(t-last)/1000);last=t;const goal=HAND(clamp01(t/520));for(let i=0;i<4;i++){v+=(-K*(x-goal)-C*v)*dt/4;x+=v*dt/4}put(t>=850?1:clamp01(x))});
   if(tok!==b5Tok)return;lid.remove();st.style.transform='';bk.style.clipPath=''}
 
 /* ---------- the card flies into its pocket ---------- */
@@ -63,13 +64,18 @@ async function b5Fly(){const n=BD.cur,pk=$(`#bdSpread .bd-pk[data-bn="${n}"]`),s
 
 /* ---------- fingers ---------- */
 document.addEventListener('click',e=>{const t=e.target.closest('[data-b5]');if(t&&+t.dataset.b5!==bView.b){if(typeof sfx==='function')sfx('tap');b5Go({b:+t.dataset.b5,p:1})}});
-(function(){let m=null,i=0;const at=e=>{const r=m.getBoundingClientRect(),np=bPagesIn(bView.b),p=1+Math.max(0,Math.min(np-1,Math.floor((e.clientX-r.left)/r.width*np))),j=bSpread(p);if(j!==i){i=j;if(typeof buzz==='function')try{buzz(4)}catch(x){}}b5Mark(i)};
-  document.addEventListener('pointerdown',e=>{m=e.target.closest&&e.target.closest('#b5Map');if(!m)return;i=-1;m.classList.add('drag');try{m.setPointerCapture(e.pointerId)}catch(x){}at(e)});
-  document.addEventListener('pointermove',e=>{if(m)at(e)});
-  const up=e=>{if(!m)return;const k=m;m=null;k.classList.remove('drag');if(e.type==='pointerup')b5Go({b:bView.b,p:Math.max(1,bSpreadPages(i)[BD.p1r?1:0])});else b5Mark(bSpread(bView.p))};
+// the page finder: the frame stays under his finger, and the book turns towards it as he slides
+(function(){let m=null,r,id,np,u,uw;
+  const at=(e,far)=>{const w=uw,x=Math.max(0,Math.min(r.width,e.clientX-r.left)),j=bSpread(1+Math.min(np-1,Math.floor(x/r.width*np)));
+    u.style.transform=`translateX(${Math.max(0,Math.min(r.width-w,x-w/2)).toFixed(1)}px)`;
+    if(j!==PT.T){const d=Math.abs(j-ptEnd());ptTo(j,far?Math.min(5,d):Math.min(PT.R,d)||1);if(typeof buzz==='function')try{buzz(4)}catch(y){}}};
+  document.addEventListener('pointerdown',e=>{const k=e.target.closest&&e.target.closest('#b5Map');if(!k||m||e.button>0||!PG.g)return;m=k;id=e.pointerId;b5Trip++;b5Shut();r=m.getBoundingClientRect();np=bPagesIn(bView.b);u=m.querySelector('u');uw=u.offsetWidth;
+    m.classList.add('drag');try{m.setPointerCapture(id)}catch(x){}at(e,true)});
+  document.addEventListener('pointermove',e=>{if(m&&e.pointerId===id)at(e)});
+  const up=e=>{if(!m||e.pointerId!==id)return;m.classList.remove('drag');m=null;b5Mark(PT.T)};
   document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
   document.addEventListener('keydown',e=>{if(e.target.id==='b5Map'&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();bStep(e.key==='ArrowRight'?1:-1)}})})();
 addEventListener('resize',()=>{if($('#b5Map')&&bView)b5Mark(bSpread(bView.p))});
 
 /* open: the sheet rises with the binder closed, the cover swings, then his card goes in */
-const _obB5=openBinder;openBinder=function(n){const r=_obB5(n);b5Want=null;setTimeout(async()=>{if(!$('#bdSpread')||!bView)return;b5Dress();const w=BD.cur;await b5Open();if(n&&w===BD.cur&&!b5Run&&!PT.busy)b5Fly()},30);return r};
+const _obB5=openBinder;openBinder=function(n){const r=_obB5(n),t=++b5Trip;setTimeout(async()=>{if(!$('#bdSpread')||!bView)return;if(!PG.g)bSpreadDraw();if(!PG.g)return;const w=BD.cur;await b5Open();if(!PT.busy)ptAhead();if(n&&w===BD.cur&&t===b5Trip&&!PT.busy)b5Fly()},30);return r};
