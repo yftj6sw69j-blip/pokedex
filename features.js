@@ -24,7 +24,7 @@ const rankOf=lv=>RANKS.filter(r=>lv>=r[0]).pop()[1];
 const nextRank=lv=>RANKS.find(r=>r[0]>lv);
 
 /* ---------- sheets: full-screen pages that wipe up from the bottom ---------- */
-const sheetStack=[];
+const sheetStack=[];let shSaves=0;
 function sheetEl(){let s=$('#sheet');if(s)return s;s=document.createElement('section');s.id='sheet';s.className='sheet';s.hidden=true;
   s.innerHTML='<header class="sh-top"><button class="sh-back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><h2 class="sh-title"></h2><span></span></header><div class="sh-body"></div>';
   document.body.appendChild(s);s.querySelector('.sh-back').addEventListener('click',()=>closeSheet());return s}
@@ -33,6 +33,7 @@ async function openSheet(title,render,{replace=false}={}){const s=sheetEl();
   const first=s.hidden;s.querySelector('.sh-title').textContent=title;let body=s.querySelector('.sh-body');
   if(!first){ // page inside a page: old content leaves left on Exit, new arrives from the right on LIFT
     body.style.transition='clip-path 200ms var(--exit), transform 200ms var(--exit)';body.style.clipPath='inset(0 100% 0 0)';body.style.transform='translateX(-24px)';await wait(200)}
+  if(first)shSaves=SAVES; // nothing saved while it was open = nothing to redraw behind it
   body=freshBody();render(body);body.scrollTop=0;s.scrollTop=0;
   if(first){s.hidden=false;s.style.transition='none';s.style.clipPath='inset(100% 0 0 0)';s.style.transform='translateY(28px)';void s.offsetWidth;
     s.style.transition='clip-path var(--sp-lift-ms) var(--sp-lift), transform var(--sp-lift-ms) var(--sp-lift)';s.style.clipPath='inset(0 0 0 0)';s.style.transform='none';
@@ -43,7 +44,7 @@ async function openSheet(title,render,{replace=false}={}){const s=sheetEl();
 async function closeSheet(all){const s=$('#sheet');if(!s||s.hidden)return;sheetStack.pop();
   if(!all&&sheetStack.length){const prev=sheetStack.pop();return openSheet(prev.title,prev.render)}
   sheetStack.length=0;s.style.transition='clip-path 240ms var(--exit), transform 240ms var(--exit)';s.style.clipPath='inset(100% 0 0 0)';s.style.transform='translateY(28px)';
-  await wait(240);s.hidden=true;document.body.classList.remove('sheet-open');renderHome();if(!$('#v-dex').hidden)renderGrid()}
+  await wait(240);s.hidden=true;document.body.classList.remove('sheet-open');if(SAVES===shSaves)return;renderHome();if(!$('#v-dex').hidden)renderGrid()}
 // every page gets a brand new body, so taps meant for an earlier page (or an earlier draw of this one) can't fire again
 function freshBody(){const b=$('#sheet .sh-body'),n=b.cloneNode(false);b.replaceWith(n);return n}
 function refreshSheet(){const top=sheetStack[sheetStack.length-1];if(!top)return;const y=$('#sheet').scrollTop,body=freshBody();top.render(body);$('#sheet').scrollTop=y}

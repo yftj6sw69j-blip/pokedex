@@ -191,11 +191,13 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 .tab.add{color:var(--fg)}
 .ballbtn{position:relative;width:62px;height:62px;margin-top:-30px;border-radius:50%;display:block;
   background:linear-gradient(180deg,#ff5866 0,#e3283a 46%,#151515 46% 54%,#f4f5f8 54%,#d9dbe3);
-  box-shadow:0 10px 26px #ff465677, 0 0 0 4px #0f1220, inset 0 -6px 10px #0002, inset 0 4px 8px #fff5;animation:ballglow var(--L) linear infinite}
+  box-shadow:0 10px 26px #ff465677, 0 0 0 4px #0f1220, inset 0 -6px 10px #0002, inset 0 4px 8px #fff5}
+/* the glow is its own layer and only its opacity moves: animating box-shadow repainted the screen 60 times a second on every page */
+.ballbtn::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:0 10px 34px #ff4656aa,0 0 0 4px #0f1220;opacity:0;animation:ballglow var(--L) linear infinite}
 .ballbtn::before{content:"";position:absolute;left:14%;top:9%;width:34%;height:18%;border-radius:50%;background:#fff6;filter:blur(2px);transform:rotate(-20deg)}
 .bb-btn{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#e9ebf0);box-shadow:0 0 0 3.5px #151515}
 .bb-btn::after{content:"+";position:absolute;inset:0;display:grid;place-items:center;font:700 15px/1 var(--display);color:#151515}
-@keyframes ballglow{0%,100%{box-shadow:0 10px 26px #ff465677,0 0 0 4px #0f1220,inset 0 -6px 10px #0002,inset 0 4px 8px #fff5}50%{box-shadow:0 10px 34px #ff4656aa,0 0 0 4px #0f1220,inset 0 -6px 10px #0002,inset 0 4px 8px #fff5}}
+@keyframes ballglow{50%{opacity:1}}
 .tab.add.spin .ballbtn{animation:ballspin 560ms var(--glide)}
 @keyframes ballspin{0%{transform:scale(.88)}30%{transform:rotate(-200deg) scale(1.08)}100%{transform:rotate(-360deg)}}
 .tab.add.charging .ballbtn{transition:transform 450ms var(--handoff);transform:scale(.86)}
@@ -883,7 +885,10 @@ body.sheet-open{overflow:hidden}
 /* Silver: holo sweep */
 .cf-silver{box-shadow:inset 0 0 0 2px #d5deea,0 14px 30px -12px #d5deea55}
 .cf-silver .cf-badge{background:linear-gradient(90deg,#8d97a8,#f4f7fb,#8d97a8);color:#1c2230}
-.cf-silver .cf-fx::after,.cf-gold .cf-fx::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,#ffffff26 45%,#c9f1ff22 50%,transparent 60%);background-size:250% 100%;animation:cfSweep var(--L) linear infinite}
+/* the shine is a narrow strip that slides (graphics chip), not a moving background (a full redraw each frame) */
+.cf-silver .cf-fx,.cf-gold .cf-fx{overflow:hidden}
+.cf-silver .cf-fx::after,.cf-gold .cf-fx::after{content:"";position:absolute;inset:0 auto 0 0;width:64%;background:linear-gradient(105deg,transparent 27%,#ffffff26 46%,#c9f1ff22 56%,transparent 73%);animation:cfSlide var(--L) linear infinite}
+@keyframes cfSlide{0%{transform:translateX(-105%)}52%,100%{transform:translateX(262%)}}
 @keyframes cfSweep{from{background-position:120% 0}to{background-position:-120% 0}}
 /* Gold: foil + twinkles */
 .cf-gold{box-shadow:inset 0 0 0 2.5px #ffcf3a,0 0 26px -4px #ffcf3a66}
@@ -1416,3 +1421,4 @@ body.sheet-open{overflow:hidden}
 
 /* iPhone zooms the page in when a box with text under 16px is tapped, and leaves it zoomed */
 @media (pointer:coarse){input,select,textarea,.search,.dsearch input,.mm-tx{font-size:16px!important}.wl-in .search{font-size:18px!important}}
+.gblock{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:inherit;margin:0 -16px -24px;padding:0 16px 24px;content-visibility:auto;contain-intrinsic-size:auto calc((min(100vw,460px) - 50px)*4.4444 + 105px)}

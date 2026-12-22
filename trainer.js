@@ -110,7 +110,7 @@ const _onTp=onTab;onTab=function(i,prev){_onTp(i,prev);if(i!==4)return;const car
 // a new name, partner or colour shows straight away
 const _apTp=applyProfile;applyProfile=function(){_apTp();const s=$('#sheet');if(cur===4&&(!s||s.hidden))renderTrainer()};
 // closing a page (Reward road, Poké Mart, his card…) brings the numbers, colours and chests here up to date
-const _csTp=closeSheet;closeSheet=async function(a){const r=await _csTp(a);if(cur===4)renderTrainer();return r};
+const _csTp=closeSheet;closeSheet=async function(a){const r=await _csTp(a);if(cur===4&&SAVES!==shSaves&&$('#sheet')?.hidden!==false)renderTrainer();return r};
 
 /* ---------- the trainer card editor: a small copy of his card stays at the top and changes with every tap ----------
    Colour: the new colour spreads from the podium across the card. Partner: the podium spins it edge-on, and the new
