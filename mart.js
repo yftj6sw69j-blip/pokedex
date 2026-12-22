@@ -59,73 +59,17 @@ const pName=no=>{try{return byNo(no)?.name||'#'+no}catch(e){return '#'+no}};
   MT_HOMES.forEach(h=>{c+=`#buddy[data-home="${h[0]}"] .bdy-stage,.hm-${h[0]||'meadow'}{background:${h[4]}}`});
   const st=document.createElement('style');st.id='mtCSS';st.textContent=c;document.head.appendChild(st)})();
 
-function mtApply(){const m=MT(),h=document.documentElement;h.dataset.ball=m.ball;if(m.theme)h.dataset.theme=m.theme;else delete h.dataset.theme;
+function mtApply(){const m=MT(),h=document.documentElement;if(typeof csKeepWorn==='function')csKeepWorn();h.dataset.ball=m.ball;if(m.theme)h.dataset.theme=m.theme;else delete h.dataset.theme;
   if(m.name)h.dataset.ns=m.name;else delete h.dataset.ns;
   MT_PARTNERS.forEach(([n])=>{if(m.owned['p'+n]&&!PARTNERS.includes(n))PARTNERS.push(n)});Object.keys(m.owned).filter(k=>/^e\d+$/.test(k)).forEach(k=>{const n=+k.slice(1);if(!PARTNERS.includes(n))PARTNERS.push(n)})}
 function mtSpend(n){const m=MT();if(mtCoins()<n)return false;m.spent+=n;save2();return true}
 function mtBall(k,size){return `<span class="mt-ball b-${k}" style="--s:${size||44}px"><i></i></span>`}
-// how much of the shop he has collected
-function mtCollected(){const m=MT();let have=0,all=0;const c=(own)=>{all++;if(own)have++};
-  MT_BALLS.forEach(b=>c(!b[2]||m.owned['b'+b[0]]));MT_THEMES.forEach(t=>c(!t[2]||m.owned['t'+t[0]]));MT_PARTNERS.forEach(p=>c(m.owned['p'+p[0]]));
-  MT_HOMES.forEach(h=>c(!h[2]||m.owned['h'+h[0]]));MT_NAMES.forEach(n=>c(!n[2]||m.owned['n'+n[0]]));MT_EXTRAS.forEach(x=>c(m.owned['x'+x[0]]));return {have,all}}
-
 /* ---------- stickers ---------- */
 const stRoll=()=>{const r=Math.random();return {no:1+Math.floor(Math.random()*1025),f:r<.03?'gold':r<.13?'holo':''}};
 function stAdd(s){const m=MT(),k=s.no+(s.f?':'+s.f:'');m.stickers[k]=(m.stickers[k]||0)+1;return k}
 const stHTML=(k,cls)=>{const [no,f]=String(k).split(':');return `<span class="mt-st ${f?'st-'+f:''} ${cls||''}"><img src="${ART(+no)}" alt="" loading="lazy">${/^x/.test(f||"")&&typeof xmHat==="function"?xmHat(+no):""}</span>`};
 
-/* ---------- the shop ---------- */
-let mtTab='partners';
-const MT_TABS=[['partners','Partners'],['balls','Balls'],['themes','Themes'],['buddy','Buddy'],['style','Name style'],['eggs','Eggs & stickers']];
-function openMart(){mtApply();openSheet('Poké Mart',body=>{const m=MT(),c=mtCoins(),lv=mtLv();
-  // state: on = using it, own = bought, lock = level too low, '' = can buy
-  const st=(isOn,owned,need)=>isOn?'on':owned?'own':lv<need?'lock':'';
-  const item=(id,pic,name,price,state,need,extra)=>`<div class="mt-item ${state}" data-mi="${id}"><div class="mt-pic">${pic}</div><b>${name}</b>${extra||''}
-    ${state==='lock'?`<span class="mt-buy lock">🔒 Level ${need}</span>`:`<button class="mt-buy ${state}" data-buy="${id}" data-price="${price}">${state==='on'?'✓ Using':state==='own'?'Use':price?`${COIN}${price.toLocaleString()}`:'Free'}</button>`}</div>`;
-  let grid='',note='';
-  if(mtTab==='balls')grid=MT_BALLS.map(([k,n,p,need])=>item('b:'+k,mtBall(k,56),n,p,st(m.ball===k,!p||m.owned['b'+k],need),need)).join('');
-  if(mtTab==='themes')grid=MT_THEMES.map(([k,n,p,need])=>item('t:'+k,`<span class="mt-sw th-${k||'night'}"></span>`,n,p,st(m.theme===k,!p||m.owned['t'+k],need),need)).join('');
-  if(mtTab==='partners'){note=`<p class="hint">The rarest partners unlock as you level up. Mythical Pokémon are only on the Reward road!</p>`;
-    let last=0;grid=MT_PARTNERS.map(([no,p,need])=>{const lock=lv<need;const h=need!==last&&lock?`<div class="mt-sep">🔒 Level ${need}</div>`:'';last=need;
-      return h+item('p:'+no,lock?`<img class="mt-sil" src="${ART(no)}" alt="">`:animImg(no,false,'mt-mon'),lock?'???':esc(pName(no)),p,st(prof.partner===no,m.owned['p'+no],need),need)}).join('')}
-  if(mtTab==='buddy'){note=m.buddy?'':`<p class="hint">Choose your buddy on the home screen first, then dress up its home here.</p>`;
-    grid=MT_EXTRAS.map(([k,n,p,need,line])=>item('x:'+k,k==='anim'?(prof.partner?animImg(prof.partner,false,'mt-mon'):'🎬'):(m.buddy?animImg(m.buddy.line[0],true,'mt-mon'):'✨'),n,p,
-        st(m.owned['x'+k]&&(k==='anim'?m.animOn!==false:m.shinyOn!==false),m.owned['x'+k],need),need,`<small>${line}</small>`)).join('')
-      +MT_HOMES.map(([k,n,p,need])=>item('h:'+k,`<span class="mt-home hm-${k||'meadow'}"></span>`,n+' home',p,st((m.home||'')===k,!p||m.owned['h'+k],need),need)).join('')}
-  if(mtTab==='style')grid=MT_NAMES.map(([k,n,p,need])=>item('n:'+k,`<span class="mt-ns ns-${k||'plain'}">${esc((prof.name||'Trainer').slice(0,9))}</span>`,n,p,st((m.name||'')===k,!p||m.owned['n'+k],need),need)).join('');
-  if(mtTab==='eggs'){const cards=mtCards();
-    grid=item('egg','<span class="mt-egg"><i></i></span>','Mystery egg',EGG_PRICE,'',1,`<small>Hatches after ${EGG_CARDS} more cards</small>`)+item('pack',`<span class="mt-pack">${stHTML(25)}${stHTML(4,'b')}${stHTML(7,'c')}</span>`,'Sticker pack',PACK_PRICE,'',1,'<small>3 stickers, maybe holo or gold</small>')
-      +m.eggs.map((e,i)=>{const left=Math.max(0,e.at+EGG_CARDS-cards);return `<div class="mt-item mt-myegg ${left?'':'ready'}"><div class="mt-pic"><span class="mt-egg ${left?'':'wob'}"><i></i></span></div><b>${left?'Your egg':'Ready to hatch!'}</b><small>${left?`${left} more card${left===1?'':'s'} to go`:'Tap to hatch it'}</small>${left?'':`<button class="mt-buy" data-hatch="${i}">🥚 Hatch!</button>`}</div>`}).join('')}
-  const nSt=Object.values(m.stickers).reduce((s,x)=>s+x,0),C=mtCollected();
-  body.innerHTML=`<div class="mt-top"><div class="mt-bal">${COIN}<b>${c.toLocaleString()}</b><span>Pokécoins</span></div><small>You get 10 for every card, 60 for every level, 40 for every reward chest and 500 for every Master Star.</small>
-     <div class="mt-col"><span>Collected <b>${C.have}</b> of ${C.all}</span><i style="--p:${C.have/C.all}"></i></div></div>
-   <div class="mt-tabs" role="tablist">${MT_TABS.map(([k,n])=>`<button role="tab" aria-selected="${mtTab===k}" data-mt="${k}">${n}</button>`).join('')}</div>
-   ${note}<div class="mt-grid">${grid}</div>
-   <button class="vr-door mt-book" data-fn="openStickers"><span class="vr-di">📒</span><span><b>My sticker book</b><small>${nSt?nSt+' sticker'+(nSt===1?'':'s')+' · put 5 on your trainer card':'Buy a sticker pack to start your book'}</small></span><span class="chev">›</span></button>
-   <p class="hint">Coins are worked out from your collection, so a card you take out also takes its 10 coins away.</p>`;
-  riseIn(body);
-  body.onclick=e=>{const t=e.target.closest('[data-mt]');if(t){mtTab=t.dataset.mt;refreshSheet();return}
-    const h=e.target.closest('[data-hatch]');if(h){mtHatch(+h.dataset.hatch,h);return}
-    const b=e.target.closest('[data-buy]');if(b)mtBuy(b)}})}
-const mtFind=(kind,val)=>kind==='b'?MT_BALLS.find(x=>x[0]===val):kind==='t'?MT_THEMES.find(x=>x[0]===val):kind==='p'?MT_PARTNERS.find(x=>x[0]===+val):kind==='h'?MT_HOMES.find(x=>x[0]===val):kind==='n'?MT_NAMES.find(x=>x[0]===val):kind==='x'?MT_EXTRAS.find(x=>x[0]===val):null;
-function mtUse(kind,val){const m=MT();if(kind==='b')m.ball=val;if(kind==='t')m.theme=val;if(kind==='p'){prof.partner=+val;applyProfile()}if(kind==='h')m.home=val;if(kind==='n')m.name=val;
-  if(kind==='x'){if(val==='anim')m.animOn=true;if(val==='shiny')m.shinyOn=true}}
-function mtBuy(btn){const m=MT(),id=btn.dataset.buy,price=+btn.dataset.price,[kind,val]=id.split(':'),row=mtFind(kind,val);
-  if(row&&mtLv()<row[3])return;
-  const owned=kind==='p'||kind==='x'?m.owned[kind+val]:row?(!price||m.owned[kind+val]):false;
-  if(owned){if(btn.classList.contains('on')&&kind==='x'){if(val==='anim')m.animOn=false;if(val==='shiny')m.shinyOn=false}else mtUse(kind,val);
-    save2();mtApply();applyProfile();sfx?.('tap');refreshSheet();try{buddyRender()}catch(e){}return}
-  if(mtCoins()<price){btn.classList.remove('no');void btn.offsetWidth;btn.classList.add('no');toast(`You need ${(price-mtCoins()).toLocaleString()} more coins. Add cards to earn more!`);return}
-  if(!btn.classList.contains('sure')){btn.classList.add('sure');btn.innerHTML=`Buy for ${COIN}${price.toLocaleString()}?`;return}
-  if(!mtSpend(price))return;
-  if(row){m.owned[kind+val]=1;mtUse(kind,val)}
-  else if(id==='egg'){m.eggs.push({at:mtCards(),t:Date.now()})}
-  else if(id==='pack'){const got=[stRoll(),stRoll(),stRoll()].map(stAdd);save2();mtApply();refreshSheet();mtReveal(btn,'Sticker pack!',`<div class="mt-rv-st">${got.map(k=>stHTML(k)).join('')}</div>`,'Find them in your sticker book');return}
-  save2();mtApply();applyProfile();sfx?.('catch');refreshSheet();try{buddyRender()}catch(e){}
-  const name=kind==='p'?pName(+val):row?row[1]+(kind==='h'?' home':''):'Mystery egg';
-  const pic=kind==='b'?mtBall(val,120):kind==='t'?`<span class="mt-sw big th-${val}"></span>`:kind==='p'?animImg(+val):kind==='h'?`<span class="mt-home big hm-${val}"></span>`:kind==='n'?`<span class="mt-ns big ns-${val}">${esc(prof.name||'Trainer')}</span>`
-    :kind==='x'?(val==='shiny'&&m.buddy?animImg(m.buddy.line[buddyStage(mtLv())],true):prof.partner?animImg(prof.partner):'🎬'):'<span class="mt-egg big"><i></i></span>';
-  mtReveal(btn,name,`<div class="mt-rv-pic">${pic}</div>`,kind==='p'?`${name} is your partner now!`:id==='egg'?`Add ${EGG_CARDS} more cards and it hatches`:kind==='x'?row[4]+'!':'It\'s on now. Change it any time in the Poké Mart')}
+/* The shop itself is in martui.js. */
 // the prize grows out of the button that bought it, then shrinks back into it on tap
 function mtReveal(from,title,inner,line){document.querySelector('.mt-rv')?.remove();const r=from.getBoundingClientRect(),ov=document.createElement('div');ov.className='mt-rv';
   ov.style.setProperty('--ox',(r.left+r.width/2)+'px');ov.style.setProperty('--oy',(r.top+r.height/2)+'px');
@@ -180,7 +124,7 @@ function buddyEvolve(from,to,first){document.querySelector('.bdy-evo')?.remove()
 
 /* ---------- doors and hooks ---------- */
 if(typeof renderTrainer==='function'){const _rtMt=renderTrainer;renderTrainer=function(){_rtMt();const g=$('#trainerBody .play-grid');if(g&&!g.querySelector('.pc-mart'))
-  g.insertAdjacentHTML('afterbegin',`<button class="pcard pc-mart" data-fn="openMart"><b>Poké Mart</b><span>${COIN} ${mtCoins().toLocaleString()} coins to spend</span></button>`);mtStickersOnCard()}}
+  g.insertAdjacentHTML('afterbegin',`<button class="pcard pc-mart" data-fn="openMart"><b>Poké Mart</b><span>${typeof msTile==='function'?msTile():''}</span></button>`);mtStickersOnCard()}}
 if(typeof renderHome==='function'){const _rhMt=renderHome;renderHome=function(){_rhMt();try{mtApply();buddyRender()}catch(e){}}}
 if(typeof afterCatch==='function')afterCatch=(function(prev){return async function(p,card,lb,la){const r=await prev(p,card,lb,la);try{setTimeout(()=>buddyCheer(card.wasNew||!(own[p.no]||[]).slice(0,-1).length?`A new ${esc(p.name)}! 🎉`:`Another ${esc(p.name)}!`,10),400)}catch(e){}return r}})(afterCatch);
 if(typeof partnerArt==='function'){const _paMt=partnerArt;partnerArt=function(){const m=MT();return prof.partner&&m.owned.xanim&&m.animOn!==false?animImg(prof.partner):_paMt()}}
