@@ -72,7 +72,7 @@ function mtCollected(){const m=MT();let have=0,all=0;const c=(own)=>{all++;if(ow
 /* ---------- stickers ---------- */
 const stRoll=()=>{const r=Math.random();return {no:1+Math.floor(Math.random()*1025),f:r<.03?'gold':r<.13?'holo':''}};
 function stAdd(s){const m=MT(),k=s.no+(s.f?':'+s.f:'');m.stickers[k]=(m.stickers[k]||0)+1;return k}
-const stHTML=(k,cls)=>{const [no,f]=String(k).split(':');return `<span class="mt-st ${f?'st-'+f:''} ${cls||''}"><img src="${ART(+no)}" alt="" loading="lazy"></span>`};
+const stHTML=(k,cls)=>{const [no,f]=String(k).split(':');return `<span class="mt-st ${f?'st-'+f:''} ${cls||''}"><img src="${ART(+no)}" alt="" loading="lazy">${/^x/.test(f||"")&&typeof xmHat==="function"?xmHat(+no):""}</span>`};
 
 /* ---------- the shop ---------- */
 let mtTab='partners';

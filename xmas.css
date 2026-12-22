@@ -1,0 +1,87 @@
+/* xmas.css: the Christmas event (xmas.js). Every class starts xm-, and nothing here applies outside the event
+   except the stickers and the badge, which are his to keep. */
+/* ---- wintry colours: only while html has .xmas; his own theme is untouched underneath ---- */
+html.xmas.xmas{--bg:#061019;--stage:#0c1c2e;--panel:#13283f;--panel2:#193450;--line:#2a4a6e;--glow:#8fd0ff}
+/* snow lying along the top of the tab bar, on both sides of the ball */
+.xmas .tabs nav::after{content:"";position:absolute;left:14px;right:14px;top:-7px;height:15px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 15' preserveAspectRatio='none'%3E%3Cpath d='M0 9C6 1 22 3 34 3S60 0 78 3 112 2 130 9C124 13 120 10 114 10S106 15 99 13 90 9 82 10 70 14 62 12 50 9 42 10 32 15 25 12 10 13 0 9Z' fill='%23f2f7ff'/%3E%3Cpath d='M0 9C10 13 18 13 25 12S34 9 42 10 54 13 62 12 74 9 82 10 92 14 99 13 108 9 114 10 124 13 130 9C124 15 120 12 114 12S106 16 99 15 90 11 82 12 70 16 62 14 50 11 42 12 32 17 25 14 10 15 0 9Z' fill='%23b9d0e8'/%3E%3C/svg%3E") left/36% 100% no-repeat,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 15' preserveAspectRatio='none'%3E%3Cpath d='M0 9C8 2 24 4 40 2S72 4 90 3 122 2 130 9C122 13 112 14 104 12S94 9 86 10 74 15 66 13 54 9 46 10 32 13 24 11 8 13 0 9Z' fill='%23f2f7ff'/%3E%3C/svg%3E") right/36% 100% no-repeat}
+
+/* ---- home: falling snow. Each layer is one square taller than the scene and slides down one square (200 px at scale 1) ---- */
+.xmas .hm-cl{display:none}.xmas .hm-fire{display:none!important}
+.xm-sn{position:absolute;left:-200px;right:0;top:-200px;bottom:0;pointer-events:none;animation:xmFall linear infinite}
+.xm-sn.s1{background-image:var(--xs1);animation-duration:calc(var(--L)*1)}      /* depths 4, 8 and 12: speeds 1, ½ and ⅓ */
+.xm-sn.s2{background-image:var(--xs2);animation-duration:calc(var(--L)*2)}
+.xm-sn.s3{background-image:var(--xs3);animation-duration:calc(var(--L)*3)}
+@keyframes xmFall{to{transform:translate(200px,200px)}}
+/* the nearest flakes pass in front of the Pokémon but never over words */
+.xmas .hm-scene{isolation:isolate}.xm-sn.s1{z-index:1}.xmas .hm-scene :is(.hm-hi,.bdy-tx,.bdy-say,.bd-pickme){z-index:2}.xmas .hm-hi{position:absolute}.xmas .hm-scene .bdy-tx{position:relative}
+.xm-tree{position:absolute;left:42.5%;bottom:58px;width:120px;height:170px;margin-left:-60px}
+.xm-tree>svg{display:block;width:100%;height:100%}
+.xm-li{position:absolute;inset:0}.xm-li i{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px}
+.xm-li{animation:xmBlink calc(var(--L)/2) step-end infinite}.xm-li.b{animation-delay:calc(var(--L)/-4)} /* fairy lights switch, they don't fade */
+@keyframes xmBlink{0%{opacity:1}50%{opacity:0}} /* not scale(0): calm.js rests anything with no size */
+.xm-pile i{position:absolute;bottom:-4px;width:36px;height:36px}.xm-pile svg{display:block;width:100%;height:100%}
+.xm-pile i:nth-child(1){left:12px;bottom:0}.xm-pile i:nth-child(2){right:14px;width:30px;height:30px;bottom:2px}.xm-pile i:nth-child(3){left:48px;bottom:-12px;width:40px;height:40px}
+[data-ph=night] .xm-tree>svg,[data-ph=dusk] .xm-tree>svg{filter:brightness(.82)}
+/* the door to his presents, under his trainer card */
+.xm-door{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:92px;margin-top:12px;padding:12px 16px 12px 104px;border-radius:24px;overflow:hidden;text-align:left;color:#fff;
+  background:radial-gradient(90% 130% at 0 100%,#2fae63,transparent 72%),#0d4a2c;transition:transform var(--sp-snap-ms) var(--sp-snap)}
+.xm-door.rdy{background:radial-gradient(90% 130% at 0 100%,#ff5a52,transparent 72%),#a3142a}
+.xm-door:active{transform:scale(.97)}
+.xm-dp svg{position:absolute;left:14px;bottom:10px;width:74px;height:74px}.xm-dp svg+svg{left:62px;bottom:6px;width:40px;height:40px}
+.xm-dt{flex:1;min-width:0;display:grid;gap:3px}.xm-dt b{font:700 20px/1.12 var(--display);letter-spacing:-.02em}.xm-dt small{font:400 13px/1.3 var(--body);color:#ffffffd9}
+.xm-dn{display:grid;justify-items:center;font:500 12px/1.2 var(--display);color:#ffffffd0}.xm-dn b{font:700 24px/1.05 var(--display);color:#fff}
+.xm-door.si .xm-dp svg{translate:-120px 0}.xm-door.si.si-on .xm-dp svg{translate:none;transition:translate var(--sp-lift-ms) var(--sp-lift)}.xm-door.si.si-on .xm-dp svg+svg{transition-delay:66ms}
+
+/* ---- Christmas stickers: a candy-cane rim and a Santa hat ---- */
+.mt-st.st-xmas,.mt-st.st-xgold{overflow:visible;border:0;background:radial-gradient(circle at 50% 36%,#fff,#cfe6fb 66%) padding-box}
+.mt-st.st-xmas::before,.mt-st.st-xgold::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(#e0263c 0 15deg,#fff 15deg 30deg);
+  -webkit-mask:radial-gradient(closest-side,transparent 88%,#000 89%);mask:radial-gradient(closest-side,transparent 88%,#000 89%)}
+.mt-st.st-xgold{background:radial-gradient(circle at 50% 36%,#fffbe0,#ffd23f 60%,#d99a00)}.mt-st.st-xgold::before{background:repeating-conic-gradient(#c98a00 0 15deg,#fff3b0 15deg 30deg)}
+.mt-st.st-xgold img{filter:sepia(1) saturate(3.2) hue-rotate(-8deg) brightness(1.06)}
+.st-xmas img,.st-xgold img{position:relative}
+.xm-hat{position:absolute;display:block;aspect-ratio:100/80;transform-origin:50% 82%}.xm-hat svg{display:block;width:100%;height:100%;overflow:visible}
+.xm-nose{position:absolute;width:7%;height:7%;margin:-3.5%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffb0a8,#ff2a2a 55%)}
+
+/* ---- the Christmas page ---- */
+.xm-hero{display:flex;align-items:center;gap:14px;padding:14px;border-radius:24px;background:radial-gradient(90% 130% at 0 0,#2fae63aa,transparent 70%),#0d3a26}
+.xm-md{position:relative;flex:none;display:block;width:96px;height:96px;perspective:800px}.xm-md .fx-md{--z:96px;left:0;top:0;position:relative}
+.xm-md.no{filter:grayscale(1) brightness(.62)}
+.xm-yr{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);padding:.16em .5em;border-radius:99px;background:#e0263c;color:#fff;font:800 .3em/1.1 var(--display);letter-spacing:.02em}
+.md-in:has(.xm-yr) img{width:58%;height:58%;margin-top:-10%}
+.xm-ht{flex:1;min-width:0;display:grid;gap:5px}.xm-ht b{font:700 19px/1.15 var(--display);letter-spacing:-.02em}.xm-ht small{font-size:13px;line-height:1.3;color:#ffffffd9}
+.xm-bar{position:relative;display:block;height:12px;border-radius:99px;overflow:hidden;background:#0006}.xm-bar i{position:absolute;inset:0;transform-origin:0 50%;background:linear-gradient(90deg,#ff5a68,#ffe27a)}.xm-bar u{position:absolute;top:0;bottom:0;width:2px;background:#0d3a26}
+.xm-days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px}
+.xm-day{display:grid;justify-items:center;gap:4px;padding:9px 0 7px;border-radius:16px;background:var(--panel);min-width:0}
+.xm-day>span{display:block;width:44px;height:44px}.xm-day svg{display:block;width:100%;height:100%}.xm-day small{font:600 12px/1.2 var(--display);color:var(--muted)}
+.xm-day.lock svg{filter:brightness(0);opacity:.42}.xm-day.open svg{filter:grayscale(1) brightness(.6)}
+.xm-day.rdy{background:#a3142a}.xm-day.rdy small{color:#fff}
+.xm-day.next>span{animation:xmHop calc(var(--L)/2) linear infinite;transform-origin:50% 100%}
+@keyframes xmHop{0%,56%,100%{transform:none;animation-timing-function:cubic-bezier(.2,0,0,1)}64%{transform:scale(1.07,.93);animation-timing-function:cubic-bezier(.2,.6,.4,1)}76%{transform:translateY(-9px) scale(.97,1.03) rotate(-4deg);animation-timing-function:cubic-bezier(.6,0,.8,.4)}88%{transform:scale(1.05,.95);animation-timing-function:cubic-bezier(.2,0,0,1)}}
+.xm-go{margin-top:14px}.xm-c1{text-align:center}
+.xm-album{display:grid;grid-template-columns:repeat(5,1fr);gap:14px 2px}
+.xm-slot{position:relative;display:grid;justify-items:center;gap:5px;min-width:0}.xm-slot small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;letter-spacing:-.035em;line-height:1.25;color:var(--muted)}.xm-slot.got small{color:var(--fg)}
+.xm-slot .mt-st{width:58px;height:58px}.xm-slot em{position:absolute;right:0;top:40px;padding:1px 6px;border-radius:99px;background:#0b1026;font:700 12px/1.3 var(--display);font-style:normal}
+.mt-st.xm-no{border:2px dashed #ffffff3d;background:none;box-shadow:none}.xm-no img{filter:brightness(0);opacity:.5}
+.xm-slot.gold .xm-no{border-color:#ffe27a}.xm-slot.wait .mt-st{visibility:hidden}.xm-slot.wait em{visibility:hidden}
+.xm-tg{position:relative;flex:none;width:50px;height:30px;border-radius:99px;background:#ffffff2e}.xm-tg i{position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform var(--sp-snap-ms) var(--sp-snap)}
+[aria-checked=true]>.xm-tg{background:#2fae63}[aria-checked=true]>.xm-tg i{transform:translateX(20px)}
+.xm-shelf .xm-row{display:flex;flex-wrap:wrap;gap:16px}.xm-row>span{display:grid;justify-items:center;gap:3px;text-align:center}.xm-row small{font-size:12px;color:var(--muted)}
+
+/* ---- the pack's three cards ---- */
+.dr-ov.xm-ov{background:radial-gradient(circle at 50% 42%,#1d5a86,#06101d 72%)}.dr-ov.xm-ov.gold{background:radial-gradient(circle at 50% 42%,#8a5a10,#120a02 72%)}
+.xm-stack{perspective:900px}
+.xm-c{position:absolute;inset:0;transform-style:preserve-3d}
+.xm-bk,.xm-fr{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 12px 26px -8px #000a}
+.xm-bk{border:6px solid #fff;background:linear-gradient(90deg,transparent 42%,#ffe27a 42% 58%,transparent 58%),linear-gradient(transparent 44%,#ffe27a 44% 56%,transparent 56%),#1f9d55}
+.xm-bk svg{position:absolute;left:12%;top:50%;width:76%;transform:translateY(-55%)}
+.xm-fr{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12% 6% 7%;background:linear-gradient(#ffffff,#d3e8fb)}
+.xm-fr.gold{background:linear-gradient(#fffbe0,#ffd75a)}
+.xm-fr .mt-st{width:84%;height:auto;aspect-ratio:1;box-shadow:0 3px 10px #12263c40}.xm-fr b{font:700 19px/1.15 var(--display);letter-spacing:-.02em;color:#12263c;text-align:center}
+.xm-fr em{position:absolute;z-index:2;right:9px;top:9px;padding:3px 9px;border-radius:99px;background:#e0263c;color:#fff;font:800 13px/1.2 var(--display)}
+.xm-words{position:absolute;left:0;right:0;display:grid;justify-items:center;gap:12px;padding:0 24px;text-align:center}.xm-words .mask{padding-bottom:.2em}.xm-words .mask>span{font:700 27px/1.15 var(--display);letter-spacing:-.03em;color:#fff}
+.xm-words .cta{width:auto;min-width:200px;margin:0}
+.xm-fly{position:fixed;z-index:280;pointer-events:none}.xm-fly .mt-st{width:100%;height:100%}
+@media (max-width:350px){.xm-slot .mt-st{width:50px;height:50px}.xm-slot em{top:34px}.xm-door{padding-left:92px}.xm-dt b{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.xm-sn,.xm-li,.xm-day.next>span{animation:none!important}.xm-door .xm-dp svg{translate:none!important}}
