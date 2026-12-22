@@ -78,29 +78,87 @@ async function setGen(g,dir,fromX){if(gBusy)return;gBusy=true;gen=g;syncGens();
   grid.style.transition='clip-path var(--sp-lift-ms) var(--sp-lift), transform var(--sp-lift-ms) var(--sp-lift)';grid.style.clipPath='inset(0 0 0 0)';grid.style.transform='';
   setTimeout(()=>{grid.style.clipPath='';grid.style.transition='';gBusy=false},420)}
 
+/* ---------- back and forward ----------
+   Back: swipe right from the left edge anywhere (or from the middle of a sheet). Forward: swipe left from the right edge
+   (or the middle of a sheet) to reopen the page he just left. FWD holds the pages he backed out of, newest last;
+   opening something new, changing tab or the app closing a page itself empties it, the way a browser does.
+   Nothing behind the Grown-ups corner is kept: forward must never skip its question. */
+const FWD=[],EDGE=24;
+let userBack=false,fwdOn=false,sheetBusy=false,openedBy=null;
+// on the Home Screen app there is no browser gesture to share the left edge with; in a Safari tab the first 22px stay Safari's
+const IOS_APP=navigator.standalone===true;
+function backSheet(){userBack=true;const r=closeSheet();userBack=false;return r}
+addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.sh-back')){userBack=true;setTimeout(()=>{userBack=false},0)}},true);
+{const _osF=openSheet;openSheet=function(title,render,o){const s=$('#sheet'),top=sheetStack[sheetStack.length-1];
+  if(top&&s&&!s.hidden&&!(o&&o.replace))top.y=s.scrollTop; // so back returns to the same spot
+  if(!fwdOn)FWD.length=0;
+  const r=fwdOn&&s&&!s.hidden?fwdSwap(s,title,render):_osF(title,render,o);
+  sheetStack[sheetStack.length-1].op=openedBy;return r}}
+{const _onF=onTab;onTab=function(i,prev){if(i!==prev)FWD.length=0;return _onF(i,prev)}}
+// these pages get extra pieces added after they open, so forward calls the opener again instead of only redrawing
+addEventListener('DOMContentLoaded',()=>['openAlbum','openWish','openSpares','openWorth','openWorthCheck','openBattles','openTreasures','openTrophies'].forEach(n=>{
+  const f=window[n];if(typeof f!=='function')return;
+  window[n]=function(...a){const was=openedBy;openedBy=()=>window[n](...a);try{return f.apply(this,a)}finally{openedBy=was}}}));
+function fwdRun(f){fwdOn=true;try{return f.op?f.op():openSheet(f.title,f.render)}finally{fwdOn=false}}
+// forward inside a sheet: the page carries on out to the left, the next one arrives from the right (sheetBack, mirrored)
+async function fwdSwap(s,title,render){sheetStack.push({title,render});const body=s.querySelector('.sh-body');
+  const swap=()=>{s.querySelector('.sh-title').textContent=title;body.innerHTML='';render(body);s.scrollTop=0};
+  if(RM){swap();body.style.cssText='';return}
+  sheetBusy=true;body.style.transition='transform 200ms var(--exit), clip-path 200ms var(--exit)';body.style.transform=`translateX(${-innerWidth*.6}px)`;body.style.clipPath='inset(0 100% 0 0)';await wait(200);
+  swap();sheetBusy=false;body.style.transition='none';body.style.clipPath='inset(0 0 0 100%)';body.style.transform='translateX(28px)';void body.offsetWidth;
+  body.style.transition='clip-path var(--sp-lift-ms) var(--sp-lift), transform var(--sp-lift-ms) var(--sp-lift)';body.style.clipPath='inset(0 0 0 0)';body.style.transform='none';riseIn(body);
+  setTimeout(()=>{body.style.transition='';body.style.clipPath=''},640)}
+const fwdTile=f=>cur===1&&$(`#grid .tile[data-no="${f.card}"]`);
+function canFwd(){const f=FWD[FWD.length-1],sh=$('#sheet'),up=sh&&!sh.hidden;return !!f&&(f.card?!up&&!!fwdTile(f):true)}
+// forward from a tab: the sheet he closed follows the finger in from the right edge
+function fwdPull(tg,dx){const f=FWD[FWD.length-1];if(f.card){tg.el.style.translate=`${Math.min(0,dx)*.18}px 0`;return}
+  if(!tg.sheet){fwdRun(f);tg.sheet=$('#sheet');tg.sheet.style.transition='none';tg.sheet.style.clipPath='inset(0 0 0 0)'}
+  tg.sheet.style.transform=`translateX(${Math.max(0,innerWidth+dx)}px)`}
+function fwdDrop(tg,commit){const f=FWD[FWD.length-1],s=tg.sheet;
+  if(!s){tg.el.style.transition='translate var(--sp-snap-ms) var(--sp-snap)';tg.el.style.translate='0 0';setTimeout(()=>{tg.el.style.transition='';tg.el.style.translate=''},360);
+    if(commit&&f){const t=fwdTile(f);if(t){FWD.pop();t.scrollIntoView({block:'nearest'});fwdOn=true;openTile(t);fwdOn=false}}return}
+  if(commit){FWD.pop();s.style.transition='transform var(--sp-lift-ms) var(--sp-lift)';s.style.transform='none';return}
+  sheetBusy=true;s.style.transition='transform 200ms var(--exit)';s.style.transform=`translateX(${innerWidth}px)`;
+  setTimeout(()=>{sheetBusy=false;sheetStack.length=0;s.hidden=true;s.style.transform='';document.body.classList.remove('sheet-open')},200)}
+
 /* ---------- swipe engine ---------- */
 const SW={on:false};
 function scrollsX(el){for(let n=el;n&&n!==document.body;n=n.parentElement){
-  if(n.matches&&n.matches('input,select,textarea,[data-noswipe],.binder,.covers,.fam-badges,.regions,.torbs,.dseg'))return true;
+  if(n.matches&&n.matches('input,select,textarea,[data-noswipe],#bdSpread,.binder,.covers,.fam-badges,.regions,.torbs,.dseg'))return true;
   const s=getComputedStyle(n);if((s.overflowX==='auto'||s.overflowX==='scroll')&&n.scrollWidth>n.clientWidth+2)return true}return false}
-function swipeTarget(){
-  if(catching||busy)return null;
-  if(open)return open.side!=null?{kind:'card',el:hero}:null;
+function swipeTarget(side){ // side: -1 from the left edge, 1 from the right edge, 0 from the middle
+  if(catching||busy||sheetBusy)return null;
+  if(document.querySelector('body>.fx-ov,body>.rw-ov,body>.qov,.cs-big'))return null;
+  if(open)return open.side!=null?{kind:side<0?'cardx':'card',el:hero}:null;
   if(document.querySelector('.stage.on,#welcome,#celeb:not([hidden]),#scanner:not([hidden]),.lvreveal'))return null;
   const sh=$('#sheet');if(sh&&!sh.hidden)return {kind:'sheet',el:sheetStack.length>1?sh.querySelector('.sh-body'):sh};
-  if(cur===1)return {kind:'gen',el:$('#grid')};
+  if(side>0&&canFwd())return {kind:'fwd',el:$(VIEWS[cur])};
+  if(cur===1&&!side)return {kind:'gen',el:$('#grid')};
   return {kind:'tab',el:$(VIEWS[cur])}}
-addEventListener('touchstart',e=>{if(e.touches.length!==1){SW.on=false;return}const t=e.touches[0];
-  if(t.clientX<22||t.clientX>innerWidth-22||scrollsX(e.target)){SW.on=false;return}const tg=swipeTarget();if(!tg){SW.on=false;return}
-  Object.assign(SW,{on:true,lock:0,x:t.clientX,y:t.clientY,dx:0,t:performance.now(),vx:0,lx:t.clientX,lt:performance.now(),tg})},{passive:true});
+const sideOf=x=>x<EDGE?-1:x>innerWidth-EDGE?1:0;
+// an edge swipe that has somewhere to go beats rows, decks and binder pages under the finger
+function edgeWins(side,tg){if(!side||!tg)return false;if(tg.kind==='sheet')return side<0||canFwd();return tg.kind==='tab'?!tabEnd(-side):tg.kind!=='card'}
+const OWN='#bdSpread,.binder,.td-deck';
+addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||!e.target.closest||!e.target.closest(OWN))return;const side=sideOf(e.clientX);
+  if(side&&(IOS_APP||e.clientX>=22)&&edgeWins(side,swipeTarget(side)))e.stopPropagation()},{capture:true,passive:true});
+addEventListener('touchstart',e=>{if(e.touches.length!==1){swipeStop();return}const t=e.touches[0],side=sideOf(t.clientX);
+  if(t.clientX<22&&!IOS_APP){SW.on=false;return}
+  const tg=swipeTarget(side),win=edgeWins(side,tg);if(!tg||(!win&&scrollsX(e.target))||(win&&e.target.closest('input,select,textarea,.cs-prev,.cs-pad'))){SW.on=false;return}
+  if(win&&e.target.closest(OWN))e.stopPropagation();
+  Object.assign(SW,{on:true,lock:0,x:t.clientX,y:t.clientY,dx:0,t:performance.now(),vx:0,lx:t.clientX,lt:performance.now(),tg,side:win?side:0})},{passive:true,capture:true});
 addEventListener('touchmove',e=>{if(!SW.on)return;const t=e.touches[0],dx=t.clientX-SW.x,dy=t.clientY-SW.y;
-  if(!SW.lock){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;SW.lock=Math.abs(dx)>Math.abs(dy)*1.2?1:-1;
-    if(SW.lock<0){SW.on=false;return}SW.tg.el.style.transition='none';if(SW.tg.kind==='sheet'&&SW.x>40&&dx<0){SW.on=false;return}}
+  if(!SW.lock){if(SW.side&&Math.abs(dx)>Math.abs(dy)&&e.cancelable)e.preventDefault(); // before a row under the finger starts to scroll
+    if(Math.abs(dx)<10&&Math.abs(dy)<10)return;SW.lock=Math.abs(dx)>Math.abs(dy)*1.2?1:-1;
+    if(SW.lock<0){SW.on=false;return}
+    if(SW.tg.kind==='sheet'&&dx<0){if(!canFwd()){SW.on=false;return}SW.tg={kind:'sfwd',el:$('#sheet .sh-body')}}
+    if((SW.tg.kind==='fwd'&&dx>0)||(SW.tg.kind==='cardx'&&dx<0)){SW.on=false;return}
+    SW.tg.el.style.transition='none'}
   const now=performance.now();SW.vx=(t.clientX-SW.lx)/Math.max(1,now-SW.lt);SW.lx=t.clientX;SW.lt=now;SW.dx=dx;
   if(e.cancelable)e.preventDefault();
-  const fx=follow(SW.tg,dx);if(SW.tg.kind==='card'){hero.style.translate=`${fx}px 0`;hero.style.rotate=`${fx/40}deg`}
+  if(SW.tg.kind==='fwd'){fwdPull(SW.tg,dx);return}
+  const fx=follow(SW.tg,dx);if(SW.tg.kind==='card'||SW.tg.kind==='cardx'){hero.style.translate=`${fx}px 0`;hero.style.rotate=`${fx/40}deg`}
   else if(SW.tg.kind==='tab'){SW.tg.el.style.translate=`${fx}px 0`;peek(dx,fx)}
-  else SW.tg.el.style.transform=`translateX(${fx}px)`},{passive:false});
+  else SW.tg.el.style.transform=`translateX(${fx}px)`},{passive:false,capture:true});
 const pageW=()=>Math.min(innerWidth,$('#app').clientWidth);
 function peek(dx,fx){const d=dx<0?1:-1,i=cur+d;
   if(SW.peek&&SW.peek.i!==i)hidePeek();
@@ -112,16 +170,20 @@ const genEnd=dx=>{const i=GEN_ORDER.indexOf(gen);return dx>0?i<=0:i>=GEN_ORDER.l
 const tabEnd=dx=>dx>0?cur<=0:cur>=VIEWS.length-1;
 function edge(tg,dx){ // true when there is no page at all in that direction
   if(tg.kind==='card'){const L=cardList(),i=L.indexOf(open.p);return dx>0?i<=0:i<0||i>=L.length-1}
-  if(tg.kind==='sheet')return dx<0;
+  if(tg.kind==='sheet'||tg.kind==='cardx')return dx<0;
+  if(tg.kind==='sfwd'||tg.kind==='fwd')return dx>0;
   if(tg.kind==='gen')return genEnd(dx)&&tabEnd(dx); // past Gen 1 or All, the swipe carries on to the next tab
   return tabEnd(dx)}
 function follow(tg,dx){if(edge(tg,dx))return dx*.18; // rubber band at the ends
-  return tg.kind==='sheet'||tg.kind==='card'?dx:dx*.55}
+  return tg.kind==='tab'||tg.kind==='gen'?dx*.55:dx}
 addEventListener('touchend',()=>{if(!SW.on||SW.lock!==1){SW.on=false;return}SW.on=false;const {tg,dx,vx}=SW;
-  const commit=!edge(tg,dx)&&(Math.abs(dx)>(tg.kind==='sheet'?110:70)||(Math.abs(vx)>.45&&Math.abs(dx)>24));
-  if(!commit){if(tg.kind==='card')cardBack();else if(tg.kind==='tab')tabBack();else snapBack(tg.el);return}
+  const commit=!edge(tg,dx)&&(Math.abs(dx)>(tg.kind==='sheet'||tg.kind==='sfwd'||tg.kind==='fwd'?110:70)||(vx*dx>0&&Math.abs(vx)>.45&&Math.abs(dx)>24));
+  if(tg.kind==='fwd'){if(commit)tap();fwdDrop(tg,commit);return}
+  if(!commit){if(tg.kind==='card'||tg.kind==='cardx')cardBack();else if(tg.kind==='tab')tabBack();else snapBack(tg.el);return}
   const x=follow(tg,dx),dir=dx<0?1:-1;
   if(tg.kind==='card'){nextCard(dir);return}
+  if(tg.kind==='cardx'){tap();cardBack();FWD.push({card:open.p.no});closeTile();return}
+  if(tg.kind==='sfwd'){tap();fwdRun(FWD.pop());return}
   if(tg.kind==='sheet'){swipeCloseSheet(tg.el,x);return}
   if(tg.kind==='gen'&&!genEnd(dx)){const g=GEN_ORDER[GEN_ORDER.indexOf(gen)+dir];tap();setGen(g,dir,x);return}
   tap();if(tg.kind==='gen'){const v=$(VIEWS[cur]);tg.el.style.transition='none';tg.el.style.transform='';v.style.translate=`${x}px 0`}
@@ -138,15 +200,17 @@ async function swipeGo(i,dir,x){if(RM){hidePeek();go(i);return}busy=true;const o
   const T='translate 300ms var(--handoff)';o.style.transition=T;o.style.translate=`${-dir*W}px 0`;n.style.transition=T;n.style.translate='0 0';
   n.classList.remove('rise');void n.offsetWidth;n.classList.add('rise');
   await wait(300);o.hidden=true;o.style.cssText='';n.style.transition='none';n.style.top='';n.style.position='';n.style.translate='';scrollTo({top:0});cur=i;busy=false}
-addEventListener('touchcancel',()=>{if(SW.on&&SW.lock===1){if(SW.tg.kind==='card')cardBack();else if(SW.tg.kind==='tab')tabBack();else snapBack(SW.tg.el)}SW.on=false});
+function swipeStop(){if(SW.on&&SW.lock===1){if(SW.tg.kind==='fwd')fwdDrop(SW.tg,false);else if(SW.tg.kind==='card'||SW.tg.kind==='cardx')cardBack();else if(SW.tg.kind==='tab')tabBack();else snapBack(SW.tg.el)}SW.on=false}
+addEventListener('touchcancel',swipeStop);
 
 /* the browser's own back (edge swipe, Android back button) becomes "back" inside the app, so he never falls out of it */
 let backArmed=false;
-function armBack(){if(backArmed)return;try{history.pushState({pkdx:1},'');backArmed=true}catch(e){}}
+function armBack(){if(backArmed||IOS_APP)return; // the Home Screen app has no back button, and with no history iPhone leaves the left edge to us
+  try{history.pushState({pkdx:1},'');backArmed=true}catch(e){}}
 addEventListener('pointerdown',armBack,{capture:true,passive:true});
 addEventListener('popstate',()=>{backArmed=false;appBack();armBack()});
 function appBack(){const q=document.querySelector('.qov');if(q){q.click();return}
-  if(open){if(!busy)closeTile();return}const s=$('#sheet');if(s&&!s.hidden){closeSheet();return}if(cur!==0&&!busy)go(0)}
+  if(open){if(!busy){FWD.push({card:open.p.no});closeTile()}return}const s=$('#sheet');if(s&&!s.hidden){backSheet();return}if(cur!==0&&!busy)go(0)}
 
 /* ---------- swipe through Pokémon while a card is open ---------- */
 function cardList(){return open&&open.el&&open.el.closest&&open.el.closest('#grid')?listFor():DEX.slice().sort((a,b)=>a.no-b.no)}
@@ -170,23 +234,32 @@ async function nextCard(dir){const L=cardList(),p=L[L.indexOf(open.p)+dir];if(!p
   hintFor(p);setTimeout(()=>{busy=false},RM?0:220); // ready for the next swipe straight away
   setTimeout(()=>{if(tok===cardTok&&!SW.on){hero.style.transition='';hero.style.translate='';hero.style.rotate=''}},RM?0:680)}
 function hintFor(p){const h=$('#closeHint');if(!h||!open)return;h.hidden=false;h.textContent=has(p.no)?'Tap to turn it over · swipe for the next one':'Who\'s that Pokémon? Swipe for the next one'}
-const _openTile=openTile;openTile=async function(el){await _openTile(el);if(open)hintFor(open.p)};
+const _openTile=openTile;openTile=async function(el){if(!fwdOn&&!open&&!busy)FWD.length=0;await _openTile(el);if(open)hintFor(open.p)};
 function snapBack(el){el.style.transition='transform var(--sp-snap-ms) var(--sp-snap)';el.style.transform='';setTimeout(()=>{el.style.transition=''},360)}
 async function swipeCloseSheet(s,x){
-  if(sheetStack.length>1){await sheetBack($('#sheet'));return}
+  if(sheetStack.length>1){await backSheet();return}
   s.style.transition='transform 200ms var(--exit)';s.style.transform=`translateX(${innerWidth}px)`;await wait(200);
-  s.style.transition='none';s.style.clipPath='inset(100% 0 0 0)';await closeSheet();s.style.transform=''}
+  s.style.transition='none';s.style.clipPath='inset(100% 0 0 0)';await backSheet();s.style.transform=''}
 
 /* going back inside a sheet moves backwards: the page leaves to the right, the previous one returns from the left */
 async function sheetBack(s){const prev=sheetStack[sheetStack.length-2],body=s.querySelector('.sh-body'),W=innerWidth;
-  const swap=()=>{sheetStack.pop();s.querySelector('.sh-title').textContent=prev.title;body.innerHTML='';prev.render(body);s.scrollTop=0};
+  const swap=()=>{sheetStack.pop();s.querySelector('.sh-title').textContent=prev.title;body.innerHTML='';prev.render(body);s.scrollTop=prev.y||0};
   if(RM){swap();body.style.cssText='';return}
-  body.style.transition='transform 200ms var(--exit), clip-path 200ms var(--exit)';body.style.transform=`translateX(${W*.6}px)`;body.style.clipPath='inset(0 0 0 100%)';await wait(200);
-  swap();body.style.transition='none';body.style.clipPath='inset(0 100% 0 0)';body.style.transform='translateX(-28px)';void body.offsetWidth;
+  sheetBusy=true;body.style.transition='transform 200ms var(--exit), clip-path 200ms var(--exit)';body.style.transform=`translateX(${W*.6}px)`;body.style.clipPath='inset(0 0 0 100%)';await wait(200);
+  swap();sheetBusy=false;body.style.transition='none';body.style.clipPath='inset(0 100% 0 0)';body.style.transform='translateX(-28px)';void body.offsetWidth;
   body.style.transition='clip-path var(--sp-lift-ms) var(--sp-lift), transform var(--sp-lift-ms) var(--sp-lift)';body.style.clipPath='inset(0 0 0 0)';body.style.transform='none';riseIn(body);
   setTimeout(()=>{body.style.transition='';body.style.clipPath=''},640)}
-{const _csB=closeSheet;closeSheet=async function(all){const s=$('#sheet');if(!all&&s&&!s.hidden&&sheetStack.length>1)return sheetBack(s);return _csB(all)}}
+{const _csB=closeSheet;closeSheet=async function(all){const s=$('#sheet'),mine=userBack;userBack=false;
+  if(!all&&sheetBusy)return;
+  if(s&&!s.hidden&&sheetStack.length){if(mine&&!all&&!sheetStack.some(x=>x.title==='Grown-ups corner'))FWD.push(sheetStack[sheetStack.length-1]);else FWD.length=0}
+  if(!all&&s&&!s.hidden&&sheetStack.length>1)return sheetBack(s);return _csB(all)}}
 
 /* the Pokédex hint now teaches the swipe */
 (function(){const s=$('#v-dex .sub .mask>span');if(s)s.textContent='Swipe for the next region. Tap a Pokémon to flip its card.';
   renderGens();renderFilters();if(!$('#v-dex').hidden)renderGrid()})();
+
+/* ---------- no zooming: the app always fits the screen ----------
+   style.css (touch-action) and the viewport tag stop double-tap zoom and the zoom when typing. iPhone ignores parts of both
+   for a two-finger pinch, so that is stopped here. */
+['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
