@@ -55,7 +55,7 @@ const _bhL=backHTML;backHTML=function(p){const h=_bhL(p),L=own[p.no]||[],o=L[Mat
 const normNum=n=>String(n||'').replace(/^0+/,'').toLowerCase();
 async function enMore(no,qs){const out=$('#results');let more=null;try{more=await worldCards(no)}catch(e){}
   if(!more||!more.length||CARD_LANG!=='en'||(qs!==undefined&&$('#search').value.trim()!==String(qs).trim()))return;
-  const key=c=>(c.set?.name||'').toLowerCase()+'|'+normNum(c.number);const have=new Set((found||[]).map(key));
+  const key=c=>cardSet(c.set?.id)+'|'+normNum(c.number);const have=new Set((found||[]).map(key));
   const add=more.filter(c=>!have.has(key(c)));if(!add.length)return;
   let picks=out.querySelector('.picks');if(!picks){out.innerHTML=`<div class="picks"></div>${manualHTML(no)}`;picks=out.querySelector('.picks');const t=$('#resTitle');t.hidden=false;t.textContent=`${byNo(no).name} cards · tap yours`}
   const start=found.length;found.push(...add);picks.insertAdjacentHTML('beforeend',add.map((c,i)=>cardTile(c,start+i).replace('<span class="pt1">','<span class="new-tag">Newer set</span><span class="pt1">')).join(''))}

@@ -81,6 +81,28 @@ const keepLv=()=>(typeof prof!=='undefined'&&prof.oldLv)||1;
 function lvOf(xp){let n=1;while(n<99&&xp>=XP_AT(n+1))n++;return n}
 const xpInto=xp=>{const l=lvOf(xp),a=XP_AT(l),b=XP_AT(l+1);return {lv:l,into:xp-a,need:b-a,left:b-xp,p:(xp-a)/(b-a)}};
 
+/* ---------- one name per card set ----------
+   Cards come from two libraries that file the same set under different ids (me2pt5 in the Pokémon TCG
+   API, me02.5 in TCGdex, saved as tdx-en-me02.5) and pad card numbers differently (20 and 020). Without
+   this a set he collects shows up as two albums. cardSet() gives both the same id and cardNum() the same
+   number. Saved cards are never rewritten. Japanese and Chinese sets are different cards, so they stay apart. */
+const TDX_SET={lc:'base6',bog:'bp',hgssp:'hsp','2011bw':'mcd11','2012bw':'mcd12','2014xy':'mcd14','2015xy':'mcd15','2016xy':'mcd16','2017sm':'mcd17','2018sm':'mcd18','2019sm':'mcd19','2021swsh':'mcd21','2022swsh':'mcd22',
+  'swsh4.5sv':'swsh45sv','swsh10.5':'pgo','swsh12.5gg':'swsh12pt5gg','sv10.5b':'zsv10pt5','sv10.5w':'rsv10pt5','30th':'me55','30th-c':'me55c',cel25cc:'cel25c',fut2020:'fut20','tk-ex-latio':'tk1b','tk-ex-latia':'tk1a','tk-ex-p':'tk2a','tk-ex-m':'tk2b'};
+function cardSet(sid){sid=String(sid||'');if(!sid.startsWith('tdx-en-'))return sid;const t=sid.slice(7);if(TDX_SET[t])return TDX_SET[t];
+  const m=/^(sv|me|swsh|sm)0*(\d+)(\.5)?$/.exec(t);return m?m[1]+m[2]+(m[3]?(m[1]==='sv'||m[1]==='me'||m[2]==='12'?'pt5':'5'):''):t}
+const cardNum=n=>{const s=String(n??'').trim();return s.replace(/^0+(?=\d)/,'')};
+
+/* ---------- set logos and symbols ----------
+   The card library answers with a picture of a card back (status 404, but still a picture) for sets it
+   has no logo for yet, so a portrait picture is turned down and TCGdex is asked next. */
+function tdxSetId(sid){const m=/^(sv|me)(\d+)(pt5)?$/.exec(sid);if(m)return [m[1],m[1]+m[2].padStart(2,'0')+(m[3]?'.5':'')];return sid==='me55'?['me','30th']:null}
+function setPicUrls(sid,kind){sid=cardSet(sid);if(!sid||sid.startsWith('tdx-'))return [];const L=[`https://images.pokemontcg.io/${sid}/${kind}.png`],t=tdxSetId(sid);
+  if(t)L.push(`https://assets.tcgdex.net/${kind==='logo'?'en':'univ'}/${t[0]}/${t[1]}/${kind}.png`);return L}
+function setPic(sid,kind,cls,alt=''){const L=setPicUrls(sid,kind);return L.length?`<img class="setpic ${cls}" src="${esc(L[0])}" data-next="${esc(L.slice(1).join(' '))}" alt="${esc(alt)}" loading="lazy">`:''}
+function setPicNext(im){const L=(im.dataset.next||'').split(' ').filter(Boolean);if(!L.length){im.closest('.bk')?.classList.remove('haslogo');im.remove();return}im.dataset.next=L.slice(1).join(' ');im.src=L[0]}
+document.addEventListener('load',e=>{const im=e.target;if(!im.classList?.contains('setpic'))return;if(im.naturalHeight>im.naturalWidth*1.1){setPicNext(im);return}im.classList.add('ok');im.closest('.bk')?.classList.add('haslogo')},true);
+document.addEventListener('error',e=>{if(e.target.classList?.contains('setpic'))setPicNext(e.target)},true);
+
 /* ---------- albums ---------- */
 const STARTERS=[1,4,7,152,155,158,252,255,258,387,390,393,495,498,501,650,653,656,722,725,728,810,813,816,906,909,912];
 const EEVEE=[133,134,135,136,196,197,470,471,700];
@@ -90,15 +112,15 @@ function albums(){const score=(name,key,all)=>{const h=all.filter(p=>has(p.no)).
   const type=Object.keys(T).map(k=>({...score(`${T[k][3]} album`,k,DEX.filter(p=>p.types.includes(k))),id:'type:'+k}));
   const mini=[score('Every starter Pokémon','fire',STARTERS.map(byNo)),score('All the Eeveelutions','normal',EEVEE.map(byNo)),
     score('Legendary Pokémon','dragon',DEX.filter(p=>p.leg)),score('Mythical Pokémon','psychic',DEX.filter(p=>p.myth)),
-    score('Heavier than a car (over 1,000 kg)','steel',DEX.filter(p=>p.wt>=1000)),score('Tiny ones (under 30 cm)','bug',DEX.filter(p=>p.ht<0.3))].map((a,i)=>({...a,id:'mini:'+i}));
+    score('Super heavyweights (over 400 kg)','steel',DEX.filter(p=>p.wt>400)),score('Tiny ones (under 30 cm)','bug',DEX.filter(p=>p.ht<0.3))].map((a,i)=>({...a,id:'mini:'+i}));
   // card sets he has started: progress = distinct card numbers owned ÷ printed total
-  const sets={};for(const n in own)own[n].forEach(c=>{if(!c.setId)return;const s=sets[c.setId]||(sets[c.setId]={name:c.set,total:c.total||0,nums:new Set()});s.nums.add(c.number)});
+  const sets={};for(const n in own)own[n].forEach(c=>{if(!c.setId)return;const sid=cardSet(c.setId),main=sid===c.setId,s=sets[sid]||(sets[sid]={name:c.set,main,total:0,nums:new Set()});if(main&&!s.main){s.name=c.set;s.main=true}s.total=Math.max(s.total,+c.total||0);s.nums.add(cardNum(c.number))});
   const set=Object.entries(sets).filter(([,s])=>s.total).map(([sid,s])=>({id:'set:'+sid,setId:sid,name:s.name,key:(typeof setKey==='function'?setKey(sid):'water'),all:[],have:Math.min(s.nums.size,s.total),tot:s.total,p:Math.min(1,s.nums.size/s.total),isSet:true})).sort((a,b)=>b.p-a.p);
   return {gen,type,mini,set}}
 const tier=p=>p>=1?'gold':p>=.5?'silver':p>=.1?'bronze':'none';
 const tierLabel={gold:'Gold',silver:'Silver',bronze:'Bronze',none:'Not yet'};
 function albumRow(a){const c=tc(a.key);const miss=a.isSet?[]:a.all.filter(p=>!has(p.no)).map(p=>p.name);
-  return `<button class="album" data-album="${a.id}" style="--p:${a.p}"><div class="ic fill ${a.id.startsWith('gen:')?'region r'+a.id.slice(4):''}" style="--c:${c[0]};--d:${c[1]};background:radial-gradient(circle at 50% 40%,${c[0]},${c[1]} 80%)"><div class="fx fx-${c[2]}"></div>${a.isSet?`<img class="setlogo" src="https://images.pokemontcg.io/${esc(a.setId)}/symbol.png" alt="" loading="lazy" onerror="this.remove()">`:''}</div>
+  return `<button class="album" data-album="${a.id}" style="--p:${a.p}"><div class="ic fill ${a.id.startsWith('gen:')?'region r'+a.id.slice(4):''}" style="--c:${c[0]};--d:${c[1]};background:radial-gradient(circle at 50% 40%,${c[0]},${c[1]} 80%)"><div class="fx fx-${c[2]}"></div>${a.isSet?setPic(a.setId,'symbol','setlogo'):''}</div>
   <div class="tx"><div class="t1">${esc(a.name)}</div><div class="t2">${a.have} of ${a.tot}${miss.length&&miss.length<=2?' · needs '+miss.map(esc).join(' and '):''}</div>
   <div class="bar" style="--c:${c[0]}"><i style="--p:${Math.max(a.p,.015)}"></i></div></div><span class="tro ${tier(a.p)}">${tierLabel[tier(a.p)]}</span></button>`}
 // trainer title: best type album with at least 3
@@ -120,8 +142,7 @@ function renderHome(){const A=albums(),xp=xpOf(A),lv=lvOf(xp),X=xpInto(xp),n=Obj
   $('#near').innerHTML=all.filter(a=>a.p<1&&a.have>0).sort((a,b)=>(a.tot-a.have)-(b.tot-b.have)||b.p-a.p).slice(0,3).map(albumRow).join('');
   const recent=[];for(const k in own)own[k].forEach(c=>recent.push([c.date||'',+k]));recent.sort((a,b)=>b[0].localeCompare(a[0]));
   $('#latest').innerHTML=[...new Set(recent.map(r=>r[1]))].slice(0,8).map(n=>{const p=byNo(n),c=tc(p.types[0]);return `<button class="mini opencard" data-no="${n}" style="--c:${c[0]};--d:${c[1]}"><img src="${ART(n)}" alt="" loading="lazy">${esc(p.name)}</button>`}).join('');
-  $('#setAlb').innerHTML=A.set.length?A.set.map(albumRow).join(''):'<p class="hint">Sets appear here as soon as you add your first card.</p>';
-  $('#genAlb').innerHTML=A.gen.map(albumRow).join('');$('#typeAlb').innerHTML=A.type.sort((a,b)=>b.p-a.p).map(albumRow).join('');$('#miniAlb').innerHTML=A.mini.map(albumRow).join('');
+  if(typeof renderAlbums==='function')renderAlbums(A);
   if(typeof renderHomeExtra==='function')renderHomeExtra(A,xp,lv)}
 
 let gen=1,filt='all',sortBy='no';
