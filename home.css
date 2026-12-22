@@ -37,7 +37,7 @@ header.top::before{content:"";position:absolute;inset:0;z-index:-1;background:li
 .hm-scene .buddy{position:absolute;left:14px;bottom:44px;width:148px;margin:0;padding:0;border:0;background:none;display:grid;justify-items:center;gap:6px}
 #hmScene .bdy-stage{width:104px;height:104px;background:none}
 #hmScene .bdy-stage{background:none!important}.hm-top0{position:absolute;top:0;left:0;width:1px;height:12px}
-.hm-scene .bdy-mon{width:104px;height:104px;filter:none}.hm-scene .bdy-mon.anim{padding:0}
+.hm-scene .bdy-mon{width:104px;height:104px;filter:none}
 .hm-scene .bdy-shadow{bottom:-4px;height:12px;background:#0005}
 .hm-scene .bdy-tx{width:100%;padding:7px 10px 8px;border-radius:14px;background:#0b1026d9;text-align:center;flex:none}
 .hm-scene .bdy-tx b{font-size:15px}.hm-scene .bdy-tx small{display:block;color:#ffffffc4;font-size:12px;line-height:1.25}.hm-scene .bdy-bar{margin-top:5px;background:#ffffff26}
@@ -130,4 +130,4 @@ header.top::before{content:"";position:absolute;inset:0;z-index:-1;background:li
 }
 @media (max-width:350px){.hm-pal{width:164px;height:164px}.hm-scene .buddy{width:132px}.hm-acts b{font-size:18px}.hm .gf-tx{margin-left:166px}}
 /* battery: rest the loops nobody notices, so home runs no more of them than before */
-.hm .wk2-sheen,.hm-scene .bdy-mon.anim+.bdy-shadow{animation:none}
+.hm .wk2-sheen{animation:none}
