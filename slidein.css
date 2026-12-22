@@ -1,0 +1,9 @@
+/* slidein.js: `translate` is separate from `transform`, so it adds to whatever a tile already does with its pictures.
+   LIFT spring, each picture 66 ms (4 frames at 60 fps) after the one before. Leaving is instant: it happens off screen. */
+.si :is(.tp-mon,.bk-c,.rg-arts img,.ob-b img,.dc-sh img){translate:0 -125%}
+.si.dc .dc-sh img{translate:0 -230%}
+.si.si-on.si-on :is(.tp-mon,.bk-c,.rg-arts img,.ob-b img,.dc-sh img){translate:none;transition:translate var(--sp-lift-ms) var(--sp-lift),transform var(--sp-snap-ms) var(--sp-snap)}
+.si.si-on :nth-child(2):is(.bk-c,.rg-arts img,.dc-sh img){transition-delay:66ms}.si.si-on :nth-child(3):is(.bk-c,.rg-arts img,.dc-sh img){transition-delay:132ms}
+.si.si-on :nth-child(4):is(.dc-sh img){transition-delay:198ms}.si.si-on :nth-child(5):is(.dc-sh img){transition-delay:264ms}
+.si-on.tp-tile:nth-child(odd) .tp-mon{transition-delay:66ms}
+@media (prefers-reduced-motion:reduce){.si img{translate:none!important}}

@@ -70,16 +70,19 @@ const tierName={c:'Common',r:'Rare',u:'Ultra rare'};
 function xpOf(A){let x=0;for(const n in own){own[n].forEach((c,i)=>{x+=(i===0?100:20)+(c.tier==='r'?150:c.tier==='u'?400:0)+(c.photo?25:0)})}
   if(A)x+=[...A.gen,...A.type,...A.mini,...A.set].filter(a=>a.p>=1).length*500;
   if(typeof packXP==='function')x+=packXP();return x}
-// levels get steadily harder: level n needs 300 more XP than the last step, plus 150 more each time
-const XP_AT=n=>n<=1?0:300*(n-1)+75*(n-1)*(n-2); // total XP needed to reach level n
+// levels get steadily harder: each step needs 150 XP more than the last. From level 51 an extra 4 × (levels past 50)³ is
+// added, so level 99 is years away (1,212,946 XP). Levels 1 to 50 must never move, or his level would drop.
+const LV_MAX=99,XP_AT=n=>n<=1?0:300*(n-1)+75*(n-1)*(n-2)+4*Math.max(0,n-50)**3; // total XP needed to reach level n
+// after level 99 every 45,000 XP (about one top level) wins a Master Star, and there is no last one
+const STAR_XP=45000,starsOf=xp=>Math.max(0,Math.floor((xp-XP_AT(LV_MAX))/STAR_XP));
 // things already unlocked under the old levels (card designs, binder covers) stay unlocked
 // the same card twice: each copy keeps its own number, so a reverse holo copy and a normal copy stay apart
 const sameCard=(a,b)=>!!a&&!!b&&a.id===b.id&&(a.copy||0)===(b.copy||0);
 // drop one copy of a card (and its twin under any other Pokémon number) without touching other copies
 function dropCard(n,card){const L=own[n]||[],i=L.findIndex(c=>sameCard(c,card));if(i>=0)L.splice(i,1);if(!L.length){delete own[n];delete fav[n]}}
-const keepLv=()=>(typeof prof!=='undefined'&&prof.oldLv)||1;
-function lvOf(xp){let n=1;while(n<99&&xp>=XP_AT(n+1))n++;return n}
-const xpInto=xp=>{const l=lvOf(xp),a=XP_AT(l),b=XP_AT(l+1);return {lv:l,into:xp-a,need:b-a,left:b-xp,p:(xp-a)/(b-a)}};
+const keepLv=()=>Math.min(45,(typeof prof!=='undefined'&&prof.oldLv)||1); // the old designs ended at 45; the newer ones are always earned
+function lvOf(xp){let n=1;while(n<LV_MAX&&xp>=XP_AT(n+1))n++;return n}
+const xpInto=xp=>{const l=lvOf(xp),st=starsOf(xp),top=l>=LV_MAX,a=XP_AT(l)+(top?st*STAR_XP:0),b=top?a+STAR_XP:XP_AT(l+1);return {lv:l,stars:st,next:top?`Master Star ${st+1}`:`level ${l+1}`,into:xp-a,need:b-a,left:b-xp,p:(xp-a)/(b-a)}};
 
 /* ---------- one name per card set ----------
    Cards come from two libraries that file the same set under different ids (me2pt5 in the Pokémon TCG
@@ -133,8 +136,8 @@ function titleOf(A){const best=[...A.type].sort((a,b)=>b.have-a.have)[0];if(!bes
 const $=s=>document.querySelector(s);
 function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;t.classList.remove('in');void t.offsetWidth;t.classList.add('in');clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},2800)}
 function renderHome(){const A=albums(),xp=xpOf(A),lv=lvOf(xp),X=xpInto(xp),n=Object.keys(own).filter(has).length;
-  $('#lvlChip').innerHTML=`Level <b>${lv}</b>`;$('#xpbar').style.setProperty('--p',X.p);
-  $('#xpl1').textContent=`${xp.toLocaleString()} XP`;$('#xpl2').textContent=`${X.left.toLocaleString()} XP to level ${lv+1}`;
+  $('#lvlChip').innerHTML=`Level <b>${lv}</b>${X.stars?`<i class="mst-chip">★ ${X.stars}</i>`:''}`;$('#xpbar').style.setProperty('--p',X.p);
+  $('#xpl1').textContent=`${xp.toLocaleString()} XP`;$('#xpl2').textContent=`${X.left.toLocaleString()} XP to ${X.next}`;
   $('#sCaught').textContent=n;$('#sCards').textContent=Object.values(own).reduce((s,a)=>s+a.length,0);
   const all=[...A.gen,...A.type,...A.mini,...A.set];$('#sTro').textContent=all.filter(a=>a.p>=.1).length;
   $('#ttitle').textContent=n?titleOf(A):'Tap your name to change it';

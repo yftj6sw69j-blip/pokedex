@@ -104,10 +104,10 @@ function openRoad(){openSheet('Reward road',body=>{const A=albums(),xp=xpOf(A),l
       ${ready?`<button class="rw-open" data-open="${l}">Open!</button>`:got?rwUseBtn(r,l):`<span class="rw-lk">🔒</span>`}</div></div>`};
   const nodes=[];for(let l=2;l<=RW_MAX;l++)nodes.push(node(l));
   body.innerHTML=`<div class="rw-head"><div class="lv-badge"><span>LEVEL</span><b>${lv}</b></div><div class="rw-hx">
-     <div class="mask"><span class="lv-rank">${rankOf(lv)}</span></div><div class="mask"><span class="muted">${X.left.toLocaleString()} XP to level ${lv+1}</span></div>
+     <div class="mask"><span class="lv-rank">${rankOf(lv)}</span></div><div class="mask"><span class="muted">${X.left.toLocaleString()} XP to ${X.next}</span></div>
      <div class="xp rw-xp"><i style="--p:${X.p}"></i></div></div></div>
    <div class="rw-sum">${rwBadgeCase()}<button class="rw-show" data-fn="rwShowOff">📸 Show off my trainer card</button></div>
-   ${n?`<p class="rw-hint"><b>${n} chest${n>1?'s':''}</b> waiting to be opened!</p>`:`<p class="rw-hint">Your next prize is at level ${lv+1}.</p>`}
+   ${n?`<p class="rw-hint"><b>${n} chest${n>1?'s':''}</b> waiting to be opened!</p>`:`<p class="rw-hint">${lv<RW_MAX?`Your next prize is at level ${lv+1}.`:`You reached the end of the road! Next up: ${X.next}.`}</p>`}
    <div class="rw-road" style="--done:${Math.min(1,Math.max(0,(lv-2+X.p)/(RW_MAX-2)))}">${nodes.join('')}</div>`;
   riseIn(body.querySelector('.rw-head'));
   setTimeout(()=>{const t=body.querySelector('.rw-node.ready')||body.querySelector('.rw-node.cur')||body.querySelector('.rw-node.lock');if(t)t.scrollIntoView({block:'center'})},60);
@@ -192,7 +192,7 @@ async function rwShowOff(){const A=albums(),xp=xpOf(A),lv=lvOf(xp),S=rwState(),W
   const pa=prof.partner?await load(ART(prof.partner)):null;g.save();g.beginPath();g.arc(W/2,420,230,0,7);const rg=g.createRadialGradient(W/2,380,20,W/2,420,240);rg.addColorStop(0,'#ffffff40');rg.addColorStop(1,'#ffffff08');g.fillStyle=rg;g.fill();g.restore();
   if(pa)g.drawImage(pa,W/2-220,200,440,440);
   g.fillStyle='#fff';g.font='800 96px system-ui,sans-serif';g.fillText(prof.name||'Trainer',W/2,760);
-  g.fillStyle='#ffe27a';g.font='700 46px system-ui,sans-serif';g.fillText(`Level ${lv} · ${rankOf(lv)}`,W/2,830);
+  g.fillStyle='#ffe27a';g.font='700 46px system-ui,sans-serif';g.fillText(`Level ${lv}${starsOf(xp)?' ★'+starsOf(xp):''} · ${rankOf(lv)}`,W/2,830);
   if(S.title){g.fillStyle='#ffffffcc';g.font='600 40px system-ui,sans-serif';g.fillText(S.title,W/2,890)}
   const st=[[Object.keys(own).filter(has).length,'Pokémon'],[Object.values(own).reduce((s,a)=>s+a.length,0),'Cards'],[[...A.gen,...A.type,...A.mini,...A.set].filter(a=>a.p>=.1).length,'Trophies']];
   st.forEach(([v,l],i)=>{const x=W/2+(i-1)*300;g.fillStyle='#ffffff14';g.beginPath();g.roundRect(x-130,930,260,150,30);g.fill();g.fillStyle='#fff';g.font='800 64px system-ui,sans-serif';g.fillText(v,x,1010);g.fillStyle='#ffffffaa';g.font='600 30px system-ui,sans-serif';g.fillText(l,x,1055)});

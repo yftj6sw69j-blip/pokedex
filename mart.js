@@ -6,7 +6,7 @@
 const MT=()=>{prof.mart=prof.mart||{};const m=prof.mart;m.spent=m.spent||0;m.owned=m.owned||{};m.stickers=m.stickers||{};m.onCard=m.onCard||[];m.eggs=m.eggs||[];m.ball=m.ball||'poke';m.theme=m.theme||'';return m};
 const mtCards=()=>Object.values(own).reduce((s,a)=>s+a.length,0);
 // earned is worked out from what he has, so nothing can be double-counted: 10 a card, 60 a level, 40 a reward chest
-function mtEarned(){let lv=1;try{lv=lvOf(xpOf(albums()))}catch(e){}const ch=Object.keys((prof.rw&&prof.rw.claimed)||{}).length;return mtCards()*10+(lv-1)*60+ch*40}
+function mtEarned(){let lv=1;try{lv=lvOf(xpOf(albums()))}catch(e){}const ch=Object.keys((prof.rw&&prof.rw.claimed)||{}).length;return mtCards()*10+(lv-1)*60+ch*40+(typeof starsNow==='function'?starsNow()*STAR_COINS:0)}
 const mtCoins=()=>Math.max(0,mtEarned()-MT().spent);
 const COIN='<i class="mt-coin" aria-hidden="true"></i>';
 
@@ -97,11 +97,11 @@ function openMart(){mtApply();openSheet('Poké Mart',body=>{const m=MT(),c=mtCoi
     grid=item('egg','<span class="mt-egg"><i></i></span>','Mystery egg',EGG_PRICE,'',1,`<small>Hatches after ${EGG_CARDS} more cards</small>`)+item('pack',`<span class="mt-pack">${stHTML(25)}${stHTML(4,'b')}${stHTML(7,'c')}</span>`,'Sticker pack',PACK_PRICE,'',1,'<small>3 stickers, maybe holo or gold</small>')
       +m.eggs.map((e,i)=>{const left=Math.max(0,e.at+EGG_CARDS-cards);return `<div class="mt-item mt-myegg ${left?'':'ready'}"><div class="mt-pic"><span class="mt-egg ${left?'':'wob'}"><i></i></span></div><b>${left?'Your egg':'Ready to hatch!'}</b><small>${left?`${left} more card${left===1?'':'s'} to go`:'Tap to hatch it'}</small>${left?'':`<button class="mt-buy" data-hatch="${i}">🥚 Hatch!</button>`}</div>`}).join('')}
   const nSt=Object.values(m.stickers).reduce((s,x)=>s+x,0),C=mtCollected();
-  body.innerHTML=`<div class="mt-top"><div class="mt-bal">${COIN}<b>${c.toLocaleString()}</b><span>Pokécoins</span></div><small>You get 10 for every card, 60 for every level and 40 for every reward chest.</small>
+  body.innerHTML=`<div class="mt-top"><div class="mt-bal">${COIN}<b>${c.toLocaleString()}</b><span>Pokécoins</span></div><small>You get 10 for every card, 60 for every level, 40 for every reward chest and 500 for every Master Star.</small>
      <div class="mt-col"><span>Collected <b>${C.have}</b> of ${C.all}</span><i style="--p:${C.have/C.all}"></i></div></div>
    <div class="mt-tabs" role="tablist">${MT_TABS.map(([k,n])=>`<button role="tab" aria-selected="${mtTab===k}" data-mt="${k}">${n}</button>`).join('')}</div>
    ${note}<div class="mt-grid">${grid}</div>
-   <button class="vr-door mt-book" data-fn="openStickers"><span class="vr-di">📒</span><span><b>My sticker book</b><small>${nSt?nSt+' sticker'+(nSt===1?'':'s')+' · put 3 on your trainer card':'Buy a sticker pack to start your book'}</small></span><span class="chev">›</span></button>
+   <button class="vr-door mt-book" data-fn="openStickers"><span class="vr-di">📒</span><span><b>My sticker book</b><small>${nSt?nSt+' sticker'+(nSt===1?'':'s')+' · put 5 on your trainer card':'Buy a sticker pack to start your book'}</small></span><span class="chev">›</span></button>
    <p class="hint">Coins are worked out from your collection, so a card you take out also takes its 10 coins away.</p>`;
   riseIn(body);
   body.onclick=e=>{const t=e.target.closest('[data-mt]');if(t){mtTab=t.dataset.mt;refreshSheet();return}
@@ -137,11 +137,11 @@ function mtHatch(i,btn){const m=MT(),e=m.eggs[i];if(!e||mtCards()<e.at+EGG_CARDS
   const st=[stRoll(),stRoll()].map(stAdd);save2();mtApply();refreshSheet();sfx?.('catch');
   mtReveal(btn,`It's ${esc(byNo(no).name)}!`,`<div class="mt-rv-pic mt-hatch"><span class="mt-egg big crack"><i></i></span>${animImg(no)}</div><div class="mt-rv-st sm">${st.map(k=>stHTML(k)).join('')}</div>`,`${esc(byNo(no).name)} can be your partner now, and you got 2 stickers`)}
 
-/* ---------- sticker book: pick up to 3 for the trainer card ---------- */
+/* ---------- sticker book: pick up to 5 for the trainer card ---------- */
 function openStickers(){openSheet('My sticker book',body=>{const m=MT(),K=Object.keys(m.stickers).sort((a,b)=>(+a.split(':')[0])-(+b.split(':')[0]));
-  body.innerHTML=K.length?`<p class="hint">Tap a sticker to put it on your trainer card (up to 3).</p><div class="st-grid">${K.map(k=>`<button class="st-cell ${m.onCard.includes(k)?'on':''}" data-stk="${k}">${stHTML(k)}${m.stickers[k]>1?`<em>×${m.stickers[k]}</em>`:''}<small>${esc(byNo(+k.split(':')[0])?.name||'')}</small></button>`).join('')}</div>`
+  body.innerHTML=K.length?`<p class="hint">Tap a sticker to put it on your trainer card (up to 5). Move them about in My trainer card.</p><div class="st-grid">${K.map(k=>`<button class="st-cell ${m.onCard.includes(k)?'on':''}" data-stk="${k}">${stHTML(k)}${m.stickers[k]>1?`<em>×${m.stickers[k]}</em>`:''}<small>${esc(byNo(+k.split(':')[0])?.name||'')}</small></button>`).join('')}</div>`
     :`<div class="sb-empty"><span>📒</span><b>No stickers yet</b><small>Buy a sticker pack in the Poké Mart, or hatch an egg.</small></div>`;
-  body.onclick=e=>{const b=e.target.closest("[data-stk]");if(!b)return;const k=b.dataset.stk,i=m.onCard.indexOf(k);if(i>=0)m.onCard.splice(i,1);else{if(m.onCard.length>=3)m.onCard.shift();m.onCard.push(k)}save2();sfx?.('pop');refreshSheet()}})}
+  body.onclick=e=>{const b=e.target.closest("[data-stk]");if(!b)return;const k=b.dataset.stk,i=m.onCard.indexOf(k);if(i>=0)m.onCard.splice(i,1);else{if(m.onCard.length>=5)m.onCard.shift();m.onCard.push(k)}save2();sfx?.('pop');refreshSheet()}})}
 function mtStickersOnCard(){const tcd=$('#trainerBody .tcard');if(!tcd)return;tcd.querySelector('.tc-sts')?.remove();const S=MT().onCard;if(!S.length)return;
   tcd.insertAdjacentHTML('beforeend',`<div class="tc-sts" aria-hidden="true">${S.map((k,i)=>stHTML(k,'p'+i)).join('')}</div>`)}
 
@@ -159,7 +159,7 @@ function buddyRender(){const home=$('#v-home'),tr=home?.querySelector('.trainer'
   if(!m.buddy){el.innerHTML=`<button class="bd-pickme"><span class="bdy-egg"></span><span><b>Choose your buddy!</b><small>A Pokémon that grows up with you</small></span><span class="chev">›</span></button>`;return}
   const lv=buddyLv(),st=buddyStage(lv),no=m.buddy.line[st],next=BUDDY_AT[st+1],p=byNo(no);
   const sh=!!(m.owned.xshiny&&m.shinyOn!==false);el.dataset.home=m.home||'';
-  el.innerHTML=`<div class="bdy-stage">${animImg(no,sh,'bdy-mon')}<i class="bdy-shadow"></i></div><div class="bdy-tx"><b>${sh?'✨ Shiny ':''}${esc(p?.name||'')}</b><small>${next?`Evolves at level ${next} · ${next-lv} to go`:'Fully evolved!'}</small>${next?`<span class="bdy-bar"><i style="--p:${Math.min(1,(lv-BUDDY_AT[st])/(next-BUDDY_AT[st]))}"></i></span>`:''}</div><span class="bdy-say" hidden></span>`;
+  el.innerHTML=`<div class="bdy-stage">${animImg(no,sh,'bdy-mon')}<i class="bdy-shadow"></i></div><div class="bdy-tx"><b>${sh?'✨ Shiny ':''}${esc(p?.name||'')}</b><small>${next?`Evolves at level ${next}`:'Fully evolved!'}</small>${next?`<span class="bdy-bar"><i style="--p:${Math.min(1,(lv-BUDDY_AT[st])/(next-BUDDY_AT[st]))}"></i></span>`:''}</div><span class="bdy-say" hidden></span>`;
   if(st>(m.buddy.seen??st)){m.buddy.seen=st;save2();setTimeout(()=>buddyEvolve(m.buddy.line[st-1],no),900)}else if(m.buddy.seen===undefined){m.buddy.seen=st;save2()}}
 function buddyCheer(text,coins){const el=$('#buddy');if(!el)return;const mon=el.querySelector('.bdy-mon'),s=el.querySelector('.bdy-say');
   if(mon){mon.classList.remove('cheer');void mon.offsetWidth;mon.classList.add('cheer')}

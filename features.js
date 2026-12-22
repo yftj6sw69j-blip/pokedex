@@ -18,7 +18,8 @@ function save2(){try{localStorage.setItem(KEY2,JSON.stringify({prof,packs,pack,l
   const nm=(prof.name||'').trim();if(nm&&nm!=='Trainer')localStorage.setItem('pokedex.name',nm);if(prof.partner)localStorage.setItem('pokedex.partner',String(prof.partner))}catch(e){}}
 
 /* ---------- ranks by level ---------- */
-const RANKS=[[1,'Rookie'],[3,'Pokémon Trainer'],[6,'Ace Trainer'],[10,'Gym Challenger'],[15,'Gym Leader'],[22,'Elite Four'],[30,'Champion'],[45,'Pokémon Master']];
+const RANKS=[[1,'Rookie'],[3,'Pokémon Trainer'],[6,'Ace Trainer'],[10,'Gym Challenger'],[15,'Gym Leader'],[22,'Elite Four'],[30,'Champion'],[45,'Pokémon Master'],
+  [55,'Crystal Master'],[65,'Magma Master'],[75,'Galaxy Master'],[85,'Legendary Master'],[99,'Eternal Master']];
 const rankOf=lv=>RANKS.filter(r=>lv>=r[0]).pop()[1];
 const nextRank=lv=>RANKS.find(r=>r[0]>lv);
 
@@ -29,10 +30,10 @@ function sheetEl(){let s=$('#sheet');if(s)return s;s=document.createElement('sec
   document.body.appendChild(s);s.querySelector('.sh-back').addEventListener('click',()=>closeSheet());return s}
 async function openSheet(title,render,{replace=false}={}){const s=sheetEl();
   if(replace)sheetStack.pop();sheetStack.push({title,render});
-  const first=s.hidden;s.querySelector('.sh-title').textContent=title;const body=s.querySelector('.sh-body');
+  const first=s.hidden;s.querySelector('.sh-title').textContent=title;let body=s.querySelector('.sh-body');
   if(!first){ // page inside a page: old content leaves left on Exit, new arrives from the right on LIFT
     body.style.transition='clip-path 200ms var(--exit), transform 200ms var(--exit)';body.style.clipPath='inset(0 100% 0 0)';body.style.transform='translateX(-24px)';await wait(200)}
-  body.innerHTML='';render(body);body.scrollTop=0;s.scrollTop=0;
+  body=freshBody();render(body);body.scrollTop=0;s.scrollTop=0;
   if(first){s.hidden=false;s.style.transition='none';s.style.clipPath='inset(100% 0 0 0)';s.style.transform='translateY(28px)';void s.offsetWidth;
     s.style.transition='clip-path var(--sp-lift-ms) var(--sp-lift), transform var(--sp-lift-ms) var(--sp-lift)';s.style.clipPath='inset(0 0 0 0)';s.style.transform='none';
     document.body.classList.add('sheet-open')}
@@ -43,7 +44,9 @@ async function closeSheet(all){const s=$('#sheet');if(!s||s.hidden)return;sheetS
   if(!all&&sheetStack.length){const prev=sheetStack.pop();return openSheet(prev.title,prev.render)}
   sheetStack.length=0;s.style.transition='clip-path 240ms var(--exit), transform 240ms var(--exit)';s.style.clipPath='inset(100% 0 0 0)';s.style.transform='translateY(28px)';
   await wait(240);s.hidden=true;document.body.classList.remove('sheet-open');renderHome();if(!$('#v-dex').hidden)renderGrid()}
-function refreshSheet(){const top=sheetStack[sheetStack.length-1];if(!top)return;const body=$('#sheet .sh-body');const y=$('#sheet').scrollTop;body.innerHTML='';top.render(body);$('#sheet').scrollTop=y}
+// every page gets a brand new body, so taps meant for an earlier page (or an earlier draw of this one) can't fire again
+function freshBody(){const b=$('#sheet .sh-body'),n=b.cloneNode(false);b.replaceWith(n);return n}
+function refreshSheet(){const top=sheetStack[sheetStack.length-1];if(!top)return;const y=$('#sheet').scrollTop,body=freshBody();top.render(body);$('#sheet').scrollTop=y}
 function riseIn(root){root.querySelectorAll('.mask>span').forEach((s,i)=>{s.style.setProperty('--i',i)});root.classList.remove('rise');void root.offsetWidth;root.classList.add('rise')}
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(open)closeTile();else closeSheet()}});
 
@@ -105,10 +108,11 @@ document.addEventListener('click',e=>{const al=e.target.closest('[data-album]');
 /* ---------- trainer profile, levels and ranks ---------- */
 function partnerArt(){return prof.partner?`<img src="${ART(prof.partner)}" alt="">`:esc((prof.name||'T')[0].toUpperCase())}
 function openLevels(){openSheet('Levels and ranks',body=>{const A=albums(),xp=xpOf(A),lv=lvOf(xp),nr=nextRank(lv);
-  const rows=[['A new Pokémon','100 XP'],['Another card of a Pokémon you have','20 XP'],['Rare card bonus','+150 XP'],['Ultra rare bonus','+400 XP'],['Your own photo of a card','+25 XP'],['Each Pack Bingo line','+50 XP'],['Pack Bingo full house','+300 XP'],['Finishing an album','+500 XP']];
-  body.innerHTML=`<div class="lv-hero"><div class="lv-badge"><span>LEVEL</span><b>${lv}</b></div><div><div class="mask"><span class="lv-rank">${rankOf(lv)}</span></div><div class="mask"><span class="muted">${xp.toLocaleString()} XP · ${xpInto(xp).left.toLocaleString()} XP to level ${lv+1}</span></div>${nr?`<div class="mask"><span class="muted">Reach level ${nr[0]} to become <b>${nr[1]}</b></span></div>`:''}</div></div>
+  const rows=[['A new Pokémon','100 XP'],['Another card of a Pokémon you have','20 XP'],['Rare card bonus','+150 XP'],['Ultra rare bonus','+400 XP'],['Your own photo of a card','+25 XP'],['Each Pack Bingo line','+50 XP'],['Pack Bingo full house','+300 XP'],['Finishing an album','+500 XP'],['Special trophies','+50 to +1,000 XP']];
+  body.innerHTML=`<div class="lv-hero"><div class="lv-badge"><span>LEVEL</span><b>${lv}</b></div><div><div class="mask"><span class="lv-rank">${rankOf(lv)}</span></div><div class="mask"><span class="muted">${xp.toLocaleString()} XP · ${xpInto(xp).left.toLocaleString()} XP to ${xpInto(xp).next}</span></div>${nr?`<div class="mask"><span class="muted">Reach level ${nr[0]} to become <b>${nr[1]}</b></span></div>`:''}</div></div>
    <button class="cta rw-lvbtn" data-fn="openRoad">🎁 Reward road${typeof rwReady==='function'&&rwReady(lv)?` · ${rwReady(lv)} to open`:''}</button>
    <p class="hint">Every level needs a bit more XP than the one before, and every level has a prize on the Reward road.</p>
+   ${typeof starPanel==='function'?starPanel(xp):''}
    <div class="sec">How to earn XP</div><div class="rules">${rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>
    <div class="sec">Ranks</div><div class="ranks">${RANKS.map(r=>`<div class="${lv>=r[0]?'got':''}"><b>Level ${r[0]}</b><span>${r[1]}</span>${lv>=r[0]?'<i>✓</i>':''}</div>`).join('')}</div>`})}
 function openProfile(){openSheet('My trainer card',body=>{const A=albums(),xp=xpOf(A),lv=lvOf(xp);
