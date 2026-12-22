@@ -22,8 +22,9 @@ function openTreasures(){openSheet('My treasures',async body=>{
   const P=[L[1],L[0],L[2]].filter(Boolean),cls=L.length>1?['p2','p1','p3']:['p1'];
   out.innerHTML=`<div class="vt-pod tz-pod">${P.map((c,k)=>`<button class="vt-pc ${cls[k]} opencard" data-no="${c.no}"><span class="vt-crown">${cls[k]==='p1'?'👑':cls[k]==='p2'?'🥈':'🥉'}</span><span class="vt-img">${cardImg(c)}</span><b>${esc(c.name)}</b><small>${gbpOrCoins(c.g)}</small><i class="vt-step">${cls[k].slice(1)}</i></button>`).join('')}</div>
     ${L.length>3?`<div class="vt-list">${L.slice(3).map((c,i)=>`<button class="vt-row opencard" data-no="${c.no}"><span class="vt-rank">${i+4}</span><span class="vt-th">${cardImg(c)}</span><span class="vt-tx"><b>${esc(c.name)}</b><small>${esc(c.set||'')}${c.number?' · '+esc(c.number):''}</small>${valueHTML(c.rarity,c.id,c.g)}</span></button>`).join('')}</div>`:''}
+    <button class="ghost tz-again">⛏️ Dig up my best treasure again</button>
     <p class="hint">Values are rough guides for perfect copies. Bent or scratched cards are worth less, so keep your treasures safe!</p>`;
-  riseIn(out)})}
+  out.querySelector('.tz-again').onclick=()=>treasureShow(L[0],L[0].g,0);riseIn(out)})}
 
 /* ================= sort by value ================= */
 (function(){const sel=$('#sort');if(sel&&!sel.querySelector('[value=val]'))sel.insertAdjacentHTML('beforeend','<option value="val">£ Most valuable</option>');
@@ -54,12 +55,7 @@ async function treasureCheck(card){if(!card||!card.id||/^manual-/.test(card.id)|
   await wait(2600);await waitPrices([card.id]);const g=priceOf(card.id);if(g==null||g<5)return;
   for(let i=0;i<40&&(busy||catching||(typeof celebBusy!=='undefined'&&celebBusy));i++)await wait(400);
   const xp=g>=20?250:100,lb=lvOf(xpOf(albums()));prof.tre={...(prof.tre||{}),[card.id]:xp};save2();
-  const ov=document.createElement('div');ov.className='tz-found'+(g>=20?' mega':'');
-  ov.innerHTML=`<div class="tz-rays"></div><div class="tz-card">${card.imgL||card.img?`<img src="${esc(card.imgL||card.img)}" alt="">`:`<img class="partart" src="${ART(card.no)}" alt="">`}</div>
-    <div class="tz-words"><div class="mask"><span class="tz-tagl">${g>=20?'MEGA TREASURE!':'TREASURE FOUND!'}</span></div><div class="mask"><span class="tz-big">${esc(card.name)}</span></div>
-    <div class="mask"><span class="tz-small">${showGBP()?'Worth about '+fmtGBP(g):'Worth '+'🪙'.repeat(coinsOf(g))} · +${xp} XP</span></div><div class="mask"><span class="tz-tip">Put it in a sleeve to keep it safe!</span></div></div><span class="tz-close">Tap to close</span>`;
-  document.body.appendChild(ov);void ov.offsetWidth;ov.classList.add('on');riseIn(ov.querySelector('.tz-words'));if(typeof sfx==='function')sfx('bingo');navigator.vibrate?.([30,60,30]);fxPop(ov,innerWidth/2,innerHeight*.42,g>=20?['#ffe27a','#ff4656','#ffffff','#b07cff']:['#ffe27a','#ffffff','#ffb300'],g>=20?90:54);
-  ov.addEventListener('click',async()=>{ov.classList.add('off');await wait(RM?0:260);ov.remove();renderHome();if(typeof celebrateAfter==='function')celebrateAfter(lb,lvOf(xpOf(albums())))},{once:true})}
+  await treasureShow(card,g,xp);renderHome();if(typeof celebrateAfter==='function')celebrateAfter(lb,lvOf(xpOf(albums())))} // the dig itself is in catch.js
 const _acTz=afterCatch;afterCatch=async function(p,card,lb,la){const r=await _acTz(p,card,lb,la);treasureCheck(card);return r};
 
 /* ================= Is it worth anything? ================= */

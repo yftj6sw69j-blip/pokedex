@@ -61,7 +61,7 @@ function valueHTML(rarity,id,g,card){const b=rarBand(rarity);let est=false,ver='
   if(known&&g==null){const oc=ownedCard(id);g=estOf(rarity||oc?.rarity,oc?.setId||String(id||'').split('-')[0]);est=g!=null}const n=coinsOf(g);
   const val=!known?'<em class="vl-wait">checking value…</em>':g==null?'<em>Value: not known yet</em>':
     `<span class="vl-coins" aria-label="Value ${n} of 5">${'🪙'.repeat(n)}<i>${'🪙'.repeat(5-n)}</i></span>${showGBP()?`<b class="vl-gbp">about ${fmtGBP(g)}${ver?` <small class="vl-est vl-ver">${VER_NAME[ver]}</small>`:''}${est?' <small class="vl-est">estimate</small>':''}</b>`:''}`;
-  return `<span class="vl rb-${b.k}" data-pv="${esc(id||'')}"><span class="vl-r"><i></i>${esc(b.l)}</span><span class="vl-v">${val}</span></span>`}
+  return `<span class="vl rb-${b.k}" ${rarity?`style="--rb:${rlOf(rarity).c}"`:''} data-pv="${esc(id||'')}"><span class="vl-r"><i></i>${esc(b.l)}</span><span class="vl-v">${val}</span></span>`}
 
 // batch-fetch prices for cards he owns (20 at a time), then patch any value rows on screen
 let priceBusy=false;
