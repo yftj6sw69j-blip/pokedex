@@ -57,7 +57,7 @@ async function pileFound(hit,pre){pileWait=true;const ov=$('#scanner'),tray=ov.q
   tray.onclick=e=>{const k=e.target.closest('[data-k]');if(k){i=+k.dataset.k;show();return}
     if(e.target.closest('.pl-skip')){tray.hidden=true;pileWait=false;msg.textContent='Next card!';return}
     const a=e.target.closest('.pl-add');if(a&&!a.disabled){pileAdd(L[i]);tray.hidden=true;pileWait=false;msg.textContent='Added! Next card…'}}}
-function pileAdd(c){const card=toEntry(c),p=byNo(card.no);if(!p)return;const cn=(own[p.no]||[]).filter(x=>x.id===card.id).length;if(cn)card.copy=cn;const isNew=!has(p.no);
+function pileAdd(c){const card=toEntry(c),p=byNo(card.no);if(!p)return;const cn=nextCopy(p.no,card.id);if(cn)card.copy=cn;const isNew=!has(p.no);
   (own[p.no]=own[p.no]||[]).push(card);(card.also||[]).forEach(n=>{if(byNo(n)&&!(own[n]||[]).some(x=>x.id===card.id))(own[n]=own[n]||[]).push({...card,no:n,also:[]})});
   delete wish[p.no];card.wasNew=isNew;save();if(pack){pack.cards.push(card.id);save2();renderPackBar()}
   const xp=(isNew?100:20)+(card.tier==='r'?150:card.tier==='u'?400:0);pileList.push({card,p,isNew,xp});if(typeof sfx==='function')sfx(card.tier==='c'?'pop':'catch');
