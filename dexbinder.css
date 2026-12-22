@@ -90,26 +90,23 @@
 /* the pages stacked under the open ones: thicker on the side he has turned */
 .b5-bk::after{content:"";position:absolute;inset:14px calc(13px - var(--er)*6px) 9px calc(13px - var(--el)*6px);border-radius:7px;background:repeating-linear-gradient(90deg,#dfe4f2 0 1px,#8b93aa 1px 2px)}
 .b5 .bd-spread{z-index:1;margin:0;padding:0;border:0;border-radius:8px;background:#141828;grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr);overflow:visible}
-.b5 .bd-pg{gap:4px;padding:5px 5px 7px;border-radius:7px;background:linear-gradient(135deg,#2c3350,#1a1f34 60%,#232943)}
-.b5 .bd-spread>.bd-pg:first-child{box-shadow:inset -14px 0 14px -10px #000b}.b5 .bd-spread>.bd-pg:last-of-type{box-shadow:inset 14px 0 14px -10px #000b}
-.b5 .bd-pg h3{font:700 12px/1.3 var(--display);letter-spacing:0;text-transform:none;color:#c8cfe4}
-.b5 .bd-pg.full{background:linear-gradient(135deg,#8a6510,#3e2c08 45%,#9a7318)}.b5 .bd-pg.full h3{color:#ffe9a4}
-.b5 .bd-pg.blank{min-height:0;color:#aab3cc}
+/* a page is one canvas (binder4.js) with see-through buttons over its pockets */
+.b5 .bd-pg{display:block;position:relative;padding:0;border-radius:7px;background:none}
+.b5 .bd-pg>canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
+.b5 .pt-slot{min-width:0;position:relative}.b5 .bd-pg{contain:layout style}
 .b5 .bd-rings{position:relative;z-index:6;pointer-events:none;justify-content:space-around}
 .b5 .bd-rings i{width:27px;height:11px;margin:0 -9px;border-radius:9px;background:linear-gradient(#6d7488,#fff 32%,#aab1c4 55%,#4a5068);box-shadow:0 3px 4px #000a}
 .b5 .bd-rings i:nth-child(n+4){display:none}
-/* a clear plastic pocket: seam, card, then the glare of the plastic over it */
-.b5 .bd-pk{border-radius:4px;padding:0;background:radial-gradient(circle at 50% 38%,var(--c),var(--d) 74%);box-shadow:0 0 0 1px #ffffff3d,0 2px 5px #0007}
-.b5 .bd-pk::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(#ffffff59,transparent 7%),linear-gradient(118deg,#ffffff3b 0 18%,transparent 18.5% 30%,#ffffff1f 30.5% 38%,transparent 38.5%)}
-.b5 .bd-pk.missing{background:linear-gradient(#0d111d,#171c2c);box-shadow:0 0 0 1px #ffffff24,inset 0 2px 6px #000a}
-.b5 .bd-pk.missing::after{opacity:.4}.b5 .bd-pk.missing .art{filter:brightness(0) invert(1);opacity:.13}
-.b5 .bd-cd{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.b5 .bd-pk .bd-no{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);z-index:3;padding:1.5px 5px;border-radius:5px;background:#05060bd0;font-size:12px;text-shadow:none}
-.b5 .bd-pk.missing .bd-no{background:none;color:#98a2bd}
-.b5 .bd-pk.hit{overflow:visible;animation:none;box-shadow:0 0 0 2.5px var(--gold1),0 0 18px #ffe27ab0}.b5 .bd-pk.hit .bd-cd{border-radius:4px}
-.b5 .bd-pk.hit .bd-no{color:#2a1c00;background:var(--gold1)}
-.b5 .bd-pk.wait>*{visibility:hidden}.b5 .bd-pk.wait{background:#0d111d;box-shadow:0 0 0 1px #ffffff3d}
-.b5 .pt-face{border-radius:7px;background:#1f2540}.b5 .pt-face>.bd-pg{background:linear-gradient(135deg,#2c3350,#1a1f34 60%,#232943)}.b5 .pt-face>.bd-pg.full{background:linear-gradient(135deg,#8a6510,#3e2c08 45%,#9a7318)}
+.b5 .bd-pk{position:absolute;padding:0;border-radius:4px;background:none;box-shadow:none;overflow:visible;transition:none}
+.b5 .bd-pk:active{transform:none;box-shadow:0 0 0 2px #fff}
+.b5 .bd-pk.hit{animation:none;box-shadow:0 0 0 2.5px var(--gold1),0 0 18px #ffe27ab0}
+.b5 .bd-pk.wait{background:#0d111d;box-shadow:0 0 0 1px #ffffff3d}
+/* a leaf in the air: front, back (already mirrored, so it reads right once it is over), and the shade of its angle */
+.b5 .pt-leaf{position:absolute;top:0;pointer-events:none;will-change:transform;transform-style:flat}
+.b5 .pt-leaf.fwd{right:0;transform-origin:0 50%}.b5 .pt-leaf.back{left:0;transform-origin:100% 50%}
+.b5 .pt-f,.b5 .pt-k{position:absolute;inset:0}.b5 .pt-k{transform:scaleX(-1);visibility:hidden}
+.b5 .pt-leaf.over .pt-k{visibility:visible}.b5 .pt-leaf.over .pt-f{visibility:hidden}
+.b5 .pt-sh{position:absolute;inset:0;border-radius:7px;background:#04060d;opacity:0;will-change:opacity}
 /* the front cover */
 .b5-lid{position:absolute;top:0;bottom:0;left:50%;width:50%;z-index:20;transform-origin:0 50%;transform-style:preserve-3d;pointer-events:none}
 .b5-lid>*{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
@@ -117,6 +114,7 @@
 .b5-fr::before{content:"";position:absolute;inset:6px 6px 6px 18px;border-radius:9px;border:1.5px dashed #ffffff66}
 .b5-fr svg{width:58px;height:58px}.b5-fr b{font:700 19px/1.12 var(--display);letter-spacing:-.02em;text-shadow:0 1px 4px #0008;overflow-wrap:anywhere;padding-left:10px}.b5-fr small{font-size:13px;color:#fffffff0;padding-left:10px}
 .b5-bc{transform:rotateY(180deg)}.b5-bc>.b5-bk{position:absolute;left:0;top:0;width:200%;height:100%;box-sizing:border-box}
+.b5-fr{background-color:color-mix(in oklab,var(--bc) 60%,#000)}
 /* flying card */
 .b5-fly{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}.b5-fly>.b5-th{position:absolute;left:0;top:0;margin:0;transform-origin:0 0}
 .b5-ring{position:absolute;border-radius:9px;box-shadow:0 0 0 3px var(--gold1)}
@@ -125,13 +123,12 @@
 .b5-nav{display:grid;grid-template-columns:46px 1fr 46px;gap:10px;align-items:center;margin-top:14px}
 .b5-nav button{width:46px;height:52px;border-radius:14px;background:linear-gradient(#ffffff14,#ffffff08),var(--panel);border:1px solid var(--line);font:700 24px/1 var(--display);transition:transform var(--sp-snap-ms) var(--sp-snap)}.b5-nav button:active{transform:scale(.92)}.b5-nav button:disabled{opacity:.35}
 .b5-mid{min-width:0;text-align:center}.b5-mid #bdLbl{font:600 15px/1.2 var(--display);font-variant-numeric:tabular-nums}
-.b5-map{position:relative;height:36px;touch-action:none;cursor:pointer;display:flex;align-items:flex-end;gap:1px;padding:0 1px}
-.b5-map i{flex:1;min-width:0;height:26px;border-radius:1px;background:linear-gradient(to top,var(--bc) calc(var(--f)*100%),#ffffff1f 0)}
+.b5-map{position:relative;height:46px;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+.b5-map span{position:absolute;left:0;right:0;bottom:6px;height:28px;display:flex;align-items:flex-end;gap:1px;pointer-events:none}
+.b5-map i{flex:1;min-width:0;height:28px;border-radius:1px;background:linear-gradient(to top,var(--bc) calc(var(--f)*100%),#ffffff1f 0)}
 .b5-map i.full{background:linear-gradient(var(--gold1),var(--gold2))}
-.b5-map u{position:absolute;left:0;bottom:-3px;height:32px;width:var(--w);min-width:9px;border-radius:4px;border:2px solid #fff;box-shadow:0 0 0 1px #0009,0 2px 8px #000a;box-sizing:border-box;transform:translateX(var(--x,0));transition:transform var(--sp-snap-ms) var(--sp-snap)}
+.b5-map u{position:absolute;left:0;bottom:2px;height:36px;width:12px;border-radius:5px;border:2px solid #fff;box-shadow:0 0 0 1px #0009,0 2px 8px #000a;box-sizing:border-box;pointer-events:none;will-change:transform;transition:transform var(--sp-snap-ms) var(--sp-snap)}
 .b5-map.drag u{transition:none}
-.b5-map em{position:absolute;left:0;bottom:36px;padding:7px 12px;border-radius:11px;background:#fff;color:#151a2c;font:700 14px/1 var(--display);white-space:nowrap;transform:translateX(calc(var(--x,0px) - 50% + 5px)) scale(0);transform-origin:50% 130%;transition:scale 0s;z-index:8}
-.b5-map.drag em{transform:translateX(clamp(0px,calc(var(--x,0px) - 50% + 5px),calc(var(--mw) - 100%))) scale(1)}
 .b5-key{margin:8px 0 0;font-size:13px;color:var(--muted);text-align:center}
 @media (max-width:359px){.b5-w>.b5-dg{display:none}.tile .nm{font-size:12px;letter-spacing:-.03em}}
 @media (prefers-reduced-motion:reduce){.dh-arts img{animation:none}.b5-map u,.b5-tabs button,.rb-r{transition:none}}
