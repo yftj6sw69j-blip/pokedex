@@ -3,7 +3,7 @@
    a synthesised sound pack, haptic taps, and cards that tilt with the phone. */
 
 /* ---------- set colours ---------- */
-const SETCOL_KEY='pokedex.setcol.v1';let setCol={};try{setCol=JSON.parse(localStorage.getItem(SETCOL_KEY)||'{}')}catch(e){}
+const SETCOL_KEY='pokedex.setcol.v2';let setCol={};try{setCol=JSON.parse(localStorage.getItem(SETCOL_KEY)||'{}')}catch(e){}
 function hsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return '#'+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('')}
 const FX=['stars','sparks','ripples','embers','leaves','mist','rings','scales'];
 function setKey(sid){const key='set:'+sid;let h=setCol[sid];
@@ -11,11 +11,13 @@ function setKey(sid){const key='set:'+sid;let h=setCol[sid];
   XT[key]=[hsl(h,78,58),hsl(h,60,14),FX[Math.abs(Math.round(h/45))%FX.length],sid];return key}
 const sampling=new Set();
 function sampleSet(sid){if(sampling.has(sid))return;sampling.add(sid);const im=new Image();im.crossOrigin='anonymous';
-  im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');g.drawImage(im,0,0,32,32);const d=g.getImageData(0,0,32,32).data;
+  const urls=setPicUrls(sid,'logo');let k=0;const next=()=>{if(k<urls.length)im.src=urls[k++]};im.onerror=next;
+  im.onload=()=>{if(im.naturalHeight>im.naturalWidth*1.1){next();return}try{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');g.drawImage(im,0,0,32,32);const d=g.getImageData(0,0,32,32).data;
     let x=0,y=0,w=0;for(let i=0;i<d.length;i+=4){const r=d[i]/255,gg=d[i+1]/255,b=d[i+2]/255,al=d[i+3]/255,mx=Math.max(r,gg,b),mn=Math.min(r,gg,b),sat=mx-mn;if(al<.5||sat<.18)continue;
       let h=mx===r?((gg-b)/sat)%6:mx===gg?(b-r)/sat+2:(r-gg)/sat+4;h*=60;const wt=sat*al;x+=Math.cos(h*Math.PI/180)*wt;y+=Math.sin(h*Math.PI/180)*wt;w+=wt}
-    if(w>0){setCol[sid]=Math.round((Math.atan2(y,x)*180/Math.PI+360)%360);localStorage.setItem(SETCOL_KEY,JSON.stringify(setCol))}}catch(e){}};
-  im.src=`https://images.pokemontcg.io/${sid}/logo.png`}
+    if(w>0){setCol[sid]=Math.round((Math.atan2(y,x)*180/Math.PI+360)%360);localStorage.setItem(SETCOL_KEY,JSON.stringify(setCol));
+      const c=XT[setKey(sid)];document.querySelectorAll('.bk').forEach(b=>{if(b.dataset.album==='set:'+sid){b.style.setProperty('--c',c[0]);b.style.setProperty('--d',c[1])}})}}catch(e){}};
+  next()}
 
 /* ---------- binder covers, unlocked by level ---------- */
 const COVERS=[['classic',1,'Classic'],['leather',3,'Leather'],['holo',6,'Holo'],['type',10,'My type'],['gold',15,'Gold']];
