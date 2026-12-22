@@ -206,6 +206,8 @@ button.vt-row{width:100%;text-align:left;transition:transform var(--sp-snap-ms) 
 .sc-torch.on{background:#ffe27a}
 .scanner .sc-tip{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 .pick.best-match{box-shadow:0 0 0 3px #3ddc84,0 10px 30px #3ddc8444;position:relative}
+.pick.close-match{box-shadow:0 0 0 2px #ffd84a,0 8px 24px #ffd84a33;position:relative}
+.pick.close-match .bm-tag{background:#ffd84a;color:#3a2a00}
 .bm-tag{position:absolute;top:-8px;left:50%;transform:translateX(-50%);z-index:3;padding:3px 10px;border-radius:999px;background:#3ddc84;color:#032;font:800 11px var(--display);white-space:nowrap}
 
 /* ===== card back extras ===== */
