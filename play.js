@@ -175,9 +175,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-claim]');i
    wiring: home, albums and the Trainer tab
    ===================================================================== */
 if(typeof renderHomeExtra==='function'){const _h=renderHomeExtra;renderHomeExtra=function(A,xp,lv){_h(A,xp,lv);
-  const wb=$('#weekBox');if(wb)wb.innerHTML=Object.keys(own).length?`<div class="wk-open" role="button" tabindex="0" aria-label="Weekly challenges">${challengeHTML(true)}</div>`:'';
-  const fa=$('#famAlb');if(fa){const F=families(),d=F.filter(f=>f.done).length,going=F.filter(f=>f.started&&!f.done).sort((a,b)=>(a.tot-a.have)-(b.tot-b.have)).slice(0,3);
-    fa.innerHTML=`<button class="album" id="openFams"><div class="ic fam-ic" aria-hidden="true"></div><div class="tx"><div class="t1">All evolution families</div><div class="t2">${d} of ${F.length} badges won</div></div><span class="chev">›</span></button>${going.map(famRow).join('')}`}}}
+  const wb=$('#weekBox');if(wb)wb.innerHTML=Object.keys(own).length?`<div class="wk-open" role="button" tabindex="0" aria-label="Weekly challenges">${challengeHTML(true)}</div>`:'';}}
 document.addEventListener('click',e=>{if(e.target.closest('.wk-open')&&!e.target.closest('[data-claim]'))openChallenges();if(e.target.closest('#openFams'))openFamilies()});
 if(typeof renderTrainer==='function'){const _t=renderTrainer;renderTrainer=function(){_t();const S=challengeState(),ready=S.filter(c=>c.ready).length,F=families();
   $('#trainerBody .tcard').insertAdjacentHTML('afterend',`<div class="sec">Play</div><div class="play-grid">
