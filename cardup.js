@@ -3,7 +3,8 @@
    clock, the holo frame turns slowly, nothing fades. */
 
 const CARD_TIERS=[[1,'rookie','Rookie card'],[3,'trainer','Trainer card'],[6,'bronze','Bronze card'],[10,'silver','Silver card'],
-  [15,'gold','Gold card'],[22,'holo','Holo card'],[30,'champion','Champion card'],[45,'master','Master card']];
+  [15,'gold','Gold card'],[22,'holo','Holo card'],[30,'champion','Champion card'],[45,'master','Master card'],
+  [55,'crystal','Crystal card'],[65,'magma','Magma card'],[75,'galaxy','Galaxy card'],[85,'legendary','Legendary card'],[99,'eternal','Eternal card']];
 const cardTier=lv=>[...CARD_TIERS].reverse().find(t=>lv>=t[0]);
 const nextTier=lv=>CARD_TIERS.find(t=>t[0]>lv);
 const AV_COLOURS=[['auto','My type'],...Object.keys(T).map(k=>[k,T[k][3]]),['gold','Gold'],['night','Night'],['rainbow','Rainbow']];

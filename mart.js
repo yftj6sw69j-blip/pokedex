@@ -6,7 +6,7 @@
 const MT=()=>{prof.mart=prof.mart||{};const m=prof.mart;m.spent=m.spent||0;m.owned=m.owned||{};m.stickers=m.stickers||{};m.onCard=m.onCard||[];m.eggs=m.eggs||[];m.ball=m.ball||'poke';m.theme=m.theme||'';return m};
 const mtCards=()=>Object.values(own).reduce((s,a)=>s+a.length,0);
 // earned is worked out from what he has, so nothing can be double-counted: 10 a card, 60 a level, 40 a reward chest
-function mtEarned(){let lv=1;try{lv=lvOf(xpOf(albums()))}catch(e){}const ch=Object.keys((prof.rw&&prof.rw.claimed)||{}).length;return mtCards()*10+(lv-1)*60+ch*40}
+function mtEarned(){let lv=1;try{lv=lvOf(xpOf(albums()))}catch(e){}const ch=Object.keys((prof.rw&&prof.rw.claimed)||{}).length;return mtCards()*10+(lv-1)*60+ch*40+(typeof starsNow==='function'?starsNow()*STAR_COINS:0)}
 const mtCoins=()=>Math.max(0,mtEarned()-MT().spent);
 const COIN='<i class="mt-coin" aria-hidden="true"></i>';
 
@@ -97,7 +97,7 @@ function openMart(){mtApply();openSheet('Poké Mart',body=>{const m=MT(),c=mtCoi
     grid=item('egg','<span class="mt-egg"><i></i></span>','Mystery egg',EGG_PRICE,'',1,`<small>Hatches after ${EGG_CARDS} more cards</small>`)+item('pack',`<span class="mt-pack">${stHTML(25)}${stHTML(4,'b')}${stHTML(7,'c')}</span>`,'Sticker pack',PACK_PRICE,'',1,'<small>3 stickers, maybe holo or gold</small>')
       +m.eggs.map((e,i)=>{const left=Math.max(0,e.at+EGG_CARDS-cards);return `<div class="mt-item mt-myegg ${left?'':'ready'}"><div class="mt-pic"><span class="mt-egg ${left?'':'wob'}"><i></i></span></div><b>${left?'Your egg':'Ready to hatch!'}</b><small>${left?`${left} more card${left===1?'':'s'} to go`:'Tap to hatch it'}</small>${left?'':`<button class="mt-buy" data-hatch="${i}">🥚 Hatch!</button>`}</div>`}).join('')}
   const nSt=Object.values(m.stickers).reduce((s,x)=>s+x,0),C=mtCollected();
-  body.innerHTML=`<div class="mt-top"><div class="mt-bal">${COIN}<b>${c.toLocaleString()}</b><span>Pokécoins</span></div><small>You get 10 for every card, 60 for every level and 40 for every reward chest.</small>
+  body.innerHTML=`<div class="mt-top"><div class="mt-bal">${COIN}<b>${c.toLocaleString()}</b><span>Pokécoins</span></div><small>You get 10 for every card, 60 for every level, 40 for every reward chest and 500 for every Master Star.</small>
      <div class="mt-col"><span>Collected <b>${C.have}</b> of ${C.all}</span><i style="--p:${C.have/C.all}"></i></div></div>
    <div class="mt-tabs" role="tablist">${MT_TABS.map(([k,n])=>`<button role="tab" aria-selected="${mtTab===k}" data-mt="${k}">${n}</button>`).join('')}</div>
    ${note}<div class="mt-grid">${grid}</div>

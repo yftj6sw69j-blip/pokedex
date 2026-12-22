@@ -50,13 +50,13 @@ function tpHero(card,x){const nm=(prof.name||'').trim()||'Trainer',no=prof.partn
      <span class="tp-beam b1"></span><span class="tp-beam b2"></span>
      <svg class="tp-ring" viewBox="0 0 240 240" aria-hidden="true"><path class="tr" pathLength="100" d="M46.5 193.5A104 104 0 1 1 193.5 193.5"/><path class="fl" pathLength="100" d="M46.5 193.5A104 104 0 1 1 193.5 193.5"/></svg>
      <span class="tp-motes">${[8,22,37,63,78,92].map((l,i)=>`<i style="left:${l}%;--i:${i}"></i>`).join('')}</span>
-     <span class="tp-pod"><i class="disc"></i><i class="rim"></i><b>Level ${x.lv}</b></span>
+     <span class="tp-pod"><i class="disc"></i><i class="rim"></i><b>Level ${x.lv}${x.stars?` ★${x.stars}`:''}</b></span>
      <span class="tp-shadow"></span>${no?`<span class="tp-pal"><img src="${ART(no)}" alt=""></span>`:''}
      <span class="tp-ball" ${no?'hidden':''}><i class="t"></i><i class="b"></i><i class="k"></i></span>
    </button>
    <button class="tp-name" data-fn="openProfile" aria-label="Change my trainer card"><span>${esc(nm)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg></button>
    <div class="tp-rank">${S.title?`<span class="rw-ttl">${esc(S.title)}</span>`:''}<span>${rankOf(x.lv)}</span></div>
-   <button class="tp-xp" data-fn="openLevels"><b>${x.left.toLocaleString('en-GB')} XP</b> to level ${x.lv+1}${nr&&nr[0]===x.lv+1?` and ${esc(nr[1])}`:''}</button>
+   <button class="tp-xp" data-fn="openLevels"><b>${x.left.toLocaleString('en-GB')} XP</b> to ${x.next}${nr&&nr[0]===x.lv+1?` and ${esc(nr[1])}`:''}</button>
    <div class="tp-stats">${x.stats.map(([v,l,fn])=>`<button data-fn="${fn}"><b data-n="${v}">${v.toLocaleString('en-GB')}</b><span>${l}</span></button>`).join('')}</div>
    ${nt?`<div class="tp-next">New card design at level ${nt[0]}</div>`:''}`);
   keep.filter(e=>e!==fix).reverse().forEach(e=>card.prepend(e));if(fix)card.querySelector('.tp-rank').after(fix);
@@ -85,7 +85,7 @@ function tpHop(card){const pal=card.querySelector('.tp-pal'),sh=card.querySelect
 
 function tpBuild(){const B=$('#trainerBody'),card=B.querySelector('.tcard');if(!card||!DEX.length)return;const A=albums(),xp=xpOf(A),I=xpInto(xp),lv=I.lv;
   const all=[...A.gen,...A.type,...A.mini,...A.set],cards=Object.values(own).reduce((s,a)=>s+a.length,0),coins=typeof mtCoins==='function'?mtCoins():null;
-  tpHero(card,{lv,p:clamp01(I.p),left:Math.max(0,I.left),stats:[[Object.keys(own).length,'Pokémon','openMyCards'],[cards,'Cards','openMyCards'],[all.filter(a=>tier(a.p)!=='none').length,'Trophies','openTrophies'],...(coins===null?[]:[[coins,'Coins','openMart']])]});
+  tpHero(card,{lv,next:I.next,stars:I.stars,p:clamp01(I.p),left:Math.max(0,I.left),stats:[[Object.keys(own).length,'Pokémon','openMyCards'],[cards,'Cards','openMyCards'],[all.filter(a=>tier(a.p)!=='none').length,'Trophies','openTrophies'],...(coins===null?[]:[[coins,'Coins','openMart']])]});
   const G={play:[],mine:[],swap:[],more:[]},sets=[];
   B.querySelectorAll('.play-grid>.pcard').forEach(el=>{if(el.classList.contains('pc-road')){el.remove();return}const k=[...el.classList].find(c=>c.startsWith('pc-'))||'';G[tpTile(el,k)].push(el)});
   B.querySelectorAll('.doors>.door').forEach(d=>{const fn=d.dataset.fn;if(!TP_TILES[fn]){sets.push(d);return}
