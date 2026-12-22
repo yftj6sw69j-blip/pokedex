@@ -3,7 +3,7 @@
 /* ---- his card: an arena with his partner on the podium ---- */
 .tcard.tp-hero{padding:14px 14px 16px;margin:2px 0 14px;border:0;border-radius:28px;
   --m1:#59627c;--m2:#a9b2c9;--m3:#3a4159;
-  background:radial-gradient(90% 46% at 50% 30%,color-mix(in oklab,var(--tc) 62%,transparent),transparent 72%),linear-gradient(180deg,color-mix(in oklab,var(--tc) 30%,#0b0e1a),#0d101c 62%);box-shadow:0 22px 44px -10px #000c}
+  box-shadow:0 22px 44px -10px #000c}
 .tp-hero.cf-trainer{--m1:#c22a3a;--m2:#ff8a94;--m3:#6d1420}.tp-hero.cf-bronze{--m1:#a86632;--m2:#f3c08d;--m3:#5f3314}
 .tp-hero.cf-silver{--m1:#9aa6ba;--m2:#fafcff;--m3:#5a6478}.tp-hero.cf-gold,.tp-hero.cf-champion{--m1:#d69a12;--m2:#fff0a6;--m3:#7d5200}
 .tp-frame{position:absolute!important;inset:0;border-radius:inherit;padding:5px;pointer-events:none;z-index:2!important;
@@ -15,6 +15,12 @@
 .tp-arena>*{position:absolute;pointer-events:none}
 /* the small ring in the bronze and silver designs would sit behind his partner */
 .tp-hero:is(.cf-trainer,.cf-bronze,.cf-silver)>.cf-fx{background:none}
+/* the colour he picks lights every card design: each design only sets its base (--tb) and an accent (--tx).
+   !important because the designs in style.css and more.css set their backgrounds that way */
+.tcard.tp-hero,.tp-splash{background:var(--tx,linear-gradient(#0000,#0000)),radial-gradient(90% 46% at 50% 30%,color-mix(in oklab,var(--tc) 62%,transparent),transparent 72%),linear-gradient(180deg,color-mix(in oklab,var(--tc) 30%,var(--tb,#0b0e1a)),var(--tb,#0d101c) 62%)!important}
+.tcard.tp-hero.tp-rb,.tp-splash.tp-rb{background:radial-gradient(120% 62% at 50% 24%,#0000 24%,var(--tb,#0d101c) 88%),conic-gradient(from 180deg at 50% 40%,#d63a4a,#d99a1f,#3aa858,#2f86d6,#8a5be0,#d64a8e,#d63a4a)!important}
+.cf-champion{--tb:#0f0824}.cf-master{--tb:#0b0c22}.cf-crystal{--tb:#0a1d30}.cf-magma{--tb:#140604;--tx:radial-gradient(110% 40% at 50% 108%,#ff6a1f99,transparent 75%)}
+.cf-galaxy{--tb:#090520;--tx:radial-gradient(70% 45% at 8% 96%,#1f7bff55,transparent 70%)}.cf-legendary{--tb:#1b1203}.cf-eternal{--tb:#07050f;--tx:radial-gradient(70% 40% at 50% 105%,#ffd23f4d,transparent 70%)}
 /* two stage lights; the sway is a rotation only, period L */
 .tp-beam{top:-20px;left:50%;width:200px;height:300px;margin-left:-100px;transform-origin:50% 0;
   background:conic-gradient(from 164deg at 50% -24px,transparent,color-mix(in oklab,var(--tc) 45%,#fff) 16deg,transparent 32deg);-webkit-mask:linear-gradient(#000,transparent 92%);mask:linear-gradient(#000,transparent 92%);opacity:.3;animation:tpSway var(--L) ease-in-out infinite alternate}
@@ -51,6 +57,18 @@
 .tp-stats b{display:block;font:700 22px/1.1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}.tp-stats span{font-size:12px;color:#ffffffa6}
 .tp-next{margin-top:11px;font:600 13px var(--display);color:#ffffffa6}
 
+/* ---- the card editor: his card stays in view while he scrolls the choices ---- */
+.tp-ed{position:sticky;top:calc(46px + env(safe-area-inset-top,0px));z-index:4;margin:-8px -8px 10px;padding:16px 8px 12px;background:linear-gradient(var(--stage) 94%,transparent)}
+.tcard.tp-mini{display:grid;grid-template-columns:164px 1fr;align-items:center;height:164px;padding:0 14px 0 6px;margin:0;border-radius:24px;text-align:left;box-shadow:0 12px 22px -8px #000c}
+.tp-splash{position:absolute!important;inset:0;border-radius:inherit;z-index:0!important}
+.tp-mini .tp-arena{height:164px}.tp-mini .cf-badge{top:14px;right:14px}
+.tp-mini .tp-beam{height:180px;top:-14px;transform:none;animation:none}
+.tp-mini .tp-pod{width:136px;height:40px;margin-left:-68px;bottom:14px}.tp-mini .disc{height:27px}.tp-mini .rim{inset:14px 0 0;border-radius:0 0 50% 50%/0 0 14px 14px}
+.tp-mini .tp-shadow{width:72px;height:11px;margin-left:-36px;bottom:35px}.tp-mini .tp-pal{width:122px;height:122px;margin-left:-61px;bottom:32px}.tp-mini .tp-ball{bottom:38px}
+.tp-mt{display:grid;justify-items:start;gap:3px;min-width:0;padding-top:20px}.tp-mt .tp-name{margin:0;padding:0}.tp-mt .tp-name span{font-size:27px}
+.tp-mr{font:600 14px var(--display);color:#ffffffd9}.tp-ml{font-size:13px;color:#ffffffb3}
+.tp-h+.avcols{margin-bottom:0}.avcol span{font-size:11px}
+
 /* ---- reward road and badge case ---- */
 .tp-road,.tp-case{display:block;width:100%;text-align:left;border-radius:24px;padding:16px;margin-bottom:14px;transition:transform var(--sp-snap-ms) var(--sp-snap)}
 .tp-road:active,.tp-case:active{transform:scale(.98)}
@@ -76,15 +94,14 @@
 .tp .tm{margin:0 0 14px;padding:16px;border-radius:24px;gap:11px}.tp .tm-h b{font-size:19px;letter-spacing:-.02em}.tp .tm-bar{height:16px}
 
 /* ---- tiles ---- */
-.tp-h{margin:var(--tp-gap) 2px 12px;font:700 23px/1.2 var(--display);letter-spacing:-.03em}
+.tp-h{margin:var(--tp-gap,26px) 2px 12px;font:700 23px/1.2 var(--display);letter-spacing:-.03em}
 .tp-grid{gap:12px}
 .pcard.tp-tile{min-height:126px;padding:12px 13px;border-radius:22px;isolation:isolate;color:#fff;box-shadow:none;background:radial-gradient(110% 100% at 88% 0%,var(--c),transparent 78%),var(--d)}
 .tp-tile.has-mon::before{content:"";inset:0;z-index:1;opacity:1;transform:none;background:linear-gradient(transparent 38%,color-mix(in oklab,var(--d) 88%,transparent) 74%)}
 .tp-tile.wide::before,.tp-tile.last::before{background:linear-gradient(90deg,color-mix(in oklab,var(--d) 80%,transparent) 30%,transparent 60%)!important}
 .tp-tile::after{content:"";position:absolute;z-index:-1;right:-26px;top:-30px;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle,#ffffff26 0 17px,transparent 18px 25px,#ffffff17 26px 65px,transparent 66px)}
-.tp-mon{position:absolute;z-index:0;right:-4px;top:-2px;width:88px;height:88px;object-fit:contain;transform:translateY(-108%);transition:transform var(--sp-lift-ms) var(--sp-lift)}
-.tp-tile.up .tp-mon{transform:none}.tp-tile:nth-child(odd) .tp-mon{transition-delay:66ms}
-.tp-tile:active .tp-mon{transform:translateY(-5px) scale(1.07);transition-duration:var(--sp-snap-ms);transition-timing-function:var(--sp-snap);transition-delay:0s}
+.tp-mon{position:absolute;z-index:0;right:-4px;top:-2px;width:88px;height:88px;object-fit:contain}
+.tp-tile:active .tp-mon{transform:translateY(-5px) scale(1.07)}
 .pcard.tp-tile>b,.pcard.tp-tile>span{z-index:2}
 .pcard.tp-tile b{font:700 17px/1.15 var(--display);letter-spacing:-.02em}.pcard.tp-tile>span{font-size:13px;line-height:1.3;opacity:.86}
 .tp-tile.wide,.tp-tile.last{grid-column:1/-1}.pcard.tp-tile.last{min-height:88px;justify-content:center}
@@ -95,4 +112,8 @@
 .tp-set{display:grid;gap:0;border-radius:22px;overflow:hidden;background:var(--panel)}
 .tp-set .album{margin:0;border:0;border-radius:0;background:none;box-shadow:none}.tp-set .album+.album{border-top:1px solid var(--line)}
 @media (max-width:350px){.tp-sock svg{width:52px;height:52px}.tp-stats b{font-size:19px}.tp-tile.wide .tp-mon{width:140px;height:140px}}
-@media (prefers-reduced-motion:reduce){.tp-mon{transform:none!important}}
+
+/* ---- update.js ---- */
+#updPill{position:fixed;left:50%;translate:-50% 0;bottom:calc(112px + env(safe-area-inset-bottom,0px));z-index:29;padding:14px 20px;border-radius:99px;font:700 15px/1.1 var(--display);white-space:nowrap;color:#3a2300;background:linear-gradient(#ffeb9c,#ffc62e);box-shadow:0 10px 24px #000a;transform-origin:50% 100%;animation:updIn var(--sp-lift-ms) var(--sp-lift)}
+@keyframes updIn{from{transform:scale(0)}to{transform:none}}
+.dic-up{background:linear-gradient(160deg,#7ff0b0,#1f9f63)!important}.dic-up::before{content:"⬆️"}

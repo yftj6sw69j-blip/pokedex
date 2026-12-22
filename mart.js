@@ -101,7 +101,7 @@ function openMart(){mtApply();openSheet('Poké Mart',body=>{const m=MT(),c=mtCoi
      <div class="mt-col"><span>Collected <b>${C.have}</b> of ${C.all}</span><i style="--p:${C.have/C.all}"></i></div></div>
    <div class="mt-tabs" role="tablist">${MT_TABS.map(([k,n])=>`<button role="tab" aria-selected="${mtTab===k}" data-mt="${k}">${n}</button>`).join('')}</div>
    ${note}<div class="mt-grid">${grid}</div>
-   <button class="vr-door mt-book" data-fn="openStickers"><span class="vr-di">📒</span><span><b>My sticker book</b><small>${nSt?nSt+' sticker'+(nSt===1?'':'s')+' · put 3 on your trainer card':'Buy a sticker pack to start your book'}</small></span><span class="chev">›</span></button>
+   <button class="vr-door mt-book" data-fn="openStickers"><span class="vr-di">📒</span><span><b>My sticker book</b><small>${nSt?nSt+' sticker'+(nSt===1?'':'s')+' · put 5 on your trainer card':'Buy a sticker pack to start your book'}</small></span><span class="chev">›</span></button>
    <p class="hint">Coins are worked out from your collection, so a card you take out also takes its 10 coins away.</p>`;
   riseIn(body);
   body.onclick=e=>{const t=e.target.closest('[data-mt]');if(t){mtTab=t.dataset.mt;refreshSheet();return}
@@ -137,11 +137,11 @@ function mtHatch(i,btn){const m=MT(),e=m.eggs[i];if(!e||mtCards()<e.at+EGG_CARDS
   const st=[stRoll(),stRoll()].map(stAdd);save2();mtApply();refreshSheet();sfx?.('catch');
   mtReveal(btn,`It's ${esc(byNo(no).name)}!`,`<div class="mt-rv-pic mt-hatch"><span class="mt-egg big crack"><i></i></span>${animImg(no)}</div><div class="mt-rv-st sm">${st.map(k=>stHTML(k)).join('')}</div>`,`${esc(byNo(no).name)} can be your partner now, and you got 2 stickers`)}
 
-/* ---------- sticker book: pick up to 3 for the trainer card ---------- */
+/* ---------- sticker book: pick up to 5 for the trainer card ---------- */
 function openStickers(){openSheet('My sticker book',body=>{const m=MT(),K=Object.keys(m.stickers).sort((a,b)=>(+a.split(':')[0])-(+b.split(':')[0]));
-  body.innerHTML=K.length?`<p class="hint">Tap a sticker to put it on your trainer card (up to 3).</p><div class="st-grid">${K.map(k=>`<button class="st-cell ${m.onCard.includes(k)?'on':''}" data-stk="${k}">${stHTML(k)}${m.stickers[k]>1?`<em>×${m.stickers[k]}</em>`:''}<small>${esc(byNo(+k.split(':')[0])?.name||'')}</small></button>`).join('')}</div>`
+  body.innerHTML=K.length?`<p class="hint">Tap a sticker to put it on your trainer card (up to 5). Move them about in My trainer card.</p><div class="st-grid">${K.map(k=>`<button class="st-cell ${m.onCard.includes(k)?'on':''}" data-stk="${k}">${stHTML(k)}${m.stickers[k]>1?`<em>×${m.stickers[k]}</em>`:''}<small>${esc(byNo(+k.split(':')[0])?.name||'')}</small></button>`).join('')}</div>`
     :`<div class="sb-empty"><span>📒</span><b>No stickers yet</b><small>Buy a sticker pack in the Poké Mart, or hatch an egg.</small></div>`;
-  body.onclick=e=>{const b=e.target.closest("[data-stk]");if(!b)return;const k=b.dataset.stk,i=m.onCard.indexOf(k);if(i>=0)m.onCard.splice(i,1);else{if(m.onCard.length>=3)m.onCard.shift();m.onCard.push(k)}save2();sfx?.('pop');refreshSheet()}})}
+  body.onclick=e=>{const b=e.target.closest("[data-stk]");if(!b)return;const k=b.dataset.stk,i=m.onCard.indexOf(k);if(i>=0)m.onCard.splice(i,1);else{if(m.onCard.length>=5)m.onCard.shift();m.onCard.push(k)}save2();sfx?.('pop');refreshSheet()}})}
 function mtStickersOnCard(){const tcd=$('#trainerBody .tcard');if(!tcd)return;tcd.querySelector('.tc-sts')?.remove();const S=MT().onCard;if(!S.length)return;
   tcd.insertAdjacentHTML('beforeend',`<div class="tc-sts" aria-hidden="true">${S.map((k,i)=>stHTML(k,'p'+i)).join('')}</div>`)}
 
