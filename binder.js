@@ -51,16 +51,9 @@ const bVars=n=>{const p=byNo(n),c=tc(p.types[0]);return `--c:${c[0]};--d:${c[1]}
 // the card he really has is in the pocket (his photo or the card picture); no picture: the Pokémon's artwork
 function bFace(n){const o=topCard(n),im=o&&(o.photo||o.img);return im?`<img class="bd-cd" data-no="${n}" src="${esc(im)}" alt="" decoding="async">`:`<img class="art" src="${ART(n)}" alt="" decoding="async">`}
 document.addEventListener('error',e=>{const im=e.target;if(im.classList?.contains('bd-cd')){im.className='art';im.src=ART(+im.dataset.no)}},true);
-function bPocket(n,hit){const p=byNo(n),got=has(n);
-  return `<button class="bd-pk ${got?'opencard':'missing'} ${hit?'hit':''}" data-bn="${n}" ${got?`data-no="${n}"`:''} style="${bVars(n)}" aria-label="${got?esc(p.name):'Not caught yet'}, number ${n}${hit?', this card':''}">
-  ${bFace(n)}<span class="bd-no">${n}</span></button>`}
 const bOff=b=>(b-1)*(BD.ppb>0?BD.ppb:0);
 const bNos=(b,p)=>(BPAGES[bOff(b)+p-1]||[]).filter(Boolean);
-function bPageHTML(b,p){const np=bPagesIn(b),cols=bCols();
-  if(p<1||p>np)return`<div class="bd-pg blank">${p<1?'Inside cover':'End of binder'}</div>`;
-  const N=bNos(b,p),full=N.every(has);
-  return`<div class="bd-pg ${full?'full':''}" style="grid-template-columns:repeat(${cols},minmax(0,1fr))"><h3>${full?'★ Page '+p+' full!':'Page '+p}</h3>`+(BPAGES[bOff(b)+p-1]||[]).map(n=>n?bPocket(n,n===BD.cur):'<span class="bd-pk vacant"></span>').join('')+'</div>'}
-let bTap=null,bView=null,bSlide=0,bLast=-1,bHits=[],bSel=0;
+let bTap=null,bView=null,bHits=[],bSel=0;
 
 const B_IC={bnScan:'<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/>',bnPhoto:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 17l5-5 4 4 3-3 4 4"/>',bnType:'<path d="M5 6h14M12 6v13M9 19h6"/>'};
 function bRender(body){if(!body)return;body.innerHTML=`<div class="b5">
@@ -116,20 +109,13 @@ function bFlick(){const f=$('#bdFlick');if(!f)return;const H=BD.hist;
   f.innerHTML=`<span class="bd-arw">${arrow}</span><div><b></b><small></small></div>`;f.querySelector('b').textContent=head;f.querySelector('small').textContent=txt}
 function bRecent(){const r=$('#bdRecent');if(!r)return;const h=BD.hist.filter(n=>n!==BD.cur).slice(0,6);
   r.innerHTML=h.map(n=>`<button class="mini" data-bn="${n}" style="${bVars(n)}"><i class="${has(n)?'':'off'}"></i>${esc(byNo(n).name)}<em>p${bWhere(n).p}</em></button>`).join('')}
-function bSpreadDraw(){const sp=$('#bdSpread');if(!sp)return;const total=bBinders();if(!bView)bView=bWhere(BD.cur||1);
-  const b=Math.min(Math.max(bView.b,1),total),np=bPagesIn(b),i=Math.max(0,Math.min(bSpread(bView.p),bSpread(np))),[lp,rp]=bSpreadPages(i);
-  sp.className='bd-spread';sp.innerHTML=bPageHTML(b,lp)+'<div class="bd-rings" aria-hidden="true">'+'<i></i>'.repeat(3)+'</div>'+bPageHTML(b,rp);
-  bView={b,p:Math.max(1,bSpreadPages(i)[BD.p1r?1:0])};bSlide=0;bLabels()}
-// everything round the pages: names, arrows, page finder, binder colour
-function bLabels(){if(!$('#bdSpread'))return;const {b,p}=bView,total=bBinders(),np=bPagesIn(b),i=bSpread(p),lastI=bSpread(np);
-  bView.g=bOff(b)+p-1;const shown=bSpreadPages(i).filter(p=>p>=1&&p<=np);
+// binder4.js draws the pages and turns them
+function bSpreadDraw(){}
+function bStep(dir){}
+// the name of the open pages, the arrows and the page finder: cheap enough to run while he slides
+function bNames(){if(!$('#bdSpread'))return;const {b,p}=bView,total=bBinders(),np=bPagesIn(b),i=bSpread(p),shown=bSpreadPages(i).filter(p=>p>=1&&p<=np);bView.g=bOff(b)+p-1;
   $('#bdLbl').textContent=(total>1?`Binder ${b} · `:'')+(shown.length===2?`Pages ${shown[0]}–${shown[1]}`:`Page ${shown[0]}`);
-  $('#bdPv').disabled=i===0&&b===1;$('#bdNx').disabled=i===lastI&&b===total;b5Dress()}
-function bStep(dir){const np=bPagesIn(bView.b),i=bSpread(bView.p)+dir,lastI=bSpread(np);
-  if(i<0){if(bView.b>1){const pb=bView.b-1;bView={b:pb,p:bPagesIn(pb)}}else return}
-  else if(i>lastI){if(bView.b<bBinders())bView={b:bView.b+1,p:1};else return}
-  else bView={b:bView.b,p:Math.max(1,bSpreadPages(i)[BD.p1r?1:0])};
-  bSlide=dir;bSpreadDraw()}
+  $('#bdPv').disabled=i===0&&b===1;$('#bdNx').disabled=i===bSpread(np)&&b===total;b5Mark(i)}
 function bPile(){const ul=$('#bdPile');if(!ul)return;const bx=bBinders()>1;
   const L=BD.pile.map(x=>({...x,w:bWhere(x.n)})).sort((a,b)=>a.w.g-b.w.g||a.w.slot-b.w.slot);
   if(!L.length){ul.innerHTML='<li class="bd-none">No cards in the pile yet.</li>';$('#bdPileBtns').innerHTML='';return}
@@ -167,7 +153,7 @@ function bWire(body){const q=body.querySelector('#bdQ');
   body.querySelector('#bdP1r').addEventListener('change',e=>{BD.p1r=e.target.checked;bView=null;bSave();bAll()})}
 
 function openBinder(n){bLayout();if(n){BD.cur=n;if(BD.hist[0]!==n)BD.hist=[n,...BD.hist.filter(x=>x!==n)].slice(0,8);bSave()}
-  bView=null;bLast=-1;openSheet('My binder',body=>bRender(body))}
+  bView=null;openSheet('My binder',body=>bRender(body))}
 
 /* entry points: a Binder button beside Map in the Pokédex, and a line after each new catch */
 (function(){const rc=$('#v-dex .rowctl');if(rc){const b=document.createElement('button');b.className='mapbtn bd-open';b.textContent='📒';
