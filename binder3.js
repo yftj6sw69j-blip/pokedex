@@ -38,6 +38,6 @@ if(typeof pileSummary==='function'){const _psB3=pileSummary;pileSummary=function
       <button class="cta b3-go" data-fn="bnOpenPile">📒 Open my put-away list</button></div>`);riseIn(body.querySelector('.b3-where'))},700);return r}}
 
 /* the binder doors show how many cards are waiting to go in */
-function bnBadge(){try{const n=BD.pile.filter(x=>!x.done).length,h=$('#v-home .bd-home small');if(h)h.textContent=n?`${n} card${n===1?'':'s'} to put away, sorted by binder`:'Find any card\'s page and pocket in the binder';
+function bnBadge(){try{const n=BD.pile.filter(x=>!x.done).length,h=$('#v-home .bd-home small');if(h)h.textContent=n?`${n} card${n===1?'':'s'} to put away`:'Find a card\'s page and pocket';
   const b=$('#v-dex .bd-open');if(b){b.dataset.n=n||'';b.classList.toggle('b3-has',!!n)}}catch(e){}}
 bnBadge();if(typeof bSave==='function'){const _bsB3=bSave;bSave=function(){const r=_bsB3();bnBadge();return r}}
