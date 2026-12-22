@@ -7,10 +7,12 @@
    JOURNEYS (MeFit: one object, no fades)
      Big card: his card lifts off the page on an arc, turns once so he sees the back, lands in the middle; it goes home the same way.
      Studio: every choice spreads across the card from the podium; a new partner comes round on a spin.
-   LIGHT: three foil layers sit under cut-out patterns; each slides a different distance as the card tilts, so pieces
-     flash at different angles like real foil. Only transforms move.
-   BATTERY: one spring loop per card that sleeps once the card is still. The motion sensor runs only while the big card
-     or the studio is open. Floating effects are transform loops, which calm.js pauses when they can't be seen.
+   LIGHT: a foil is one small canvas. Three colour bands sit under cut-out patterns and each slides a different distance
+     as the card tilts, so pieces flash at different angles like real foil.
+   BATTERY: one spring loop per card that sleeps once the card is still; a foil is only painted when the light on it has
+     moved, and only on the side he can see. The motion sensor runs only while the big card or the studio is open, ignores
+     a shaky hand, and rests with calm.js. In the tray only the chosen effect moves.
+   STAYS IN VIEW: the studio page itself never scrolls (studio.css, .sheet:has(.cs-ed)); only the tray does.
    Loads after trainer.js. Class names start cs-. Saved in prof.card. */
 
 const CS_STYLES=[['normal','Normal',1,'No shine. Most cards in a pack are like this.'],['holo','Holo',1,'Only the picture shines. The rest of the card stays plain.'],
@@ -51,10 +53,33 @@ const CS_PAT={
   prism:()=>{const r=csRnd(5),G=['','',''],s=25;for(let y=0;y<6;y++)for(let x=0;x<6;x++)for(const [ox,oy] of [[0,0],[.5,.5]]){const cx=(x+ox)*s,cy=(y+oy)*s,k=Math.floor(r()*3),o=(.45+r()*.55).toFixed(2);for(const [a,b] of [[0,0],[150,0],[0,150],[150,150]])if(cx+a<176&&cy+b<176)G[k]+=`<path opacity="${o}" d="M${cx+a} ${cy+b-12}L${cx+a+12} ${cy+b}L${cx+a} ${cy+b+12}L${cx+a-12} ${cy+b}Z"/>`}return [150,150,G]},
   gold:()=>{const r=csRnd(9),G=['','',''];for(let i=0;i<46;i++){const x=16+r()*148,y=16+r()*148,s=2.5+r()*(i<9?13:6);let d='';const n=5+Math.floor(r()*3);for(let j=0;j<n;j++){const a=j/n*Math.PI*2,q=s*(.55+r()*.6);d+=(j?'L':'M')+(x+Math.cos(a)*q).toFixed(1)+' '+(y+Math.sin(a)*q).toFixed(1)}G[i%3]+=`<path d="${d}Z"/>`}return [180,180,G]},
   waves:()=>{const G=['','',''],w=(y,h)=>`<path d="M0 ${y}C40 ${y-h} 80 ${y-h} 120 ${y}S200 ${y+h} 240 ${y}" fill="none" stroke="#000" stroke-linecap="butt"`;for(let i=0;i<12;i++)G[i%3]+=w(i*16,18)+` stroke-width="${[9,4,6][i%3]}"/>`+(i<2?w(i*16+192,18)+` stroke-width="${[9,4,6][i%3]}"/>`:'')+(i>10?w(i*16-192,18)+` stroke-width="${[9,4,6][i%3]}"/>`:'');return [240,192,G]}};
-const csMaskC={};
-function csMasks(k){return csMaskC[k]=csMaskC[k]||(()=>{const [w,h,G]=(CS_PAT[k]||CS_PAT.shine)();return G.map(g=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${g}</svg>`)}") 0 0/${w}px ${h}px`)})()}
-// data-f is how far a layer slides for a full tilt, as a share of the colour band (240 px): different shares = different flashes
-const csFoil=(k,cls='')=>`<span class="cs-foil f-${k} ${cls}" aria-hidden="true">${csMasks(k).map((m,i)=>`<b style='-webkit-mask:${m};mask:${m}'><i data-f="${[.5,-.72,.95][i]}" style="--o:${[0,-80,-160][i]}px"></i></b>`).join('')}</span>`;
+// the cut-outs as repeating canvas patterns at s pixels per point, made once. ok turns true when the pictures are in
+const csTileC={};
+function csTile(k,s){const id=k+s;if(csTileC[id])return csTileC[id];const [w,h,G]=(CS_PAT[k]||CS_PAT.shine)(),t=csTileC[id]={ok:false,p:[],wait:new Set()};let left=G.length;
+  G.forEach((g,i)=>{const im=new Image(),W=Math.round(w*s),H=Math.round(h*s);im.onload=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(im,0,0,W,H);t.p[i]=x.createPattern(c,'repeat');if(!--left){t.ok=true;t.wait.forEach(cv=>csPaint(cv,cv._sh,true));t.wait.clear()}};
+    im.src=`data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${w} ${h}">${g}</svg>`)}`});return t}
+// the colour band repeats every 240 px, measured straight across: 240 × cos 25° = 217.5 along the gradient, which runs along (cos 25°, sin 25°)
+const CS_BAND={foil:[[0,'#ff5f9e00'],[26,'#ff5f9ecc'],[48,'#ffb24fd9'],[68,'#fff27ae6'],[90,'#5dffb0d9'],[112,'#4fd2ffd9'],[136,'#a77bffcc'],[164,'#a77bff00'],[217.5,'#a77bff00']],
+  gold:[[0,'#7a4a0055'],[34,'#ffcf3ae6'],[62,'#fffbe0'],[92,'#ffcf3ae6'],[130,'#a8690066'],[217.5,'#a8690066']]};
+const csBandC=new Map();
+function csBand(k,w,h,s){const id=[k,w,h,s].join();let b=csBandC.get(id);if(b)return b;if(csBandC.size>7)csBandC.delete(csBandC.keys().next().value);
+  const mk=(W,H)=>{const c=document.createElement('canvas');c.width=Math.ceil(W*s);c.height=Math.ceil(H*s);c.getContext('2d',{willReadFrequently:s>1.25});return c},strip=mk(w+240,h),x=strip.getContext('2d'),n=Math.ceil(((w+240)*.9063+h*.4226)/217.5),L=n*217.5;x.scale(s,s);
+  const g=x.createLinearGradient(0,0,L*.9063,L*.4226);for(let i=0;i<n;i++)for(const [at,c] of CS_BAND[k])g.addColorStop(Math.min(1,(i*217.5+at)/L),c);x.fillStyle=g;x.fillRect(0,0,w+240,h);
+  b={strip,tmp:mk(w,h)};csBandC.set(id,b);return b}
+// how far each layer slides for a full tilt, as a share of the band: different shares = different flashes. Then where each starts
+const CS_SLIDE=[.5,-.72,.95],CS_START=[0,-80,-160];
+function csPaint(cv,sh=0,force){const w=cv.clientWidth,h=cv.clientHeight;if(!force&&cv._w===w&&cv._h===h&&Math.abs(sh-cv._sh)<.0025)return;cv._sh=sh;if(!w||!h)return;
+  const k=cv.dataset.k,s=w>150?1.25:2,t=csTile(k,s);if(!t.ok){t.wait.add(cv);return}
+  if(cv._w!==w||cv._h!==h){cv._w=w;cv._h=h;cv.width=Math.ceil(w*s);cv.height=Math.ceil(h*s)}
+  const b=csBand(k==='gold'?'gold':'foil',w,h,s),g=cv.getContext('2d',{willReadFrequently:s>1.25}), // the still ones in the tray need no graphics memory
+    x=b.tmp.getContext('2d');
+  t.p.forEach((p,i)=>{const off=(((-CS_START[i]-sh*CS_SLIDE[i]*240)%240)+240)%240;y=i?x:g;y.globalCompositeOperation='copy';y.drawImage(b.strip,-off*s,0);y.globalCompositeOperation='destination-in';y.fillStyle=p;y.fillRect(0,0,cv.width,cv.height);
+    if(i){g.globalCompositeOperation='source-over';g.drawImage(b.tmp,0,0)}});
+  if(w<=150){const i=new Image();i.alt='';i.className=cv.className;i.src=cv.toDataURL();cv.replaceWith(i)}} // the small ones in the tray never move: a plain picture costs nothing to keep
+// a new foil paints itself once on the next frame, wherever it was put. The hidden side of a card waits until it is turned over
+let csAsk=0;
+const csNewFoils=()=>{csAsk=0;document.querySelectorAll('canvas.cs-foil').forEach(cv=>{if(cv._w||cv.closest('.cs-pair:not(.cs-over)>.cs-back'))return;csPaint(cv,cv._sh||0,true)})};
+const csFoil=(k,cls='')=>{csAsk=csAsk||requestAnimationFrame(csNewFoils);return `<canvas class="cs-foil f-${k} ${cls}" data-k="${k}" aria-hidden="true"></canvas>`};
 
 /* ---------- picture scenes: three layers at different depths, painted in the colour he picked ---------- */
 const CS_SV=(d,p)=>`<svg class="cs-l" data-d="${d}" viewBox="0 0 360 300" aria-hidden="true">${p}</svg>`;
@@ -63,32 +88,32 @@ const csStars=(n,seed,H=170)=>{const r=csRnd(seed);let s='';for(let i=0;i<n;i++)
 const csPine=(x,y,h,c)=>{const w=h*.36;let d='';for(let i=0;i<4;i++){const t=y-h+i*h*.2,b=t+h*.36,q=w*(.42+i*.2);d+=`M${x} ${t}L${x+q} ${b}H${x-q}Z`}return csP(d+`M${x-h*.03} ${y-h*.1}h${h*.06}V${y+4}h${-h*.06}Z`,c)};
 const csPines=(n,y,h,c,seed)=>{const r=csRnd(seed);let s='';for(let i=0;i<n;i++)s+=csPine((i+.5)*400/n-20+(r()-.5)*14,y+r()*8,h*(.75+r()*.5),c);return s};
 const CS_ART={
-  forest:()=>[csP('M-20 160Q60 130 140 152T300 140T380 156V700H-20Z',1)+csPines(16,168,58,1,3),csPines(9,214,96,2,11)+csP('M-20 206Q90 190 180 206T380 200V700H-20Z',2),
-    csPine(8,262,190,3)+csPine(350,264,206,3)+csPine(46,268,112,3)+csPine(318,270,104,3)+csP('M-20 252Q60 236 180 254T380 244V700H-20Z',3)],
-  ocean:()=>[[20,104,196,290].map((x,i)=>`<path d="M${x} -20h${34+i*6}L${x+70+i*10} 320h${-70-i*8}Z" style="fill:var(--s0)" opacity="${[.1,.16,.12,.08][i]}"/>`).join('')+csP('M-20 210Q30 150 70 196T150 206T250 180T330 196T380 170V700H-20Z',1),
-    csP('M-20 238Q50 214 110 236T250 226T380 240V700H-20Z',2)+[[34,240,82],[60,240,56],[300,238,92],[328,240,62]].map(([x,y,h])=>`<path d="M${x} ${y}q-9 ${-h*.25} 0 ${-h*.5}t0 ${-h*.5}q13 ${h*.2} 9 ${h*.5}t2 ${h*.5}Z" style="fill:var(--s2)"/>`).join('')
+  forest:()=>[csP('M-20 160Q60 130 140 152T300 140T380 156V480H-20Z',1)+csPines(16,168,58,1,3),csPines(9,214,96,2,11)+csP('M-20 206Q90 190 180 206T380 200V480H-20Z',2),
+    csPine(8,262,190,3)+csPine(350,264,206,3)+csPine(46,268,112,3)+csPine(318,270,104,3)+csP('M-20 252Q60 236 180 254T380 244V480H-20Z',3)],
+  ocean:()=>[[20,104,196,290].map((x,i)=>`<path d="M${x} -20h${34+i*6}L${x+70+i*10} 320h${-70-i*8}Z" style="fill:var(--s0)" opacity="${[.1,.16,.12,.08][i]}"/>`).join('')+csP('M-20 210Q30 150 70 196T150 206T250 180T330 196T380 170V480H-20Z',1),
+    csP('M-20 238Q50 214 110 236T250 226T380 240V480H-20Z',2)+[[34,240,82],[60,240,56],[300,238,92],[328,240,62]].map(([x,y,h])=>`<path d="M${x} ${y}q-9 ${-h*.25} 0 ${-h*.5}t0 ${-h*.5}q13 ${h*.2} 9 ${h*.5}t2 ${h*.5}Z" style="fill:var(--s2)"/>`).join('')
       +[[62,70,1],[86,86,.7],[288,54,-.9],[262,68,-.6]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s} ${Math.abs(s)})" d="M0 0C8-9 22-9 30 0L40-7V7L30 0C22 9 8 9 0 0Z" style="fill:var(--s2)"/>`).join(''),
-    csP('M-20 262Q60 244 160 264T380 254V700H-20Z',3)+[[12,1.1],[336,1.25]].map(([x,s])=>`<g transform="translate(${x} 264) scale(${s})" style="stroke:var(--s3)" stroke-width="11" stroke-linecap="round" fill="none"><path d="M0 0V-62M0-22L-20-46M0-34L18-58M-20-46V-66M18-58V-80"/></g>`).join('')],
-  peaks:()=>[csStars(46,21)+`<circle cx="76" cy="62" r="27" style="fill:var(--s0)"/><circle cx="67" cy="54" r="5" opacity=".14"/><circle cx="85" cy="70" r="7" opacity=".12"/>`+csP('M-20 210L44 112L86 160L150 78L214 168L262 116L330 186L380 140V700H-20Z',1)
+    csP('M-20 262Q60 244 160 264T380 254V480H-20Z',3)+[[12,1.1],[336,1.25]].map(([x,s])=>`<g transform="translate(${x} 264) scale(${s})" style="stroke:var(--s3)" stroke-width="11" stroke-linecap="round" fill="none"><path d="M0 0V-62M0-22L-20-46M0-34L18-58M-20-46V-66M18-58V-80"/></g>`).join('')],
+  peaks:()=>[csStars(46,21)+`<circle cx="76" cy="62" r="27" style="fill:var(--s0)"/><circle cx="67" cy="54" r="5" opacity=".14"/><circle cx="85" cy="70" r="7" opacity=".12"/>`+csP('M-20 210L44 112L86 160L150 78L214 168L262 116L330 186L380 140V480H-20Z',1)
       +`<path d="M44 112L62 133L50 130L42 142L34 128Z M150 78L175 113L160 108L150 126L138 108L126 112Z M262 116L280 135L268 133L260 146L250 130Z" style="fill:var(--s0)" opacity=".85"/>`,
-    csP('M-20 220Q50 170 120 206T260 194T380 204V700H-20Z',2)+csPines(18,214,34,2,8),csPines(4,262,86,3,4)+csP('M-20 256Q80 232 180 254T380 246V700H-20Z',3)+csPine(344,266,128,3)+csPine(14,266,118,3)],
+    csP('M-20 220Q50 170 120 206T260 194T380 204V480H-20Z',2)+csPines(18,214,34,2,8),csPines(4,262,86,3,4)+csP('M-20 256Q80 232 180 254T380 246V480H-20Z',3)+csPine(344,266,128,3)+csPine(14,266,118,3)],
   stadium:()=>{const r=csRnd(33);let crowd='';for(let i=0;i<150;i++){const row=i%5,x=r()*380-10,y=118+row*15+Math.abs(x-180)**2*-.0009+r()*4;crowd+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.5+r()).toFixed(1)}" opacity="${(.25+r()*.6).toFixed(2)}"/>`}
     const lamp=x=>`<path d="M${x-26} 34h52v22h-52Z" style="fill:var(--s2)"/>`+[-17,0,17].map(o=>`<circle cx="${x+o}" cy="45" r="6.5" fill="#fff"/>`).join('')+`<path d="M${x-22} 56h44L${180+(180-x)*-.25+70} 330H${180+(180-x)*-.25-70}Z" style="fill:var(--s0)" opacity=".13"/>`;
-    return [csP('M-20 92Q180 128 380 92V700H-20Z',1)+`<g fill="#fff">${crowd}</g>`,`<path d="M56 34V210M304 34V210" style="stroke:var(--s2)" stroke-width="6"/>`+lamp(56)+lamp(304)+csP('M-20 186Q180 214 380 186V700H-20Z',2)+`<path d="M-20 193Q180 221 380 193" fill="none" style="stroke:var(--s0)" stroke-width="3" opacity=".7"/>`,
-      csP('M-20 236Q180 216 380 236V700H-20Z',3)+`<g fill="none" style="stroke:var(--s0)" stroke-width="2.5" opacity=".4"><ellipse cx="180" cy="266" rx="150" ry="34"/><path d="M-20 266H30M330 266H380"/></g>`]},
-  city:()=>{const row=(seed,y,wm,hm,c,win)=>{const r=csRnd(seed);let s='',x=-24;while(x<384){const w=wm*(.7+r()*.7),h=hm*(.45+r()*.75);s+=csP(`M${x} ${y-h}H${x+w}V700H${x}Z`,c);if(r()>.6)s+=csP(`M${x+w/2-1.5} ${y-h-18}h3v20h-3Z`,c);
+    return [csP('M-20 92Q180 128 380 92V480H-20Z',1)+`<g fill="#fff">${crowd}</g>`,`<path d="M56 34V210M304 34V210" style="stroke:var(--s2)" stroke-width="6"/>`+lamp(56)+lamp(304)+csP('M-20 186Q180 214 380 186V480H-20Z',2)+`<path d="M-20 193Q180 221 380 193" fill="none" style="stroke:var(--s0)" stroke-width="3" opacity=".7"/>`,
+      csP('M-20 236Q180 216 380 236V480H-20Z',3)+`<g fill="none" style="stroke:var(--s0)" stroke-width="2.5" opacity=".4"><ellipse cx="180" cy="266" rx="150" ry="34"/><path d="M-20 266H30M330 266H380"/></g>`]},
+  city:()=>{const row=(seed,y,wm,hm,c,win)=>{const r=csRnd(seed);let s='',x=-24;while(x<384){const w=wm*(.7+r()*.7),h=hm*(.45+r()*.75);s+=csP(`M${x} ${y-h}H${x+w}V480H${x}Z`,c);if(r()>.6)s+=csP(`M${x+w/2-1.5} ${y-h-18}h3v20h-3Z`,c);
       if(win)for(let wy=y-h+9;wy<y+30;wy+=11)for(let wx=x+6;wx<x+w-7;wx+=9)if(r()>.52)s+=`<rect x="${wx.toFixed(1)}" y="${wy.toFixed(1)}" width="4" height="5.5" fill="${r()>.25?'#ffe27a':'#fff'}" opacity="${win}"/>`;x+=w+(win>.6?3:1)}return s};
-    return [csStars(26,5,90)+`<circle cx="66" cy="74" r="20" style="fill:var(--s0)"/>`+row(12,190,30,120,1,.35),row(27,226,40,120,2,.75),csP('M-20 262H380V700H-20Z',3)+`<path d="M-20 262H380" style="stroke:var(--s0)" stroke-width="2" opacity=".55"/><path d="M8 262V196q0-14 16-14M352 262V196q0-14-16-14" fill="none" style="stroke:var(--s3)" stroke-width="5"/><circle cx="27" cy="184" r="6" fill="#ffe27a"/><circle cx="333" cy="184" r="6" fill="#ffe27a"/>`]},
-  snow:()=>[csStars(40,63)+[['#5bf3c4',52,15],['var(--tc)',84,20],['#9d8cff',112,11]].map(([c,y,w],i)=>`<path d="M-30 ${y}C60 ${y-46} 110 ${y+44} 190 ${y-4}S320 ${y-40} 400 ${y+14}" fill="none" style="stroke:${c}" stroke-width="${w}" stroke-linecap="round" opacity="${[.42,.5,.4][i]}"/><path d="M-30 ${y-10}C60 ${y-56} 110 ${y+34} 190 ${y-14}S320 ${y-50} 400 ${y+4}" fill="none" stroke="#fff" stroke-width="2" opacity=".35"/>`).join('')+csP('M-20 216L50 140L104 190L170 122L236 196L290 146L380 214V700H-20Z',1),
-    `<path d="M-20 226Q60 190 150 220T380 206V700H-20Z" fill="#b9d3ea"/>`+[[40,218,60],[300,212,70],[330,216,48]].map(([x,y,h])=>csPine(x,y,h,2)).join(''),`<path d="M-20 262Q80 228 190 256T380 246V700H-20Z" fill="#eaf4ff"/><path d="M-20 290Q100 262 220 284T380 274V700H-20Z" fill="#cfe2f4"/>`],
-  volcano:()=>[`<circle cx="180" cy="86" r="86" fill="#ff7a2f" opacity=".28"/><path d="M150 84C120 60 128 30 100 6S60-30 80-50h190c10 34-22 44-26 74s-24 40-34 60Z" style="fill:var(--s1)" opacity=".8"/>`+csP('M-20 236L58 188L146 82H214L302 188L380 236V700H-20Z',1)+`<path d="M146 82H214L206 96L198 88L190 128L180 92L170 112L160 88L152 96Z" fill="#ffb347"/><path d="M190 120C186 150 204 160 198 196S216 230 210 260H196C200 230 184 214 188 190S178 150 184 120Z" fill="#ff7a2f"/>`,
-    csP('M-20 226L40 196L96 232L150 214L236 236L300 200L380 230V700H-20Z',2)+`<path d="M-20 252L60 240L110 256L170 246L250 258L320 242L380 254V268H-20Z" fill="#ff8a3c"/><path d="M-20 258L60 248L110 263L170 253L250 265L320 250L380 261V270H-20Z" fill="#ffd27a"/>`,csP('M-20 262L30 236L74 268L130 262L200 272L276 264L322 232L380 264V700H-20Z',3)],
+    return [csStars(26,5,90)+`<circle cx="66" cy="74" r="20" style="fill:var(--s0)"/>`+row(12,190,30,120,1,.35),row(27,226,40,120,2,.75),csP('M-20 262H380V480H-20Z',3)+`<path d="M-20 262H380" style="stroke:var(--s0)" stroke-width="2" opacity=".55"/><path d="M8 262V196q0-14 16-14M352 262V196q0-14-16-14" fill="none" style="stroke:var(--s3)" stroke-width="5"/><circle cx="27" cy="184" r="6" fill="#ffe27a"/><circle cx="333" cy="184" r="6" fill="#ffe27a"/>`]},
+  snow:()=>[csStars(40,63)+[['#5bf3c4',52,15],['var(--tc)',84,20],['#9d8cff',112,11]].map(([c,y,w],i)=>`<path d="M-30 ${y}C60 ${y-46} 110 ${y+44} 190 ${y-4}S320 ${y-40} 400 ${y+14}" fill="none" style="stroke:${c}" stroke-width="${w}" stroke-linecap="round" opacity="${[.42,.5,.4][i]}"/><path d="M-30 ${y-10}C60 ${y-56} 110 ${y+34} 190 ${y-14}S320 ${y-50} 400 ${y+4}" fill="none" stroke="#fff" stroke-width="2" opacity=".35"/>`).join('')+csP('M-20 216L50 140L104 190L170 122L236 196L290 146L380 214V480H-20Z',1),
+    `<path d="M-20 226Q60 190 150 220T380 206V480H-20Z" fill="#b9d3ea"/>`+[[40,218,60],[300,212,70],[330,216,48]].map(([x,y,h])=>csPine(x,y,h,2)).join(''),`<path d="M-20 262Q80 228 190 256T380 246V480H-20Z" fill="#eaf4ff"/><path d="M-20 290Q100 262 220 284T380 274V480H-20Z" fill="#cfe2f4"/>`],
+  volcano:()=>[`<circle cx="180" cy="86" r="86" fill="#ff7a2f" opacity=".28"/><path d="M150 84C120 60 128 30 100 6S60-30 80-50h190c10 34-22 44-26 74s-24 40-34 60Z" style="fill:var(--s1)" opacity=".8"/>`+csP('M-20 236L58 188L146 82H214L302 188L380 236V480H-20Z',1)+`<path d="M146 82H214L206 96L198 88L190 128L180 92L170 112L160 88L152 96Z" fill="#ffb347"/><path d="M190 120C186 150 204 160 198 196S216 230 210 260H196C200 230 184 214 188 190S178 150 184 120Z" fill="#ff7a2f"/>`,
+    csP('M-20 226L40 196L96 232L150 214L236 236L300 200L380 230V480H-20Z',2)+`<path d="M-20 252L60 240L110 256L170 246L250 258L320 242L380 254V268H-20Z" fill="#ff8a3c"/><path d="M-20 258L60 248L110 263L170 253L250 265L320 250L380 261V270H-20Z" fill="#ffd27a"/>`,csP('M-20 262L30 236L74 268L130 262L200 272L276 264L322 232L380 264V480H-20Z',3)],
   space:()=>[csStars(90,44,300)+`<g transform="rotate(-18 282 66)"><circle cx="282" cy="66" r="34" style="fill:var(--s1)"/><path d="M250 56Q282 68 314 52L316 62Q282 80 248 68Z" style="fill:var(--s0)" opacity=".4"/><path d="M236 66C236 50 328 50 328 66S236 82 236 66M248 66C248 76 316 76 316 66S248 58 248 66" fill-rule="evenodd" style="fill:var(--s0)" opacity=".8"/><path d="M248 66A34 34 0 0 1 316 66Z" style="fill:var(--s1)"/></g>`,
-    `<circle cx="60" cy="104" r="19" style="fill:var(--s0)"/><circle cx="53" cy="98" r="4" opacity=".16"/><circle cx="67" cy="110" r="5.5" opacity=".14"/>`+csP('M-20 236Q180 176 380 236V700H-20Z',2),csP('M-20 262Q180 218 380 262V700H-20Z',3)+[[70,262,24],[290,258,28],[24,284,16],[336,286,18]].map(([x,y,w])=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w*.28}" fill="#0007"/><path d="M${x-w} ${y}A${w} ${w*.28} 0 0 0 ${x+w} ${y}" fill="none" style="stroke:var(--s0)" stroke-width="1.5" opacity=".5"/>`).join('')],
+    `<circle cx="60" cy="104" r="19" style="fill:var(--s0)"/><circle cx="53" cy="98" r="4" opacity=".16"/><circle cx="67" cy="110" r="5.5" opacity=".14"/>`+csP('M-20 236Q180 176 380 236V480H-20Z',2),csP('M-20 262Q180 218 380 262V480H-20Z',3)+[[70,262,24],[290,258,28],[24,284,16],[336,286,18]].map(([x,y,w])=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w*.28}" fill="#0007"/><path d="M${x-w} ${y}A${w} ${w*.28} 0 0 0 ${x+w} ${y}" fill="none" style="stroke:var(--s0)" stroke-width="1.5" opacity=".5"/>`).join('')],
   cave:()=>{const cr=(x,y,h,a,c)=>{const w=h*.24;return `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M${-w} 0V${-h*.72}L0 ${-h}L${w} ${-h*.72}V0Z" style="fill:var(--s${c})"/><path d="M${-w} 0V${-h*.72}L0 ${-h}L${-w*.2} ${-h*.66}V0Z" fill="#fff" opacity=".28"/></g>`};
     return [csP('M-20 -20H380V60L330 40L300 92L262 44L224 70L180 34L140 66L104 40L70 98L40 46L-20 70Z',1)+[[60,230,110,-14],[96,236,74,8],[270,236,86,-6],[306,232,118,14]].map(a=>cr(...a,1)).join(''),
-      csP('M-20 -20H380V24L346 60L330 18L286 44L250 8L110 8L76 36L34 14L14 66L-20 20Z',2)+[[18,252,120,-10],[52,256,78,14],[318,256,84,-14],[346,252,130,9]].map(a=>cr(...a,0)).join('')+csP('M-20 236Q180 210 380 236V700H-20Z',2),
-      csP('M-20 262Q60 240 180 262T380 252V700H-20Z',3)+[[4,276,70,-16],[356,276,76,16]].map(a=>cr(...a,1)).join('')]}};
+      csP('M-20 -20H380V24L346 60L330 18L286 44L250 8L110 8L76 36L34 14L14 66L-20 20Z',2)+[[18,252,120,-10],[52,256,78,14],[318,256,84,-14],[346,252,130,9]].map(a=>cr(...a,0)).join('')+csP('M-20 236Q180 210 380 236V480H-20Z',2),
+      csP('M-20 262Q60 240 180 262T380 252V480H-20Z',3)+[[4,276,70,-16],[356,276,76,16]].map(a=>cr(...a,1)).join('')]}};
 const csSceneC={};
 const csScene=k=>k==='stage'||!CS_ART[k]?'':csSceneC[k]=csSceneC[k]||CS_ART[k]().map((p,i)=>CS_SV([6,13,22][i],p)).join('');
 const csParts=(k,n=12)=>{const r=csRnd(k.length*131+5);return k==='none'?'':`<span class="cs-fx x-${k}" aria-hidden="true">${Array.from({length:k==='comets'?4:n},(_,i)=>`<i style="--x:${((i+.5)/n*100+(r()-.5)*7).toFixed(1)}%;--s:${(.6+r()*.8).toFixed(2)};--i:${i};--w:${Math.round((r()-.5)*70)}px"></i>`).join('')}</span>`};
@@ -97,10 +122,10 @@ const csParts=(k,n=12)=>{const r=csRnd(k.length*131+5);return k==='none'?'':`<sp
 const csSym=(k,big)=>{const r=CS_RAR.find(r=>r[0]===k)||CS_RAR[0];return `<span class="cs-sym y-${r[3]} ${big?'big':''}"><i>${r[2]}</i>${r[3]==='promo'?'<em>PROMO</em>':''}</span>`};
 const csPose=(k,i)=>{const p=(csC().st||{})[k];return p||[15+i*10,9+(i%2?-1.4:0),1,[-12,6,14,-8,10][i%5]]}; // [x %, y %, size, turn°]
 const csStickers=()=>MT().onCard.map((k,i)=>{const [x,y,s,r]=csPose(k,i);return `<span class="cs-st" data-k="${k}" style="left:${x}%;top:${y}%;transform:translate(-50%,-50%) rotate(${r}deg) scale(${s})">${stHTML(k)}</span>`}).join('');
-function csDress(card){const c=csCfg();card.querySelectorAll('.cs-win,.cs-body,.cs-glare,.cs-sts,.cs-foot,.tc-sts,.tp-next').forEach(e=>e.remove());card.classList.add('cs-card');
+function csDress(card){const c=csCfg();card.querySelectorAll('.cs-win,.cs-body,.cs-fx,.cs-glare,.cs-sts,.cs-foot,.tc-sts,.tp-next').forEach(e=>e.remove());card.classList.add('cs-card');
   card.classList.toggle('cs-full',c.style==='full');card.classList.toggle('cs-scn',c.scene!=='stage');
   const aura=typeof rwState==='function'&&rwState().aura&&!csTry?.fx,fx=aura?'none':c.fx;
-  card.insertAdjacentHTML('afterbegin',`${c.style==='reverse'?`<span class="cs-body" aria-hidden="true">${csFoil(c.foil)}</span>`:''}<span class="cs-win" aria-hidden="true">${csScene(c.scene)}${c.style==='holo'||c.style==='full'?csFoil(c.foil):''}${csParts(fx)}</span>`);
+  card.insertAdjacentHTML('afterbegin',`${c.style==='reverse'?`<span class="cs-body" aria-hidden="true">${csFoil(c.foil)}</span>`:''}<span class="cs-win" aria-hidden="true">${csScene(c.scene)}${c.style==='holo'||c.style==='full'?csFoil(c.foil):''}</span>${csParts(fx)}`);
   card.insertAdjacentHTML('beforeend',`<div class="cs-foot"><span>${csSym(c.rar)}<b>${Object.keys(own).filter(has).length}/${DEX.length}</b></span><span>${(CS_RAR.find(r=>r[0]===c.rar)||CS_RAR[0])[1]}</span></div><span class="cs-sts">${csStickers()}</span><span class="cs-glare" aria-hidden="true"><i></i></span>`);
   const im=card.querySelector('.tp-pal img');if(im&&c.shiny&&prof.partner){im.onerror=()=>{im.onerror=null;im.src=ART(prof.partner)};im.src=ARTS(prof.partner,true)}
   card.querySelector('.tp-motes')?.remove();return card}
@@ -125,11 +150,13 @@ function csBack(cls){const c=csCfg(),d=document.createElement('div'),col=tpCol()
 const CS_LIVE={n:0}; // loops running now (0 at rest; used by the checks)
 function csLight(el,opt={}){const deg=opt.deg??11,K=(2*Math.PI/.42)**2,D=4*Math.PI/.42; // spring T 0.42 s, b 0: follows the finger closely, never wobbles
   const E={x:0,y:0,vx:0,vy:0,tx:0,ty:0,ry:0,vr:0,tr:0,held:false,sx:0,sy:0,raf:0};let L=[];
-  E.bind=()=>{L=[...el.querySelectorAll('.cs-foil i,.cs-l,.cs-glare i,.tp-pal,.cs-fx')].map(n=>n.matches('.cs-foil i')?[n,1,+n.dataset.f]:n.matches('.cs-l')?[n,2,+n.dataset.d]:n.matches('.cs-glare i')?[n,3]:[n,2,n.matches('.tp-pal')?-9:-5]);E.draw()};
+  el.classList.add('cs-live');
+  // every piece the light moves, with the side of the card it is on. A card that is on its way out keeps still
+  E.bind=()=>{L=[...el.querySelectorAll('.cs-foil,.cs-l,.cs-glare i,.tp-pal,.cs-sts')].filter(n=>!n.closest('.cs-old')).map(n=>[n,n.matches('.cs-foil')?1:n.matches('.cs-glare i')?3:n.matches('.cs-sts')?4:2,n.matches('.tp-pal')?-9:+n.dataset.d,!!n.closest('.cs-back')]);E.draw()};
   E.draw=()=>{const a=E.ry*Math.PI/180,back=Math.cos(a)<0,nx=Math.max(-1.6,Math.min(1.6,E.x+(opt.spin?Math.sin(a)*2.2*(back?-1:1):0))),ny=E.y;
-    for(const [n,k,f] of L)n.style.translate=k===1?`${(nx*f+ny*f*.45)*240}px 0`:k===2?`${-nx*f}px ${-ny*f*.35}px`:`${nx*34}% ${ny*30}%`;
-    const t=opt.turn||el;t.style.transform=`perspective(1100px) rotateX(${(-E.y*deg).toFixed(2)}deg) rotateY(${(E.ry+E.x*deg).toFixed(2)}deg)`;
-    if(opt.spin&&E.back!==back){E.back=back;el.classList.toggle('cs-over',back);opt.onSide?.(back)}};
+    if(opt.spin&&E.back!==back){E.back=back;el.classList.toggle('cs-over',back);opt.onSide?.(back)}
+    for(const [n,k,f,side] of L){if(opt.spin&&side!==back)continue;if(k===1)csPaint(n,nx+ny*.45);else if(k===4){if(n.querySelector('.st-holo,.st-gold'))n.style.setProperty('--sh',(50-nx*70).toFixed(1)+'%')}else n.style.translate=k===2?`${(-nx*f).toFixed(2)}px ${(-ny*f*.35).toFixed(2)}px`:`${(nx*47.2).toFixed(2)}% ${(ny*57.7).toFixed(2)}%`}
+    (opt.turn||el).style.transform=`perspective(1100px) rotateX(${(-E.y*deg).toFixed(2)}deg) rotateY(${(E.ry+E.x*deg).toFixed(2)}deg)`};
   const step=now=>{const dt=Math.min(.033,(now-E.t)/1000||.016);E.t=now;if(!el.isConnected){E.raf=0;CS_LIVE.n--;return}
     if(E.auto&&!E.auto(now))E.auto=null;const n=4,h=dt/n;for(let i=0;i<n;i++){const gx=E.tx+E.sx,gy=E.ty+E.sy;E.vx+=(K*(gx-E.x)-D*E.vx)*h;E.x+=E.vx*h;E.vy+=(K*(gy-E.y)-D*E.vy)*h;E.y+=E.vy*h;
       if(!E.held){E.vr+=(110*(E.tr-E.ry)-21*E.vr)*h;E.ry+=E.vr*h}} // the turn settles on the house Settle spring, carrying on at the speed his finger left it
@@ -141,7 +168,7 @@ function csLight(el,opt={}){const deg=opt.deg??11,K=(2*Math.PI/.42)**2,D=4*Math.
   E.sweep=(ms=1900,d=0)=>{if(RM)return;const t0=performance.now()+d;E.auto=now=>{const u=clamp01((now-t0)/ms);E.tx=Math.sin(2*Math.PI*HAND(u))*.8;E.ty=Math.sin(Math.PI*u)*-.25;if(u>=1){E.tx=E.ty=0;return false}return true};E.wake()};
   E.bind();return E}
 // follow a finger or mouse: where it is on the card is where the card leans
-function csFollow(E,box,on=()=>true){let id=null;const at=e=>{const r=box.getBoundingClientRect();E.auto=null;E.lean((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1)};
+function csFollow(E,box,on=()=>true){let id=null,r;const at=e=>{if(!r||e.type==='pointerdown'||e.pointerType==='mouse')r=box.getBoundingClientRect();E.auto=null;E.lean((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1)};
   box.addEventListener('pointerdown',e=>{if(!on(e))return;id=e.pointerId;at(e)});box.addEventListener('pointermove',e=>{if((e.pointerId===id||e.pointerType==='mouse')&&on(e))at(e)});
   const end=()=>{id=null;E.lean(0,0)};['pointerup','pointercancel','pointerleave'].forEach(k=>box.addEventListener(k,end))}
 // the phone's own tilt. The first reading is "level", so it works however he is holding it
@@ -149,7 +176,9 @@ const CSM={E:null,b:null,g:null};
 function csMotion(e){const E=CSM.E;if(!E||e.gamma==null)return;if(CSM.b==null){CSM.b=e.beta;CSM.g=e.gamma}
   // "level" drifts slowly to how he holds it now, so the card never stays stuck at an angle
   CSM.b+=(e.beta-CSM.b)*.012;CSM.g+=(e.gamma-CSM.g)*.012;const x=Math.max(-1,Math.min(1,(e.gamma-CSM.g)/18)),y=Math.max(-1,Math.min(1,(e.beta-CSM.b)/18));
-  if(Math.abs(x-E.sx)+Math.abs(y-E.sy)<.012)return;E.sx=x;E.sy=y;E.wake()}
+  const far=Math.abs(x-E.sx)+Math.abs(y-E.sy);if(far<(E.raf?.05:.1))return; // a hand is never quite still (up to about a degree): that must not wake the card
+  if(typeof CALM!=='undefined'){if(CALM.idle){if(far<.3)return;calmWake()}else if(far>.3)CALM.last=Date.now()} // put down for 20 s it rests; a real tilt wakes it
+  E.sx=x;E.sy=y;E.wake()}
 async function csSensor(E){CSM.E=E;CSM.b=null;removeEventListener('deviceorientation',csMotion);if(!E||RM)return;await askTilt();if(tiltOn&&CSM.E===E)addEventListener('deviceorientation',csMotion)}
 document.addEventListener('visibilitychange',()=>{removeEventListener('deviceorientation',csMotion);if(!document.hidden&&CSM.E&&tiltOn){CSM.b=null;addEventListener('deviceorientation',csMotion)}});
 
@@ -163,7 +192,7 @@ const _tbCs=tpBuild;tpBuild=function(){_tbCs();csHero()};
 mtStickersOnCard=function(){}; // the studio places them now (csDress)
 const _otCs=onTab;onTab=function(i,prev){_otCs(i,prev);if(i===4)$('#trainerBody .tp-hero')?._E?.sweep(2100,TP.met?500:2400)};
 // scrolling past the card moves the light across it. Only while the card is on screen
-let csSy=0;addEventListener('scroll',()=>{if(cur!==4||RM)return;const c=$('#trainerBody .tp-hero'),d=scrollY-csSy;csSy=scrollY;if(!c||!c._E||c.classList.contains('off')||Math.abs(d)<1)return;c._E.auto=null;c._E.lean(Math.sin(scrollY/70)*.55,0);clearTimeout(csHero.t);csHero.t=setTimeout(()=>c._E.lean(0,0),260)},{passive:true});
+let csSy=0;addEventListener('scroll',()=>{if(cur!==4||RM||csBig||document.body.classList.contains('sheet-open'))return;const c=$('#trainerBody .tp-hero'),d=scrollY-csSy;csSy=scrollY;if(!c||!c._E||c.classList.contains('off')||Math.abs(d)<1)return;c._E.auto=null;c._E.lean(Math.sin(scrollY/70)*.55,0);clearTimeout(csHero.t);csHero.t=setTimeout(()=>c._E.lean(0,0),260)},{passive:true});
 // the design he chose shows everywhere his card does; a brand-new design always goes straight on
 const _pcCs=paintCards;paintCards=function(lv){_pcCs(lv);const l=Math.max(lv||levelNow(),keepLv()),t=csTier(l,csC().frame),d=cardTier(l);if(t===d)return;
   document.querySelectorAll('.trainer,#trainerBody .tcard').forEach(el=>{el.classList.remove('cf-'+d[1]);el.classList.add('cf-'+t[1]);const b=el.querySelector(':scope>.cf-badge');if(b)b.textContent=t[2]})};
@@ -203,11 +232,11 @@ function csStudio(body){const x=csData(),lv=csLv(),news=csNews(),cc=csC();cc.see
    <div class="cs-bar"><button class="cs-dice" aria-label="Surprise me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><g fill="currentColor" stroke="none"><circle cx="8.3" cy="8.3" r="1.6"/><circle cx="15.7" cy="8.3" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="8.3" cy="15.7" r="1.6"/><circle cx="15.7" cy="15.7" r="1.6"/></g></svg></button><div class="cs-tabs" role="tablist" aria-label="What to change">${CS_TABS.map(([k,l])=>`<button role="tab" data-cst="${k}" class="${news.some(n=>n.startsWith(k+':'))?'cs-new':''}">${l}</button>`).join('')}</div></div><div class="cs-tray"></div></div>`;
   const prev=body.querySelector('.cs-prev'),air=body.querySelector('.cs-air'),tray=body.querySelector('.cs-tray'),W=358;let pair=csPair(x),E,sel=null,run=0;pair.style.width=W+'px';air.append(pair);
   const fit=()=>{if(!prev.isConnected)return;const H=pair.offsetHeight||505,z=Math.min(1,(prev.clientHeight-14)/H,(prev.clientWidth-20)/W);air.style.width=W+'px';air.style.height=H+'px';air.style.transform=`translate(${(prev.clientWidth-W*z)/2}px,${(prev.clientHeight-H*z)/2}px) scale(${z})`};
-  requestAnimationFrame(()=>{fit();new ResizeObserver(()=>fit()).observe(prev)});
+  let hh=0;setTimeout(()=>body.querySelector('.cs-ed')?.classList.add('cs-in'),900);requestAnimationFrame(()=>{fit();const ro=new ResizeObserver(()=>{fit();if(hh!==pair.offsetHeight){hh=pair.offsetHeight;E.bind()}});ro.observe(prev);ro.observe(pair)});csStay(body);
   E=csLight(pair,{spin:true,deg:10});csFollow(E,prev,e=>!e.target.closest?.('button')&&!drag);csSensor(E);E.sweep(1900,450);
   const front=()=>[...pair.children].filter(e=>!e.classList.contains('cs-back')).pop();
   // every new look spreads across the card from the podium, then the light passes over it
-  async function look(sweep=true){const id=++run,old=[...pair.children].filter(e=>!e.classList.contains('cs-back'));old.slice(0,-1).forEach(e=>e.remove());const was=old[old.length-1];was.style.clipPath='';const now=csMake(x),b=csBack([...now.classList].find(c=>c.startsWith('cf-')));
+  async function look(sweep=true){const id=++run,old=[...pair.children].filter(e=>!e.classList.contains('cs-back'));old.slice(0,-1).forEach(e=>e.remove());const was=old[old.length-1];was.style.clipPath='';was.classList.add('cs-old');const now=csMake(x),b=csBack([...now.classList].find(c=>c.startsWith('cf-')));
     pair.querySelector('.cs-back').replaceWith(b);if(RM||csTab==='back'){was.replaceWith(now);E.bind();return}
     now.classList.add('cs-on');was.after(now);E.bind();const h=now.offsetHeight,R=Math.hypot(W/2,h*.55)+30;if(sweep)E.sweep(1700,120);
     await play(560,t=>{if(id===run)now.style.clipPath=`circle(${R*HAND(t/560)}px at 50% 46%)`});if(id!==run)return;was.remove();now.classList.remove('cs-on');now.style.clipPath='';E.bind()}
@@ -235,7 +264,7 @@ function csStudio(body){const x=csData(),lv=csLv(),news=csNews(),cc=csC();cc.see
     tray.scrollTop=0;tray.querySelectorAll('[aria-pressed=true]').forEach(b=>{const r=b.closest('.cs-row');if(r)r.scrollLeft=b.offsetLeft-r.clientWidth/2+b.offsetWidth/2});
     if(!RM)tray.querySelectorAll('.cs-row>*').forEach((e,i)=>{if(i<9)e.animate([{transform:'translateY(26px) scale(.86)'},{transform:'none'}],{duration:SP_MS.lift,easing:SP_CSS.lift,delay:i*24,fill:'backwards'})})}
   const back=()=>{const b=csBack([...front().classList].find(c=>c.startsWith('cf-')));pair.querySelector('.cs-back').replaceWith(b);E.bind()};
-  const press=(b,sel)=>tray.querySelectorAll(sel).forEach(o=>o.setAttribute('aria-pressed',o===b));
+  let late=0;const press=(b,sel)=>tray.querySelectorAll(sel).forEach(o=>o.setAttribute('aria-pressed',o===b));
   function choose(b){const k=b.dataset.cso,v=b.dataset.v,need=+b.dataset.need,lock=k==='rar'?need>0:lv<need,cc=csC(),key=k==='shiny'?'shiny':k;press(b,`[data-cso="${k}"]`);if(k==='fx'||k==='aura')press(b,'[data-cso=fx],[data-cso=aura]');
     if(k==='aura'){csTry=null;rwState().aura=v;save2();look();return}
     if(lock)csTry={[key]:v};else{csTry=null;if(k==='frame')cc.frame=v===cardTier(lv)[1]?'':v;else cc[key]=v;if(k==='fx')rwState().aura='';save2()}
@@ -258,7 +287,7 @@ function csStudio(body){const x=csData(),lv=csLv(),news=csNews(),cc=csC();cc.see
   body.querySelector('.cs-dice').addEventListener('click',()=>{const pick=(L,not)=>{const o=L.filter(i=>i[2]<=lv&&i[0]!==not);return o[Math.floor(Math.random()*o.length)][0]},cc=csC(),c=csCfg();csTry=null;cc.style=pick(CS_STYLES.slice(1),c.style);cc.foil=pick(CS_FOILS,c.foil);cc.scene=pick(CS_SCENES,c.scene);cc.fx=pick(CS_FX.filter(f=>f[0]!=='none'),c.fx);rwState().aura='';
     prof.bg=AV_COLOURS[1+Math.floor(Math.random()*(AV_COLOURS.length-1))][0];save2();paintAvatars();sfx?.('ball');buzz(12);if(csTab==='back'){csTab='shine'}look();draw()});
   body.querySelector('.cs-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-cst]');if(!b||b.dataset.cst===csTab)return;const undo=csTry;csTry=null;csTab=b.dataset.cst;sfx?.('tap');if(undo)look(false);draw()});
-  tray.addEventListener('input',e=>{if(e.target.id!=='pfName')return;const v=e.target.value.trim().slice(0,20);prof.name=v||'Trainer';save2();front().querySelector('.pf-name').textContent=v||'Trainer';back()});
+  tray.addEventListener('input',e=>{if(e.target.id!=='pfName')return;const v=e.target.value.trim().slice(0,20);prof.name=v||'Trainer';save2();front().querySelector('.pf-name').textContent=v||'Trainer';clearTimeout(late);late=setTimeout(back,350)});
   tray.addEventListener('change',e=>{if(e.target.id==='pfName')applyProfile()});tray.addEventListener('keydown',e=>{if(e.target.id==='pfName'&&e.key==='Enter')e.target.blur()});
   tray.addEventListener('click',e=>{const q=s=>e.target.closest(s),m=MT();let b;if(b=q('[data-cso]')){sfx?.('tap');buzz(6);choose(b)}
     else if(b=q('[data-bg]')){prof.bg=b.dataset.bg;save2();press(b,'[data-bg]');paintAvatars();tray.style.setProperty('--tc',tpCol()[0]);sfx?.('tap');look()}
@@ -274,11 +303,15 @@ function csStudio(body){const x=csData(),lv=csLv(),news=csNews(),cc=csC();cc.see
     else if(b=q('.cs-clr')){csC().sig={p:[],c:csC().sig?.c};save2();back();tray.querySelector('canvas')._draw()}
     else if(b=q('[data-fid]')){csC().show={no:+b.dataset.fno,id:b.dataset.fid};save2();press(b,'[data-fid]');back();sfx?.('pop');const im=pair.querySelector('.cs-shw img');if(im&&!RM)im.animate([{transform:'scale(.2)'},{transform:'none'}],{duration:SP_MS.lift,easing:SP_CSS.lift})}});
   draw()}
+// the studio page fits the space there is. When the keyboard comes up it fits the part above it, so he sees his name change on the card
+function csStay(body){const s=body.closest('.sheet'),vv=window.visualViewport;if(!s||s._stay)return;s._stay=true;
+  const set=()=>{const ed=s.querySelector('.cs-ed'),kb=!!ed&&!s.hidden&&!!vv&&vv.scale<1.05&&innerHeight-vv.height>120;ed?.classList.toggle('cs-kb',kb);s.style.top=kb?vv.offsetTop+'px':'';s.style.bottom=kb?'auto':'';s.style.height=kb?vv.height+'px':'';if(ed&&s.scrollTop)s.scrollTop=0};
+  vv?.addEventListener('resize',set);vv?.addEventListener('scroll',set);s.addEventListener('scroll',()=>{if(s.scrollTop&&s.querySelector('.cs-ed'))s.scrollTop=0},{passive:true});s.addEventListener('focusout',()=>setTimeout(set,60))}
 const csStyleSay=s=>{const n=csCards().filter(c=>{const r=c.rarity||'',p=spOf(c);return s[0]==='holo'?/holo/i.test(r):s[0]==='reverse'?p.includes('reverse'):s[0]==='full'?p.includes('fullart')||['ultra','art','sir','gold'].includes(rlOf(r).k):false}).length;return esc(s[3])+(n?` <b>You have ${n} real one${n===1?'':'s'}.</b>`:'')};
 const csRarSay=r=>{const n=csHas(r[4]);return n?`${r[5]} <b>You have ${n}.</b>`:`${r[5]} <b>Add a real one to your Pokédex to wear it.</b>`};
 // house springs as CSS easings for the small one-off moves here
 const SP_CSS={lift:toLinear(SP.lift).css,drop:toLinear(SP.drop).css},SP_MS={lift:toLinear(SP.lift).ms,drop:toLinear(SP.drop).ms};
-const _shCs=closeSheet;closeSheet=async function(a){csTry=null;if(!csBig)csSensor(null);return _shCs(a)};
+const _shCs=closeSheet;closeSheet=async function(a){csTry=null;document.querySelector('.cs-in')?.classList.remove('cs-in');if(!csBig)csSensor(null);return _shCs(a)};
 
 /* signing: his finger strokes, smoothed, kept as short paths in a 300 × 90 box */
 function csPad(tray,done){const cv=tray.querySelector('.cs-pad canvas'),hint=tray.querySelector('.cs-pad span'),g=cv.getContext('2d');let P=null;const sig=()=>csC().sig||{p:[]};
