@@ -286,7 +286,8 @@ function exportBackup(){const blob=new Blob([JSON.stringify({app:'pokedex',v:2,s
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`pokedex-backup-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
   lastBackup=new Date().toISOString();save2();refreshSheet();renderHome();toast('Backup saved')}
 async function importBackup(e){const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!=='pokedex'||typeof j.own!=='object')throw 0;
-  own=j.own;fav=j.fav||{};wish=j.wish||{};if(j.extra){prof={...prof,...j.extra.prof};packs=j.extra.packs||[];pack=j.extra.pack||null;seenTiers=j.extra.seenTiers||{};celebrated=j.extra.celebrated||{lv:1}}
+  own=j.own;for(const n in own)own[n].forEach(c=>{c.tags=[newTag(c)]}); // new tags: another device may have removed these cards since
+  fav=j.fav||{};wish=j.wish||{};if(j.extra){prof={...prof,...j.extra.prof};packs=j.extra.packs||[];pack=j.extra.pack||null;seenTiers=j.extra.seenTiers||{};celebrated=j.extra.celebrated||{lv:1}}
   else if(j.name)prof.name=j.name;save();save2();applyProfile();renderHome();renderGrid();refreshSheet();toast('Backup loaded')}catch(_){toast('That file isn\'t a Pokédex backup')}e.target.value=''}
 
 /* ---------- wiring ---------- */

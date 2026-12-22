@@ -56,9 +56,9 @@ function evoLine(p){let r=p;while(r.from)r=byNo(r.from);const line=[r.name];let 
    own = { [pokedexNo]: [ {id,name,number,set,setId,total,rarity,tier,img,imgL,date,photo?} , ...] }
    fav = { [pokedexNo]: index of the card shown on the front }                                   */
 const KEY='pokedex.v1';
-let own={},fav={},wish={};
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');own=s.own||{};fav=s.fav||{};wish=s.wish||{}}catch(e){}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({own,fav,wish}))}catch(e){toast(e&&e.name==='QuotaExceededError'?'Storage is full. Save a backup, then use fewer photos.':'Could not save on this device')}}
+let own={},fav={},wish={},GONE={}; // GONE = cards he took out, so family sync doesn't bring them back (see cardTags)
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');own=s.own||{};fav=s.fav||{};wish=s.wish||{};GONE=s.gone||{}}catch(e){}}
+function save(){reviveCards();try{localStorage.setItem(KEY,JSON.stringify({own,fav,wish,gone:GONE}))}catch(e){toast(e&&e.name==='QuotaExceededError'?'Storage is full. Save a backup, then use fewer photos.':'Could not save on this device')}}
 const has=n=>!!(own[n]&&own[n].length);
 const XT={};const tc=t=>T[t]||XT[t]||T.normal;
 const pad=n=>'#'+String(n).padStart(4,'0');
@@ -79,7 +79,20 @@ const STAR_XP=45000,starsOf=xp=>Math.max(0,Math.floor((xp-XP_AT(LV_MAX))/STAR_XP
 // the same card twice: each copy keeps its own number, so a reverse holo copy and a normal copy stay apart
 const sameCard=(a,b)=>!!a&&!!b&&a.id===b.id&&(a.copy||0)===(b.copy||0);
 // drop one copy of a card (and its twin under any other Pokémon number) without touching other copies
-function dropCard(n,card){const L=own[n]||[],i=L.findIndex(c=>sameCard(c,card));if(i>=0)L.splice(i,1);if(!L.length){delete own[n];delete fav[n]}}
+function dropCard(n,card){const L=own[n]||[],i=L.findIndex(c=>sameCard(c,card));
+  if(i>=0){const c=L.splice(i,1)[0],k=goneKey(n,c);GONE[k]=[...new Set([...(GONE[k]||[]),...cardTags(c)])].sort()}if(!L.length){delete own[n];delete fav[n]}}
+/* Every time a card is added it gets its own tag: the moment it was added (plus c.tags, when the same card was added on
+   two devices or came back from a backup). Removing it writes those tags in GONE, and family sync takes out a card only
+   when all of its tags are there. The same card added again has a new tag, so it stays. No clocks are compared.
+   Always remove cards with dropCard(), or they come back at the next sync. */
+const goneKey=(n,c)=>n+'~'+c.id;
+const cardTags=c=>[...new Set([c.date||'nodate'+(c.copy||0),...(c.tags||[])])];
+const liveTags=(n,c)=>{const g=GONE[goneKey(n,c)];return g?cardTags(c).filter(t=>!g.includes(t)):cardTags(c)};
+// a card on this device whose tags are all in GONE was just put back (a backup was loaded): give it a new tag so it stays
+function reviveCards(){for(const k in GONE){const n=k.slice(0,k.indexOf('~'));(own[n]||[]).forEach(c=>{if(goneKey(n,c)===k&&!liveTags(n,c).length)c.tags=[newTag(c)]})}}
+const newTag=c=>`back${Date.now()}.${c.copy||0}`;
+// the number for one more copy of a card he already has: never one that is in use
+const nextCopy=(n,id)=>{const L=(own[n]||[]).filter(c=>c.id===id);return L.length?Math.max(...L.map(c=>c.copy||0))+1:0};
 const keepLv=()=>Math.min(45,(typeof prof!=='undefined'&&prof.oldLv)||1); // the old designs ended at 45; the newer ones are always earned
 function lvOf(xp){let n=1;while(n<LV_MAX&&xp>=XP_AT(n+1))n++;return n}
 const xpInto=xp=>{const l=lvOf(xp),st=starsOf(xp),top=l>=LV_MAX,a=XP_AT(l)+(top?st*STAR_XP:0),b=top?a+STAR_XP:XP_AT(l+1);return {lv:l,stars:st,next:top?`Master Star ${st+1}`:`level ${l+1}`,into:xp-a,need:b-a,left:b-xp,p:(xp-a)/(b-a)}};

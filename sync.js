@@ -13,11 +13,26 @@ async function rpc(fn,body){const r=await fetch(`${SYNC_URL}/rest/v1/rpc/${fn}`,
 const WORDS=['pika','char','bulba','squirt','eevee','snor','gengar','lucario','mew','onix','abra','jolt','vapor','flare','umbre','espeon','togepi','psy','geo','zubat','oddish','ditto','lapras','dratini'];
 function newCode(){const a=new Uint32Array(4);crypto.getRandomValues(a);return `${WORDS[a[0]%WORDS.length]}-${WORDS[a[1]%WORDS.length]}-${WORDS[a[2]%WORDS.length]}-${String(a[3]%10000).padStart(4,'0')}`}
 function snapshot(){const strip=o=>{const r={};for(const n in o)r[n]=o[n].map(c=>{const {photo,...rest}=c;return rest});return r};
-  return {own:strip(own),fav,wish,extra:{prof,packs,seenTiers,celebrated}}}
-// merge: every card from both sides (matched by id, keeping a local photo), the newest shiny/holo ticks, wish/fav from both, packs from both, newest profile
-function mergeIn(d){if(!d||!d.own)return;for(const n in d.own){const mine=own[n]||[];d.own[n].forEach(c=>{const m=mine.find(m=>sameCard(m,c));if(!m)mine.push(c);
-    else if((c.spAt||0)>(m.spAt||0)){m.sp=c.sp||[];m.spSet=1;m.spAt=c.spAt}});own[n]=mine}
-  fav={...(d.fav||{}),...fav};wish={...(d.wish||{}),...wish};
+  return {own:strip(own),fav,wish,gone:GONE,extra:{prof,packs,seenTiers,celebrated}}}
+// two copies of one card saved under the same copy number: the later one gets the next free number, so sync can tell them apart
+function splitCopies(L){const used=new Set(),again=[];[...L].sort((a,b)=>(a.date||'')<(b.date||'')?-1:(a.date||'')>(b.date||'')?1:0).forEach(c=>{const k=c.id+'~'+(c.copy||0);used.has(k)?again.push(c):used.add(k)});
+  again.forEach(c=>{let i=1;while(used.has(c.id+'~'+i))i++;c.copy=i;used.add(c.id+'~'+i)});return L}
+// merge: every card from both sides (matched by tag, then by copy number, keeping a local photo) except the ones taken out on
+// either side, the newest shiny/holo ticks, wish/fav from both, packs from both, newest profile.
+// A device still on an old version sends no "gone" list and may send a removed card again: ours is kept, so it stays out here.
+function mergeIn(d){if(!d||!d.own)return;const front={};for(const n in fav)front[n]=(own[n]||[])[fav[n]];
+  for(const k in d.gone||{})GONE[k]=[...new Set([...(GONE[k]||[]),...d.gone[k]])].sort();
+  for(const n of new Set([...Object.keys(own),...Object.keys(d.own)])){const stay=c=>liveTags(n,c).length>0;
+    const mine=splitCopies(own[n]||[]).filter(stay),theirs=splitCopies(d.own[n]||[]).filter(stay),left=new Set(mine),hit=new Map();
+    const pair=same=>theirs.forEach(c=>{if(hit.has(c))return;const m=[...left].find(m=>m.id===c.id&&same(m,c));if(m){hit.set(c,m);left.delete(m)}});
+    pair((m,c)=>{const t=cardTags(c);return cardTags(m).some(x=>t.includes(x))});pair(sameCard);
+    theirs.forEach(c=>{const m=hit.get(c);if(!m){mine.push(c);return}
+      const tags=[...cardTags(m),...cardTags(c)];if(c.date&&(!m.date||c.date<m.date))m.date=c.date;m.tags=tags;
+      if((c.spAt||0)>(m.spAt||0)){m.sp=c.sp||[];m.spSet=1;m.spAt=c.spAt}});
+    mine.forEach(c=>{if(c.tags){c.tags=liveTags(n,c).filter(t=>t!==c.date).sort();if(!c.tags.length)delete c.tags}});
+    if(mine.length)own[n]=splitCopies(mine);else delete own[n]}
+  fav={...(d.fav||{}),...fav};for(const n in fav){const i=front[n]?(own[n]||[]).indexOf(front[n]):-1;if(i>=0)fav[n]=i;else if(!own[n])delete fav[n];else if(fav[n]>=own[n].length)fav[n]=0}
+  wish={...(d.wish||{}),...wish};
   const ex=d.extra||{};const seen=new Set(packs.map(p=>p.date));(ex.packs||[]).forEach(p=>{if(!seen.has(p.date))packs.push(p)});packs.sort((a,b)=>b.date.localeCompare(a.date));
   if(ex.prof&&ex.prof.name&&(!prof.name||prof.name==='Trainer'))prof={...prof,...ex.prof,onboarded:true};
   save0();save20()}
