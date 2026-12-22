@@ -30,10 +30,10 @@ function sheetEl(){let s=$('#sheet');if(s)return s;s=document.createElement('sec
   document.body.appendChild(s);s.querySelector('.sh-back').addEventListener('click',()=>closeSheet());return s}
 async function openSheet(title,render,{replace=false}={}){const s=sheetEl();
   if(replace)sheetStack.pop();sheetStack.push({title,render});
-  const first=s.hidden;s.querySelector('.sh-title').textContent=title;const body=s.querySelector('.sh-body');
+  const first=s.hidden;s.querySelector('.sh-title').textContent=title;let body=s.querySelector('.sh-body');
   if(!first){ // page inside a page: old content leaves left on Exit, new arrives from the right on LIFT
     body.style.transition='clip-path 200ms var(--exit), transform 200ms var(--exit)';body.style.clipPath='inset(0 100% 0 0)';body.style.transform='translateX(-24px)';await wait(200)}
-  body.innerHTML='';render(body);body.scrollTop=0;s.scrollTop=0;
+  body=freshBody();render(body);body.scrollTop=0;s.scrollTop=0;
   if(first){s.hidden=false;s.style.transition='none';s.style.clipPath='inset(100% 0 0 0)';s.style.transform='translateY(28px)';void s.offsetWidth;
     s.style.transition='clip-path var(--sp-lift-ms) var(--sp-lift), transform var(--sp-lift-ms) var(--sp-lift)';s.style.clipPath='inset(0 0 0 0)';s.style.transform='none';
     document.body.classList.add('sheet-open')}
@@ -44,7 +44,9 @@ async function closeSheet(all){const s=$('#sheet');if(!s||s.hidden)return;sheetS
   if(!all&&sheetStack.length){const prev=sheetStack.pop();return openSheet(prev.title,prev.render)}
   sheetStack.length=0;s.style.transition='clip-path 240ms var(--exit), transform 240ms var(--exit)';s.style.clipPath='inset(100% 0 0 0)';s.style.transform='translateY(28px)';
   await wait(240);s.hidden=true;document.body.classList.remove('sheet-open');renderHome();if(!$('#v-dex').hidden)renderGrid()}
-function refreshSheet(){const top=sheetStack[sheetStack.length-1];if(!top)return;const body=$('#sheet .sh-body');const y=$('#sheet').scrollTop;body.innerHTML='';top.render(body);$('#sheet').scrollTop=y}
+// every page gets a brand new body, so taps meant for an earlier page (or an earlier draw of this one) can't fire again
+function freshBody(){const b=$('#sheet .sh-body'),n=b.cloneNode(false);b.replaceWith(n);return n}
+function refreshSheet(){const top=sheetStack[sheetStack.length-1];if(!top)return;const y=$('#sheet').scrollTop,body=freshBody();top.render(body);$('#sheet').scrollTop=y}
 function riseIn(root){root.querySelectorAll('.mask>span').forEach((s,i)=>{s.style.setProperty('--i',i)});root.classList.remove('rise');void root.offsetWidth;root.classList.add('rise')}
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(open)closeTile();else closeSheet()}});
 
