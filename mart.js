@@ -159,7 +159,7 @@ function buddyRender(){const home=$('#v-home'),tr=home?.querySelector('.trainer'
   if(!m.buddy){el.innerHTML=`<button class="bd-pickme"><span class="bdy-egg"></span><span><b>Choose your buddy!</b><small>A Pokémon that grows up with you</small></span><span class="chev">›</span></button>`;return}
   const lv=buddyLv(),st=buddyStage(lv),no=m.buddy.line[st],next=BUDDY_AT[st+1],p=byNo(no);
   const sh=!!(m.owned.xshiny&&m.shinyOn!==false);el.dataset.home=m.home||'';
-  el.innerHTML=`<div class="bdy-stage">${animImg(no,sh,'bdy-mon')}<i class="bdy-shadow"></i></div><div class="bdy-tx"><b>${sh?'✨ Shiny ':''}${esc(p?.name||'')}</b><small>${next?`Evolves at level ${next} · ${next-lv} to go`:'Fully evolved!'}</small>${next?`<span class="bdy-bar"><i style="--p:${Math.min(1,(lv-BUDDY_AT[st])/(next-BUDDY_AT[st]))}"></i></span>`:''}</div><span class="bdy-say" hidden></span>`;
+  el.innerHTML=`<div class="bdy-stage">${animImg(no,sh,'bdy-mon')}<i class="bdy-shadow"></i></div><div class="bdy-tx"><b>${sh?'✨ Shiny ':''}${esc(p?.name||'')}</b><small>${next?`Evolves at level ${next}`:'Fully evolved!'}</small>${next?`<span class="bdy-bar"><i style="--p:${Math.min(1,(lv-BUDDY_AT[st])/(next-BUDDY_AT[st]))}"></i></span>`:''}</div><span class="bdy-say" hidden></span>`;
   if(st>(m.buddy.seen??st)){m.buddy.seen=st;save2();setTimeout(()=>buddyEvolve(m.buddy.line[st-1],no),900)}else if(m.buddy.seen===undefined){m.buddy.seen=st;save2()}}
 function buddyCheer(text,coins){const el=$('#buddy');if(!el)return;const mon=el.querySelector('.bdy-mon'),s=el.querySelector('.bdy-say');
   if(mon){mon.classList.remove('cheer');void mon.offsetWidth;mon.classList.add('cheer')}
