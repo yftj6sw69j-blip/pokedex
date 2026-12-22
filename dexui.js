@@ -128,7 +128,7 @@ function scrollsX(el){for(let n=el;n&&n!==document.body;n=n.parentElement){
   const s=getComputedStyle(n);if((s.overflowX==='auto'||s.overflowX==='scroll')&&n.scrollWidth>n.clientWidth+2)return true}return false}
 function swipeTarget(side){ // side: -1 from the left edge, 1 from the right edge, 0 from the middle
   if(catching||busy||sheetBusy)return null;
-  if(document.querySelector('body>.fx-ov,body>.rw-ov,body>.qov'))return null;
+  if(document.querySelector('body>.fx-ov,body>.rw-ov,body>.qov,.cs-big'))return null;
   if(open)return open.side!=null?{kind:side<0?'cardx':'card',el:hero}:null;
   if(document.querySelector('.stage.on,#welcome,#celeb:not([hidden]),#scanner:not([hidden]),.lvreveal'))return null;
   const sh=$('#sheet');if(sh&&!sh.hidden)return {kind:'sheet',el:sheetStack.length>1?sh.querySelector('.sh-body'):sh};
@@ -143,7 +143,7 @@ addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||!e.target.closest
   if(side&&(IOS_APP||e.clientX>=22)&&edgeWins(side,swipeTarget(side)))e.stopPropagation()},{capture:true,passive:true});
 addEventListener('touchstart',e=>{if(e.touches.length!==1){swipeStop();return}const t=e.touches[0],side=sideOf(t.clientX);
   if(t.clientX<22&&!IOS_APP){SW.on=false;return}
-  const tg=swipeTarget(side),win=edgeWins(side,tg);if(!tg||(!win&&scrollsX(e.target))||(win&&e.target.closest('input,select,textarea'))){SW.on=false;return}
+  const tg=swipeTarget(side),win=edgeWins(side,tg);if(!tg||(!win&&scrollsX(e.target))||(win&&e.target.closest('input,select,textarea,.cs-prev,.cs-pad'))){SW.on=false;return}
   if(win&&e.target.closest(OWN))e.stopPropagation();
   Object.assign(SW,{on:true,lock:0,x:t.clientX,y:t.clientY,dx:0,t:performance.now(),vx:0,lx:t.clientX,lt:performance.now(),tg,side:win?side:0})},{passive:true,capture:true});
 addEventListener('touchmove',e=>{if(!SW.on)return;const t=e.touches[0],dx=t.clientX-SW.x,dy=t.clientY-SW.y;
