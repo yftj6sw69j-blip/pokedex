@@ -779,3 +779,40 @@ html[data-theme=galaxy] .app{background-image:radial-gradient(1px 1px at 12% 18%
 .ns-legend,html[data-ns=legend] :is(#tname,.tcard .pf-name){background-image:linear-gradient(90deg,#FFE27A,#fff 25%,#E9A800 50%,#fff 75%,#FFE27A);filter:drop-shadow(0 0 8px #ffd23f99)}
 @keyframes nsSlide{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.ns-rainbow,.ns-galaxy,.ns-legend,html[data-ns] #tname,html[data-ns] .tcard .pf-name{animation:none!important}}
+
+/* ---- the long end game: Master Stars, Legend trophy progress and the card designs from level 55 ---- */
+.mst-chip{font:800 11px var(--display);font-style:normal;margin-left:6px;color:#ffe27a;white-space:nowrap}
+.mst{display:flex;gap:14px;align-items:center;padding:14px;margin:12px 0 4px;border-radius:18px;background:linear-gradient(120deg,#1a1440,#2a1a5c 55%,#143058)}
+.mst-s{position:relative;flex:none;width:52px;height:52px;display:grid;place-items:center;font-size:46px;line-height:1;color:#ffffff2e}
+.mst.on .mst-s{color:#ffd23f}.mst-s b{position:absolute;inset:0;display:grid;place-items:center;font:800 15px var(--display);color:#3a2800}
+.mst>span:last-child{display:grid;gap:3px}.mst>span:last-child b{font:800 16px var(--display)}.mst small{font-size:13px;line-height:1.35;color:#ffffffc0}
+.md-star{display:block;font-size:1.5em;line-height:1;color:#ffe27a}
+.ac-bar{display:block;height:7px;margin-top:4px;border-radius:9px;background:#ffffff1c;overflow:hidden}.ac-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--gold2),var(--gold1));transform-origin:0 50%}
+.ac-info>span:last-child{flex:1}
+/* designs: only transforms move, so they cost the battery very little */
+.cf-crystal .cf-fx,.cf-magma .cf-fx,.cf-galaxy .cf-fx,.cf-legendary .cf-fx,.cf-eternal .cf-fx{overflow:hidden}
+.cf-crystal{background:linear-gradient(160deg,#0d3350,#081626 60%,#0e2a48)!important;box-shadow:inset 0 0 0 2.5px #a8efff,0 0 30px -5px #5bd8ff88}
+.cf-crystal .cf-fx{background:linear-gradient(62deg,transparent 0 58%,#c9f6ff1f 58% 74%,transparent 74%),linear-gradient(118deg,#8fe9ff24 0 24%,transparent 24% 66%,#ffffff17 66% 80%,transparent 80%),linear-gradient(20deg,transparent 0 70%,#5bd8ff26 70%)}
+.cf-magma{background:radial-gradient(110% 60% at 50% 108%,#ff6a1fb0,#c2240f70 45%,transparent 75%),linear-gradient(170deg,#1c0705,#0c0403)!important;box-shadow:inset 0 0 0 2.5px #ff8a3c,0 0 32px -5px #ff5a1f88}
+.cf-magma .cf-fx{background:linear-gradient(104deg,transparent 0 21%,#ffb45a4d 21% 21.6%,transparent 21.6% 71%,#ff7a2f4d 71% 71.7%,transparent 71.7%),linear-gradient(64deg,transparent 0 38%,#ff7a2f42 38% 38.6%,transparent 38.6% 83%,#ffb45a42 83% 83.6%,transparent 83.6%)}
+.cf-crystal .cf-fx::before,.cf-magma .cf-fx::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 14% 72%,var(--sp1) 0 1.8px,transparent 2.8px),radial-gradient(circle at 88% 58%,var(--sp1) 0 1.8px,transparent 2.8px),radial-gradient(circle at 74% 88%,var(--sp1) 0 1.4px,transparent 2.4px),radial-gradient(circle at 30% 20%,var(--sp1) 0 1.4px,transparent 2.4px);animation:cfTw calc(var(--L)/2) var(--glide) infinite alternate}
+.cf-crystal{--sp1:#fff}.cf-magma{--sp1:#ffd08a}
+.cf-galaxy{background:radial-gradient(70% 60% at 82% 12%,#7b3cff80,transparent 70%),radial-gradient(70% 60% at 10% 90%,#1f7bff66,transparent 70%),linear-gradient(160deg,#0d0726,#05030f)!important;box-shadow:inset 0 0 0 2.5px #b99bff,0 0 34px -4px #8a5cffa0}
+.cf-legendary{background:radial-gradient(90% 70% at 50% 20%,#7a530c90,transparent 75%),linear-gradient(165deg,#2c1c03,#100901)!important;box-shadow:inset 0 0 0 3px #ffe9a8,0 0 38px -4px #ffd23fa0}
+.cf-eternal{background:radial-gradient(60% 50% at 20% 12%,#3fa8ff55,transparent 70%),radial-gradient(60% 50% at 82% 26%,#ff5fa855,transparent 70%),radial-gradient(70% 50% at 50% 105%,#ffd23f55,transparent 70%),#07050f!important;box-shadow:0 0 42px -4px #ffffff70}
+/* a square big enough to cover the card at every angle turns behind it: spiral arms, then rays of light */
+.cf-galaxy .cf-fx::before,.cf-legendary .cf-fx::before,.cf-eternal .cf-fx::before{content:"";position:absolute;left:50%;top:50%;width:200%;aspect-ratio:1;margin:-100% 0 0 -100%;border-radius:50%;animation:cfSpin calc(var(--L)*10) linear infinite}
+.cf-galaxy .cf-fx::before{background:radial-gradient(circle at 42% 44%,#fff 0 1.2px,transparent 1.8px),radial-gradient(circle at 60% 40%,#fff 0 1.4px,transparent 2px),radial-gradient(circle at 38% 58%,#d9c8ff 0 1.4px,transparent 2px),radial-gradient(circle at 57% 62%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 66% 54%,#a8d4ff 0 1.4px,transparent 2px),radial-gradient(circle at 50% 33%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 32% 48%,#fff 0 1.2px,transparent 1.8px),radial-gradient(circle at 48% 70%,#fff 0 1.2px,transparent 1.8px)}
+.cf-legendary .cf-fx::before{background:repeating-conic-gradient(#ffe27a17 0 9deg,transparent 9deg 24deg)}
+.cf-eternal .cf-fx::before{background:repeating-conic-gradient(#ffffff17 0 6deg,transparent 6deg 20deg)}
+.cf-eternal .cf-fx::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:3.5px;background:conic-gradient(#ff4656,#ffd23f,#4fd16b,#3fa8ff,#b07cff,#ff5fa8,#ff4656);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+@keyframes cfSpin{to{transform:rotate(360deg)}}
+.cf-crystal .cf-badge{background:linear-gradient(90deg,#5bd8ff,#f0fdff,#5bd8ff);color:#06283a}.cf-crystal .cf-badge::before{content:"💎 "}
+.cf-magma .cf-badge{background:linear-gradient(90deg,#d6361a,#ffc06a,#d6361a);color:#2a0a02}.cf-magma .cf-badge::before{content:"🔥 "}
+.cf-galaxy .cf-badge{background:linear-gradient(90deg,#6b3cff,#d9c8ff,#6b3cff);color:#150833}.cf-galaxy .cf-badge::before{content:"🌌 "}
+.cf-legendary .cf-badge{background:linear-gradient(90deg,#d6a400,#fffbe0,#d6a400);color:#3a2800}.cf-legendary .cf-badge::before{content:"⚜️ "}
+.cf-eternal .cf-badge{background:linear-gradient(90deg,#ff8a94,#ffe27a,#9df3a0,#8fd0ff,#d9c8ff);color:#120a1e}.cf-eternal .cf-badge::before{content:"★ "}
+.tcard.tp-hero.cf-crystal{--m1:#4fbfe0;--m2:#eafcff;--m3:#1d6a88}.tcard.tp-hero.cf-magma{--m1:#d6451a;--m2:#ffc68a;--m3:#6d1a08}.tcard.tp-hero.cf-galaxy{--m1:#7b4bff;--m2:#e2d6ff;--m3:#2d1470}
+.tcard.tp-hero.cf-legendary{--m1:#e0ac1a;--m2:#fffbe0;--m3:#8a6200}
+.tcard.tp-hero.cf-eternal .tp-frame{background:conic-gradient(#ff4656,#ffd23f,#4fd16b,#3fa8ff,#b07cff,#ff5fa8,#ff4656)}
+:is(.cf-crystal,.cf-magma,.cf-galaxy,.cf-legendary,.cf-eternal){--muted:#d3d8e6}

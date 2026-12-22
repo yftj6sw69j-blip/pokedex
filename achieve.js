@@ -1,8 +1,9 @@
 /* achieve.js: special one-off trophies in a cabinet at the top of the Trophy room.
-   Each is worth +50 XP. New ones are celebrated once with a medal (fx.js).
+   Each is worth +50 XP, or more for the big long-term ones in endgame.js. New ones are celebrated once with a medal (fx.js).
    Motion (MeFit): won trophies stamp in on SNAP, the info panel rises behind a mask. */
 
 const ACH_XP=50;
+let achMemo={}; // big sums the trophies share, worked out once per check
 const cardsAll=()=>Object.values(own).flat();
 const ownedNos=()=>Object.keys(own).filter(k=>own[k].length).map(Number);
 function giftStreak(){const D=(prof.giftLog||[]).slice().sort();let s=0,d=new Date();for(;;){const k=d.toISOString().slice(0,10);if(D.includes(k)){s++;d.setDate(d.getDate()-1)}else if(s===0&&k===today()){d.setDate(d.getDate()-1)}else break}return s}
@@ -40,8 +41,9 @@ const ACH=[
   ['worth10','💰','Treasure!','Own a card worth £10 or more',()=>typeof PRICES!=='undefined'&&cardsAll().some(c=>(gOf(c.id)||0)>=10)],
   ['worth100','🏦','Treasure chest','Collection worth £100 or more',()=>typeof worthNow==='function'&&worthNow().s>=100]];
 const achWon=()=>prof.ach||{};
-const _xpA=xpOf;xpOf=function(A){return _xpA(A)+Object.keys(achWon()).length*ACH_XP};
-function achCheck(silent){if(!DEX.length)return;if(!cardsAll().length&&prof.ach&&Object.keys(prof.ach).length){prof.ach={};save2();return} // a fresh start (Grown-ups: delete everything) clears trophies too
+const achXp=a=>(a&&a[5])||ACH_XP,achBy=id=>ACH.find(a=>a[0]===id); // [id, icon, name, how, won?, XP, count so far, goal]
+const _xpA=xpOf;xpOf=function(A){return _xpA(A)+Object.keys(achWon()).reduce((s,id)=>s+achXp(achBy(id)),0)};
+function achCheck(silent){if(!DEX.length)return;achMemo={};if(!cardsAll().length&&prof.ach&&Object.keys(prof.ach).length){prof.ach={};save2();return} // a fresh start (Grown-ups: delete everything) clears trophies too
   const W=achWon(),first=prof.ach===undefined,neu=[];
   ACH.forEach(([id,,name,,t])=>{if(W[id])return;let ok=false;try{ok=t()}catch(e){}if(ok){W[id]=today();neu.push(ACH.find(x=>x[0]===id))}});
   if(prof.giftDay===today()){prof.giftLog=prof.giftLog||[];if(!prof.giftLog.includes(today())){prof.giftLog.push(today());prof.giftLog=prof.giftLog.slice(-30);neu.length||save2()}}
@@ -49,13 +51,16 @@ function achCheck(silent){if(!DEX.length)return;if(!cardsAll().length&&prof.ach&
   if(!first&&!silent){if(neu.length)celebLater({kind:'ach',list:neu})}}
 let _acT=0;const _rhA=renderHomeExtra;renderHomeExtra=function(A,xp,lv){_rhA(A,xp,lv);clearTimeout(_acT);_acT=setTimeout(()=>achCheck(),1200)};
 
-function achCabinet(){const W=achWon(),n=Object.keys(W).length;
-  return `<div class="sec">Special trophies (${n} of ${ACH.length})</div>
-    <div class="ac-grid">${ACH.map(([id,ic,name],i)=>`<button class="ac ${W[id]?'got':''}" data-ach="${id}" style="--i:${i}" aria-label="${esc(name)}${W[id]?', won':', locked'}"><span class="ac-m">${ic}${W[id]?'':'<i class="ac-lk">🔒</i>'}</span><small>${esc(name)}</small></button>`).join('')}</div>
-    <div class="ac-info" hidden></div>`}
+function achCabinet(){const small=ACH.filter(a=>!a[7]),big=ACH.filter(a=>a[7]);
+  return achGrid('Special trophies',small)+(big.length?achGrid('Legend trophies',big,'The big ones. These take years!'):'')}
+function achGrid(title,L,sub){const W=achWon();
+  return `<div class="ac-wrap"><div class="sec">${title} (${L.filter(a=>W[a[0]]).length} of ${L.length})</div>${sub?`<p class="hint">${sub}</p>`:''}
+    <div class="ac-grid">${L.map(([id,ic,name],i)=>`<button class="ac ${W[id]?'got':''}" data-ach="${id}" style="--i:${i}" aria-label="${esc(name)}${W[id]?', won':', locked'}"><span class="ac-m">${ic}${W[id]?'':'<i class="ac-lk">🔒</i>'}</span><small>${esc(name)}</small></button>`).join('')}</div>
+    <div class="ac-info" hidden></div></div>`}
 function achShelf(){const b=$('#sheet .sh-body');if(!b||b.querySelector('.ac-grid'))return;b.insertAdjacentHTML('afterbegin',achCabinet())}
 const _otA=openTrophies;openTrophies=function(){achCheck(true);_otA();[90,330,600].forEach(t=>setTimeout(()=>{if($('#sheet .sh-title')?.textContent==='Trophy room')achShelf()},t))};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ach]');if(!b)return;const a=ACH.find(x=>x[0]===b.dataset.ach),info=b.closest('.sh-body')?.querySelector('.ac-info');if(!a||!info)return;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ach]');if(!b)return;const a=ACH.find(x=>x[0]===b.dataset.ach),info=b.closest('.ac-wrap')?.querySelector('.ac-info');if(!a||!info)return;
+  document.querySelectorAll('.ac-info').forEach(x=>{if(x!==info)x.hidden=true});achMemo={};let have=0;if(a[7])try{have=Math.min(a[7],Math.floor(a[6]()))}catch(e){}
   const w=achWon()[a[0]];document.querySelectorAll('.ac.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');info.hidden=false;
-  info.innerHTML=`<span class="ac-big">${w?a[1]:'🔒'}</span><span><b>${esc(a[2])}</b><small>${esc(a[3])}</small><em>${w?'Won on '+new Date(w).toLocaleDateString('en-GB',{day:'numeric',month:'long'})+' · +'+ACH_XP+' XP':'Not won yet · worth +'+ACH_XP+' XP'}</em></span>`;
+  info.innerHTML=`<span class="ac-big">${w?a[1]:'🔒'}</span><span><b>${esc(a[2])}</b><small>${esc(a[3])}</small><em>${w?'Won on '+new Date(w).toLocaleDateString('en-GB',{day:'numeric',month:'long'})+' · +'+achXp(a).toLocaleString()+' XP':(a[7]?have.toLocaleString()+' of '+a[7].toLocaleString():'Not won yet')+' · worth +'+achXp(a).toLocaleString()+' XP'}</em>${a[7]&&!w?`<span class="ac-bar"><i style="transform:scaleX(${have/a[7]})"></i></span>`:''}</span>`;
   if(!RM){info.classList.remove('in');void info.offsetWidth;info.classList.add('in')}info.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})});

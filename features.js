@@ -18,7 +18,8 @@ function save2(){try{localStorage.setItem(KEY2,JSON.stringify({prof,packs,pack,l
   const nm=(prof.name||'').trim();if(nm&&nm!=='Trainer')localStorage.setItem('pokedex.name',nm);if(prof.partner)localStorage.setItem('pokedex.partner',String(prof.partner))}catch(e){}}
 
 /* ---------- ranks by level ---------- */
-const RANKS=[[1,'Rookie'],[3,'Pokémon Trainer'],[6,'Ace Trainer'],[10,'Gym Challenger'],[15,'Gym Leader'],[22,'Elite Four'],[30,'Champion'],[45,'Pokémon Master']];
+const RANKS=[[1,'Rookie'],[3,'Pokémon Trainer'],[6,'Ace Trainer'],[10,'Gym Challenger'],[15,'Gym Leader'],[22,'Elite Four'],[30,'Champion'],[45,'Pokémon Master'],
+  [55,'Crystal Master'],[65,'Magma Master'],[75,'Galaxy Master'],[85,'Legendary Master'],[99,'Eternal Master']];
 const rankOf=lv=>RANKS.filter(r=>lv>=r[0]).pop()[1];
 const nextRank=lv=>RANKS.find(r=>r[0]>lv);
 
@@ -105,10 +106,11 @@ document.addEventListener('click',e=>{const al=e.target.closest('[data-album]');
 /* ---------- trainer profile, levels and ranks ---------- */
 function partnerArt(){return prof.partner?`<img src="${ART(prof.partner)}" alt="">`:esc((prof.name||'T')[0].toUpperCase())}
 function openLevels(){openSheet('Levels and ranks',body=>{const A=albums(),xp=xpOf(A),lv=lvOf(xp),nr=nextRank(lv);
-  const rows=[['A new Pokémon','100 XP'],['Another card of a Pokémon you have','20 XP'],['Rare card bonus','+150 XP'],['Ultra rare bonus','+400 XP'],['Your own photo of a card','+25 XP'],['Each Pack Bingo line','+50 XP'],['Pack Bingo full house','+300 XP'],['Finishing an album','+500 XP']];
-  body.innerHTML=`<div class="lv-hero"><div class="lv-badge"><span>LEVEL</span><b>${lv}</b></div><div><div class="mask"><span class="lv-rank">${rankOf(lv)}</span></div><div class="mask"><span class="muted">${xp.toLocaleString()} XP · ${xpInto(xp).left.toLocaleString()} XP to level ${lv+1}</span></div>${nr?`<div class="mask"><span class="muted">Reach level ${nr[0]} to become <b>${nr[1]}</b></span></div>`:''}</div></div>
+  const rows=[['A new Pokémon','100 XP'],['Another card of a Pokémon you have','20 XP'],['Rare card bonus','+150 XP'],['Ultra rare bonus','+400 XP'],['Your own photo of a card','+25 XP'],['Each Pack Bingo line','+50 XP'],['Pack Bingo full house','+300 XP'],['Finishing an album','+500 XP'],['Special trophies','+50 to +1,000 XP']];
+  body.innerHTML=`<div class="lv-hero"><div class="lv-badge"><span>LEVEL</span><b>${lv}</b></div><div><div class="mask"><span class="lv-rank">${rankOf(lv)}</span></div><div class="mask"><span class="muted">${xp.toLocaleString()} XP · ${xpInto(xp).left.toLocaleString()} XP to ${xpInto(xp).next}</span></div>${nr?`<div class="mask"><span class="muted">Reach level ${nr[0]} to become <b>${nr[1]}</b></span></div>`:''}</div></div>
    <button class="cta rw-lvbtn" data-fn="openRoad">🎁 Reward road${typeof rwReady==='function'&&rwReady(lv)?` · ${rwReady(lv)} to open`:''}</button>
    <p class="hint">Every level needs a bit more XP than the one before, and every level has a prize on the Reward road.</p>
+   ${typeof starPanel==='function'?starPanel(xp):''}
    <div class="sec">How to earn XP</div><div class="rules">${rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>
    <div class="sec">Ranks</div><div class="ranks">${RANKS.map(r=>`<div class="${lv>=r[0]?'got':''}"><b>Level ${r[0]}</b><span>${r[1]}</span>${lv>=r[0]?'<i>✓</i>':''}</div>`).join('')}</div>`})}
 function openProfile(){openSheet('My trainer card',body=>{const A=albums(),xp=xpOf(A),lv=lvOf(xp);
