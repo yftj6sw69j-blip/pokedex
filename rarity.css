@@ -1,0 +1,61 @@
+/* rarity.css: one look per rarity, the catch and the treasure dig (see rarity.js and catch.js). No infinite animations in this file. */
+:root{--rlb:#cfd6e6}
+.rl-com{--rl:#cfd6e6;--rl2:#8f98ae}.rl-unc{--rl:#3ddc84;--rl2:#12834a}.rl-rare{--rl:#4aa8ff;--rl2:#1b5fd0}.rl-promo{--rl:#2fd3c4;--rl2:#0d7f78}.rl-holo{--rl:#8fd8ff;--rl2:#c68cff}
+.rl-dbl{--rl:#b084ff;--rl2:#6a35e0}.rl-ultra{--rl:#ff7ad0;--rl2:#a9b8ff}.rl-rad{--rl:#6ff0e4;--rl2:#b48aff}.rl-art{--rl:#ff9d6b;--rl2:#ff5fa8}.rl-sir{--rl:#ff8ad8;--rl2:#ffe27a}.rl-gold{--rl:#ffcf3a;--rl2:#e08a00}
+/* the name tag: symbol + rarity, plain for common, richer as it gets rarer */
+.rl-chip{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;margin-top:3px;padding:4px 8px;border-radius:8px;font:700 10.5px/1.1 var(--display);letter-spacing:.01em;color:var(--rl);background:color-mix(in srgb,var(--rl) 15%,#0b0d18);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rl) 42%,transparent)}
+.rl-chip i{font-style:normal;letter-spacing:-.06em}
+.rl-chip.rl-dbl,.rl-chip.rl-ultra,.rl-chip.rl-rad,.rl-chip.rl-art,.rl-chip.rl-gold{color:#170f22;background:linear-gradient(100deg,var(--rl),#fff 48%,var(--rl2) 118%);box-shadow:none}
+.rl-chip.rl-gold{background:linear-gradient(100deg,#ffcf3a,#fff6cf 48%,#e9a800)}
+.rl-chip.rl-sir{color:#170f22;background:linear-gradient(100deg,#ff9be0,#ffe27a 35%,#9affdf 65%,#9ac0ff);box-shadow:none}
+.rl-chip.lg{padding:7px 14px;border-radius:99px;font-size:14px;margin:0}
+.rl-chip.in-back{margin:8px 0 0}
+/* foil: each rarity prints its own pattern. --mx/--my follow his finger or the phone's tilt */
+.rf,.rf-sw{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit}
+.rf{mix-blend-mode:overlay;opacity:.34}
+.rf-sw{mix-blend-mode:screen;transform:translateX(-120%);background:linear-gradient(110deg,transparent 32%,#ffffff2e 42%,#ffffffa6 50%,#ffffff2e 58%,transparent 68%)}
+.rf-unc,.rf-rare,.rf-promo{mix-blend-mode:screen;opacity:.8;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),#ffffff42,transparent 42%)}
+.rf-holo{background:radial-gradient(circle at 12px 14px,#fff9 0 3px,transparent 4px) 0 0/46px 52px,radial-gradient(circle at 34px 40px,#ffffff70 0 6px,transparent 7px) 0 0/62px 70px,linear-gradient(115deg,#ff9de2,#9dffef,#fff3a8,#a8b8ff,#ff9de2) var(--mx,50%) var(--my,50%)/260% 260%}
+.rf-dbl{background:repeating-linear-gradient(118deg,#ffffff00 0 9px,#ffffff70 10px 11px,#ffffff00 12px 20px),linear-gradient(118deg,#6a35e0,#d8b8ff,#ffe27a,#b084ff,#6a35e0) var(--mx,50%) var(--my,50%)/280% 280%}
+.rf-ultra{background:repeating-linear-gradient(45deg,#ffffff38 0 1px,transparent 1px 7px),repeating-linear-gradient(-45deg,#ffffff38 0 1px,transparent 1px 7px),linear-gradient(130deg,#ff7ad0,#e7ecff,#8ea6ff,#ffd2f1,#ff7ad0) var(--mx,50%) var(--my,50%)/260% 260%}
+.rf-rad{background:repeating-conic-gradient(from 0deg at var(--mx,50%) 45%,#ffffff55 0 4deg,transparent 4deg 14deg),linear-gradient(120deg,#6ff0e4,#fff3a8,#c9a2ff,#6ff0e4) var(--mx,50%) var(--my,50%)/240% 240%}
+.rf-art{opacity:.3;background:radial-gradient(60% 42% at var(--mx,30%) 24%,#ff9d6b,transparent),radial-gradient(60% 46% at 82% var(--my,50%),#8ac6ff,transparent),radial-gradient(60% 40% at 24% 84%,#ff7ab8,transparent)}
+.rf-sir{background:repeating-radial-gradient(circle at 50% 118%,#ffffff48 0 1.5px,transparent 2px 12px),linear-gradient(120deg,#ff8ad8,#ffe27a,#7fffd4,#7fb0ff,#c79bff,#ff8ad8) var(--mx,50%) var(--my,50%)/300% 300%}
+.rf-gold{background:radial-gradient(circle at 7px 9px,#fff 0 1px,transparent 2px) 0 0/19px 23px,radial-gradient(circle at 15px 4px,#fff 0 1.4px,transparent 2.4px) 0 0/31px 29px,linear-gradient(118deg,#7a4a00,#ffcf3a,#fff6cf,#e9a800,#7a4a00) var(--mx,50%) var(--my,50%)/280% 280%}
+/* the big card glows in its own colour */
+.hero[data-rl] .flip::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 var(--gw,0px) var(--rl),0 0 var(--gb,0px) var(--rl);pointer-events:none}
+.hero[data-rl=unc]{--rl:#3ddc84;--gb:16px}.hero[data-rl=rare]{--rl:#4aa8ff;--gb:20px}.hero[data-rl=promo]{--rl:#2fd3c4;--gb:20px}.hero[data-rl=holo]{--rl:#8fd8ff;--gb:28px;--gw:1px}.hero[data-rl=dbl]{--rl:#b084ff;--gb:36px;--gw:2px}
+.hero[data-rl=ultra]{--rl:#ff7ad0;--gb:42px;--gw:2px}.hero[data-rl=rad]{--rl:#6ff0e4;--gb:42px;--gw:2px}.hero[data-rl=art]{--rl:#ff9d6b;--gb:46px;--gw:2px}.hero[data-rl=sir]{--rl:#ff8ad8;--gb:54px;--gw:3px}.hero[data-rl=gold]{--rl:#ffcf3a;--gb:54px;--gw:3px}
+#rlTag{position:fixed;left:0;right:0;text-align:center;pointer-events:none}
+#rlTag .mask{display:inline-block;overflow:hidden;padding:4px}#rlTag .rl-chip{display:inline-flex!important;padding:7px 13px;border-radius:99px;font-size:13px;margin:0;transform:translateY(140%)}#rlTag.in .rl-chip{transform:none;transition:transform 560ms var(--glide)}
+/* Pokédex tiles: a still frame in the rarity's colour (no looping shimmer, it costs battery) */
+.tile[class*=rl-]:not(.rl-com){box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--rl) 75%,transparent),0 8px 20px #0006}
+.tile:is(.rl-holo,.rl-dbl,.rl-ultra,.rl-rad,.rl-art,.rl-sir,.rl-gold)::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;mix-blend-mode:screen;background:linear-gradient(118deg,transparent 18%,color-mix(in srgb,var(--rl) 60%,transparent) 32%,#ffffff40 38%,color-mix(in srgb,var(--rl2) 55%,transparent) 46%,transparent 60%)}
+.tile.rl-sir{box-shadow:inset 0 0 0 2px #ffb3ec,0 0 16px #ff8ad877}.tile.rl-gold{box-shadow:inset 0 0 0 2px #ffcf3a,0 0 16px #ffcf3a77}
+.tile[class*=rl-] .rare-tag{background:linear-gradient(100deg,var(--rl),#fff 60%,var(--rl2) 140%);color:#170f22;font-size:10px;letter-spacing:-.04em}
+/* catch */
+.cb-back{position:absolute;inset:0;cursor:inherit}.cb-back .dr-back{position:absolute;inset:0;border-radius:inherit;box-shadow:none}
+.cb-light{position:absolute;inset:0;z-index:6;clip-path:circle(0% at 50% 50%);background:radial-gradient(circle,#fff 30%,color-mix(in srgb,var(--c) 45%,#fff))}
+.cb-rays{pointer-events:none}
+.cb-beam{position:absolute;left:0;right:0;top:0;height:64px;background:linear-gradient(transparent,#7fe9ff66 70%,#fff);pointer-events:none}
+#stage .words .mask{padding:.12em 0 .28em;margin:-.12em 0 -.28em}
+/* treasure dig */
+.tz-found.tf{display:block;padding:0;overflow:hidden;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;background:radial-gradient(80% 50% at 50% 32%,#4a3208,#0a0a16 72%)}
+.tz-found.tf.mega{background:radial-gradient(80% 50% at 50% 32%,#54205e,#0a0a18 74%)}
+.tf-back,.tf-chest,.tf-card{position:absolute;top:0}.tf-chest svg,.tf-back svg{display:block;width:100%}
+.tf-back svg{position:absolute;left:0;bottom:auto;top:0;transform-origin:50% 100%}.tf-chest{filter:drop-shadow(0 14px 18px #0009);transform-origin:50% 100%}
+.tf-card{perspective:1100px;filter:drop-shadow(0 14px 22px #0009)}
+.tf-flip{position:absolute;inset:0;border-radius:4.6%/3.3%;overflow:hidden;box-shadow:0 0 0 3px #ffe27a}
+.tf-flip img{width:100%;height:100%;object-fit:cover;display:block}.tf-flip img.partart{background:var(--panel);padding:16%;object-fit:contain}
+.tf-ground{position:absolute;left:0;width:100%}.tf-x{position:absolute;width:100px;height:60px}
+.tf-say{position:absolute;left:0;right:0;text-align:center;padding:0 20px;display:grid;justify-items:center;gap:6px}
+.tf-h{font:700 clamp(26px,8vw,36px)/1.08 var(--display);letter-spacing:-.03em;color:#fff}.tf-p{font:600 17px var(--display);color:var(--gold1)}
+.tf-words{position:absolute;left:0;right:0;padding:0 18px;justify-items:center}
+.tf .mask{padding:.12em .06em .28em;margin:-.12em -.06em -.28em}
+.tf-val{font:800 clamp(34px,11vw,48px)/1.06 var(--display);letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:#ffe27a}
+.tf .tz-tagl{display:inline-block}.tf .tz-small{color:#e9ebf5;font-size:14px;font-weight:600}
+.tz-again{display:block;width:100%;margin:12px 0 4px}
+.words .cb-xp{color:#e9ebf5;font-weight:600}
+#stage .words .big{padding-bottom:.14em;margin-bottom:-.14em}
+#stage .words .big{font-size:min(44px,11.6vw)}
+.cb-frame{position:absolute;inset:0;width:100%;height:100%;border-radius:15px}

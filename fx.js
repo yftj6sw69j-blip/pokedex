@@ -35,6 +35,7 @@ function fxParts(g,S,dt){const P=S.parts;for(let i=P.length-1;i>=0;i--){const p=
     if(p.k==='spark'){const s=p.s*sh,L=Math.min(26,Math.hypot(p.vx,p.vy)*.03);g.globalCompositeOperation='lighter';g.save();g.translate(p.x,p.y);g.rotate(Math.atan2(p.vy,p.vx));g.drawImage(fxGlow(p.c),-s-L,-s,2*s+L,2*s);g.restore();g.globalCompositeOperation='source-over'}
     else if(p.k==='star'){const s=p.s*Math.sin(Math.PI*u);g.save();g.translate(p.x,p.y);g.rotate(p.r);g.globalCompositeOperation='lighter';g.drawImage(fxGlow(p.c),-s*1.3,-s*1.3,s*2.6,s*2.6);g.globalCompositeOperation='source-over';
       g.fillStyle='#fff';g.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4,q=k%2?s*.16:s;g.lineTo(Math.cos(a)*q,Math.sin(a)*q)}g.fill();g.restore()}
+    else if(p.k==='coin'){const f=Math.abs(Math.cos(p.t*p.w+p.ph)),s=p.s*sh;g.save();g.translate(p.x,p.y);g.rotate(p.r*.15);g.scale(Math.max(.14,f),1);g.fillStyle=p.c2;g.beginPath();g.arc(0,s*.1,s,0,TAU);g.fill();g.fillStyle=p.c;g.beginPath();g.arc(0,0,s,0,TAU);g.fill();g.fillStyle='#ffffff9c';rlStar(g,0,0,s*.6,s*.27);g.fill();g.restore()}
     else{const f=Math.cos(p.t*p.w+p.ph);g.save();g.translate(p.x+(p.k==='rib'?Math.sin(p.t*5+p.ph)*7:0),p.y);g.rotate(p.r);g.scale(sh,sh*f);g.fillStyle=f>0?p.c:p.c2;
       if(p.k==='rib'){g.beginPath();g.moveTo(-p.s*1.7,-p.s*.3);g.quadraticCurveTo(0,-p.s*1.3,p.s*1.7,-p.s*.3);g.lineTo(p.s*1.7,p.s*.4);g.quadraticCurveTo(0,-p.s*.6,-p.s*1.7,p.s*.4);g.fill()}
       else g.fillRect(-p.s*.6,-p.s*.45,p.s*1.2,p.s*.9);g.restore()}}}
@@ -134,7 +135,7 @@ async function fxPack(ov,inner,o){const W=innerWidth,H=innerHeight,cw=o.cw,ch=o.
   S.draw=null;S.kick();place(0,S1);return {S,rig,hint,cx,cy,place}}
 
 /* ================= Dream packs: tear, turn, deal ================= */
-const DR_RAR=c=>{const r=c[2];return /hyper|secret|rainbow|gold/i.test(r)?['#ffe27a','Gold rare!',3]:/special illustration/i.test(r)?['#ff8ad8','Special illustration!',3]:/illustration/i.test(r)?['#b07cff','Illustration rare!',2]:/ultra|full art/i.test(r)?['#7fd8ff','Ultra rare!',2]:dBig(c)?['#ffd23f',r+'!',1]:/^rare/i.test(r)?['#9fc3ff','Rare',0]:['#ffffff',r,0]};
+const DR_RAR=c=>{const L=rlOf(c[2]);return [L.c,L.n>=2?c[2]+'!':c[2],L.n>=6?3:L.n>=4?2:dBig(c)||L.n>=3?1:0]};
 function dreamOpen(s,P,from,L){
   // his cards are saved the moment the pack is opened, so closing the app half way through never loses one
   const seen=new Set(Object.keys(DREAM.cards)),neu=P.map(c=>{const n=!seen.has(c[0]);seen.add(c[0]);DREAM.cards[c[0]]=(DREAM.cards[c[0]]||0)+1;return n});saveDream();
@@ -142,7 +143,7 @@ function dreamOpen(s,P,from,L){
   const ov=document.createElement('div');ov.className='dr-ov fx-ov';ov.style.setProperty('--c',ty[0]);ov.style.setProperty('--d',ty[1]);document.body.appendChild(ov);void ov.offsetWidth;ov.classList.add('on');
   P.forEach(c=>{new Image().src=dImg(c[0])});
   const cw=Math.round(Math.min(innerWidth*.56,240,innerHeight*.46*63/88)),ch=Math.round(cw*88/63),stack=document.createElement('div');stack.className='dr-stack';
-  stack.innerHTML=P.map((c,i)=>({c,i})).reverse().map(({c,i})=>`<div class="dr-c ${dBig(c)?'big':''}" data-k="${i}" style="--i:${Math.min(i,4)};--rc:${DR_RAR(c)[0]}"><div class="dr-in"><span class="dr-back"></span><span class="dr-f"><img src="${dImg(c[0])}" alt="${esc(c[1])}"><i class="fx-holo"></i></span></div></div>`).join('');
+  stack.innerHTML=P.map((c,i)=>({c,i})).reverse().map(({c,i})=>`<div class="dr-c ${dBig(c)?'big':''}" data-k="${i}" style="--i:${Math.min(i,4)};--rc:${DR_RAR(c)[0]}"><div class="dr-in"><span class="dr-back"></span><span class="dr-f"><img src="${dImg(c[0])}" alt="${esc(c[1])}">${rlFoil(c[2])}<i class="fx-holo"></i></span></div></div>`).join('');
   fxPack(ov,stack,{cw,ch,c:ty[0],d:ty[1],glow:DR_RAR(best)[2]?DR_RAR(best)[0]:fxTint(ty[0],.5),name:s.name,logo:s.logo,art:hero?ART(hero):'',label:P.length+' DREAM CARDS',from}).then(({S,rig,hint,cx,cy})=>{
     const rays=document.createElement('div');rays.className='fx-rays';rays.style.left=cx+'px';rays.style.top=cy+'px';ov.insertBefore(rays,rig);
     const cap=document.createElement('div');cap.className='dr-cap';cap.style.top=(cy+ch*.55+20)+'px';ov.appendChild(cap);
@@ -155,7 +156,7 @@ function dreamOpen(s,P,from,L){
         buzz([10,30,10,30,10]);await play(620,t=>{const u=t/620;inn.style.transform=`rotate(${Math.sin(u*Math.PI*8)*u*3.2}deg) scale(${1+.06*u})`})}
       if(!R[2])sfx?.('flip');const turns=R[2]?540:180,D=R[2]?1000:560;let hit=false;
       const s0=R[2]&&!RM?1.06:1;
-      await play(D,t=>{const q=springX(t/1000,R[2]?.72:.42,.1);if(!hit&&q>.86){hit=true;if(R[2]){sfx?.('level');buzz([30,40,60]);fxBurst(S,cx,cy,[R[0],'#ffffff',fxTint(R[0],.5),T[(byNo(c[3])?.types||['electric'])[0]]?.[0]||'#ffd23f'],40+R[2]*18)}else if(neu[k])for(let i=0;i<6;i++)fxAdd(S,'star',cx+fxRnd(-cw*.6,cw*.6),cy+fxRnd(-ch*.55,ch*.5),0,-10,fxRnd(8,14),'#ffe27a',.8,{delay:fxRnd(0,.4),drag:0})}
+      await play(D,t=>{const q=springX(t/1000,R[2]?.72:.42,.1);if(!hit&&q>.86){hit=true;if(R[2]){sfx?.('level');buzz([30,40,60]);rlBurst(S,rlOf(c[2]),cx,cy,cw,ch);fxBurst(S,cx,cy,[R[0],'#ffffff',fxTint(R[0],.5),T[(byNo(c[3])?.types||['electric'])[0]]?.[0]||'#ffd23f'],14+R[2]*8)}else if(neu[k])for(let i=0;i<6;i++)fxAdd(S,'star',cx+fxRnd(-cw*.6,cw*.6),cy+fxRnd(-ch*.55,ch*.5),0,-10,fxRnd(8,14),'#ffe27a',.8,{delay:fxRnd(0,.4),drag:0})}
         inn.style.transform=`scale(${lerp(s0,1,clamp01(q))}) rotateY(${turns*q}deg)`});
       inn.style.transform='rotateY(180deg)';if(R[2]&&!RM)e.querySelector('.fx-holo').animate([{backgroundPosition:'130% 0'},{backgroundPosition:'-60% 0'}],{duration:1500,easing:'cubic-bezier(.2,0,0,1)',iterations:2});
       tell(`<div class="mask"><span class="dr-nm">${esc(c[1])}</span></div><div class="mask"><span class="dr-rr" style="--rc:${R[0]}">${esc(R[1])}${neu[k]?'<em>NEW</em>':''}</span></div><div class="mask"><span class="dr-tip">${k+1} of ${P.length}</span></div>`);busyK=false};
@@ -228,7 +229,7 @@ async function celebShow(it){const L=celebLook(it),W=innerWidth,H=innerHeight,cx
   S.end();ov.remove()}
 
 /* special trophies and version badges get the full medal too, once he is free to enjoy it (not mid-scan, mid-catch or mid-pack) */
-function celebLater(it){let n=0;(function f(){const sc=$('#scanner'),scan=sc&&!sc.hidden&&sc.isConnected;if((busy||catching||scan||document.hidden||$('.dr-ov,.lvreveal,.rw-ov,.tz-found'))&&n++<400){setTimeout(f,900);return}celebQ.push(it);runCeleb()})()}
+function celebLater(it){let n=0;(function f(){const sc=$('#scanner'),scan=sc&&!sc.hidden&&sc.isConnected;if((busy||open||catching||scan||document.hidden||$('.dr-ov,.lvreveal,.rw-ov,.tz-found'))&&n++<400){setTimeout(f,900);return}celebQ.push(it);runCeleb()})()}
 
 /* ================= new trainer card: the same foil pack ================= */
 async function revealCard({i,lv}){const t=CARD_TIERS[i],ov=document.createElement('div');ov.className='lvreveal fx-ov fx-lv';const G={rookie:'#9fc3ff',trainer:'#ff8a5c',bronze:'#f0b27a',silver:'#e8eaf0',gold:'#ffe27a',holo:'#b07cff',champion:'#ff4656',master:'#ffd23f'}[t[1]]||'#ffe27a';ov.style.setProperty('--c','#ff4656');ov.style.setProperty('--d','#5a0a1c');

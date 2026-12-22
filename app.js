@@ -151,10 +151,10 @@ function renderGens(){$('#gens').innerHTML=[...GENS.map(([g,r])=>[g,`Gen ${g} ${
 function renderFilters(){$('#filters').innerHTML=FILTERS.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${filt===k}" ${T[k]?`style="--c:${T[k][0]}"`:''}>${T[k]?'<span class="dot"></span>':''}${l}</button>`).join('')}
 function topCard(n){const a=own[n];if(!a||!a.length)return null;return a[Math.min(fav[n]||0,a.length-1)]}
 function tileHTML(p){const c=tc(p.types[0]),d=tc(p.types[1]||p.types[0]),o=topCard(p.no),cnt=own[p.no]?.length||0,rare=o&&o.tier!=='c';
-  return `<button class="tile ${o?'':'missing'} ${rare?'holo':''} ${o&&o.tier==='u'?'foil':''}" data-no="${p.no}" style="--c:${c[0]};--d:${c[1]}" aria-label="${o?esc(p.name):'Not caught yet, number '+p.no}">
+  return `<button class="tile ${o?'':'missing'} ${o?'rl-t rl-'+rlOf(o).k:''}" data-no="${p.no}" style="--c:${c[0]};--d:${c[1]}" aria-label="${o?esc(p.name):'Not caught yet, number '+p.no}">
    ${o?`<div class="fx fx-${c[2]}"></div>`:''}${o&&p.types[1]?`<div class="fx" style="clip-path:polygon(100% 0,100% 100%,0 100%);background:radial-gradient(circle at 50% 38%, ${d[0]}aa, ${d[1]}cc 72%)"></div>`:''}
    <span class="no">${pad(p.no)}</span><img class="art" src="${ART(p.no)}" alt="" loading="lazy" decoding="async">
-   ${cnt>1?`<span class="count-tag">×${cnt}</span>`:rare?`<span class="rare-tag">${o.tier==='u'?'ULTRA':'RARE'}</span>`:''}${wish[p.no]&&!o?'<span class="wish-tag">★</span>':''}<span class="nm">${o?esc(p.name):'???'}</span></button>`}
+   ${cnt>1?`<span class="count-tag">×${cnt}</span>`:rare?`<span class="rare-tag">${rlOf(o).s}</span>`:''}${wish[p.no]&&!o?'<span class="wish-tag">★</span>':''}<span class="nm">${o?esc(p.name):'???'}</span></button>`}
 function listFor(){let L=DEX.filter(p=>(!gen||p.gen===gen)&&(filt==='all'||(filt==='caught'?has(p.no):filt==='missing'?!has(p.no):filt==='wish'?!!wish[p.no]:p.types.includes(filt))));
   const last=n=>(own[n]||[]).reduce((m,c)=>c.date>m?c.date:m,'');
   const s={no:(a,b)=>a.no-b.no,atk:(a,b)=>b.atk-a.atk,hp:(a,b)=>b.hp-a.hp,az:(a,b)=>a.name.localeCompare(b.name),new:(a,b)=>last(b.no).localeCompare(last(a.no))||a.no-b.no}[sortBy];
@@ -192,11 +192,11 @@ async function tcg(q,tries=2){const url=`${TCG}?q=${encodeURIComponent(q)}&order
     finally{clearTimeout(to)}}}
 /* 'In your Pokédex' only for the exact card he has (same set + number), not every card of that Pokémon */
 function ownsCard(c){return (c.nationalPokedexNumbers||[]).some(n=>(own[n]||[]).some(x=>x.id===c.id))}
-function cardTile(c,i){const p=byNo(c.nationalPokedexNumbers[0]);const own1=ownsCard(c);const t=tierOf(c.rarity);
+function cardTile(c,i){const p=byNo(c.nationalPokedexNumbers[0]);const own1=ownsCard(c);
   return `<button class="pick" data-i="${i}" aria-label="${esc(c.name)}, ${esc(c.set.name)} ${esc(c.number)}/${esc(c.set.printedTotal)}">
    <span class="pimg"><img src="${esc(c.images.small)}" alt="" loading="lazy" decoding="async"><span class="ball sm" aria-hidden="true"></span></span>
    <span class="pt1">${esc(c.name)}</span><span class="pt2">${esc(c.set.name)} · ${esc(c.number)}/${esc(c.set.printedTotal)}</span>
-   <span class="rar ${t==='r'?'r':t==='u'?'u':''}">${esc(c.rarity||'Promo')}</span>${own1?'<span class="have">In your Pokédex</span>':''}</button>`}
+   ${rlChip(c.rarity||'Promo')}${own1?'<span class="have">In your Pokédex</span>':''}</button>`}
 async function find(qs){const q=parseQuery(qs),out=$('#results'),title=$('#resTitle');
   if(q.kind==='none'){title.hidden=true;out.innerHTML='<p class="hint">I couldn\'t find that. Type the number from the bottom corner, like <b>025/198</b>, or a Pokémon\'s name.</p>';return}
   title.hidden=false;title.textContent='Looking for your card…';out.innerHTML='<div class="loading"><span class="ball"></span></div>';
@@ -239,8 +239,8 @@ function cardRect(){const W=Math.min(300,innerWidth-64,(innerHeight-260)/1.397),
 function setHero(x,y,w,h,rad,sc=1,rx=0,ry=0,sx=1,sy=1){hero.style.width=w+'px';hero.style.height=h+'px';hero.style.borderRadius=rad+'px';
   hero.style.transform=`translate(${x-w/2}px,${y-h/2}px) scale(${sc*sx},${sc*sy}) rotate(${rx}deg)`;flip.style.borderRadius=rad+'px';flip.style.transform=`rotateY(${ry}deg)`;const ang=((ry%360)+360)%360,bk=back.childElementCount>0&&ang>90&&ang<270;front.style.visibility=bk?'hidden':'visible';back.style.visibility=bk?'visible':'hidden'}
 function frontHTML(p,o){const c=tc(p.types[0]);
-  if(o&&o.photo)return `<img class="cardimg" src="${o.photo}" alt="Photo of the ${esc(p.name)} card">${o.tier!=='c'?'<div class="shine"></div>':''}`;
-  if(o&&o.imgL)return `<img class="cardimg" src="${esc(o.imgL)}" alt="${esc(o.name)} card, ${esc(o.set)}">${o.tier!=='c'?'<div class="shine"></div>':''}`;
+  if(o&&o.photo)return `<img class="cardimg" src="${o.photo}" alt="Photo of the ${esc(p.name)} card">${rlFoil(o)}`;
+  if(o&&o.imgL)return `<img class="cardimg" src="${esc(o.imgL)}" alt="${esc(o.name)} card, ${esc(o.set)}">${rlFoil(o)}`;
   return `${o?`<div class="fx fx-${c[2]}"></div>`:''}<span class="no">${pad(p.no)}</span><img class="bigart ${o?'':'sil'}" src="${ART(p.no)}" alt="">
    <span class="nm">${o?esc(p.name):'Who\'s that Pokémon?'}</span>`}
 function backHTML(p){const list=own[p.no]||[],tp=p.types.map(t=>`<span class="tpill" style="--c:${tc(t)[0]}">${tc(t)[3]}</span>`).join('');
@@ -253,7 +253,7 @@ function backHTML(p){const list=own[p.no]||[],tp=p.types.map(t=>`<span class="tp
   <div class="kv"><div><span>Height</span><b>${p.ht} m</b></div><div><span>Weight</span><b>${p.wt} kg</b></div></div>
   <div class="evo">${esc(evoLine(p))}${p.leg?' · Legendary':''}${p.myth?' · Mythical':''}</div>
   <div class="mycards"><div class="mch">My cards (${list.length})</div><div class="thumbs">${list.map((c,i)=>`<button class="thumb act ${i===f?'on':''}" data-act="fav" data-no="${p.no}" data-i="${i}" aria-label="${esc(c.set)} ${esc(c.number)}">${c.photo||c.img?`<img src="${c.photo||esc(c.img)}" alt="">`:`<span>${esc(c.set)}</span>`}</button>`).join('')}</div>
-  <div class="cinfo">${esc(o.set)}${o.number?` · ${esc(o.number)}/${esc(o.total)}`:''} · ${esc(o.rarity||tierName[o.tier])}</div></div>
+  <div class="cinfo">${esc(o.set)}${o.number?` · ${esc(o.number)}/${esc(o.total)}`:''} </div>${o.rarity?rlChip(o.rarity,'in-back'):''}</div>
   <label class="ghost act-photo">${o.photo?'Change the photo of this card':'Use my own photo for this card'}<input type="file" accept="image/*" capture="environment" data-no="${p.no}" data-i="${f}"></label>
   <div class="rmc" data-rmc><button class="ghost act rmc-go" data-act="rmcard" data-no="${p.no}" data-i="${f}">Added by mistake? Remove this card</button></div>`}
 function paint(p){const o=topCard(p.no),c=tc(p.types[0]);hero.style.setProperty('--c',c[0]);hero.style.setProperty('--d',c[1]);
@@ -311,10 +311,6 @@ stage.addEventListener('change',e=>{const inp=e.target;if(!inp.matches('input[ty
   img.src=URL.createObjectURL(inp.files[0])});
 
 /* ---------- catch sequence: render(t) — ball lifts off the card you tapped → shakes ×3 → squash → spin-burst into the exact card ---------- */
-let catching=null;
-function rings(cx,cy,t0,t,col,rare){[[r1,0],[r2,120]].forEach(([r,dl],i)=>{if(i===1&&!rare){r.hidden=true;return}const u=clamp01((t-t0-dl)/700);
-  if(u<=0||u>=1){r.hidden=true;return}r.hidden=false;const s=lerp(.6,4.2,GLIDE(u));r.style.setProperty('--rc',col);
-  r.style.borderWidth=(10*(1-GLIDE(u)))+'px';r.style.transform=`translate(${cx-60}px,${cy-60}px) scale(${s})`})}
 function preload(src){return new Promise(res=>{if(!src)return res();const i=new Image();const to=setTimeout(res,4000);i.onload=i.onerror=()=>{clearTimeout(to);res()};i.src=src})}
 /* he already has this exact print: ask what's different, then add it as another copy */
 function askCopy(src,card){const p=byNo(card.no),n=(own[p.no]||[]).filter(c=>c.id===card.id).length;
@@ -328,68 +324,7 @@ function askCopy(src,card){const p=byNo(card.no),n=(own[p.no]||[]).filter(c=>c.i
     body.onclick=async e=>{const o=e.target.closest('[data-cp]');if(!o)return;const k=o.dataset.cp;await closeSheet(true);
       if(k==='other'){catchCard(src,{id:'manual-'+card.no+'-'+Date.now(),name:card.name,no:card.no,number:'',set:'Added by hand',setId:'',total:0,rarity:'',tier:'c',img:'',imgL:'',date:new Date().toISOString()});return}
       const c2={...card,copy:Math.max(0,...(own[p.no]||[]).filter(c=>c.id===card.id).map(c=>c.copy||0))+1,_dupOk:true};if(k!=='same'){c2.sp=[k];c2.spSet=1}catchCard(src,c2)}})}
-async function catchCard(src,card){if(busy||catching)return;const p=byNo(card.no);if(!p)return;
-  if(!card._dupOk&&(own[p.no]||[]).some(c=>c.id===card.id)){askCopy(src,card);return}delete card._dupOk;
-  busy=true;const isNew=!has(p.no);const pre=preload(card.imgL);
-  const orb=src.querySelector('.ball')||src,r=orb.getBoundingClientRect(),a={x:r.left+r.width/2,y:r.top+r.height/2},C=cardRect(),B={x:C.x,y:C.y};
-  const c=tc(p.types[0]),rare=card.tier!=='c',ultra=card.tier==='u';catching=p;
-  stage.style.setProperty('--ox',a.x+'px');stage.style.setProperty('--oy',a.y+'px');stage.classList.add('on');
-  hero.style.setProperty('--c',c[0]);hero.style.setProperty('--d',c[1]);
-  front.className='face front ball';front.style.transform='';front.innerHTML='';back.innerHTML='';
-  orb.style.visibility='hidden';hero.hidden=false;setHero(a.x,a.y,r.width||40,r.height||40,(r.width||40)/2);
-  // timeline (ms, 30 fps grid: beats on multiples of 200 ms)
-  const tA=600,tB=1800,tC=2000,tD=2800,END=3000;let swapped=false;const w0=r.width||40;
-  await play(tB,t=>{const s=t/1000;
-    if(t<tA){const p1=springX(s,SP.lift.T,SP.lift.b);const pt=arcPoint(a,B,clamp01(p1),.22);const sz=lerp(w0,128,p1);setHero(pt.x,pt.y,sz,sz,sz/2)}
-    else{const k=(t-tA)/(tB-tA)*3,u=k%1,n=Math.floor(k);const rot=(n<3)?22*Math.sin(2*Math.PI*Math.min(1,u/.75))*Math.sin(Math.PI*Math.min(1,u/.75)):0;
-      setHero(B.x+rot*.6,B.y,128,128,64,1,rot)}});
-  await pre; // the card image is ready before the burst, so nothing pops in late
-  const cardOwned={...card};
-  await play(END-tB,t0=>{const t=t0+tB;
-    if(t<tC){const u=(t-tB)/(tC-tB),sy=1-.08*Math.sin(Math.PI*u)**2;setHero(B.x,B.y+(1-sy)*40,128,128,64,1,0,0,1/sy,sy)}
-    else{const u=clamp01((t-tC)/(tD-tC)),e=HAND(u),ang=180*e;
-      // the picture changes only at the edge-on moment of the spin
-      if(!swapped&&ang>=90){swapped=true;front.className='face front'+(cardOwned.imgL?' has-photo':'');front.innerHTML=frontHTML(p,cardOwned);front.style.transform='scaleX(-1)'}
-      setHero(B.x,lerp(B.y,C.y,e),lerp(128,C.w,e),lerp(128,C.h,e),lerp(64,14,e),1,0,ang)}
-    rings(B.x,B.y,tC,t,ultra?'#FFE27A':rare?'#ffffff':c[0],rare)});
-  // settle on the same frame: rotateY(180)+scaleX(-1) reads the same as rotateY(0)
-  front.style.transform='';setHero(C.x,C.y,C.w,C.h,14,1,0,0);
-  const xp=(isNew?100:20)+(card.tier==='r'?150:ultra?400:0);
-  const head='Is this your card?';const line=`${esc(card.set||'')}${card.number?' · '+esc(card.number)+(card.total?'/'+esc(card.total):''):''} · ${isNew?'a new Pokémon!':'you have '+esc(p.name)+' already'} · +${xp} XP`;
-  words.innerHTML=`${rare?`<div class="mask"><span><span class="tag">${ultra?'LEGENDARY PULL!':'RARE PULL!'}</span></span></div>`:''}<div class="mask"><span class="big ${ultra?'gold':''}">${head}</span></div><div class="mask"><span class="small">${line}</span></div>`;
-  // if the card and words don't fit, push the camera up so both stay on screen
-  const wordsH=rare?150:118,bottom=C.y+C.h/2+18+wordsH+120;let lift=Math.max(0,bottom-(innerHeight-16));
-  if(lift){await play(300,t=>{const e=GLIDE(t/300);setHero(C.x,C.y-lift*e,C.w,C.h,14)});C.y-=lift}
-  words.style.top=(C.y+C.h/2+18)+'px';words.hidden=false;words.classList.remove('rise');void words.offsetWidth;words.classList.add('rise');[...words.querySelectorAll('.mask>span')].forEach((s,i)=>s.style.setProperty('--i',i));
-  done.textContent='Yes, it\'s mine!';done.style.top=(C.y+C.h/2+18+wordsH)+'px';done.hidden=false;nope.style.top=(C.y+C.h/2+18+wordsH+58)+'px';nope.hidden=false;done.animate?.([{transform:'translateX(-50%) scale(0)'},{transform:'translateX(-50%) scale(1)'}],{duration:SP.snap.T*1250,easing:getComputedStyle(document.documentElement).getPropertyValue('--sp-snap').trim()||'ease-out'});
-  catching={p,C,orb,card,a,isNew,xp};busy=false}
-const nope=$('#nope');
-nope.addEventListener('click',async e=>{e.stopPropagation();if(!catching||busy)return;busy=true;const {C,orb,a}=catching;done.hidden=true;nope.hidden=true;words.hidden=true;stage.classList.remove('on');
-  // the card shrinks back into the ball's spot: nothing was added
-  await play(480,t=>{const e=HAND(t/480),pt=arcPoint({x:C.x,y:C.y},a,e,-.18);setHero(pt.x,pt.y,lerp(C.w,40,e),lerp(C.h,40,e),lerp(14,20,e),1,0,0)});
-  hero.hidden=true;orb.style.visibility='';catching=null;busy=false;toast('No problem. Pick the card that matches yours')});
-done.addEventListener('click',async e=>{e.stopPropagation();if(!catching||busy)return;busy=true;const {p,C,orb,card,isNew,xp}=catching;done.hidden=true;nope.hidden=true;
-  words.innerHTML=`<div class="mask"><span class="big ${card.tier==='u'?'gold':''}">${isNew?'Gotcha!':'Another one!'}</span></div><div class="mask"><span class="small">${isNew?esc(p.name)+' joined your Pokédex':'A new '+esc(p.name)+' card'} · +${xp} XP</span></div>`;
-  words.classList.remove('rise');void words.offsetWidth;words.classList.add('rise');[...words.querySelectorAll('.mask>span')].forEach((s,i)=>s.style.setProperty('--i',i));await wait(900);words.hidden=true;
-  const levelBefore=lvOf(xpOf(albums()));if(typeof snapTiers==='function')snapTiers();
-  const tr=$('#tabDex').getBoundingClientRect(),b={x:tr.left+tr.width/2,y:tr.top+14};
-  stage.style.setProperty('--ox',b.x+'px');stage.style.setProperty('--oy',b.y+'px');stage.classList.remove('on');
-  // travel to the Pokédex tab: anticipation, arc, shrink to a point (Hand-off)
-  await play(620,t=>{const u=t/620,e=HAND(u)+antic(u)*(1-u);const pt=arcPoint({x:C.x,y:C.y},b,clamp01(e),.2);setHero(pt.x,pt.y,C.w,C.h,14,Math.max(0.02,1-clamp01(e)))});
-  hero.hidden=true;orb.style.visibility='';const tab=$('#tabDex');tab.classList.remove('pop');void tab.offsetWidth;tab.classList.add('pop');
-  (own[p.no]=own[p.no]||[]).push(card);(card.also||[]).forEach(n=>{if(byNo(n)&&!(own[n]||[]).some(c=>sameCard(c,card)))(own[n]=own[n]||[]).push({...card,no:n,also:[]})});
-  delete wish[p.no];save();if(typeof showUndo==='function')showUndo(p,card);
-  if(gen&&gen!==p.gen){gen=p.gen;renderGens()}if(!['all','caught'].includes(filt)&&!p.types.includes(filt)){filt='all';renderFilters()}
-  renderHome();renderGrid();$('#results').querySelectorAll('.pick').forEach(el=>{const c=found[+el.dataset.i];if(c&&c.id===card.id&&!el.querySelector('.have'))el.insertAdjacentHTML('beforeend','<span class="have">In your Pokédex</span>')});
-  catching=null;busy=false;
-  const levelAfter=lvOf(xpOf(albums()));
-  if(typeof afterCatch==='function'&&await afterCatch(p,card,levelBefore,levelAfter))return;
-  await go(1);await wait(240);const el=$(`.tile[data-no="${p.no}"]`);if(el){el.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});await wait(380);
-    // ring of light opens out of the tile's centre (a mask, not a fade)
-    const rv=document.createElement('div');rv.className='reveal';el.appendChild(rv);
-    await play(700,t=>{const u=t/700,o=lerp(0,95,GLIDE(clamp01(u/.55))),i=lerp(0,95,GLIDE(clamp01((u-.2)/.8)));
-      rv.style.clipPath=`circle(${o}% at 50% 44%)`;rv.style.setProperty('--in',i+'%')});rv.remove()}
-  if(typeof celebrateAfter==='function')celebrateAfter(levelBefore,levelAfter);else if(levelAfter>levelBefore)toast(`Level up! You're now level ${levelAfter}`)});
+// catchCard (pick a card, catch it in the ball) lives in catch.js
 
 /* ---------- backup ---------- */
 
@@ -405,4 +340,4 @@ done.addEventListener('click',async e=>{e.stopPropagation();if(!catching||busy)r
   if(typeof initFeatures==='function')initFeatures();
   renderGens();renderFilters();renderGrid();renderHome();
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-  window.__audit={go,openTile:n=>openTile($(`.tile[data-no="${n}"]`)),closeTile,turnCard,find,catchCard,toEntry,get own(){return own}};})();
+  window.__audit={go,openTile:n=>openTile($(`.tile[data-no="${n}"]`)),closeTile,turnCard,find,catchCard:(...a)=>catchCard(...a),toEntry,get own(){return own}};})();
