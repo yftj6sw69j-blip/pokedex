@@ -68,6 +68,7 @@ async function pkTexture(w,h,o){const d=Math.min(2,devicePixelRatio||1),mk=()=>{
     // light bursting from behind the picture
     g.save();g.translate(w/2,h*.55);for(let i=0;i<18;i++){g.rotate(TAU/18);g.fillStyle=i%2?'#ffffff17':'#ffffff08';g.beginPath();g.moveTo(0,0);g.lineTo(-w*.17,-h);g.lineTo(w*.17,-h);g.fill()}g.restore();
     const r=g.createRadialGradient(w/2,h*.55,0,w/2,h*.55,w*.72);r.addColorStop(0,'#ffffffa8');r.addColorStop(.4,'#ffffff2e');r.addColorStop(1,'#ffffff00');g.fillStyle=r;g.fillRect(0,0,w,h);
+    if(o.foil)o.foil(g,w,h); // extra printing on the foil, such as the Christmas pack's
     // Poké Ball watermark
     g.save();g.translate(w/2,h*.55);g.strokeStyle='#ffffff38';g.lineWidth=w*.03;g.beginPath();g.arc(0,0,w*.4,0,TAU);g.moveTo(-w*.4,0);g.lineTo(-w*.12,0);g.moveTo(w*.12,0);g.lineTo(w*.4,0);g.stroke();g.beginPath();g.arc(0,0,w*.12,0,TAU);g.stroke();g.restore();
     if(!plain){if(art){const s=w*.92;g.save();g.shadowColor='#0008';g.shadowBlur=14*d;g.shadowOffsetY=8*d;g.drawImage(art,(w-s)/2,h*.6-s/2,s,s);g.restore()}
