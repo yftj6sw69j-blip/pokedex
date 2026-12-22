@@ -23,8 +23,19 @@ function calmSweep(){clearTimeout(CALM.t);CALM.t=0;CALM.due=0;if(document.hidden
   for(const a of document.getAnimations()){const el=a.effect&&a.effect.target;if(!a.animationName||!el||a.effect.getTiming().iterations!==Infinity)continue;
     if(a.animationName==='shim'&&el.tagName==='IMG'){if(el.complete){stop.push([a,1]);continue}}
     const run=KEEP.test(a.animationName)||(!CALM.idle&&!covered(el)&&seen(el));
+    if(calmHeavy(a)){const on=a.playState==='running';if(on)stop.push([a,0]);if(run&&(on||calmHeld.has(a)))calmTick.add(a);else calmTick.delete(a);continue}
     if(!run){if(a.playState==='running')stop.push([a,0])}else if(calmHeld.has(a))go.push(a)}
-  stop.forEach(([a,done])=>{if(done)a.cancel();else{a.pause();calmHeld.add(a)}});go.forEach(a=>{calmHeld.delete(a);a.play()})}
+  stop.forEach(([a,done])=>{if(done)a.cancel();else{a.pause();calmHeld.add(a)}});go.forEach(a=>{calmHeld.delete(a);a.play()});calmBeat()}
+/* Loops that move or fade are cheap: the graphics chip does them. Loops that change a background, colour or shadow
+   make the phone redraw the picture for every frame, and that is what makes scrolling stutter. Those are stepped here
+   together, 20 times a second, and wait while he scrolls or drags. */
+const CHEAP=/^(offset|computedOffset|easing|composite|transform|translate|scale|rotate|opacity|filter)$/,calmKind=new Map(),calmTick=new Set();let calmBT=0,calmLast=0,calmMove=0;
+function calmHeavy(a){const n=a.animationName;if(KEEP.test(n))return false;if(!calmKind.has(n)){let h=false;try{h=a.effect.getKeyframes().some(k=>Object.keys(k).some(p=>!CHEAP.test(p)))}catch(e){}calmKind.set(n,h)}return calmKind.get(n)}
+function calmBeat(){if(calmBT||!calmTick.size)return;calmLast=performance.now();calmBT=setTimeout(calmStep,50)}
+function calmStep(){calmBT=0;const now=performance.now(),dt=Math.min(120,now-calmLast);calmLast=now;if(document.hidden||CALM.idle){calmTick.clear();return}
+  const still=now-calmMove>160;for(const a of calmTick){if(a.playState!=='paused'||!a.effect?.target?.isConnected){calmTick.delete(a);continue}if(still)a.currentTime=(+a.currentTime||0)+dt}
+  if(calmTick.size)calmBT=setTimeout(calmStep,50)}
+['scroll','touchmove'].forEach(t=>addEventListener(t,()=>{calmMove=performance.now()},{passive:true,capture:true}));
 function calmSoon(ms=150){const at=Date.now()+ms;if(CALM.t&&CALM.due<=at)return;clearTimeout(CALM.t);CALM.due=at;CALM.t=setTimeout(calmSweep,ms)}
 function calmWake(){const now=Date.now(),away=now-CALM.last;CALM.last=now;if(!CALM.idle)return;CALM.idle=false;calmSweep();
   if(away>60000&&typeof syncNow==='function')syncNow(true)} // back after a while: look for cards added on another device

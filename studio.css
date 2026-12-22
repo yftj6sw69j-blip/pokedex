@@ -45,7 +45,7 @@
 .cs-fx{position:absolute;inset:0;overflow:hidden}
 .cs-card>.cs-fx{position:absolute!important;left:13px;right:13px;top:13px;bottom:auto;height:276px;border-radius:17px;z-index:0!important;pointer-events:none}.cs-card.cs-full>.cs-fx{inset:0;height:auto;border-radius:inherit}
 /* loops that would redraw the whole card every frame hold still here: the tilt moves the light instead. Nothing on a card that is leaving moves */
-.cs-card:is(.cf-silver,.cf-gold,.cf-holo,.cf-master)>.cf-fx::after,.cs-card:is(.cf-holo,.cf-master)>.cf-fx{animation:none}.cs-card.cs-full>.cf-fx{display:none}
+.cs-card:is(.cf-holo,.cf-master)>.cf-fx::after,.cs-card:is(.cf-holo,.cf-master)>.cf-fx{animation:none}.cs-card.cs-full>.cf-fx{display:none}
 .cs-old *,.cs-old *::before,.cs-old *::after{animation-play-state:paused!important}
 /* the shine on a sticker follows the tilt too */
 .cs-sts .mt-st::after{animation:none!important;background-position:var(--sh,50%) 0!important}.cs-tray .mt-st::after{animation:none!important;background-position:50% 0!important}

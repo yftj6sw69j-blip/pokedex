@@ -57,6 +57,10 @@ function evoLine(p){let r=p;while(r.from)r=byNo(r.from);const line=[r.name];let 
    fav = { [pokedexNo]: index of the card shown on the front }                                   */
 const KEY='pokedex.v1';
 let own={},fav={},wish={},GONE={}; // GONE = cards he took out, so family sync doesn't bring them back (see cardTags)
+// counts real changes to anything saved, so a page can tell whether closing it needs the screens behind it drawn again
+let SAVES=0;{const st=Storage.prototype.setItem,rm=Storage.prototype.removeItem;
+  Storage.prototype.setItem=function(k,v){if(String(k).startsWith('pokedex')&&this.getItem(k)!==String(v))SAVES++;return st.call(this,k,v)};
+  Storage.prototype.removeItem=function(k){SAVES++;return rm.call(this,k)}}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');own=s.own||{};fav=s.fav||{};wish=s.wish||{};GONE=s.gone||{}}catch(e){}}
 function save(){reviveCards();try{localStorage.setItem(KEY,JSON.stringify({own,fav,wish,gone:GONE}))}catch(e){toast(e&&e.name==='QuotaExceededError'?'Storage is full. Save a backup, then use fewer photos.':'Could not save on this device')}}
 const has=n=>!!(own[n]&&own[n].length);
@@ -177,11 +181,13 @@ function listFor(){let L=DEX.filter(p=>(!gen||p.gen===gen)&&(filt==='all'||(filt
   return L.sort(s)}
 function renderCount(L){const h=L.filter(p=>has(p.no)).length;$('#count').innerHTML=`<b>${h}</b> of ${L.length} caught`;
   const g=GENS.find(x=>x[0]===gen);$('#genTitle').textContent=g?`Generation ${g[0]} · ${g[1]}`:'Every generation'}
-function renderGrid(){const L=listFor();$('#grid').innerHTML=L.map(tileHTML).join('')||'<p class="hint">Nothing here yet.</p>';renderCount(L)}
+// long lists (every region is 1,025 tiles) go in blocks of 30, so the phone only lays out the blocks near the screen
+function renderGrid(){const L=listFor(),H=L.map(tileHTML);let h='';if(H.length>180)for(let i=0;i<H.length;i+=30)h+=`<div class="gblock">${H.slice(i,i+30).join('')}</div>`;else h=H.join('');
+  $('#grid').innerHTML=h||'<p class="hint">Nothing here yet.</p>';renderCount(L)}
 // FLIP regrid for small grids; big grids wipe behind a mask so 150+ tiles never pop
 async function regrid(big){const g=$('#grid');const L=listFor();
   if(RM){renderGrid();return}
-  if(big||L.length>60||g.children.length>60){g.style.transition='clip-path 200ms var(--exit)';g.style.clipPath='inset(0 0 100% 0)';await wait(200);
+  if(big||L.length>60||g.querySelectorAll('.tile').length>60){g.style.transition='clip-path 200ms var(--exit)';g.style.clipPath='inset(0 0 100% 0)';await wait(200);
     renderGrid();g.style.transition='none';g.style.clipPath='inset(0 0 100% 0)';void g.offsetWidth;
     g.style.transition='clip-path var(--sp-lift-ms) var(--sp-lift)';g.style.clipPath='inset(0 0 0 0)';setTimeout(()=>{g.style.clipPath='';g.style.transition=''},700);return}
   const old=new Map([...g.children].map(el=>[el.dataset.no,el.getBoundingClientRect()])),keep=new Set(L.map(p=>String(p.no)));
