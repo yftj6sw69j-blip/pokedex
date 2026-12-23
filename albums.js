@@ -30,7 +30,7 @@ function abBook(a,i,best){const L=best[a.setId]||[],m=(L.length-1)/2;
     <span class="bk-win">${L.map((x,k)=>`<img src="${esc(x.c.photo||x.c.img||ART(x.no))}" data-no="${x.no}" class="bk-c ${x.c.photo||x.c.img?'':'art'}" alt="" loading="lazy" style="--a:${(k-m)*11}deg;--x:${(k-m)*26}%">`).join('')}</span>
     <span class="bk-lb"><span class="bk-nm">${abFlag(a.setId)}${esc(a.name)}</span><span class="bk-ct"><b>${a.have}</b>/${a.tot}</span>${abMeter(a)}</span>${abMedal(a)}</span></button>`}
 function abSets(A){if(!A.set.length)return `<button class="ab-empty" data-abadd><span class="ab-ghost"></span><b>Your first binder goes here</b><small>Add a card and its set gets its own binder.</small><span class="ab-go">Add a card</span></button>`;
-  const best=setBest();return `<div class="ab-shelf">${A.set.map((a,i)=>abBook(a,i,best)).join('')}</div>`}
+  const best=setBest();return `${typeof openMasters==='function'?`<button class="mv-door" data-fn="openMasters"><span class="mv-cr" aria-hidden="true">👑</span><span class="mv-dt"><b>Master sets</b><small>Every card in normal, holo and reverse</small></span><span class="chev" aria-hidden="true">›</span></button>`:''}<div class="ab-shelf">${A.set.map((a,i)=>abBook(a,i,best)).join('')}</div>`}
 
 // a card picture that won't load is swapped for the Pokémon's artwork
 document.addEventListener('error',e=>{const im=e.target;if(im.classList?.contains('bk-c')&&!im.classList.contains('art')){im.classList.add('art');im.src=ART(+im.dataset.no)}},true);
