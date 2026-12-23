@@ -22,11 +22,17 @@ const abFlag=sid=>{const m=/^tdx-(ja|zh-tw)-/.exec(sid);return m?LANG_FLAG[m[1]]
 /* ---------- card sets: binders on a shelf ---------- */
 function setBest(){const by={},rank={u:0,r:1,c:2};for(const n in own)own[n].forEach(c=>{if(c.setId)(by[cardSet(c.setId)]=by[cardSet(c.setId)]||[]).push({c,no:+n})});
   for(const k in by){const seen=new Set();by[k]=by[k].sort((x,y)=>(rank[x.c.tier]??2)-(rank[y.c.tier]??2)).filter(x=>{const n=cardNum(x.c.number);return seen.has(n)?false:seen.add(n)}).slice(0,3)}return by}
+/* A set with no logo in either library gets its name in our own foil lettering (never a copy of the real logo).
+   The words go on 1 to 3 lines, whichever lets the letters be biggest in a space 2.3 times as wide as it is tall. */
+function abTitle(name){const W=String(name).split(/\s+/).filter(Boolean),wide=t=>[...t].reduce((n,c)=>n+(c.charCodeAt(0)>0x2e80?1.05:/[MW]/i.test(c)?.92:/[IJ1.,:'’]/i.test(c)?.42:.7),0);let best=null;
+  const fit=L=>{const w=92/Math.max(...L.map(wide)),h=80/L.length,z=Math.min(w,h/2.3);if(!best||z>best.z)best={z,w,h,L}};
+  fit([W.join(' ')]);for(let i=1;i<W.length;i++){fit([W.slice(0,i).join(' '),W.slice(i).join(' ')]);for(let j=i+1;j<W.length;j++)fit([W.slice(0,i).join(' '),W.slice(i,j).join(' '),W.slice(j).join(' ')])}
+  return `<b class="bk-tt" style="--w:${best.w.toFixed(1)};--h:${best.h.toFixed(1)}">${best.L.map(l=>`<span data-t="${esc(l)}">${esc(l)}</span>`).join('')}</b>`}
 function abBook(a,i,best){const L=best[a.setId]||[],m=(L.length-1)/2;
   // the cards fan from one pivot below them: 11° and 26% of a card's width apart
   return `<button class="bk t-${tier(a.p)}" data-album="${esc(a.id)}" aria-label="${abSay(a)}" style="${abVars(a,i)}">
    <span class="bk-in" aria-hidden="true">${'<i></i>'.repeat(9)}</span>
-   <span class="bk-cv"><span class="bk-sp"></span><span class="bk-top">${setPic(a.setId,'logo','bk-logo')}<b class="bk-tt">${esc(a.name)}</b></span>
+   <span class="bk-cv"><span class="bk-sp"></span><span class="bk-top">${setPic(a.setId,'logo','bk-logo')}${abTitle(a.name)}</span>
     <span class="bk-win">${L.map((x,k)=>`<img src="${esc(x.c.photo||x.c.img||ART(x.no))}" data-no="${x.no}" class="bk-c ${x.c.photo||x.c.img?'':'art'}" alt="" loading="lazy" style="--a:${(k-m)*11}deg;--x:${(k-m)*26}%">`).join('')}</span>
     <span class="bk-lb"><span class="bk-nm">${abFlag(a.setId)}${esc(a.name)}</span><span class="bk-ct"><b>${a.have}</b>/${a.tot}</span>${abMeter(a)}</span>${abMedal(a)}</span></button>`}
 function abSets(A){if(!A.set.length)return `<button class="ab-empty" data-abadd><span class="ab-ghost"></span><b>Your first binder goes here</b><small>Add a card and its set gets its own binder.</small><span class="ab-go">Add a card</span></button>`;

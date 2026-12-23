@@ -114,14 +114,31 @@ const cardNum=n=>{const s=String(n??'').trim();return s.replace(/^0+(?=\d)/,'')}
 
 /* ---------- set logos and symbols ----------
    The card library answers with a picture of a card back (status 404, but still a picture) for sets it
-   has no logo for yet, so a portrait picture is turned down and TCGdex is asked next. */
-function tdxSetId(sid){const m=/^(sv|me)(\d+)(pt5)?$/.exec(sid);if(m)return [m[1],m[1]+m[2].padStart(2,'0')+(m[3]?'.5':'')];return sid==='me55'?['me','30th']:null}
-function setPicUrls(sid,kind){sid=cardSet(sid);if(!sid||sid.startsWith('tdx-'))return [];const L=[`https://images.pokemontcg.io/${sid}/${kind}.png`],t=tdxSetId(sid);
-  if(t)L.push(`https://assets.tcgdex.net/${kind==='logo'?'en':'univ'}/${t[0]}/${t[1]}/${kind}.png`);return L}
-function setPic(sid,kind,cls,alt=''){const L=setPicUrls(sid,kind);return L.length?`<img class="setpic ${cls}" src="${esc(L[0])}" data-next="${esc(L.slice(1).join(' '))}" alt="${esc(alt)}" loading="lazy">`:''}
-function setPicNext(im){const L=(im.dataset.next||'').split(' ').filter(Boolean);if(!L.length){im.closest('.bk')?.classList.remove('haslogo');im.remove();return}im.dataset.next=L.slice(1).join(' ');im.src=L[0]}
-document.addEventListener('load',e=>{const im=e.target;if(!im.classList?.contains('setpic'))return;if(im.naturalHeight>im.naturalWidth*1.1){setPicNext(im);return}im.classList.add('ok');im.closest('.bk')?.classList.add('haslogo')},true);
+   has no logo for yet, so a picture shaped like a card is turned down and TCGdex is asked next. (Some real
+   logos are a little taller than wide, like the POP Series ones, so only a card's shape is refused.)
+   SETPICS remembers the address that worked, or when both libraries said no. Both libraries let phones keep
+   a "no" for a year, so once a set has had a no, its addresses carry the date: a logo that is added later
+   turns up by itself by the next day. crossorigin stops sw.js saving a "no" as if it were a picture. */
+const SETPIC_KEY='pokedex.setpics.v1';let SETPICS={};try{SETPICS=JSON.parse(localStorage.getItem(SETPIC_KEY)||'{}')||{}}catch(e){}
+const setPicKeep=(k,v)=>{SETPICS[k]=v;try{localStorage.setItem(SETPIC_KEY,JSON.stringify(SETPICS))}catch(e){}};
+const isCardBack=im=>im.naturalHeight>im.naturalWidth*1.35;
+const TDX_PIC={me55:['me','30th'],me55c:['me','30th-c'],mep:['me','mep'],mee:['me','mee'],mfb:['sv','mfb'],'2023sv':['mc','2023sv'],'2024sv':['mc','2024sv']};
+function tdxSetId(sid){if(TDX_PIC[sid])return TDX_PIC[sid];const m=/^(sv|me)(\d+)(pt5)?$/.exec(sid);if(m)return [m[1],m[1]+m[2].padStart(2,'0')+(m[3]?'.5':'')];return null}
+function setPicUrls(sid,kind){sid=cardSet(sid);if(!sid||sid.startsWith('tdx-'))return [];const k=kind+':'+sid,day=new Date().toISOString().slice(0,10),was=SETPICS[k];
+  if(was?.u)return [was.u];if(was?.no&&Date.now()-was.no<108e5)return []; // a no is asked again after 3 hours, in case the line was only busy
+  const L=[`https://images.pokemontcg.io/${sid}/${kind}.png${was?'?d='+day:''}`],t=tdxSetId(sid);
+  if(t)L.push(`https://assets.tcgdex.net/${kind==='logo'?'en':'univ'}/${t[0]}/${t[1]}/${kind}.png?d=${day}`);return L}
+function setPic(sid,kind,cls,alt=''){const L=setPicUrls(sid,kind);return L.length?`<img class="setpic ${cls}" crossorigin="anonymous" src="${esc(L[0])}" data-next="${esc(L.slice(1).join(' '))}" data-k="${esc(kind+':'+cardSet(sid))}" alt="${esc(alt)}" loading="lazy">`:''}
+// only a card back is a sure "no": no signal must never hide a logo that exists
+function setPicNext(im,back){if(back)im.dataset.back='1';const k=im.dataset.k,L=(im.dataset.next||'').split(' ').filter(Boolean);
+  if(!L.length){if(SETPICS[k]?.u){delete SETPICS[k]}else if(im.dataset.back&&navigator.onLine)setPicKeep(k,{no:Date.now()});im.closest('.bk')?.classList.remove('haslogo');if(!im.classList.contains('keep'))im.remove();return}
+  im.dataset.next=L.slice(1).join(' ');im.src=L[0]}
+document.addEventListener('load',e=>{const im=e.target;if(!im.classList?.contains('setpic'))return;if(isCardBack(im)){setPicNext(im,true);return}im.classList.add('ok');im.closest('.bk')?.classList.add('haslogo');
+  const k=im.dataset.k,u=im.getAttribute('src');if(k&&SETPICS[k]?.u!==u)setPicKeep(k,{u})},true);
 document.addEventListener('error',e=>{if(e.target.classList?.contains('setpic'))setPicNext(e.target)},true);
+// the same search for code that draws the logo itself: gives the loaded picture, or null
+function setPicImg(sid,ms=1400){return new Promise(done=>{const L=setPicUrls(sid,'logo');let im,t=setTimeout(()=>end(null),ms);const end=v=>{clearTimeout(t);done(v)};
+  const next=()=>{if(!L.length)return end(null);im=new Image();im.crossOrigin='anonymous';im.onload=()=>isCardBack(im)?next():end(im);im.onerror=next;im.src=L.shift()};next()})}
 
 /* ---------- albums ---------- */
 const STARTERS=[1,4,7,152,155,158,252,255,258,387,390,393,495,498,501,650,653,656,722,725,728,810,813,816,906,909,912];

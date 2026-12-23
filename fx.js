@@ -62,7 +62,7 @@ const pkTeeth=w=>Math.round(w/13), pkAmp=w=>w*.017;
 function pkZig(g,w,y,from=0,to=w){const n=pkTeeth(w),s=w/n,a=pkAmp(w);for(let i=0;i<=n*2;i++){const x=i*s/2;if(x<from-.01||x>to+.01)continue;g.lineTo(x,y+(i%2?a:-a))}}
 function pkOutline(g,w,h){const n=Math.round(w/7),s=w/n,a=2.2;g.beginPath();for(let i=0;i<=n*2;i++)g.lineTo(i*s/2,i%2?0:a);for(let i=n*2;i>=0;i--)g.lineTo(i*s/2,h-(i%2?0:a));g.closePath()}
 async function pkTexture(w,h,o){const d=Math.min(2,devicePixelRatio||1),mk=()=>{const c=document.createElement('canvas');c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d);return [c,g]};
-  const [art,logo]=await Promise.all([fxImg(o.art),fxImg(o.logo)]);
+  const [art,logo]=await Promise.all([fxImg(o.art),o.logoSet?setPicImg(o.logoSet):fxImg(o.logo)]);
   const foil=(g,plain)=>{pkOutline(g,w,h);g.save();g.clip();
     const b=g.createLinearGradient(0,0,w*.55,h);b.addColorStop(0,fxTint(o.c,.35));b.addColorStop(.35,o.c);b.addColorStop(.7,fxShade(o.c,.62));b.addColorStop(1,o.d);g.fillStyle=b;g.fillRect(0,0,w,h);
     // light bursting from behind the picture
@@ -144,7 +144,7 @@ function dreamOpen(s,P,from,L,o){
   P.forEach(c=>{new Image().src=dImg(c[0])});
   const cw=Math.round(Math.min(innerWidth*.56,240,innerHeight*.46*63/88)),ch=Math.round(cw*88/63),stack=document.createElement('div');stack.className='dr-stack';
   stack.innerHTML=P.map((c,i)=>({c,i})).reverse().map(({c,i})=>`<div class="dr-c ${dBig(c)?'big':''}" data-k="${i}" style="--i:${Math.min(i,4)};--rc:${DR_RAR(c)[0]}"><div class="dr-in"><span class="dr-back"></span><span class="dr-f"><img src="${dImg(c[0])}" alt="${esc(c[1])}">${rlFoil(c[2])}<i class="fx-holo"></i></span></div></div>`).join('');
-  fxPack(ov,stack,{cw,ch,c:ty[0],d:ty[1],glow:DR_RAR(best)[2]?DR_RAR(best)[0]:fxTint(ty[0],.5),name:s.name,logo:s.logo,art:hero?ART(hero):'',foil:gold?goldFoil:null,label:gold?'GOLDEN PACK':P.length+' DREAM CARDS',from}).then(({S,rig,hint,cx,cy})=>{
+  fxPack(ov,stack,{cw,ch,c:ty[0],d:ty[1],glow:DR_RAR(best)[2]?DR_RAR(best)[0]:fxTint(ty[0],.5),name:s.name,logoSet:s.id,art:hero?ART(hero):'',foil:gold?goldFoil:null,label:gold?'GOLDEN PACK':P.length+' DREAM CARDS',from}).then(({S,rig,hint,cx,cy})=>{
     const rays=document.createElement('div');rays.className='fx-rays';rays.style.left=cx+'px';rays.style.top=cy+'px';ov.insertBefore(rays,rig);
     const cap=document.createElement('div');cap.className='dr-cap';cap.style.top=(cy+ch*.55+20)+'px';ov.appendChild(cap);
     const tell=t=>{cap.innerHTML=t;riseIn(cap)};tell(`<div class="mask"><span class="dr-tip">Tap to turn it over</span></div>`);
