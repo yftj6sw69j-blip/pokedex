@@ -128,7 +128,7 @@ function scrollsX(el){for(let n=el;n&&n!==document.body;n=n.parentElement){
   const s=getComputedStyle(n);if((s.overflowX==='auto'||s.overflowX==='scroll')&&n.scrollWidth>n.clientWidth+2)return true}return false}
 function swipeTarget(side){ // side: -1 from the left edge, 1 from the right edge, 0 from the middle
   if(catching||busy||sheetBusy)return null;
-  if(document.querySelector('body>.fx-ov,body>.rw-ov,body>.qov,.cs-big'))return null;
+  if(document.querySelector('body>.fx-ov,body>.rw-ov,body>.qov,.cs-big,.tv'))return null;
   if(open)return open.side!=null?{kind:side<0?'cardx':'card',el:hero}:null;
   if(document.querySelector('.stage.on,#welcome,#celeb:not([hidden]),#scanner:not([hidden]),.lvreveal'))return null;
   const sh=$('#sheet');if(sh&&!sh.hidden)return {kind:'sheet',el:sheetStack.length>1?sh.querySelector('.sh-body'):sh};

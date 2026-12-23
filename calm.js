@@ -7,7 +7,7 @@
    One-off moves (card flips, pack tears, page turns) are never touched: only animations that repeat forever.
    Loads last. New features need nothing special; to keep a loop going while idle, add its name to KEEP. */
 const CALM={idleMs:20000,camMs:180000,idle:false,last:Date.now(),t:0,due:0};
-const KEEP=/^(spk|micPulse|scan|shake)$/; // talking, listening, scanning, loading
+const KEEP=/^(spk|micPulse|scan|shake|tvFall|tvBlink|tvTurn)$/; // talking, listening, scanning, loading, and TV mode (it rests itself after 5 minutes)
 const calmHeld=new WeakSet();
 const calmRoot=el=>{while(el&&el.parentElement&&el.parentElement!==document.body)el=el.parentElement;return el};
 const calmZ=el=>parseInt(getComputedStyle(el).zIndex,10)||0;

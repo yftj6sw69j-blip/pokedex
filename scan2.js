@@ -31,12 +31,18 @@ function matchName(text){const W=(text||'').split(/[^A-Za-zé'.-]+/).map(w=>w.re
 // never lined up exactly, and the old fixed strips missed the name and number unless the card filled the box perfectly
 async function readCard(v){const cv=boxCrop(v,-.1,-.06,1.1,1.06,1000,1);if(!cv)return {};const w=await ocrWorker();const {data}=await w.recognize(cv);
   const H=cv.height,W=(data.words||[]).filter(x=>x.confidence>20),txt=f=>W.filter(f).sort((a,b)=>a.bbox.y0-b.bbox.y0||a.bbox.x0-b.bbox.x0).map(x=>x.text).join(' ');
-  const top=W.length?txt(x=>x.bbox.y1<H*.45):(data.text||'').split('\n').slice(0,4).join(' '),bot=W.length?txt(x=>x.bbox.y0>H*.55):(data.text||'');
+  // "Evolves from Charmeleon" is printed on every Charizard, so names on that small line are not this card's name
+  const mid=x=>(x.bbox.y0+x.bbox.y1)/2,fr=(data.words||[]).filter(x=>/^from\W?$/i.test(x.text)&&x.bbox.y1<H*.45),small=x=>fr.some(f=>x.bbox.x0>=f.bbox.x0&&Math.abs(mid(x)-mid(f))<H*.016);
+  const top=W.length?txt(x=>x.bbox.y1<H*.45&&!small(x)):(data.text||'').split('\n').slice(0,4).join(' '),bot=W.length?txt(x=>x.bbox.y0>H*.55):(data.text||'');
   let nm=matchName(top)||null,hit=numFrom(bot);
   // shiny ex cards: the reader often gets the name right but marks it as a guess, so accept a guess only if it is spelt perfectly
   if(!nm||!hit){const A=(data.words||[]).slice().sort((a,b)=>a.bbox.y0-b.bbox.y0||a.bbox.x0-b.bbox.x0),all=f=>A.filter(f).map(x=>x.text).join(' ');
-    if(!nm){const g=matchName(all(x=>x.bbox.y1<H*.45));if(g&&g.d===0&&g.len>=5)nm=g}
+    if(!nm){const g=matchName(all(x=>x.bbox.y1<H*.45&&!small(x)));if(g&&g.d===0&&g.len>=5)nm=g}
     if(!hit)hit=numFrom(all(x=>x.bbox.y0>H*.55))}
+  // the shiny name itself was unreadable: if the Pokémon on the small line has only one evolution, it must be that one.
+  // d:1 marks it as a guess, so it has to be seen twice. A VMAX or VSTAR evolves from its own name.
+  if(!nm&&fr.length){const f=matchName((data.words||[]).filter(small).sort((a,b)=>a.bbox.x0-b.bbox.x0).map(x=>x.text).join(' ')),k=f&&kids[f.no]||[];
+    if(f&&k.length===1)nm={no:k[0],d:1,len:byNo(k[0]).name.length};else if(f&&!k.length)nm={...f,d:1}}
   bagAdd(data.words||[],H);return {nm,hit}}
 // "O25/165", "025 / 165", "l2/102" → "025/165". Card numbers sit at the bottom, never past 999
 function numFrom(t){const z=(t||'').replace(/\s*\/\s*/g,'/').replace(/[^\sA-Za-z0-9/]/g,'');

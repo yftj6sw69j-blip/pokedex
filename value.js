@@ -8,7 +8,10 @@ const EUR_GBP=.85,USD_GBP=.79,PRICE_KEY='pokedex.price.v1';
 let PRICES={};try{PRICES=JSON.parse(localStorage.getItem(PRICE_KEY)||'{}')}catch(e){}
 function gbpOf(c){const cm=c.cardmarket?.prices,tp=c.tcgplayer?.prices,ok=v=>typeof v==='number'&&v>0;
   // Cardmarket first (UK/EU), any of its averages, then TCGplayer (US), then Cardmarket's lowest listing
-  const e=cm&&[cm.trendPrice,cm.avg7,cm.avg30,cm.averageSellPrice,cm.avg1,cm.reverseHoloTrend].find(ok);if(e)return Math.round(e*EUR_GBP*100)/100;
+  const e=cm&&[cm.trendPrice,cm.avg7,cm.avg30,cm.averageSellPrice,cm.avg1,cm.reverseHoloTrend].find(ok),us=tp&&['normal','holofoil','unlimitedHolofoil','unlimited'].map(k=>tp[k]).map(x=>x&&[x.market,x.mid].find(ok)).find(ok);
+  // Cardmarket sometimes files a rare print's sales under the common card (151 Charmander: 140 euros there, 26 cents in the
+  // US). Over £5 and more than 20 times the US price is that mix-up, so the US price is used
+  const mixed=e&&us&&e*EUR_GBP>5&&e*EUR_GBP>us*USD_GBP*20;if(e&&!mixed)return Math.round(e*EUR_GBP*100)/100;
   // TCGplayer: the ordinary print's price, not the 1st edition or reverse holo one
   if(tp){const pick=['normal','holofoil','unlimitedHolofoil','unlimited'].map(k=>tp[k]).find(x=>x&&[x.market,x.mid].find(ok))||Object.values(tp).find(x=>x&&[x.market,x.mid,x.low].find(ok));
     const v=pick&&[pick.market,pick.mid,pick.low].find(ok);if(v)return Math.round(v*USD_GBP*100)/100}
