@@ -55,7 +55,7 @@ function tvAwake(){TV.last=Date.now();TV.el?.classList.remove('rest');if(TV.lock
   navigator.wakeLock.request('screen').then(l=>{if(!TV.on){l.release();TV.lock=null;return}TV.lock=l;l.addEventListener('release',()=>{if(TV.lock===l)TV.lock=null})}).catch(()=>{TV.lock=null})}
 function tvSleep(){const l=TV.lock;TV.lock=null;l?.release?.().catch?.(()=>{})}
 
-function openTV(from){if(TV.on||busy||catching||!DEX.length)return;const b=from?.getBoundingClientRect?.();TV.on=true;TV.busy=false;TV.run++;TV.card=null;TV.state='';TV.el=tvBuild();
+function openTV(from){if(TV.on||busy||catching||!DEX.length)return;const b=from?.getBoundingClientRect?.();TV.on=true;TV.busy=TV.hold=false;TV.run++;TV.card=null;TV.state='';TV.el=tvBuild();
   scanMode='add';pileOn=false;if(typeof hideUndo==='function')hideUndo();document.body.appendChild(TV.el);document.documentElement.classList.add('tv-on');tvSize();tvAwake();
   const L=tvPulls();TV.card=L[0]||null;tvDraw();waitPrices(L.map(c=>c.id)).then(()=>{if(TV.on&&!TV.busy)tvDraw()});
   const x=b?.width?b.left+b.width/2:innerWidth/2,y=b?.width?b.top+b.height/2:innerHeight;
@@ -88,7 +88,7 @@ function tvRowDraw(L,fresh){const R=tvQ('.tv-row'),old=new Map([...R.children].m
   R.innerHTML=L.slice(0,TV_ROW).map((c,i)=>`<button data-k="${esc(c.id)}~${c.copy||0}" style="--c:${rlOf(c).c};--r:${[-3,2,-1,3,-2][(L.length-i)%5]}deg" aria-label="${esc(c.name)}">${tvPic(c)}</button>`).join('')+(L.length>TV_ROW?`<b>+${L.length-TV_ROW}</b>`:'');
   if(fresh&&!RM){R.scrollLeft=0;[...R.children].forEach(e=>{const o=old.get(e.dataset.k),n=e.getBoundingClientRect().left;
     if(o!==undefined)play(620,t=>{e.style.translate=`${(o-n)*(1-springX(t/1000,.5,.12))}px 0`});else if(e.dataset.k)play(620,t=>{e.style.translate=`0 ${(1-springX(t/1000,.5,.15))*110}%`})})}}
-function tvDraw(){if(!TV.on||!TV.el)return;const L=tvPulls(),S=tvStats(L);tvQ('.tv-n').innerHTML=`<span>${S.n}</span>`;tvQ('.tv-nl').textContent=S.label;tvQ('.tv-sub').innerHTML=S.sub;tvBestDraw(tvBest(L));tvRowDraw(L);
+function tvDraw(){if(!TV.on||!TV.el)return;const L=tvPulls(),S=tvStats(L);tvQ('.tv-n').innerHTML=`<span>${S.n}</span>`;tvQ('.tv-nl').textContent=S.label;tvQ('.tv-sub').innerHTML=S.sub;if(!TV.hold)tvBestDraw(tvBest(L));tvRowDraw(L);
   if(TV.state==='ask'||TV.state==='find'||TV.state==='pick')return;
   // the card on the stage may have been taken out (undo, or on another phone)
   const c=TV.card&&L.find(x=>tvSame(x,TV.card))||L[0];if(!c){if(TV.state!=='empty')tvEmpty();return}
@@ -130,7 +130,8 @@ function tvPickOff(){const P=tvQ('.tv-pick');P.hidden=true;P.innerHTML='';TV.el.
 function tvSkip(){tvPickOff();TV.state='';TV.ask=null;TV.run++;tvRest();tvDraw()}
 
 /* ---------- "Yes, it's mine!" ---------- */
-async function tvYes(card,sp){if(TV.busy||!card)return;TV.busy=true;TV.ask=null;const run=TV.run,p=byNo(card.no),isNew=!has(p.no),L=rlOf(card),before=tvPulls(),oldBest=tvBest(before);
+async function tvYes(card,sp){if(TV.busy||!card)return;TV.busy=true;TV.hold=true;TV.ask=null; // hold: the frame keeps the old best until the new one flies in
+  const run=TV.run,p=byNo(card.no),isNew=!has(p.no),L=rlOf(card),before=tvPulls(),oldBest=tvBest(before);
   const lb=lvOf(xpOf(albums())),x0=xpOf(albums());snapTiers();card.date=new Date().toISOString();const cp=nextCopy(p.no,card.id);if(cp)card.copy=cp;if(sp){card.sp=[sp];card.spSet=1}
   // saved before anything moves, so closing the app half way never loses the card
   (own[p.no]=own[p.no]||[]).push(card);(card.also||[]).forEach(n=>{if(byNo(n)&&!(own[n]||[]).some(c=>sameCard(c,card)))(own[n]=own[n]||[]).push({...card,no:n,also:[]})});delete wish[p.no];save();
@@ -155,7 +156,7 @@ async function tvYes(card,sp){if(TV.busy||!card)return;TV.busy=true;TV.ask=null;
   await Promise.race([price,wait(RM?1:9000)]);if(gone())return;await wait(150);const g=gOf(card.id,card),v=ok()&&inf.querySelector('.tv-val>span');
   if(v){v.parentElement.classList.remove('wait');if(g==null)v.parentElement.remove();else if(showGBP()){const T0=g>=5?1500:800,dp=g<100?2:0;if(g>=5)tvCoins(C,g);await play(T0,t=>{if(v.isConnected)v.textContent=g<1?Math.round(g*100*GLIDE(t/T0))+'p':'£'+(g*GLIDE(t/T0)).toFixed(dp)});if(v.isConnected)v.innerHTML=tvMoney(card,g)}else v.innerHTML=tvMoney(card,g)}
   // the best one today flies to its frame
-  if(gone()||TV.busy)return;const now=tvPulls(),b=tvBest(now);tvQ('.tv-sub').innerHTML=tvStats(now).sub;if(b&&tvSame(b,card)&&!tvSame(b,oldBest))await tvCrown(b,C,!!oldBest&&ok());else tvBestDraw(b);
+  if(gone())return;TV.hold=false;if(TV.busy)return;const now=tvPulls(),b=tvBest(now);tvQ('.tv-sub').innerHTML=tvStats(now).sub;if(b&&tvSame(b,card)&&!tvSame(b,oldBest))await tvCrown(b,C,!!oldBest&&ok());else tvBestDraw(b);
   renderHome();renderGrid()}
 function tvCoins(C,g){if(RM)return;const S=fxStage(TV.el),k=Math.sqrt(innerHeight/844);for(let i=0;i<(g>=20?56:30);i++){const a=-Math.PI/2+fxRnd(-.8,.8),v=fxRnd(520,1150)*k;fxAdd(S,'coin',C.x+fxRnd(-C.w*.4,C.w*.4),C.y+C.h*.4,Math.cos(a)*v,Math.sin(a)*v,fxRnd(6,12),'#ffcf3a',fxRnd(1.6,2.5),{g:1050,drag:.7,delay:fxRnd(0,.5)})}sfx?.('bingo');buzz([30,40,30]);rlDone(S)}
 async function tvCrown(b,C,loud){const to=tvQ('.tv-best').getBoundingClientRect(),d=document.createElement('div');if(!RM&&to.width){d.className='tv-copy';d.innerHTML=tvPic(b);d.style.cssText=`width:${C.w}px;height:${C.h}px;left:${C.x-C.w/2}px;top:${C.y-C.h/2}px`;TV.el.appendChild(d);
