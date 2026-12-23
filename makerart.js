@@ -191,7 +191,7 @@ const CM_LN='stroke="#1b1d2b" stroke-width="3.5" stroke-linejoin="round" stroke-
 const CM_PARTS=[
   ['blob','Blob',300,`<path fill="C" ${CM_LN} d="M-40 36C-50 8-36-40 2-40S46-2 42 34C36 46 26 34 18 40S2 46-6 40S-34 48-40 36Z"/><path fill="#fff" opacity=".35" d="M-24-18C-20-30-8-34 0-32C-10-28-18-22-20-12Z"/>`],
   ['egg','Egg',290,`<path fill="C" ${CM_LN} d="M0-44C22-44 36-10 36 10A36 34 0 0 1-36 10C-36-10-22-44 0-44Z"/><ellipse cy="18" rx="20" ry="20" fill="#fff" opacity=".45"/>`],
-  ['drag','Dragon',330,`<path fill="C" ${CM_LN} d="M-14-42C6-48 22-36 20-20C18-8 12-4 14 6C22 20 34 20 46 6C48 28 34 42 12 42H-26C-40 42-40 26-28 18C-22 8-24 0-30-6C-42-10-44-22-34-28Z"/><path fill="#fff" opacity=".45" d="M-14 2C-8 14-8 28-18 40H8C12 26 6 10-2 0Z"/><path fill="D" ${CM_LN} d="M18-32L30-34L21-22M18-14L31-12L16-2"/>`],
+  ['drag','Long neck',330,`<path fill="C" ${CM_LN} d="M-46-30C-46-43-27-47-18-38C-9-29-13-15-8-6C4-13 23-9 31 4C36 12 43 11 48 2C52 21 42 31 32 31V43H17V34H-3V43H-18V27C-28 11-24-7-28-19C-37-16-46-19-46-30Z"/><path fill="#fff" opacity=".35" d="M-13 6C-4-3 12-3 20 3C10 3-2 6-9 16Z"/><circle cx="-31" cy="-32" r="3.4" fill="#1b1d2b"/>`],
   ['ghost','Ghost',290,`<path fill="C" ${CM_LN} d="M-34 42V-6C-34-54 34-54 34-6V42L22 32L11 42L0 32L-11 42L-22 32Z"/>`],
   ['worm','Wiggler',310,`<g fill="C" ${CM_LN}><circle cx="34" cy="24" r="13"/><circle cx="16" cy="28" r="15"/><circle cx="-4" cy="22" r="17"/><circle cx="-22" cy="0" r="23"/></g>`],
   ['eyes','Big eyes',120,`<g ${CM_LN}><circle cx="-22" r="20" fill="#fff"/><circle cx="22" r="20" fill="#fff"/></g><g fill="#1b1d2b"><circle cx="-18" cy="2" r="10"/><circle cx="26" cy="2" r="10"/></g><g fill="#fff"><circle cx="-15" cy="-2" r="3.5"/><circle cx="29" cy="-2" r="3.5"/></g>`],
