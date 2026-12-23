@@ -283,12 +283,12 @@ function parentBody(body){const L=allCards();
 function startFresh(){const K=['pokedex.v1','pokedex.extra.v1','pokedex.play.v1','pokedex.battle.v1','pokedex.sync.v1','pokedex.name','pokedex.partner','pokedex.decks.v1','pokedex.mem.v1','pokedex.dream.v1','pokedex.sale.v1'];
   try{K.forEach(k=>localStorage.removeItem(k));const st=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(K.includes(k))return;return st.call(this,k,v)}}catch(e){}
   toast('Fresh start! Opening the welcome…');setTimeout(()=>location.replace(location.pathname),600)}
-function exportBackup(){const blob=new Blob([JSON.stringify({app:'pokedex',v:2,saved:new Date().toISOString(),own,fav,wish,extra:{prof,packs,pack,seenTiers,celebrated}})],{type:'application/json'});
+function exportBackup(){const blob=new Blob([JSON.stringify({app:'pokedex',v:2,saved:new Date().toISOString(),own,fav,wish,extra:{prof,packs,pack,seenTiers,celebrated,dream:DREAM}})],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`pokedex-backup-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
   lastBackup=new Date().toISOString();save2();refreshSheet();renderHome();toast('Backup saved')}
 async function importBackup(e){const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!=='pokedex'||typeof j.own!=='object')throw 0;
   own=j.own;for(const n in own)own[n].forEach(c=>{c.tags=[newTag(c)]}); // new tags: another device may have removed these cards since
-  fav=j.fav||{};wish=j.wish||{};if(j.extra){prof={...prof,...j.extra.prof};packs=j.extra.packs||[];pack=j.extra.pack||null;seenTiers=j.extra.seenTiers||{};celebrated=j.extra.celebrated||{lv:1}}
+  fav=j.fav||{};wish=j.wish||{};if(j.extra){prof={...prof,...j.extra.prof};packs=j.extra.packs||[];pack=j.extra.pack||null;seenTiers=j.extra.seenTiers||{};celebrated=j.extra.celebrated||{lv:1};if(j.extra.dream?.cards){DREAM=j.extra.dream;saveDream()}}
   else if(j.name)prof.name=j.name;save();save2();applyProfile();renderHome();renderGrid();refreshSheet();toast('Backup loaded')}catch(_){toast('That file isn\'t a Pokédex backup')}e.target.value=''}
 
 /* ---------- wiring ---------- */
