@@ -9,7 +9,7 @@
 
 // tile class (or door function) → [group, Pokémon, light colour, deep colour, wide?]
 const TP_TILES={
-  'pc-battle':['play',448,'#ff4d5e','#4a0b26',1],'pc-quiz':['play',25,'#4a5bff','#12175a'],'pc-week':['play',66,'#ffa02e','#5e2c00'],
+  'pc-maker':['play',235,'#ff6fa8','#4a1036',1],  'pc-battle':['play',448,'#ff4d5e','#4a0b26',1],'pc-quiz':['play',25,'#4a5bff','#12175a'],'pc-week':['play',66,'#ffa02e','#5e2c00'],
   'pc-deck':['play',65,'#d9982b','#4a2608'],'pc-dream':['play',488,'#a55bff','#281052'],
   'pc-hof':['mine',149,'#ffb02e','#5a2600',1],openMyCards:['mine',143,'#2f9fd0','#0a2f47'],openTrophies:['mine',257,'#f0563c','#4d1010'],
   'pc-treasure':['mine',1000,'#e8b020','#523000'],'pc-worth':['mine',53,'#24a86a','#08372a'],'pc-fam':['mine',133,'#d98a4a','#43200c'],'pc-ver':['mine',132,'#a066f0','#2a1458'],
