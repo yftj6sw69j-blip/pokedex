@@ -66,6 +66,7 @@ function nextTierText(a){const steps=[[.1,'Bronze'],[.5,'Silver'],[1,'Gold']];co
 function openAlbum(id){const a0=findAlbum(id);if(!a0)return;openSheet(a0.name,body=>{const a=findAlbum(id),c=tc(a.key);
   body.innerHTML=`<div class="al-head fill ${a.id.startsWith('gen:')?'region r'+a.id.slice(4):''}" style="--c:${c[0]};--d:${c[1]};--p:${a.p}"><div class="fx fx-${c[2]}"></div>${a.isSet?setPic(a.setId,'logo','al-logo',a.name):''}${ring(a.p,c[0])}
     <div class="al-tx"><div class="mask"><span class="al-n">${a.have} <small>of ${a.tot}</small></span></div><div class="mask"><span class="tro ${tier(a.p)}">${tier(a.p)==='none'?'No trophy yet':tierLabel[tier(a.p)]+' trophy'}</span></div><div class="mask"><span class="al-next">${nextTierText(a)}</span></div></div></div>
+    ${a.isSet&&typeof mvDoor==='function'?mvDoor(a):''}
     <div class="seg" role="tablist"><button role="tab" data-v="grid" aria-selected="${albumView==='grid'}">Grid</button><button role="tab" data-v="binder" aria-selected="${albumView==='binder'}">Binder</button><i></i></div>
     <div class="al-body"></div>`;
   const seg=body.querySelector('.seg'),ab=body.querySelector('.al-body');
