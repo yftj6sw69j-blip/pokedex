@@ -21,9 +21,12 @@ function tdxMap(c,no){const img=c.image?c.image+'/low.webp':'',big=c.image?c.ima
     images:{small:img||ART(no),large:big||ART(no)},set:{id:`tdx-${lang}-${c.set?.id||''}`,name:c.set?.name||'',printedTotal:c.set?.cardCount?.official||''},
     nationalPokedexNumbers:(c.dexId&&c.dexId.length?c.dexId:[no])};
   const e=c.pricing?.cardmarket?.trend||c.pricing?.cardmarket?.avg;if(typeof priceSet==='function'){if(e)priceSet(out.id,Math.round(e*EUR_GBP*100)/100);else if(!PRICES[out.id]||PRICES[out.id].e){const g=estOf(out.rarity,'');if(g!=null)priceSet(out.id,g,true)}}return out}
+/* TCGdex also lists Pokémon TCG Pocket, the phone game (sets A1, B1a, P-A…). Those cards are never printed on
+   paper, and many borrow a real card's picture, so they are never offered as one of his cards. */
+const isPocket=c=>/\/tcgp\//.test(c?.image||'')||(CARD_LANG==='en'&&/^(P-[A-Z]|[A-Z]\d+[a-z]?)-/.test(c?.id||''));
 async function worldCards(no){let L=await tdx(`/cards?dexId=eq:${no}`);
   if(!Array.isArray(L)||!L.length){const nm=await localName(no);if(nm)L=await tdx(`/cards?name=${encodeURIComponent(nm)}`)}
-  if(!Array.isArray(L))return null;L=L.slice(-40).reverse();const out=[];let k=0;
+  if(!Array.isArray(L))return null;L=L.filter(c=>!isPocket(c)).slice(-40).reverse();const out=[];let k=0;
   const work=async()=>{while(k<L.length){const i=k++,b=L[i],c=await tdx(`/cards/${encodeURIComponent(b.id)}`,1);if(c&&c.category!=='Trainer'&&c.category!=='Energy')out[i]=tdxMap(c,no)}};
   await Promise.all([work(),work(),work(),work(),work(),work()]);return out.filter(Boolean)}
 

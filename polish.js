@@ -12,7 +12,7 @@ function setKey(sid){const key='set:'+sid;let h=setCol[sid];
 const sampling=new Set();
 function sampleSet(sid){if(sampling.has(sid))return;sampling.add(sid);const im=new Image();im.crossOrigin='anonymous';
   const urls=setPicUrls(sid,'logo');let k=0;const next=()=>{if(k<urls.length)im.src=urls[k++]};im.onerror=next;
-  im.onload=()=>{if(im.naturalHeight>im.naturalWidth*1.1){next();return}try{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');g.drawImage(im,0,0,32,32);const d=g.getImageData(0,0,32,32).data;
+  im.onload=()=>{if(isCardBack(im)){next();return}try{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');g.drawImage(im,0,0,32,32);const d=g.getImageData(0,0,32,32).data;
     let x=0,y=0,w=0;for(let i=0;i<d.length;i+=4){const r=d[i]/255,gg=d[i+1]/255,b=d[i+2]/255,al=d[i+3]/255,mx=Math.max(r,gg,b),mn=Math.min(r,gg,b),sat=mx-mn;if(al<.5||sat<.18)continue;
       let h=mx===r?((gg-b)/sat)%6:mx===gg?(b-r)/sat+2:(r-gg)/sat+4;h*=60;const wt=sat*al;x+=Math.cos(h*Math.PI/180)*wt;y+=Math.sin(h*Math.PI/180)*wt;w+=wt}
     if(w>0){setCol[sid]=Math.round((Math.atan2(y,x)*180/Math.PI+360)%360);localStorage.setItem(SETCOL_KEY,JSON.stringify(setCol));

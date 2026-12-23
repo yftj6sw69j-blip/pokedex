@@ -44,7 +44,10 @@
 .bk-top{position:absolute;left:23px;right:10px;top:10px;height:27%;display:grid;place-items:center}
 .bk-top>*{grid-area:1/1}
 .bk-logo{width:100%;height:100%;min-height:0;object-fit:contain;filter:drop-shadow(0 2px 5px #0009)}
-.bk-tt{font:700 17px/1.08 var(--display);letter-spacing:-.02em;text-align:center;text-wrap:balance;text-shadow:0 2px 6px #0008;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:.12em 0 .28em}
+.bk-top{container-type:size}
+.bk-tt{display:grid;justify-items:center;font:800 min(calc(var(--w)*1cqw),calc(var(--h)*1cqh))/1 var(--display);letter-spacing:-.01em;text-transform:uppercase;transform:skewX(-7deg);white-space:nowrap}
+.bk-tt span{position:relative;display:block;color:transparent;background:linear-gradient(#fff 18%,color-mix(in oklab,var(--c) 38%,#fff) 47%,color-mix(in oklab,var(--c) 78%,#fff) 53%,#fff 88%);-webkit-background-clip:text;background-clip:text}
+.bk-tt span::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;color:var(--d);-webkit-text-stroke:.2em color-mix(in oklab,var(--d) 80%,#000);text-shadow:0 .07em 0 #0009}
 .haslogo .bk-tt{visibility:hidden}
 .bk-win{position:absolute;left:15px;right:0;top:36%;bottom:56px;overflow:hidden}
 .bk-win img{position:absolute;left:50%;top:9px;width:50%;margin-left:-25%;aspect-ratio:63/88;object-fit:cover;border-radius:5px;transform-origin:50% 135%;transform:translateX(var(--x)) rotate(var(--a));box-shadow:0 3px 9px #000a}

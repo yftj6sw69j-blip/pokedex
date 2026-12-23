@@ -100,7 +100,7 @@ const DR_DUST=[2,4,10,20,40,60,100],DR_COST=[20,40,100,200,350,500,800],DR_MS=[[
 const dCost=c=>DR_COST[rlOf(c[2]).n];
 function dreamMs(s,L){const p=L.filter(c=>DREAM.cards[c[0]]).length/L.length,M=DREAM.ms=DREAM.ms||{};let i=M[s.id]||0,won=0,hit=0;
   while(i<DR_MS.length&&p>=DR_MS[i][0]){won+=DR_MS[i][1];hit=DR_MS[i][0];i++}
-  if(won){M[s.id]=i;DREAM.bank+=won;if(hit===1&&typeof celebLater==='function')celebLater({kind:'dreamset',name:s.name,n:L.length,img:s.logo})}
+  if(won){M[s.id]=i;DREAM.bank+=won;if(hit===1&&typeof celebLater==='function')celebLater({kind:'dreamset',name:s.name,n:L.length,img:setPicUrls(s.id,'logo')[0]||''})}
   return won?{won,p:hit}:null}
 // puts a pack's cards in the binder. A card he already owns for real is only marked: a dream comes true when the dream came first
 function dreamKeep(s,P,L){const real=dreamReal().ids,neu=[],mine=[];let dust=0;DREAM.sets=DREAM.sets||{};DREAM.sets[s.id]={name:s.name,n:L.length};
@@ -131,7 +131,7 @@ function openDream(){dreamEarn();openSheet('Dream packs',async body=>{const n=dr
     <div class="sec">${n?'Pick a set to open':'Newest sets'}</div><div id="drSets"><p class="hint vt-load">Finding sets…</p></div>
     <div class="sec">Time machine</div><p class="hint">Old sets from years ago. Each one opens when you've opened enough packs.</p><div class="dw-time" id="drOld"></div>
     <div class="sec">Win more packs</div>${dWays()}`;
-  const H=dHave(),name=s=>`<small>${esc(s.name)}</small>`,logo=s=>`<img src="${esc(s.logo)}" alt="" loading="lazy" onerror="this.remove()">`;
+  const H=dHave(),name=s=>`<small>${esc(s.name)}</small>`,logo=s=>setPic(s.id,'logo','');
   const tile=s=>{const h=H[s.id]||0,t=dTotal(s),lock=s.at&&DREAM.opened<s.at;return `<button class="dr-set ${lock?'dw-lock':''}" data-s="${esc(s.id)}" ${lock?'disabled':''}>${logo(s)}${name(s)}${lock?`<em>${s.at-DREAM.opened} more pack${s.at-DREAM.opened===1?'':'s'}</em>`:`${dBar(h,t)}<em>${DREAM.sets?.[s.id]?.n?`${h} of ${t}`:h?dCount(h,'card'):'Not started'}</em>`}</button>`};
   const old=dOld(),ob=body.querySelector('#drOld');ob.innerHTML=old.map(tile).join('');
   let S=null;const tap=e=>{const b=e.target.closest('.dr-set');if(!b||b.disabled)return;const s=(S||[]).find(x=>x.id===b.dataset.s)||old.find(x=>x.id===b.dataset.s);if(s)dreamPacks()?dreamGo(s,b):openDreamSet(s)};ob.onclick=tap;
@@ -148,12 +148,12 @@ function openDreamBinder(){openSheet('My Dream binder',async body=>{const ids=Ob
     <div class="sec">Newest dream cards</div><div class="cgrid">${ids.slice(-12).reverse().map(id=>dThumb(id,real.has(id))).join('')}</div>`:'<p class="hint">Open a dream pack to start your binder!</p>'}`;
   dZoomer(body);dreamMend(ids);if(!ids.length)return;const S=await dreamSets(),box=body.querySelector('#dwList');if(!box?.isConnected)return;if(!S){box.innerHTML='<p class="hint">Couldn\'t reach the card library. Try again in a moment.</p>';return}
   const L=S.filter(s=>H[s.id]).sort((a,b)=>H[b.id]/dTotal(b)-H[a.id]/dTotal(a));
-  box.innerHTML=L.map(s=>`<button class="dw-row" data-s="${esc(s.id)}"><img src="${esc(s.logo)}" alt="" onerror="this.style.visibility='hidden'"><span><b>${esc(s.name)}</b>${dBar(H[s.id],dTotal(s))}</span><em>${H[s.id]} of ${dTotal(s)}</em></button>`).join('');
+  box.innerHTML=L.map(s=>`<button class="dw-row" data-s="${esc(s.id)}">${setPic(s.id,'logo','keep')||'<img alt="">'}<span><b>${esc(s.name)}</b>${dBar(H[s.id],dTotal(s))}</span><em>${H[s.id]} of ${dTotal(s)}</em></button>`).join('');
   box.onclick=e=>{const b=e.target.closest('.dw-row');if(b)openDreamSet(L.find(s=>s.id===b.dataset.s))}})}
 const dNum=id=>id.slice(dSid(id).length+1);
 function openDreamSet(s){openSheet(s.name,async body=>{body.innerHTML='<p class="hint vt-load">Opening the album…</p>';const L=await dreamSet(s.id);if(!body.isConnected)return;if(!L||!L.length){body.innerHTML='<p class="hint">Couldn\'t open this album. Try again in a moment.</p>';return}
   const real=dreamReal().ids,h=L.filter(c=>DREAM.cards[c[0]]).length,n=dreamPacks(),nx=DR_MS.find(m=>h/L.length<m[0]),need=nx?Math.ceil(nx[0]*L.length)-h:0,C=[...L].sort((a,b)=>dNum(a[0]).localeCompare(dNum(b[0]),'en',{numeric:true}));
-  body.innerHTML=`<div class="dw-sh"><img src="${esc(s.logo)}" alt="" onerror="this.remove()"><b>${h} of ${L.length} cards</b><span class="dw-ms">${dBar(h,L.length)}${DR_MS.map(([p,w])=>`<i class="${h/L.length>=p?'on':''}" style="left:${p*100}%">+${w}</i>`).join('')}</span>
+  body.innerHTML=`<div class="dw-sh">${setPic(s.id,'logo','')}<b>${h} of ${L.length} cards</b><span class="dw-ms">${dBar(h,L.length)}${DR_MS.map(([p,w])=>`<i class="${h/L.length>=p?'on':''}" style="left:${p*100}%">+${w}</i>`).join('')}</span>
       <small>${nx?`${dCount(need,'more card')} to win ${dCount(nx[1],'dream pack')}`:'You finished this whole set!'}</small></div>
     ${n?`<button class="cta" id="dwOpen">Open a ${esc(s.name)} pack</button>`:''}
     <p class="hint">You have <b>${(DREAM.dust||0).toLocaleString('en-GB')} dream dust</b>. Tap an empty space to make that card.</p>
