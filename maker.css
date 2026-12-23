@@ -1,0 +1,61 @@
+/* maker.css: the page where he makes his own cards (maker.js). Class names start cm-. The layout of the page and of the big card is studio.css's */
+/* ---- a card: one painted picture, one foil, one spot of light ---- */
+.cm-face{grid-area:1/1;position:relative;aspect-ratio:630/880;border-radius:5.4% / 3.87%;overflow:hidden;isolation:isolate;box-shadow:0 20px 34px -14px #000d;pointer-events:none}
+.cm-face>canvas{display:block;width:100%;height:100%}
+.cm-foil{position:absolute;inset:0;mix-blend-mode:color-dodge;opacity:.66}.cm-foil .cs-foil{mix-blend-mode:normal;opacity:1;border-radius:0}
+/* over the words the shine is softer, so they stay easy to read (the words start 67% down) */
+.cm-w-all,.cm-w-frame{-webkit-mask-image:linear-gradient(#000 58%,#0006 67%);mask-image:linear-gradient(#000 58%,#0006 67%)}
+/* light papers would burn out under the bright blend */
+.cm-f-sketch .cm-foil{mix-blend-mode:hard-light;opacity:.4}.cm-f-comic .cm-foil{opacity:.5}
+.cm-pair.cs-over>.cm-face:not(.cs-back){visibility:hidden}
+/* ---- his cards ---- */
+.cm-gal .cta{margin:6px 0 16px}
+.cm-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cm-slot{aspect-ratio:630/880;border-radius:5.4% / 3.87%;overflow:hidden;background:#ffffff0d;box-shadow:0 10px 20px -8px #000b;transition:transform var(--sp-snap-ms) var(--sp-snap)}.cm-slot:active{transform:scale(.96)}
+.cm-slot img{display:block;width:100%;height:100%;object-fit:cover}
+.cm-note{margin-top:18px}
+.cm-t{margin:16px 0 6px;text-align:center;font:700 26px/1.15 var(--display);letter-spacing:-.03em}
+.cm-p{margin:0 auto 4px;max-width:34ch;text-align:center;font-size:16px;line-height:1.45;color:#ffffffcc}
+/* three examples fan out from one stack: ±11° and ±27% of a card's width */
+.cm-fan{position:relative;height:min(74vw,320px);margin-top:14px}
+.cm-fan canvas{position:absolute;left:50%;top:6%;height:88%;width:auto!important;aspect-ratio:630/880;border-radius:12px;translate:-50% 0;transform-origin:50% 118%;box-shadow:0 14px 26px -8px #000c;transform:translateY(24%) scale(.2);transition:transform var(--sp-lift-ms) var(--sp-lift)}
+.cm-fan.in canvas{transform:rotate(-11deg) translateX(-27%)}.cm-fan.in canvas:nth-child(2){transform:none;z-index:2;transition-delay:50ms}.cm-fan.in canvas:nth-child(3){transform:rotate(11deg) translateX(27%);transition-delay:100ms}
+/* ---- the big card ---- */
+.cm-more{position:absolute;left:20px;right:20px;bottom:calc(82px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:10px;transform:translateY(170px)}
+.cm-more button{height:44px;padding:0 18px;border-radius:22px;font:600 15px/1 var(--display);color:#fff;background:#ffffff1c}.cm-more .sure{background:#e8293f}
+.cs-big.in .cm-more{transform:none;transition:transform var(--sp-lift-ms) var(--sp-lift) 470ms}.cs-big.out .cm-more{transform:translateY(190px);transition:transform 220ms var(--exit)}
+/* ---- making one ---- */
+.cm-ok{flex:none;height:46px;padding:0 18px;margin-right:4px;border-radius:23px;font:700 16px/1 var(--display);color:#3a2300;background:linear-gradient(#ffeb9c,#ffc62e);transition:transform var(--sp-snap-ms) var(--sp-snap)}.cm-ok:active{transform:scale(.94)}
+.cm-src{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:4px 0 6px}
+.cm-src>*{position:relative;display:grid;justify-items:center;align-content:center;gap:7px;min-height:84px;padding:10px 4px;border-radius:16px;overflow:hidden;text-align:center;background:color-mix(in oklab,var(--tc) 46%,#12162a);color:#fff;cursor:pointer}
+.cm-src svg{width:28px;height:28px}.cm-src b{font:600 14px/1.15 var(--display)}.cm-src input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:16px}.cm-src .busy{opacity:.5;pointer-events:none}
+.cm-size{display:flex;align-items:center;gap:9px;margin:4px 2px}.cm-size span{font:600 14px var(--display)}.cm-size input{flex:1;min-width:0;height:44px;accent-color:#ffc62e}.cm-size button{height:44px;padding:0 13px;border-radius:12px;background:#ffffff1a;font:600 14px/1 var(--display)}
+.cm-ed .cs-pic canvas{display:block;width:100%;height:100%;object-fit:cover}
+.cm-pows,.cm-frs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 6px;padding:4px 0}.cm-pows .cs-it,.cm-frs .cs-it{width:auto}.cm-pows .cs-pic{height:70px;background:none}.cm-pows [aria-pressed=true] .cs-pic{background:#ffffff1f}
+.cm-frs{grid-template-columns:repeat(3,1fr)}.cm-frs .cs-pic{width:84px;height:117px;border-radius:7px}
+.cm-ed .fl{margin:4px 0 9px}
+.cm-stat{display:grid;grid-template-columns:74px 44px 1fr 24px 44px;align-items:center;gap:8px;margin:5px 0}
+.cm-stat b{font:600 15px/1 var(--display)}.cm-stat em{font:700 18px/1 var(--display);text-align:center;font-variant-numeric:tabular-nums}
+.cm-stat button{height:44px;border-radius:14px;background:#ffffff1a;font:700 22px/1 var(--display)}.cm-stat button:active{background:#ffffff38}
+.cm-pips{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.cm-pips i{height:20px;border-radius:4px;background:#ffffff17}.cm-pips i.on{background:var(--tc)}
+/* ---- the drawing pad ---- */
+.cm-top,.cm-tools{position:absolute;left:0;right:0;z-index:2;max-width:480px;margin:0 auto}
+.cm-top{top:0;display:flex;gap:9px;padding:calc(12px + env(safe-area-inset-top,0px)) 12px 8px;transform:translateY(-120%)}.cm-top button{height:46px}.cm-top button:not(.cm-ok){padding:0 17px;border-radius:23px;font:600 15px/1 var(--display);color:#fff;background:#ffffff1c}.cm-top :disabled{opacity:.4}.cm-top .cm-ok{margin:0 0 0 auto;padding:0 24px}
+.cm-tools{bottom:0;display:grid;gap:9px;padding:10px 10px calc(14px + env(safe-area-inset-bottom,0px));transform:translateY(110%)}
+.cm-pad.in :is(.cm-top,.cm-tools){transform:none;transition:transform var(--sp-lift-ms) var(--sp-lift) 120ms}
+.cm-pad.out .cm-top{transform:translateY(-120%);transition:transform 240ms var(--exit)}.cm-pad.out .cm-tools{transform:translateY(110%);transition:transform 240ms var(--exit)}
+.cm-sheet{position:absolute;left:0;top:0;z-index:1;transform-origin:0 0;touch-action:none;border-radius:10px;overflow:hidden;box-shadow:0 14px 30px -10px #000c}
+.cm-sheet>*{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.cm-sheet path{fill:#080a14;fill-opacity:.62}
+.cm-tl{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.cm-tl button{height:46px;border-radius:14px;font:600 14px/1 var(--display);color:#fff;background:#ffffff17}.cm-tl [aria-pressed=true]{background:#fff;color:#12141f}
+.cm-mid{height:112px;display:grid;align-content:center;gap:6px}.cm-mid p{margin:0;text-align:center;font-size:15px;color:#ffffffd0}
+.cm-szs{display:flex;justify-content:center;gap:10px}.cm-szs button{width:48px;height:44px;border-radius:14px;display:grid;place-items:center}.cm-szs i{width:var(--z);height:var(--z);border-radius:50%;background:#fff}.cm-szs [aria-pressed=true]{background:#ffffff2e;box-shadow:inset 0 0 0 2px #fff}
+.cm-parts{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -10px;padding:0 10px;touch-action:pan-x}.cm-parts::-webkit-scrollbar{display:none}.cm-parts button{flex:none;width:62px;height:60px;border-radius:14px;display:grid;place-items:center;background:#ffffff14}.cm-parts svg{width:52px;height:52px;pointer-events:none}.cm-parts [aria-pressed=true]{background:#ffffff38;box-shadow:inset 0 0 0 2px #fff}
+.cm-inks{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;justify-items:center}.cm-inks button{width:40px;height:40px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1.5px #fff5;transition:transform var(--sp-snap-ms) var(--sp-snap)}.cm-inks [aria-pressed=true]{transform:scale(.84);box-shadow:0 0 0 3px #0a0c13,0 0 0 6px #fff}
+@media (max-height:720px){.cm-inks button{width:34px;height:34px}.cm-tools{gap:6px}}
+/* ---- print or save ---- */
+.cm-outp{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:240px;margin:6px 0 14px}.cm-outp img{width:100%;display:block}
+.cm-prn:disabled,.cm-sav:disabled{opacity:.5}
+.cm-print{display:none}
+@media print{html:has(.cm-print),body:has(.cm-print){background:#fff!important}.cm-print{display:block!important;columns:auto}.cm-print img{width:63mm;height:88mm;margin:0 6mm 6mm 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (prefers-reduced-motion:reduce){.cm-fan canvas,.cm-more,.cm-top,.cm-tools{transition:none!important}}
+.cm-ed .cs-row{padding:5px 5px 7px}
