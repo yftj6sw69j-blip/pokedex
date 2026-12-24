@@ -9,6 +9,7 @@ A private family Pokédex for real Pokémon trading cards. Open it in a browser,
 - **Trainer → Friends and shop → Friends' card book**: two phones side by side swap player cards by scanning a code on the screen. No server, chat or accounts; `friends.js` lists exactly what a code holds.
 - The collection is saved on the device only. Use **Albums → Save a backup file** now and then.
 - **Friend links** (`links/`, needs a private key): one link per friend, each opening its own empty Pokédex at `friend/`. Database setup: `links/setup.sql`.
+- **Family sync** (Trainer → Settings): one secret 16 character code shares the collection between family devices. Database setup: `family/setup.sql` (run it before the app update that needs it).
 
 Data: Pokémon details and artwork from [PokéAPI](https://pokeapi.co); card pictures and data from the [Pokémon TCG API](https://pokemontcg.io).
 Pokémon and all related names are trademarks of Nintendo, Creatures and GAME FREAK. This is a personal, non-commercial family project.
