@@ -9,7 +9,7 @@
    scans for real is a dream come true.
    Tearing the pack and turning the cards (dreamOpen) is in fx.js. Nothing in this file loops. */
 const DREAM_KEY='pokedex.dream.v1',DSET_KEY='pokedex.dreamset.v1';let DREAM={cards:{},lvUsed:0,day:'',opened:0};try{DREAM={...DREAM,...JSON.parse(localStorage.getItem(DREAM_KEY)||'{}')}}catch(e){}
-const saveDream=()=>{try{localStorage.setItem(DREAM_KEY,JSON.stringify(DREAM))}catch(e){}};
+const saveDream=()=>{try{localStorage.setItem(DREAM_KEY,JSON.stringify(DREAM))}catch(e){}if(typeof queueSync==='function')queueSync()};
 const DR_CARDS=5,DR_WAIT=7,DR_GOLD=10,DR_GIFT=10,DR_PER={lv:2,wk:1,star:10,tru:2}; // a level already gives 1 through lvUsed, so 2 more makes 3
 const dreamPacks=()=>Math.max(0,lvNow()-1-DREAM.lvUsed)+(DREAM.bank||0);
 const dreamSpend=()=>{if(DREAM.bank>0)DREAM.bank--;else DREAM.lvUsed++};
