@@ -177,7 +177,7 @@ const _runRw=runCeleb;runCeleb=async function(){if(celebBusy||!celebQ.length)ret
   if($('.rw-introv')){clearTimeout(runCeleb.h);runCeleb.h=setTimeout(()=>runCeleb(),700);return}
   const rank=x=>x.kind==='chest'?2:x.kind==='card'?1:0;celebQ.sort((a,b)=>rank(a)-rank(b));
   if(celebQ[0].kind!=='chest')return _runRw();
-  celebBusy=true;const it=celebQ.shift();if(!rwState().claimed[it.l])await rwChest(it.l,$('#lvlChip'));celebBusy=false;runCeleb()};
+  celebBusy=true;const it=celebQ.shift();try{if(!rwState().claimed[it.l])await rwChest(it.l,$('#lvlChip'))}catch(e){console.error(e)}celebBusy=false;runCeleb()};
 
 /* ---------- show off: a picture of his trainer card to share ---------- */
 async function rwShowOff(){const A=albums(),xp=xpOf(A),lv=lvOf(xp),S=rwState(),W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');

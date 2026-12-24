@@ -12,15 +12,35 @@ async function rpc(fn,body){const r=await fetch(`${SYNC_URL}/rest/v1/rpc/${fn}`,
   if(!r.ok)throw new Error('sync '+r.status);return r.json()}
 const WORDS=['pika','char','bulba','squirt','eevee','snor','gengar','lucario','mew','onix','abra','jolt','vapor','flare','umbre','espeon','togepi','psy','geo','zubat','oddish','ditto','lapras','dratini'];
 function newCode(){const a=new Uint32Array(4);crypto.getRandomValues(a);return `${WORDS[a[0]%WORDS.length]}-${WORDS[a[1]%WORDS.length]}-${WORDS[a[2]%WORDS.length]}-${String(a[3]%10000).padStart(4,'0')}`}
-function snapshot(){const strip=o=>{const r={};for(const n in o)r[n]=o[n].map(c=>{const {photo,...rest}=c;return rest});return r};
-  return {own:strip(own),fav,wish,gone:GONE,extra:{prof,packs,seenTiers,celebrated}}}
+/* Dream cards: every device keeps a safe copy of its own Dream binder in the family data, under its own id. Copies are never
+   mixed, so spent packs and dust can't come back and one person's packs never land in another's binder. A device with no dream
+   packs opened yet (a new phone) takes the fullest copy. Every device also carries the others' copies, in case one still on
+   an old version saves the family data without them. */
+const DKEEP_KEY='pokedex.dreams.v1',DKEEP_MAX=4;let DKEEP={id:'',by:{}};try{DKEEP={...DKEEP,...JSON.parse(localStorage.getItem(DKEEP_KEY)||'{}')}}catch(e){}
+const saveKeep=()=>{try{localStorage.setItem(DKEEP_KEY,JSON.stringify(DKEEP))}catch(e){}};
+const dreamN=k=>Object.keys(k?.d?.cards||{}).length;
+function keepMine(){if(typeof DREAM==='undefined'||!DREAM.opened&&!Object.keys(DREAM.cards).length)return;
+  if(!DKEEP.id)DKEEP.id=[...crypto.getRandomValues(new Uint8Array(6))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const {img,ok,...d}=JSON.parse(JSON.stringify(DREAM)); // picture addresses are looked up again when needed
+  if(flat(d)===flat(DKEEP.by[DKEEP.id]?.d))return;DKEEP.by[DKEEP.id]={at:new Date().toISOString(),d};
+  const old=Object.keys(DKEEP.by).filter(k=>k!==DKEEP.id).sort((a,b)=>dreamN(DKEEP.by[b])-dreamN(DKEEP.by[a]));old.slice(DKEEP_MAX-1).forEach(k=>delete DKEEP.by[k]);saveKeep()}
+const bestKeep=()=>Object.keys(DKEEP.by).filter(k=>k!==DKEEP.id).map(k=>DKEEP.by[k]).sort((a,b)=>dreamN(b)-dreamN(a))[0];
+function takeKeeps(K){for(const k in K||{}){const x=K[k];if(k===DKEEP.id||!x?.d||typeof x.d.cards!=='object')continue;if(!DKEEP.by[k]||x.at>DKEEP.by[k].at)DKEEP.by[k]=x}
+  saveKeep();const b=bestKeep();if(dreamN(b)&&typeof DREAM!=='undefined'&&!DREAM.opened&&!Object.keys(DREAM.cards).length&&!_dBusy)useKeep(b)}
+// brings a copy back. Anything already opened here stays, and so do the packs waiting here if there are more of them
+function useKeep(b){const d=JSON.parse(JSON.stringify(b.d)),top=(x,y)=>{if(!y)return x;const o={...x};for(const k in y)o[k]=Math.max(o[k]||0,y[k]);return o},had=DREAM.opened>0,cards={...d.cards};for(const id in DREAM.cards)cards[id]=Math.max(cards[id]||0,DREAM.cards[id]);
+  DREAM={...DREAM,...d,cards,opened:Math.max(d.opened||0,DREAM.opened),bank:Math.max(d.bank||0,had&&DREAM.bank||0),seen:top(d.seen,had&&DREAM.seen),sets:{...d.sets,...DREAM.sets},tru:{...d.tru,...DREAM.tru},gift:0};
+  saveDream();if(had)keepMine()}
+const forgetKeeps=()=>{DKEEP={id:'',by:{}};saveKeep()}; // another family's code: never carry copies across
+function snapshot(){keepMine();const strip=o=>{const r={};for(const n in o)r[n]=o[n].map(c=>{const {photo,...rest}=c;return rest});return r};
+  return {own:strip(own),fav,wish,gone:GONE,dreams:JSON.parse(JSON.stringify(DKEEP.by)),extra:{prof,packs,seenTiers,celebrated}}}
 // two copies of one card saved under the same copy number: the later one gets the next free number, so sync can tell them apart
 function splitCopies(L){const used=new Set(),again=[];[...L].sort((a,b)=>(a.date||'')<(b.date||'')?-1:(a.date||'')>(b.date||'')?1:0).forEach(c=>{const k=c.id+'~'+(c.copy||0);used.has(k)?again.push(c):used.add(k)});
   again.forEach(c=>{let i=1;while(used.has(c.id+'~'+i))i++;c.copy=i;used.add(c.id+'~'+i)});return L}
 // merge: every card from both sides (matched by tag, then by copy number, keeping a local photo) except the ones taken out on
 // either side, the newest shiny/holo ticks, wish/fav from both, packs from both, newest profile.
 // A device still on an old version sends no "gone" list and may send a removed card again: ours is kept, so it stays out here.
-function mergeIn(d){if(!d||!d.own)return;const front={};for(const n in fav)front[n]=(own[n]||[])[fav[n]];
+function mergeIn(d){if(!d||!d.own)return;takeKeeps(d.dreams);const front={};for(const n in fav)front[n]=(own[n]||[])[fav[n]];
   for(const k in d.gone||{})GONE[k]=[...new Set([...(GONE[k]||[]),...d.gone[k]])].sort();
   for(const n of new Set([...Object.keys(own),...Object.keys(d.own)])){const stay=c=>liveTags(n,c).length>0;
     const mine=splitCopies(own[n]||[]).filter(stay),theirs=splitCopies(d.own[n]||[]).filter(stay),left=new Set(mine),hit=new Map();
@@ -49,16 +69,18 @@ function queueSync(){if(!syncOn()||!sync.code)return;clearTimeout(syncTimer);syn
 function syncSection(){if(!syncOn())return '';
   return `<div class="sec">Family sync</div>${sync.code?
    `<p class="hint">This device is linked. Type the same code on another phone or tablet to share the collection.${sync.at?' Last synced '+new Date(sync.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'.':''}</p>
-    <div class="code">${esc(sync.code)}</div><div class="backup"><button class="photo-btn" id="syNow">Sync now</button><button class="ghost" id="syOff">Unlink this device</button></div>`:
-   `<p class="hint">Keep the collection the same on every family device. Make a secret code here, then type it on the other device. Anyone with the code can see and change the collection, so keep it in the family. Photos you take stay on the device that took them.</p>
+    <div class="code">${esc(sync.code)}</div><div class="backup"><button class="photo-btn" id="syNow">Sync now</button><button class="ghost" id="syOff">Unlink this device</button></div>
+    ${dreamN(bestKeep())>Object.keys(DREAM.cards).length?`<p class="hint">Another device has a Dream binder with ${dreamN(bestKeep())} cards. If that phone is lost or replaced, you can bring them back here.</p><div class="backup"><button class="ghost" id="syDream">Bring back dream cards</button></div>`:''}`:
+   `<p class="hint">Keep the collection the same on every family device. Make a secret code here, then type it on the other device. Anyone with the code can see and change the collection, so keep it in the family. Photos you take stay on the device that took them. Dream cards are kept safe too, but each device keeps its own Dream binder.</p>
     <div class="backup"><button class="photo-btn" id="syNew">Make a family code</button></div>
     <form class="find" id="syForm" style="margin-top:8px"><input class="search" id="syCode" placeholder="Already have a code? Type it" autocapitalize="off" autocomplete="off" spellcheck="false"><button class="go" type="submit">Link</button></form>`}`}
 document.addEventListener('click',async e=>{
-  if(e.target.closest('#syNew')){sync.code=newCode();saveSync();await syncNow();refreshSheet()}
+  if(e.target.closest('#syNew')){forgetKeeps();sync.code=newCode();saveSync();await syncNow();refreshSheet()}
   if(e.target.closest('#syNow')){await syncNow();refreshSheet()}
-  if(e.target.closest('#syOff')){const b=e.target.closest('#syOff');if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap again to unlink';return}sync={code:'',at:''};saveSync();refreshSheet();toast('This device is unlinked')}});
+  if(e.target.closest('#syDream')){const b=bestKeep();if(b){useKeep(b);renderHome();refreshSheet();toast('Dream cards are back')}}
+  if(e.target.closest('#syOff')){const b=e.target.closest('#syOff');if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap again to unlink';return}forgetKeeps();sync={code:'',at:''};saveSync();refreshSheet();toast('This device is unlinked')}});
 document.addEventListener('submit',async e=>{if(e.target.id!=='syForm')return;e.preventDefault();const c=$('#syCode').value.trim().toLowerCase();
-  if(c.length<12){toast('That code looks too short');return}sync.code=c;saveSync();await syncNow();refreshSheet()});
+  if(c.length<12){toast('That code looks too short');return}if(c!==sync.code)forgetKeeps();sync.code=c;saveSync();await syncNow();refreshSheet()});
 function initSync(){if(!syncOn())return;save0=save;save=function(){save0();queueSync()};save20=save2;save2=function(){save20();queueSync()};
   addEventListener('online',()=>syncNow(true));document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow(true)});
   if(sync.code)syncNow(true)}

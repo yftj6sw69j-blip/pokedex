@@ -234,11 +234,13 @@ function parseQuery(q){q=q.trim();const m=q.match(/^#?\s*([A-Za-z]{0,4}\d{1,4}[A
   const low=q.toLowerCase();const exact=DEX.find(p=>p.name.toLowerCase()===low);const p=exact||DEX.find(p=>p.name.toLowerCase().startsWith(low))||DEX.find(p=>p.name.toLowerCase().includes(low));
   return p?{kind:'dex',no:p.no}:{kind:'none'}}
 // the card library can be slow to wake up: allow 30 s, and try a second time before giving up
-async function tcg(q,tries=2){const url=`${TCG}?q=${encodeURIComponent(q)}&orderBy=-set.releaseDate&pageSize=60&select=id,name,number,rarity,images,set,nationalPokedexNumbers,supertype`;
+// the free library often answers with an error and works a moment later, so ask again with a longer wait each time (not after a slow silence)
+async function tcg(q,tries=6){let slow=0;const url=`${TCG}?q=${encodeURIComponent(q)}&orderBy=-set.releaseDate&pageSize=60&select=id,name,number,rarity,images,set,nationalPokedexNumbers,supertype`;
   for(let i=1;;i++){const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),30000);
     try{const r=await fetch(url,{signal:ctl.signal});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();return (j.data||[]).filter(c=>c.supertype==='Pokémon'&&c.nationalPokedexNumbers?.length)}
-    catch(e){if(i>=tries)throw e;$('#resTitle').textContent='Still looking… the card library is waking up'}
-    finally{clearTimeout(to)}}}
+    catch(e){if(e.name==='AbortError')slow++;if(i>=tries||slow>1||navigator.onLine===false)throw e;$('#resTitle').textContent='Still looking… the card library is waking up'}
+    finally{clearTimeout(to)}
+    await new Promise(r=>setTimeout(r,350*i))}}
 /* 'In your Pokédex' only for the exact card he has (same set + number), not every card of that Pokémon */
 function ownsCard(c){return (c.nationalPokedexNumbers||[]).some(n=>(own[n]||[]).some(x=>x.id===c.id))}
 function cardTile(c,i){const p=byNo(c.nationalPokedexNumbers[0]);const own1=ownsCard(c);
