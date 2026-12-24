@@ -17,12 +17,12 @@ const TP_TILES={
   openMyCards:['mine',143,'#2f9fd0','#0a2f47',1],'pc-treasure':['mine',1000,'#e8b020','#523000'],'pc-worth':['mine',53,'#24a86a','#08372a'],'pc-fam':['mine',133,'#d98a4a','#43200c'],'pc-ver':['mine',132,'#a066f0','#2a1458'],
   'pc-map':['mine',18,'#3d8fe8','#0c2752'],openPacks:['mine',446,'#23a3a0','#07383d'],
   'pc-hof':['award',149,'#ffb02e','#5a2600',1],openTrophies:['award',257,'#f0563c','#4d1010'],openLevels:['award',130,'#3f8fe0','#0b2550'],'pc-cert':['award',765,'#9a7be8','#2b1b57'],'pc-wrapped':['award',479,'#ff6a3d','#4f0f1e'],
-  'pc-trade':['swap',311,'#f2604f','#4b1220',1],'pc-sale':['swap',352,'#35b06a','#0b3a22'],openSpares:['swap',84,'#c98f4e','#40220c'],'pc-match':['swap',370,'#ff6fae','#521238'],openWish:['swap',385,'#e8b83a','#4d3205'],
+  'pc-friends':['swap',572,'#2fa7a0','#0a3b42',1],'pc-trade':['swap',311,'#f2604f','#4b1220',1],'pc-sale':['swap',352,'#35b06a','#0b3a22'],openSpares:['swap',84,'#c98f4e','#40220c'],'pc-match':['swap',370,'#ff6fae','#521238'],openWish:['swap',385,'#e8b83a','#4d3205'],
   'pc-shop':['swap',424,'#a56be0','#2f1452'],'pc-packpick':['swap',225,'#f0505a','#4b0d1c'],
   'pc-vault':['more',302,'#8a63e6','#22124d',1],'pc-wheel':['more',351,'#5aa9d8','#123349'],'pc-newsets':['more',251,'#4fb862','#0e3a22']};
 // rooms: name, what is inside in plain words, light colour, deep colour, the two Pokémon at the door (front, back)
 const TP_ROOMS={play:['Play and make','Quizzes, battles, decks and your own cards','#ff5d74','#4a0b2a',25,448],mine:['My collection','All my cards, treasures, families and maps','#2f9fd0','#0a2f47',143,133],
-  award:['My awards','Trophies, badges, certificates and levels','#f0a52a','#552800',149,257],swap:['Swap and shop','Trades, spares, wish list and shop helper','#35b06a','#0b3a22',311,352],
+  award:['My awards','Trophies, badges, certificates and levels','#f0a52a','#552800',149,257],swap:['Friends and shop','Friends’ cards, trades, spares and wish list','#35b06a','#0b3a22',311,352],
   more:['Explore','Rarest cards, type wheel and new sets','#8a63e6','#22124d',302,251]};
 const TP={met:false,io:null,run:0};
 const TP_R=104,TP_BALL=46; // ring radius and ball diameter in px: the light starts at the ball's size (46 ÷ 208)

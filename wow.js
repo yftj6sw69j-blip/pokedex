@@ -130,10 +130,11 @@ function openMatch(){openSheet('Trade matchmaker',body=>{body.innerHTML=`<p clas
     openSheet('My matchmaker code',b=>{const q=qrcode(0,'L');q.addData(matchPayload());q.make();b.innerHTML=`<div class="qr-card ws-qr"><div class="qr">${q.createSvgTag({cellSize:4,margin:2,scalable:true})}</div><small>Ask your friend to tap "Scan their code"</small></div><p class="hint">It only shares which Pokémon you have, your spares and your wish list.</p>`})};
   body.querySelector('#mmScan').onclick=()=>qrScan(t=>{if(!t.startsWith('PKDXM1:')){toast('That\'s not a matchmaker code');return false}showMatches(t);return true})})}
 let qrStream=null,qrTimer=0;
-async function qrScan(onCode){let ov=$('#mmScanOv');if(!ov){ov=document.createElement('div');ov.id='mmScanOv';ov.className='scanner';
+async function qrScan(onCode,tip='Point at your friend\'s code'){let ov=$('#mmScanOv');if(!ov){ov=document.createElement('div');ov.id='mmScanOv';ov.className='scanner';
     ov.innerHTML=`<video playsinline muted autoplay></video><div class="sc-frame"><div class="qr-box"></div></div><div class="sc-msg">Point at your friend's code</div><button class="sc-close" aria-label="Close camera">×</button>`;document.body.appendChild(ov);ov.querySelector('.sc-close').onclick=qrClose}
-  ov.hidden=false;ov.style.clipPath='circle(150% at 50% 50%)';
-  try{await loadLib('vendor/jsQR.js?v=1','jsQR');qrStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});const v=ov.querySelector('video');v.srcObject=qrStream;await v.play()}
+  ov.hidden=false;ov.querySelector('.sc-msg').textContent=tip;ov.style.clipPath='circle(150% at 50% 50%)';
+  try{await loadLib('vendor/jsQR.js?v=1','jsQR');if(ov.hidden)return;qrStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});if(ov.hidden){qrClose();return} // closed while the phone was still asking about the camera
+    const v=ov.querySelector('video');v.srcObject=qrStream;await v.play()}
   catch(e){ov.querySelector('.sc-msg').textContent='The camera isn\'t available. Allow camera access in your settings.';return}
   const v=ov.querySelector('video'),cv=document.createElement('canvas'),g=cv.getContext('2d',{willReadFrequently:true});
   const tick=()=>{if(ov.hidden||!qrStream)return;if(v.videoWidth){cv.width=Math.min(800,v.videoWidth);cv.height=Math.round(cv.width*v.videoHeight/v.videoWidth);g.drawImage(v,0,0,cv.width,cv.height);
