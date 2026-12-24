@@ -95,7 +95,7 @@
 
 /* ---- tiles ---- */
 .tp-h{margin:var(--tp-gap,26px) 2px 12px;font:700 23px/1.2 var(--display);letter-spacing:-.03em}
-.tp-grid{gap:12px}
+.tp-grid{gap:12px}.tp-grid>.pcard:not(.wide,.last){grid-column:auto}
 .pcard.tp-tile{min-height:126px;padding:12px 13px;border-radius:22px;isolation:isolate;color:#fff;box-shadow:none;background:radial-gradient(110% 100% at 88% 0%,var(--c),transparent 78%),var(--d)}
 .tp-tile.has-mon::before{content:"";inset:0;z-index:1;opacity:1;transform:none;background:linear-gradient(transparent 38%,color-mix(in oklab,var(--d) 88%,transparent) 74%)}
 .tp-tile.wide::before,.tp-tile.last::before{background:linear-gradient(90deg,color-mix(in oklab,var(--d) 80%,transparent) 30%,transparent 60%)!important}
@@ -109,9 +109,18 @@
 .pcard.tp-tile.wide{min-height:132px;justify-content:center}.tp-tile.wide .tp-mon{width:148px;height:148px;right:6px;top:-6px}.tp-tile.wide::after{width:240px;height:240px;right:-30px;top:-44px;background:radial-gradient(circle,#ffffff24 0 32px,transparent 33px 44px,#ffffff15 45px 119px,transparent 120px)}
 .pc-quiz .tp-mon{filter:brightness(0)}
 .tp-tile .pc-badge{animation:none}
+/* rooms: the edges of two more cards show underneath, so he can see there is more inside */
+.tp-rooms{display:grid;gap:26px;padding-bottom:12px}
+.pcard.tp-tile.tp-room{min-height:104px;justify-content:center;padding:14px 16px;box-shadow:0 7px 0 -2px color-mix(in oklab,var(--c) 45%,var(--d)),0 14px 0 -5px color-mix(in oklab,var(--c) 22%,var(--d))}
+.tp-room>b{max-width:56%}.pcard.tp-room>span{max-width:49%}.pcard.tp-room b{font-size:21px}
+.tp-room .tp-mon{width:108px;height:108px;right:8px;top:2px}.tp-room .tp-mon.back{width:78px;height:78px;right:92px;top:24px}
+.tp-room::before{content:"";inset:0;z-index:1;opacity:1;transform:none;right:0;top:0;background:linear-gradient(90deg,color-mix(in oklab,var(--d) 80%,transparent) 40%,transparent 66%)}
+.tp-n{position:absolute;z-index:3;right:12px;bottom:10px;padding:5px 11px;border-radius:12px;font:700 13px/1.2 var(--display);font-style:normal;background:#fff;color:#26104a}
+.tp-grid+.tp-road{margin-top:var(--tp-gap,26px)}
+.tp-in[hidden]{display:none}.tp-page{padding-top:4px}
 .tp-set{display:grid;gap:0;border-radius:22px;overflow:hidden;background:var(--panel)}
 .tp-set .album{margin:0;border:0;border-radius:0;background:none;box-shadow:none}.tp-set .album+.album{border-top:1px solid var(--line)}
-@media (max-width:350px){.tp-sock svg{width:52px;height:52px}.tp-stats b{font-size:19px}.tp-tile.wide .tp-mon{width:140px;height:140px}}
+@media (max-width:350px){.tp-sock svg{width:52px;height:52px}.tp-stats b{font-size:19px}.tp-tile.wide .tp-mon{width:140px;height:140px}.tp-room .tp-mon.back{display:none}}
 
 /* ---- update.js ---- */
 #updPill{position:fixed;left:50%;translate:-50% 0;bottom:calc(112px + env(safe-area-inset-bottom,0px));z-index:29;padding:14px 20px;border-radius:99px;font:700 15px/1.1 var(--display);white-space:nowrap;color:#3a2300;background:linear-gradient(#ffeb9c,#ffc62e);box-shadow:0 10px 24px #000a;transform-origin:50% 100%;animation:updIn var(--sp-lift-ms) var(--sp-lift)}

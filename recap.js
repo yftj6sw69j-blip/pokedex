@@ -141,7 +141,6 @@ function xrDoor(){let d=$('#xrDoor');const y=xmYear(),D=DEX.length&&xmOn()&&new 
 // used by openXmas (xmas.js)
 const xrRow=y=>new Date()>=xrStart(y)&&xrPulls(y).length?`<button class="vr-door" data-fn="openRecap"><span class="vr-di">🎁</span><span><b>My Christmas Day</b><small>${xrLine(y)}</small></span><span class="chev">›</span></button>`:'';
 const _rhXr=renderHomeExtra;renderHomeExtra=function(A,xp,lv){_rhXr(A,xp,lv);xrDoor()};
-TP_TILES['pc-recap']=['mine',0,'#2f7de0','#0a1c3f',1];
 const _tbXr=tpBuild;tpBuild=function(){const y=xrYears()[0],g=$('#trainerBody .play-grid');
   if(y&&g&&!g.querySelector('.pc-recap'))g.insertAdjacentHTML('beforeend',`<button class="pcard pc-recap" data-fn="openRecap"><b>Christmas Day ${y}</b><span>${xrLine(y)}</span></button>`);
   _tbXr();const t=$('#trainerBody .pc-recap');if(t)t.insertAdjacentHTML('afterbegin',`<span class="xr-tp" aria-hidden="true">${xrBox}${xrLid}</span>`)};
