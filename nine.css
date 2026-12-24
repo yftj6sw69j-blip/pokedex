@@ -44,7 +44,7 @@
 .np-end{left:0;right:0;z-index:4;display:grid;align-content:center;gap:12px;padding:14px;border-radius:14px;background:#f8f4e6;color:#1d3569;transition:clip-path var(--sp-lift-ms) var(--sp-lift),transform var(--sp-lift-ms) var(--sp-lift)}.np-end[hidden]{display:none}
 .np-res{display:grid;justify-items:center;text-align:center;gap:3px}.np-res b{font:700 20px/1.15 var(--display);letter-spacing:-.02em}.np-res p{margin:0;font-size:14px;line-height:1.35}.np-3{display:flex;gap:4px}.np-end .np-star path{fill:#e3dfd0;stroke:#a9a593}.np-end .np-star.on path{fill:#ffc62e;stroke:#9a6500}
 .np-btns{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.np-b{min-height:44px;padding:8px;border-radius:12px;background:#1d3569;color:#fff;font:600 14.500px/1.15 var(--display)}.np-b.gold{background:#ffc62e;color:#2b1a00}.np-b.sure{background:var(--red)}
-.ended .np-card{pointer-events:none}
+.ended .np-card{pointer-events:none}.ended .np-card.tray:not(.fly) .np-in{clip-path:inset(8px round 6px)}
 /* how to play */
 .np-go{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom,0px));margin:4px 0 0;color:#2b1a00;background:linear-gradient(#ffeb9c,#ffc62e);box-shadow:0 0 0 8px var(--stage)}
 .np-how{display:grid;gap:10px;--trio:#b48bff;--climb:#4fd69c;--hund:#ffab4a}.np-lead{margin:0 2px;font-size:16px;line-height:1.4}.np-lead.s{font-size:14.500px;color:#c3cade}
