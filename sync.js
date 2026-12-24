@@ -6,7 +6,7 @@ const SYNC_URL='https://ypjsenxoegsfiadquwle.supabase.co',SYNC_KEY='sb_publishab
 const SKEY='pokedex.sync.v1';
 let sync={code:'',at:''},syncTimer=0,syncBusy=false;
 try{sync={...sync,...JSON.parse(localStorage.getItem(SKEY)||'{}')}}catch(e){}
-const syncOn=()=>!!(SYNC_URL&&SYNC_KEY);
+const syncOn=()=>!!(SYNC_URL&&SYNC_KEY)&&!window.FRIEND; // a friend's copy never joins family sync
 function saveSync(){try{localStorage.setItem(SKEY,JSON.stringify(sync))}catch(e){}}
 async function rpc(fn,body){const r=await fetch(`${SYNC_URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:{'content-type':'application/json',apikey:SYNC_KEY},body:JSON.stringify(body)});
   if(!r.ok)throw new Error('sync '+r.status);return r.json()}

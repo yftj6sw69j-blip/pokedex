@@ -8,7 +8,7 @@ const updList=a=>a.filter(s=>s&&/\?v=\d+$/.test(s)&&!s.startsWith('vendor/')).so
 UPD.mine=updList([...document.querySelectorAll('script[src],link[href]')].map(e=>e.getAttribute('src')||e.getAttribute('href')));
 const updBusy=()=>!!(document.querySelector('.sheet:not([hidden])')||(typeof open!=='undefined'&&open&&open.p)||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')||[...document.querySelectorAll('video')].some(v=>v.srcObject)||(typeof calmTop==='function'&&calmTop()));
 async function updCheck(asked){if(!asked&&Date.now()-UPD.at<120000)return null;UPD.at=Date.now();
-  try{const r=await fetch(location.pathname,{cache:'reload'});if(!r.ok)return null;const html=await r.text();
+  try{const r=await fetch(window.FRIEND?'./':location.pathname,{cache:'reload'});if(!r.ok)return null;const html=await r.text();
     const now=updList([...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>m[1]));if(!now)return null;if(now===UPD.mine)return false;UPD.want=now}catch(e){return null} // offline: try next time
   let tried='';try{tried=sessionStorage.getItem('pokedex.upd')||''}catch(e){}
   if(asked||(tried!==UPD.want&&!UPD.touched&&Date.now()-UPD.back<8000&&!updBusy()))updGo();else updPill();return true}
