@@ -41,7 +41,8 @@ function dreamEarn(){if(document.readyState==='loading'||!DEX.length)return;cons
 // says so once nothing else is happening on screen
 function dreamTell(n,why){let k=0;(function f(){if((busy||open||(typeof catching!=='undefined'&&catching)||document.hidden||$('.dr-ov,.lvreveal,.rw-ov,.tz-found,.fx-cel')||$('#scanner')&&!$('#scanner').hidden)&&k++<200){setTimeout(f,900);return}
   toast(`${why?why+'! ':''}+${dCount(n,'dream pack')}`)})()}
-let _dEarnT=0;const dreamSoon=()=>{clearTimeout(_dEarnT);_dEarnT=setTimeout(()=>{const n=dreamPacks();dreamEarn();if(dreamPacks()!==n)dreamHome()},350)};
+let _dEarnT=0;const dreamSoon=()=>{clearTimeout(_dEarnT);_dEarnT=setTimeout(()=>{if(!DEX.length)return; // too early: the home screen calls this again once the Pokémon list is in
+  const n=dreamPacks();dreamEarn();if(dreamPacks()!==n)dreamHome()},350)};
 {const _rhDr=renderHome;renderHome=function(){_rhDr();dreamHome();dreamSoon()}}
 {const _svDr=save;save=function(){_svDr();dreamSoon()}}
 addEventListener('DOMContentLoaded',dreamSoon);document.addEventListener('visibilitychange',()=>{if(!document.hidden)dreamSoon()});
