@@ -87,6 +87,9 @@ function memDB(){return new Promise((res,rej)=>{const r=indexedDB.open(KIDDB+'po
 async function memPut(k,v){const db=await memDB();return new Promise((res,rej)=>{const t=db.transaction('m','readwrite');t.objectStore('m').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
 async function memGet(k){const db=await memDB();return new Promise(res=>{const r=db.transaction('m').objectStore('m').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)})}
 async function memDel(k){const db=await memDB();return new Promise(res=>{const t=db.transaction('m','readwrite');t.objectStore('m').delete(k);t.oncomplete=res;t.onerror=res})}
+// a memory follows its card when the card was saved as the wrong print (WRONG_CARDS, app.js)
+for(const a in WRONG_CARDS){const b=WRONG_CARDS[a].id;if(!MEM[a]||MEM[b])continue;const m=MEM[a];(async()=>{for(const x of [m.photo&&':p',m.voice&&':v'].filter(Boolean)){const v=await memGet(a+x);if(v)await memPut(b+x,v)}
+  MEM[b]=m;delete MEM[a];saveMem();for(const x of [':p',':v'])await memDel(a+x)})().catch(()=>{})}
 function shrinkPhoto(file){return new Promise(res=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.naturalWidth,im.naturalHeight)),cv=document.createElement('canvas');cv.width=im.naturalWidth*k;cv.height=im.naturalHeight*k;
   cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);cv.toBlob(b=>res(b),'image/jpeg',.8)};im.onerror=()=>res(null);im.src=URL.createObjectURL(file)})}
 function openMemoryForCard(){const c=wowCard();if(c)openMemory(c)}

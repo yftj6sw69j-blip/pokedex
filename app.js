@@ -61,7 +61,7 @@ let own={},fav={},wish={},GONE={}; // GONE = cards he took out, so family sync d
 let SAVES=0;{const st=Storage.prototype.setItem,rm=Storage.prototype.removeItem;
   Storage.prototype.setItem=function(k,v){if(String(k).startsWith('pokedex')&&this.getItem(k)!==String(v))SAVES++;return st.call(this,k,v)};
   Storage.prototype.removeItem=function(k){SAVES++;return rm.call(this,k)}}
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');own=s.own||{};fav=s.fav||{};wish=s.wish||{};GONE=s.gone||{}}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');own=s.own||{};fav=s.fav||{};wish=s.wish||{};GONE=s.gone||{}}catch(e){}fixWrongCards()}
 function save(){reviveCards();try{localStorage.setItem(KEY,JSON.stringify({own,fav,wish,gone:GONE}))}catch(e){toast(e&&e.name==='QuotaExceededError'?'Storage is full. Save a backup, then use fewer photos.':'Could not save on this device')}}
 const has=n=>!!(own[n]&&own[n].length);
 const XT={};const tc=t=>T[t]||XT[t]||T.normal;
@@ -82,6 +82,16 @@ const STAR_XP=45000,starsOf=xp=>Math.max(0,Math.floor((xp-XP_AT(LV_MAX))/STAR_XP
 // things already unlocked under the old levels (card designs, binder covers) stay unlocked
 // the same card twice: each copy keeps its own number, so a reverse holo copy and a normal copy stay apart
 const sameCard=(a,b)=>!!a&&!!b&&a.id===b.id&&(a.copy||0)===(b.copy||0);
+/* Cards once saved as the wrong print, put right when the app opens. Only add one here after the real card was checked.
+   The card keeps everything of his (date, tags, ticks, photo, copy number, place in the pile). The wrong print's tags go in
+   GONE, so family sync can't bring it back; every device makes the same change, so they still match each other. */
+const WRONG_CARDS={'tdx-en-B1a-006':{id:'swsh12-4',name:'Ariados',number:'4',set:'Silver Tempest',setId:'swsh12',total:195,rarity:'Rare Holo',tier:'r',
+  img:'https://images.pokemontcg.io/swsh12/4.png',imgL:'https://images.pokemontcg.io/swsh12/4_hires.png'}}; // Matt's photo of Arthur's card, 2026-12-23
+function fixWrongCards(){let hit=0;for(const n in own)own[n].forEach((c,i)=>{const to=WRONG_CARDS[c.id];if(!to)return;hit++;
+    const k=goneKey(n,c);GONE[k]=[...new Set([...(GONE[k]||[]),...cardTags(c)])].sort();
+    const used=own[n].filter(x=>x.id===to.id).map(x=>x.copy||0),copy=used.includes(c.copy||0)?Math.max(...used)+1:c.copy;
+    own[n][i]={...c,...to,...(copy?{copy}:{})}});
+  if(hit)try{localStorage.setItem(KEY,JSON.stringify({own,fav,wish,gone:GONE}))}catch(e){}}
 // drop one copy of a card (and its twin under any other Pokémon number) without touching other copies
 function dropCard(n,card){const L=own[n]||[],i=L.findIndex(c=>sameCard(c,card));
   if(i>=0){const c=L.splice(i,1)[0],k=goneKey(n,c);GONE[k]=[...new Set([...(GONE[k]||[]),...cardTags(c)])].sort()}if(!L.length){delete own[n];delete fav[n]}}
