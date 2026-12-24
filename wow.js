@@ -9,7 +9,7 @@
    Motion (MeFit): lines and handles snap on springs, the pack tears open behind a mask, dream cards flip
    only at the edge-on moment and slide off on Exit, memories rise in behind masks. Nothing fades. */
 
-const KIDDB=location.pathname.includes('/kid/')?'kid:':'';
+const KIDDB=window.FRIEND?.save||(location.pathname.includes('/kid/')?'kid:':''); // friend copies: see friend/index.html
 let wowNo=0;const _wowbhW=backHTML;backHTML=function(p){wowNo=p.no;const h=_wowbhW(p);if(!(own[p.no]||[]).length)return h;
   const o=topCard(p.no),m=o&&memOf(o.id);
   return h+`<div class="wow-row"><button class="vr-door" data-fn="openMemoryForCard"><span class="vr-di">${m?'💭':'📸'}</span><span><b>${m?'My memory':'Add a memory'}</b><small>${m?esc(m.text||'Tap to see it'):'A photo or voice note of this pull'}</small></span><span class="chev">›</span></button>
