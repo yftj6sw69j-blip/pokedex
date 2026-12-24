@@ -1,0 +1,57 @@
+# Keeps the app's free Supabase database awake, so friend links and family sync keep working after a quiet week.
+# Supabase pauses free projects that get too few requests over 7 days, and says a few a day is normally enough:
+# https://supabase.com/docs/guides/platform/free-project-pausing
+# It asks "is this friend link on?" about a link that can never exist, so it reads and changes nobody's data.
+# If the database doesn't answer, it opens a GitHub issue for the owner, and closes it once the database is back.
+# GitHub switches timed jobs off after 60 days with no changes to a public repo.
+name: Keep the database awake
+on:
+  schedule:
+    - cron: '17 5 * * *'
+    - cron: '17 17 * * *' # a second go, because GitHub sometimes skips a timed run
+  workflow_dispatch:
+  pull_request:
+    paths: ['.github/workflows/keep-awake.yml']
+permissions:
+  contents: read
+  issues: write
+concurrency: keep-awake
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ask the database a few questions
+        run: |
+          # the address and the public key are the ones the app already uses
+          url=$(grep -oE "https://[a-z]+\.supabase\.co" sync.js | head -1)
+          key=$(grep -oE "sb_publishable_[A-Za-z0-9_-]+" sync.js | head -1)
+          [ -n "$url" ] && [ -n "$key" ] || { echo "No database address or key found in sync.js"; exit 1; }
+          for n in 1 2 3 4 5; do
+            answer=$(curl -sS --fail-with-body --max-time 30 --retry 4 --retry-delay 20 --retry-all-errors \
+              -H "apikey: $key" -H 'content-type: application/json' \
+              -d '{"p_code":"keep-awake"}' "$url/rest/v1/rpc/friend_open") || { echo "No answer: $answer"; exit 1; }
+            [ "$answer" = false ] || { echo "Unexpected answer: $answer"; exit 1; }
+            echo "Question $n answered"; sleep 2
+          done
+      - name: Tell the owner
+        if: always() && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          OK: ${{ job.status == 'success' }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="The app's database is not answering"
+          open=$(gh issue list --state open --author 'app/github-actions' --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          if [ "$OK" = true ]; then
+            [ -z "$open" ] || gh issue close "$open" --comment "The database is answering again."
+          elif [ -z "$open" ]; then
+            gh issue create --title "$title" --assignee "$OWNER" --body "@$OWNER friend links and family sync may not be working. Collections saved on each phone are safe.
+
+          Open https://supabase.com/dashboard/projects, choose **pokedex**, and press **Resume project** if it says paused. This closes by itself once the database answers.
+
+          [What the check saw]($RUN)"
+          fi
