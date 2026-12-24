@@ -35,3 +35,11 @@
 .dw-mdc{object-fit:contain;border-radius:6px}.dw-mdl{object-fit:contain}
 .dw-home{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;padding:10px 14px 10px 12px;border-radius:22px;background:radial-gradient(80% 160% at 8% 30%,#7a3df0,transparent 72%),#25124f;color:#fff;text-align:left;transition:transform var(--sp-snap-ms) var(--sp-snap)}
 .dw-home>span:nth-child(2){flex:1}.dw-home b{display:block;font:700 18px var(--display);letter-spacing:-.02em}.dw-home small{font-size:13px;color:#e2d6fa}.dw-home .dw-fan{width:62px;height:62px}.dw-home .dw-fan i{left:14px;top:4px;width:34px;height:53px}
+/* 1st Edition stamp: on the card, under the left corner of the picture like the real one, and on a set's tile */
+.dw-1st{position:absolute;left:5%;top:48%;width:18%;aspect-ratio:1;z-index:2;pointer-events:none;filter:none}
+.dr-set{position:relative}.dr-set .dw-1st{left:auto;right:8px;top:8px;width:26px}.dw-lock .dw-1st{opacity:.5}.dw-sh{position:relative}.dw-sh .dw-1st{left:auto;right:14px;top:14px;width:44px}
+.dw-zw{position:relative;transform:scale(.6) translateY(40px);transition:transform var(--sp-lift-ms) var(--sp-lift)}.vt-zoom .dw-zw img{display:block;transform:none}.vt-zoom.on .dw-zw{transform:none}.vt-zoom.off .dw-zw{transform:scale(.6) translateY(40px);transition:transform 240ms var(--exit)}
+/* All packs */
+.dw-jump{display:flex;gap:8px;margin:10px -16px 0;padding:0 16px 4px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.dw-jump::-webkit-scrollbar{display:none}
+.dw-jump button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:#5a2bc0;color:#fff;font:700 14px var(--display);white-space:nowrap;transition:transform var(--sp-snap-ms) var(--sp-snap)}.dw-jump button:active{transform:scale(.95)}
+.dw-era{scroll-margin-top:64px}
