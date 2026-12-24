@@ -1,0 +1,35 @@
+/* The two small pages around the app: a friend's front door (friend/) and Matt's link maker (links/).
+   Motion: MeFit house curves only, slides behind a mask, no fades. */
+:root{color-scheme:dark;--bg:#0a0c13;--stage:#121522;--panel:#171b2a;--panel2:#1e2335;--line:#2a3048;--fg:#f3f5fb;--muted:#9aa2b9;
+  --dex:#ff4656;--dex2:#ff8a5c;--gold1:#FFE27A;--ok:#5fe0a0;--display:"Inter Tight",Inter,system-ui,sans-serif;--body:Inter,system-ui,-apple-system,sans-serif;
+  --glide:cubic-bezier(.05,.7,.1,1);--handoff:cubic-bezier(.2,0,0,1)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{background:var(--bg)}body{margin:0;min-height:100dvh;background:radial-gradient(120% 60% at 50% -10%,#ff465642,transparent 60%),var(--stage);background-color:var(--stage);color:var(--fg);font:16px/1.5 var(--body);-webkit-tap-highlight-color:transparent}
+.fr{max-width:460px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom))}
+.fr h1{font:600 30px/1.12 var(--display);letter-spacing:-.03em;margin:22px 0 8px;text-wrap:balance}
+.fr p{margin:0 0 16px;color:var(--muted);text-wrap:pretty}.fr p b,.fr li b{color:var(--fg);font-weight:600}
+.fr-lens{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bfe6ff,#2f8bff 45%,#0b2d6b 80%);box-shadow:0 0 0 4px #fff2,0 0 26px #2f8bff88}
+.fr-wait .fr-lens{animation:frb 2.4s linear infinite}@keyframes frb{50%{box-shadow:0 0 0 7px #fff2,0 0 34px #2f8bffbb}}
+.fr button,.fr .btn{font:600 16px/1 var(--display);min-height:50px;padding:0 20px;border-radius:15px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);cursor:pointer;transition:transform 340ms var(--glide)}
+.fr button:active{transform:scale(.96)}.fr button:disabled{opacity:.5}
+.fr button.main{background:linear-gradient(100deg,var(--dex),var(--dex2));border:0;color:#1c0507}
+.fr button.wide{width:100%;margin-top:10px}
+.fr :focus-visible{outline:2px solid var(--gold1);outline-offset:2px}
+.fr ol{margin:0 0 20px;padding:0;list-style:none;counter-reset:s}
+.fr ol li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.fr ol li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--panel2);color:var(--fg);font:600 15px/30px var(--display);text-align:center}
+.fr form{display:flex;gap:10px;margin:0 0 10px}
+.fr input{flex:1;min-width:0;height:50px;border-radius:15px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:16px var(--body);padding:0 16px}
+.fr .msg{min-height:24px;font-size:14px;color:var(--gold1)}
+.fr .note{font-size:14px}
+.rows{list-style:none;margin:8px 0 26px;padding:0}
+.row{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px 16px;margin-bottom:10px;overflow:hidden}
+.row.new{animation:frin 620ms var(--glide)}@keyframes frin{from{clip-path:inset(0 0 100% 0 round 18px);transform:translateY(-14px)}to{clip-path:inset(0 0 0 0 round 18px);transform:none}}
+.r1{display:flex;align-items:center;gap:12px}.r1 div{flex:1;min-width:0}
+.r1 b{display:block;font:600 18px/1.25 var(--display);overflow-wrap:anywhere}.r1 small{font-size:14px;color:var(--muted)}
+.row.open small{color:var(--ok)}.row.off b{color:var(--muted)}.row.off small{color:var(--gold1)}
+.fr .sw{width:56px;min-height:44px;padding:0;border:0;background:none;position:relative;flex:none}
+.sw::before{content:"";position:absolute;inset:6px 0;border-radius:99px;background:#3a4260}.sw[aria-checked=true]::before{background:#21a366}
+.sw::after{content:"";position:absolute;left:3px;top:9px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform 340ms var(--glide)}.sw[aria-checked=true]::after{transform:translateX(24px)}
+.r2{display:flex;gap:8px;margin-top:12px}.fr .r2 button{min-height:44px;font-size:15px;padding:0 14px}.r2 .send{flex:1}
+@media (prefers-reduced-motion:reduce){.fr *{animation:none!important;transition:none!important}}

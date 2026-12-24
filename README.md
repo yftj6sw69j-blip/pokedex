@@ -7,6 +7,7 @@ A private family Pokédex for real Pokémon trading cards. Open it in a browser,
 - The real card picture is shown in the Pokédex, with levels, XP, rarity reveals, trophies and albums.
 - **Trainer → Design my own card**: make cards from a photo, a drawing on paper or a drawing made in the app. They are kept only on the device, apart from the real collection.
 - The collection is saved on the device only. Use **Albums → Save a backup file** now and then.
+- **Friend links** (`links/`, needs a private key): one link per friend, each opening its own empty Pokédex at `friend/`. Database setup: `links/setup.sql`.
 
 Data: Pokémon details and artwork from [PokéAPI](https://pokeapi.co); card pictures and data from the [Pokémon TCG API](https://pokemontcg.io).
 Pokémon and all related names are trademarks of Nintendo, Creatures and GAME FREAK. This is a personal, non-commercial family project.
