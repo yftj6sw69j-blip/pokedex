@@ -219,6 +219,5 @@ const nmTvMemo=new Map(),nmKey=c=>c.id+'~'+(c.copy||0);
 function nmTv(c,fresh){const k=nmKey(c);if(fresh||!nmTvMemo.has(k)){const f=nmPick(c,fresh);if(!f)return '';nmTvMemo.set(k,f)}const f=nmTvMemo.get(k);return tvM('tv-fact'+(f.k==='rec'?' rec':''),`${f.k==='rec'?'<i>New record!</i> ':''}<b>${f.b}.</b> ${f.s}`)}
 
 /* ---------- Trainer page tiles ---------- */
-TP_TILES['pc-nums']=['mine',376,'#3fa0c8','#0b2f47'];TP_TILES['pc-guess']=['play',178,'#35b58a','#083a30'];
 const _tbNm=tpBuild;tpBuild=function(){const g=$('#trainerBody .play-grid');if(g&&!g.querySelector('.pc-nums'))g.insertAdjacentHTML('beforeend','<button class="pcard pc-guess" data-fn="openGuess"><b>Guess the number</b><span>HP, weight, odds and more</span></button><button class="pcard pc-nums" data-fn="openMyNums"><b>My numbers</b><span>Records and luck score</span></button>');_tbNm()};
 setTimeout(nmLoad,1500);

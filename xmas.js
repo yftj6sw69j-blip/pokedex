@@ -136,7 +136,7 @@ function xmDoor(){let d=$('#xmDoor');const show=DEX.length&&(xmOn()||(xmLate()&&
   d.innerHTML=`<span class="xm-dp" aria-hidden="true">${xmGift('#e0263c','#ffe27a')}${n>1?xmGift('#f4f7ff','#e0263c'):''}</span><span class="xm-dt"><b>${n?`${xmPl(n,'present')} to open!`:'Christmas stickers'}</b><small>${n?'Three Christmas stickers in each one':xmDue()<XM_DAYS?'Your next present comes tomorrow':'You opened every present'}</small></span><span class="xm-dn"><b>${h}</b>of ${XM_ALL}</span>`}
 
 /* ---------- Trainer page tile, and the badge shelf in the Trophy room ---------- */
-TP_TILES['pc-xmas']=['play',XM_GOLD,'#ff5a68','#0d4a2c',1];
+TP_TILES['pc-xmas']=['fav',XM_GOLD,'#ff5a68','#0d4a2c',1];
 const _tbXm=tpBuild;tpBuild=function(){const y=xmYear(),n=xmHave(XM(y)),r=xmReady().length,g=$('#trainerBody .play-grid');
   if(g&&!g.querySelector('.pc-xmas')&&(xmOn()||xmLate()&&(r||n)))g.insertAdjacentHTML('beforeend',`<button class="pcard pc-xmas" data-fn="openXmas"><b>Christmas</b><span>${r?xmPl(r,'present')+' to open!':`${n} of ${XM_ALL} stickers`}</span></button>`);
   _tbXm();const t=$('#trainerBody .pc-xmas');if(t)t.parentElement.prepend(t)};

@@ -198,6 +198,5 @@ const tvIcon='<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="5" y="11" wid
 function tvDoor(){let d=$('#tvDoor');if(!DEX.length||!xmOn()){d?.remove();return}const at=$('#xmDoor');if(d||!at)return;
   d=document.createElement('button');d.id='tvDoor';d.className='tv-door';d.dataset.tvopen='1';d.innerHTML=`${tvIcon}<span><b>TV mode</b><small>Open your packs on the big screen</small></span><span class="chev" aria-hidden="true">›</span>`;at.after(d)}
 const _xdTv=xmDoor;xmDoor=function(){_xdTv();tvDoor()};
-TP_TILES['pc-tv']=['play',137,'#4aa8ff','#12305c'];
 const _tbTv=tpBuild;tpBuild=function(){const g=$('#trainerBody .play-grid');if(g&&!g.querySelector('.pc-tv'))g.insertAdjacentHTML('beforeend','<button class="pcard pc-tv" data-tvopen="1"><b>TV mode</b><span>Open packs on the big screen</span></button>');_tbTv()};
 if(DEX.length)tvDoor();

@@ -1,23 +1,29 @@
 /* trainer.js: the Trainer page as his own arena.
    One journey: a Pokéball waits on the podium → it wobbles and opens → his partner springs out of it →
    the ring of light from the ball grows into his XP ring → the ring fills to where he is now.
-   Then: league badge case, the next stops on the reward road, and tiles grouped by what he wants to do,
-   each looked after by its own Pokémon.
+   Then: his favourites, the next stops on the reward road, and five rooms (TP_ROOMS). A room opens as a page
+   with the rest of the tiles, each looked after by its own Pokémon.
    This file only rearranges what the other files already put on the page, so a tile added elsewhere
    still shows up (in Explore) without changing anything here. Loads after every file that adds tiles.
    Battery: loops here are transform only and stop when off screen; everything else runs once. */
 
 // tile class (or door function) → [group, Pokémon, light colour, deep colour, wide?]
+// 'fav' stays on the page itself; every other group is a room, one tap away
 const TP_TILES={
-  'pc-maker':['play',235,'#ff6fa8','#4a1036',1],  'pc-battle':['play',448,'#ff4d5e','#4a0b26',1],'pc-quiz':['play',25,'#4a5bff','#12175a'],'pc-week':['play',66,'#ffa02e','#5e2c00'],
-  'pc-deck':['play',65,'#d9982b','#4a2608'],'pc-dream':['play',488,'#a55bff','#281052'],
-  'pc-hof':['mine',149,'#ffb02e','#5a2600',1],openMyCards:['mine',143,'#2f9fd0','#0a2f47'],openTrophies:['mine',257,'#f0563c','#4d1010'],
-  'pc-treasure':['mine',1000,'#e8b020','#523000'],'pc-worth':['mine',53,'#24a86a','#08372a'],'pc-fam':['mine',133,'#d98a4a','#43200c'],'pc-ver':['mine',132,'#a066f0','#2a1458'],
-  'pc-map':['mine',18,'#3d8fe8','#0c2752'],'pc-cert':['mine',765,'#9a7be8','#2b1b57'],openPacks:['mine',446,'#23a3a0','#07383d'],
-  'pc-mart':['swap',52,'#3f86ff','#0f2566',1],'pc-sale':['swap',352,'#35b06a','#0b3a22'],'pc-trade':['swap',311,'#f2604f','#4b1220'],openSpares:['swap',84,'#c98f4e','#40220c'],
-  'pc-match':['swap',370,'#ff6fae','#521238'],openWish:['swap',385,'#e8b83a','#4d3205'],'pc-shop':['swap',424,'#a56be0','#2f1452'],'pc-packpick':['swap',225,'#f0505a','#4b0d1c'],
-  'pc-wrapped':['more',479,'#ff6a3d','#4f0f1e',1],'pc-vault':['more',302,'#8a63e6','#22124d'],'pc-wheel':['more',351,'#5aa9d8','#123349'],'pc-newsets':['more',251,'#4fb862','#0e3a22']};
-const TP_GROUPS=[['play','Play'],['mine','My collection'],['swap','Swap and shop'],['more','Explore']];
+  'pc-recap':['award',0,'#2f7de0','#0a1c3f',1],'pc-dream':['fav',488,'#a55bff','#281052',1],'pc-nine':['fav',201,'#d9a51f','#1d3569',1],
+  'pc-binder':['fav',199,'#ff8a3d','#54210a'],'pc-nums':['fav',376,'#3fa0c8','#0b2f47'],openProfile:['fav',151,'#ff6fae','#521238'],'pc-mart':['fav',52,'#3f86ff','#0f2566'],
+  'pc-maker':['play',235,'#ff6fa8','#4a1036',1],'pc-battle':['play',448,'#ff4d5e','#4a0b26'],'pc-quiz':['play',25,'#4a5bff','#12175a'],'pc-guess':['play',178,'#35b58a','#083a30'],'pc-week':['play',66,'#ffa02e','#5e2c00'],
+  'pc-deck':['play',65,'#d9982b','#4a2608'],'pc-tv':['play',137,'#4aa8ff','#12305c'],
+  openMyCards:['mine',143,'#2f9fd0','#0a2f47',1],'pc-treasure':['mine',1000,'#e8b020','#523000'],'pc-worth':['mine',53,'#24a86a','#08372a'],'pc-fam':['mine',133,'#d98a4a','#43200c'],'pc-ver':['mine',132,'#a066f0','#2a1458'],
+  'pc-map':['mine',18,'#3d8fe8','#0c2752'],openPacks:['mine',446,'#23a3a0','#07383d'],
+  'pc-hof':['award',149,'#ffb02e','#5a2600',1],openTrophies:['award',257,'#f0563c','#4d1010'],openLevels:['award',130,'#3f8fe0','#0b2550'],'pc-cert':['award',765,'#9a7be8','#2b1b57'],'pc-wrapped':['award',479,'#ff6a3d','#4f0f1e'],
+  'pc-trade':['swap',311,'#f2604f','#4b1220',1],'pc-sale':['swap',352,'#35b06a','#0b3a22'],openSpares:['swap',84,'#c98f4e','#40220c'],'pc-match':['swap',370,'#ff6fae','#521238'],openWish:['swap',385,'#e8b83a','#4d3205'],
+  'pc-shop':['swap',424,'#a56be0','#2f1452'],'pc-packpick':['swap',225,'#f0505a','#4b0d1c'],
+  'pc-vault':['more',302,'#8a63e6','#22124d',1],'pc-wheel':['more',351,'#5aa9d8','#123349'],'pc-newsets':['more',251,'#4fb862','#0e3a22']};
+// rooms: name, what is inside in plain words, light colour, deep colour, the two Pokémon at the door (front, back)
+const TP_ROOMS={play:['Play and make','Quizzes, battles, decks and your own cards','#ff5d74','#4a0b2a',25,448],mine:['My collection','All my cards, treasures, families and maps','#2f9fd0','#0a2f47',143,133],
+  award:['My awards','Trophies, badges, certificates and levels','#f0a52a','#552800',149,257],swap:['Swap and shop','Trades, spares, wish list and shop helper','#35b06a','#0b3a22',311,352],
+  more:['Explore','Rarest cards, type wheel and new sets','#8a63e6','#22124d',302,251]};
 const TP={met:false,io:null,run:0};
 const TP_R=104,TP_BALL=46; // ring radius and ball diameter in px: the light starts at the ball's size (46 ÷ 208)
 
@@ -83,21 +89,43 @@ function tpHop(card){const pal=card.querySelector('.tp-pal'),sh=card.querySelect
   play(620,t=>{const u=t/620,c=u<.25?Math.sin(Math.PI*u/.25)**2:u>.75?Math.sin(Math.PI*(u-.75)/.25)**2:0,a=clamp01((u-.25)/.5),y=-24*4*a*(1-a),sy=1-.07*c;
     pal.style.transform=`translateY(${y}px) scale(${1/sy},${sy})`;sh.style.transform=`scale(${1+y/80})`}).then(()=>{pal._hop=0})}
 
+const tpMon=(no,c)=>`<img class="tp-mon ${c}" src="${ART(no)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`;
+function tpDoor(k,n){const [t,sub,c,d,a,b]=TP_ROOMS[k],el=document.createElement('button');el.className='pcard tp-tile tp-room';el.dataset.room=k;el.style.cssText=`--c:${c};--d:${d}`;
+  el.innerHTML=`${tpMon(b,'back')}${tpMon(a,'')}<b>${t}</b><span>${sub}</span>${n?`<em class="tp-n">${n} ready</em>`:''}`;return el}
+// a room: the first look uses what the page already has; coming back to it from a page inside counts everything again
+function tpOpen(k){let seen=false;openSheet(TP_ROOMS[k][0],body=>{if(seen&&cur===4)renderTrainer();seen=true;
+  const src=$(`#trainerBody .tp-in[data-in="${k}"]`),box=document.createElement('div');box.className='tp tp-page';if(!src)return;
+  box.append(...[...src.children].map(e=>e.cloneNode(true)));box.querySelectorAll('.si').forEach(e=>e.classList.remove('si','si-on'));
+  box.querySelectorAll('.tp-mon').forEach(im=>{im.onerror=()=>{im.parentElement?.classList.add('noart');im.remove()}});
+  body.replaceChildren(box);if(typeof siWatch==='function')siWatch(box,'.tp-tile')})}
+document.addEventListener('click',e=>{const r=e.target.closest('.tp-room');if(r)tpOpen(r.dataset.room)});
+
 function tpBuild(){const B=$('#trainerBody'),card=B.querySelector('.tcard');if(!card||!DEX.length)return;const A=albums(),xp=xpOf(A),I=xpInto(xp),lv=I.lv;
   const all=[...A.gen,...A.type,...A.mini,...A.set],cards=Object.values(own).reduce((s,a)=>s+a.length,0),coins=typeof mtCoins==='function'?mtCoins():null;
   tpHero(card,{lv,next:I.next,stars:I.stars,p:clamp01(I.p),left:Math.max(0,I.left),stats:[[Object.keys(own).length,'Pokémon','openMyCards'],[cards,'Cards','openMyCards'],[all.filter(a=>tier(a.p)!=='none').length,'Trophies','openTrophies'],...(coins===null?[]:[[coins,'Coins','openMart']])]});
-  const G={play:[],mine:[],swap:[],more:[]},sets=[];
-  B.querySelectorAll('.play-grid>.pcard').forEach(el=>{if(el.classList.contains('pc-road')){el.remove();return}const k=[...el.classList].find(c=>c.startsWith('pc-'))||'';G[tpTile(el,k)].push(el)});
+  const G={fav:[],play:[],mine:[],award:[],swap:[],more:[]},sets=[],grid0=B.querySelector('.play-grid');
+  const put=(el,k)=>(G[tpTile(el,k)]||G.more).push(el);
+  if(typeof openBinder==='function'&&grid0)grid0.insertAdjacentHTML('beforeend','<button class="pcard pc-binder" data-fn="openBinder"><b>My binder</b><span>Find where cards go</span></button>');
+  B.querySelectorAll('.play-grid>.pcard').forEach(el=>{if(el.classList.contains('pc-road')){el.remove();return}put(el,[...el.classList].find(c=>c.startsWith('pc-'))||'')});
   B.querySelectorAll('.doors>.door').forEach(d=>{const fn=d.dataset.fn;if(!TP_TILES[fn]){sets.push(d);return}
-    const el=document.createElement('button');el.className='pcard';el.dataset.fn=fn;el.innerHTML=`<b>${d.querySelector('.t1').innerHTML}</b><span>${d.querySelector('.t2').innerHTML}</span>`;G[tpTile(el,fn)].push(el)});
+    const el=document.createElement('button'),me=fn==='openProfile';el.className='pcard';el.dataset.fn=fn;
+    el.innerHTML=`<b>${me?'My trainer card':d.querySelector('.t1').innerHTML}</b><span>${me?'Change how it looks':d.querySelector('.t2').innerHTML}</span>`;put(el,fn)});
+  // the Christmas Day page is a favourite while Christmas is on, and an award for the rest of the year
+  if([0,11].includes(new Date().getMonth()))G.award=G.award.filter(e=>e.dataset.tp!=='pc-recap'||!G.fav.push(e));
   const order=Object.keys(TP_TILES),pos=e=>{const i=order.indexOf(e.dataset.tp);return i<0?99:i},tm=B.querySelector(':scope>.tm'),nt=B.querySelector('.nearT'),near=nt&&nt.nextElementSibling;
-  const page=document.createDocumentFragment(),box=document.createElement('div');box.innerHTML=tpRoad(lv,clamp01(I.p))+tpBadges(lv);
-  page.append(card,...box.children);if(tm)page.append(tm);
-  for(const [k,title] of TP_GROUPS){if(!G[k].length)continue;const h=document.createElement('h3');h.className='tp-h';h.textContent=title;const g=document.createElement('div');g.className='play-grid tp-grid';
-    const L=G[k].sort((a,b)=>pos(a)-pos(b));g.append(...L);if(L.filter(e=>!e.classList.contains('wide')).length%2)L[L.length-1].classList.add('last');page.append(h,g)}
-  if(near){nt.className='tp-h nearT';page.append(nt,near)}
-  if(typeof updRow==='function'){const u=document.createElement('div');u.innerHTML=updRow();sets.push(u.firstElementChild)}
-  if(sets.length){const h=document.createElement('h3');h.className='tp-h';h.textContent='Settings';const g=document.createElement('div');g.className='near doors tp-set';g.append(...sets);page.append(h,g)}
+  const page=document.createDocumentFragment(),html=h=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild},head=t=>html(`<h3 class="tp-h">${t}</h3>`);
+  const grid=L=>{const g=html('<div class="play-grid tp-grid"></div>');g.append(...L.sort((a,b)=>pos(a)-pos(b)));if(L.filter(e=>!e.classList.contains('wide')).length%2)L[L.length-1].classList.add('last');return g};
+  page.append(card);if(G.fav.length)page.append(head('Favourites'),grid(G.fav));
+  page.append(html(tpRoad(lv,clamp01(I.p))),head('More to do'));
+  const doors=html('<div class="tp-rooms"></div>');page.append(doors);
+  for(const k in TP_ROOMS){if(!G[k].length)continue;const n=G[k].reduce((s,e)=>s+(+e.querySelector('.pc-badge')?.textContent||0),0)+(k==='play'&&typeof challengeState==='function'?challengeState().filter(c=>c.ready).length:0);
+    doors.append(tpDoor(k,n));
+    // what is in the room waits here unseen: files that touch their own tile after this still find it, and tpOpen copies it
+    const r=html(`<div class="tp-in" data-in="${k}" hidden></div>`);
+    if(k==='mine'&&tm)r.append(tm);if(k==='award')r.append(html(tpBadges(lv)));r.append(grid(G[k]));
+    if(k==='award'&&near){nt.className='tp-h nearT';r.append(nt,near)}page.append(r)}
+  if(typeof updRow==='function')sets.push(html(updRow()));
+  if(sets.length){const g=html('<div class="near doors tp-set"></div>');g.append(...sets);page.append(head('Settings'),g)}
   B.replaceChildren(page);B.classList.add('tp');
   tpFrame(card,TP.met||RM?TP_END:0);tpWatch(B)}
 // the arena's loops stop when it is off screen; the tiles' Pokémon slide in each time they are scrolled to (slidein.js)
