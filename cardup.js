@@ -44,7 +44,8 @@ function checkCardReveal(lv){const i=tierIdx(lv);if(prof.cardSeen===undefined&&i
   if(i>(prof.cardSeen||0)&&!celebQ.some(x=>x.kind==='card')){celebQ.push({kind:'card',i,lv});prof.cardSeen=i;save2();setTimeout(()=>runCeleb(),600)}}
 const _rhR=renderHomeExtra;renderHomeExtra=function(A,xp,lv){_rhR(A,xp,lv);if(DEX.length&&prof.onboarded!==false)checkCardReveal(lv)};
 const _runCelebR=runCeleb;runCeleb=async function(){if(celebBusy||!celebQ.length)return;
+  if(document.readyState==='loading'){clearTimeout(runCeleb.w);runCeleb.w=setTimeout(()=>runCeleb(),500);return} // slow start: the reveal is in a later file
   if(celebQ[0].kind==='card'&&celebQ.some(x=>x.kind!=='card'&&x.kind!=='chest'))celebQ.push(celebQ.shift()); // level-up badge first, then the card
   if(celebQ[0].kind!=='card')return _runCelebR();
-  celebBusy=true;const it=celebQ.shift();await revealCard(it);celebBusy=false;runCeleb()};
+  celebBusy=true;const it=celebQ.shift();try{await revealCard(it)}catch(e){console.error(e)}celebBusy=false;runCeleb()};
 // revealCard (tearing the pack around his new card) lives in fx.js
