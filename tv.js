@@ -74,9 +74,11 @@ const tvMoney=(c,g)=>{const v=cardGBP(c.id,c);g=g===undefined?v.g:g;if(g==null)r
 const tvSet=c=>`${esc(c.set||'')}${c.number?' · '+esc(c.number)+(c.total?'/'+esc(c.total):''):''}`;
 const tvM=(cls,h)=>h?`<div class="mask ${cls}"><span>${h}</span></div>`:'';
 // a long word shrinks to fit rather than breaking: letters average 0.6 of the type size
-function tvSay(html){const i=tvQ('.tv-info');i.innerHTML=html;const nm=i.querySelector('.tv-name');if(nm)nm.style.setProperty('--fit',(i.clientWidth/(.6*Math.max(...nm.textContent.split(/\s+/).map(w=>w.length)))).toFixed(1)+'px');riseIn(i)}
+function tvSay(html){const i=tvQ('.tv-info');i.innerHTML=html;const nm=i.querySelector('.tv-name');if(nm)nm.style.setProperty('--fit',(i.clientWidth/(.6*Math.max(...nm.textContent.split(/\s+/).map(w=>w.length)))).toFixed(1)+'px');tvFit(i);riseIn(i)}
+// snug: a long name plus a long fact still fits beside the card. Measured with the price at its full size, so nothing moves when it lands
+function tvFit(i){const w=i.querySelector('.tv-val.wait');w?.classList.remove('wait');i.classList.remove('snug');i.classList.toggle('snug',i.offsetHeight>i.parentNode.clientHeight-8);w?.classList.add('wait')}
 function tvFace(c){if(!TV.el)return;const f=tvQ('.tv-f');f.className='tv-f '+(c.imgL||c.photo||c.img?'':'plain');f.innerHTML=tvPic(c,1)+rlFoil(c);tvQ('.tv-slot').style.setProperty('--c',rlOf(c).c);tvQ('.tv-slot').classList.remove('tv-gift')}
-function tvShow(c,extra=''){TV.card=c;TV.state='show';tvFace(c);tvSay(tvM('tv-chip',c.rarity?rlChip(c.rarity,'lg'):'')+tvM('tv-name',esc(c.name))+tvM('tv-val',tvMoney(c))+tvM('tv-set',tvSet(c))+extra)}
+function tvShow(c,extra=''){TV.card=c;TV.state='show';tvFace(c);tvSay(tvM('tv-chip',c.rarity?rlChip(c.rarity,'lg'):'')+tvM('tv-name',esc(c.name))+tvM('tv-val',tvMoney(c))+tvM('tv-set',tvSet(c))+extra+(typeof nmTv==='function'?nmTv(c):''))}
 function tvEmpty(){TV.card=null;TV.state='empty';const s=tvQ('.tv-slot'),f=tvQ('.tv-f');s.classList.add('tv-gift');f.className='tv-f';f.innerHTML=xmGift('#e0263c','#ffe27a');
   tvSay(tvM('tv-name','Which card will be first?')+tvM('tv-set','Open a pack, then tap Scan a card.'))}
 function tvStats(L){const n=L.length,first=new Set();L.forEach(c=>{if((own[c.no]||[]).every(x=>x.date&&tvDay(x.date)===tvDay(new Date())))first.add(c.no)});
@@ -148,10 +150,11 @@ async function tvYes(card,sp){if(TV.busy||!card)return;TV.busy=true;TV.hold=true
   if(gone()){S.end();return}tvRest();rlSweep(tvQ('.tv-f'));
   // the count goes up and the card drops into the snow
   const all=tvPulls(),N=tvStats(all),n=tvQ('.tv-n');n.innerHTML=`<span class="old">${before.length}</span><span class="new">${N.n}</span>`;if(RM)n.innerHTML=`<span>${N.n}</span>`;tvQ('.tv-nl').textContent=N.label;tvQ('.tv-sub').innerHTML=N.sub;tvRowDraw(all,true);
+  if(typeof nmTv==='function'&&nmTv(card,true).includes('tv-fact rec')){sfx?.('level');fxBurst(S,C.x,C.y,['#ffe27a','#ffcf3a','#ffffff'],50,Math.sqrt(innerHeight/844))} // a record is broken (nums.js)
   tvShow(card,tvM('tv-line',`${isNew?'A new Pokémon!':`${esc(p.name)} number ${(own[p.no]||[]).length}`} · +${xp.toLocaleString('en-GB')} XP${la>lb?` · <em>Level ${la}!</em>`:''}`));
   if(typeof showUndo==='function')showUndo(p,card);
   // what it is worth: count up when the price arrives
-  const inf=tvQ('.tv-info');if(!inf.querySelector('.tv-val')){inf.querySelector('.tv-name').insertAdjacentHTML('afterend',tvM('tv-val wait','What\'s it worth?'))}
+  const inf=tvQ('.tv-info');if(!inf.querySelector('.tv-val')){inf.querySelector('.tv-name').insertAdjacentHTML('afterend',tvM('tv-val wait','What\'s it worth?'));tvFit(inf)}
   tvQ('.tv-scan span').textContent='Next card';TV.busy=false;rlDone(S);const ok=()=>!gone()&&run===TV.run&&TV.state==='show'&&tvSame(TV.card,card);
   await Promise.race([price,wait(RM?1:9000)]);if(gone())return;await wait(150);const g=gOf(card.id,card),v=ok()&&inf.querySelector('.tv-val>span');
   if(v){v.parentElement.classList.remove('wait');if(g==null)v.parentElement.remove();else if(showGBP()){const T0=g>=5?1500:800,dp=g<100?2:0;if(g>=5)tvCoins(C,g);await play(T0,t=>{if(v.isConnected)v.textContent=g<1?Math.round(g*100*GLIDE(t/T0))+'p':'£'+(g*GLIDE(t/T0)).toFixed(dp)});if(v.isConnected)v.innerHTML=tvMoney(card,g)}else v.innerHTML=tvMoney(card,g)}

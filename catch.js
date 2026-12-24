@@ -100,6 +100,8 @@ async function cbCatch({p,C,card,isNew,xp,S,rays,L}){const c=tc(p.types[0]),col=
   words.innerHTML=`<div class="mask"><span class="big ${L.n>=3?'gold':''}">${isNew?'Gotcha!':'Another one!'}</span></div><div class="mask"><span class="small">${isNew?esc(p.name)+' joined your Pokédex':'A new '+esc(p.name)+' card'} · +${xp} XP</span></div>`;
   words.style.top=(floor-R-150)+'px';words.hidden=false;words.classList.remove('rise');void words.offsetWidth;words.classList.add('rise');[...words.querySelectorAll('.mask>span')].forEach((s,i)=>s.style.setProperty('--i',i));
   await run(150,t=>{const k=Math.sin(Math.PI*t/150)*.09;b.sx=1+k;b.sy=1/(1+k)});b.sx=b.sy=1;await run(950,()=>{b.lit=.6});words.hidden=true;stage.removeEventListener('pointerdown',hurry);
+  // one fact about it in numbers grows out of the ball (nums.js), then goes back in
+  if(typeof nmMoment==='function')try{await nmMoment({p,card,L,S,x:b.x,y:b.y,r:R})}catch(err){console.error(err);stage.querySelectorAll('.nm-m').forEach(e=>e.remove())}
   // home: the ball flies to the Pokédex tab
   const tr=$('#tabDex').getBoundingClientRect(),to={x:tr.left+tr.width/2,y:tr.top+14},from={x:b.x,y:b.y};stage.style.setProperty('--ox',to.x+'px');stage.style.setProperty('--oy',to.y+'px');stage.classList.remove('on');rate=1;b.lit=0;
   await run(620,t=>{const u=t/620,q=HAND(u)+antic(u)*(1-u),pt=arcPoint(from,to,clamp01(q),.2);b.x=pt.x;b.y=pt.y;b.r=R*Math.max(0,1-clamp01(q)*.96);b.rot=-TAU*clamp01(q)});
