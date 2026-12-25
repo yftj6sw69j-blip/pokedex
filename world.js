@@ -16,7 +16,21 @@ async function localName(no){if(localNames[no+CARD_LANG]!==undefined)return loca
   try{const j=await (await fetch(`https://pokeapi.co/api/v2/pokemon-species/${no}`)).json(),want=CARD_LANG==='ja'?['ja-Hrkt','ja']:['zh-Hant','zh-Hans'];
     for(const w of want){const x=(j.names||[]).find(k=>k.language.name===w);if(x){n=x.name;break}}}catch(e){}
   return localNames[no+CARD_LANG]=n}
-function tdxMap(c,no){const img=c.image?c.image+'/low.webp':'',big=c.image?c.image+'/high.webp':'',lang=CARD_LANG;
+/* TCGdex has no picture for some English cards (every MEP promo, the Trainer Galleries, McDonald's cards…). Scrydex, the picture
+   store of the Pokémon TCG API, has most of them under the same set and number. For a card it doesn't have either it sends a card
+   back and still says 200, so the size is compared with the one it sends for a card that can't exist. The address asked carries
+   the date because phones may keep an answer for a year: a picture that is added later is found the next day. */
+const sxUrl=k=>`https://images.scrydex.com/pokemon/${encodeURIComponent(k)}/small`;let _sxNone=null;
+const sxSize=async k=>{try{const r=await fetch(sxUrl(k)+'?d='+new Date().toISOString().slice(0,10),{cache:'no-store'});return r.ok?(await r.blob()).size:0}catch(e){return 0}};
+async function sxPic(id){const m=/^tdx-en-(.+)-([^-]+)$/.exec(id||'');if(!m)return null;
+  const k=cardSet('tdx-en-'+m[1])+'-'+cardNum(m[2]),none=await (_sxNone=_sxNone||sxSize('none-0')),n=none&&await sxSize(k);
+  if(!none)_sxNone=null;if(!n||n===none)return null;const u=sxUrl(k);return {img:u,imgL:u.replace(/small$/,'large')}}
+// cards already saved with the Pokémon's drawing get their real picture as soon as there is one. Only img and imgL change.
+async function fixNoPics(){const bare=c=>/^tdx-en-/.test(c.id)&&/\/official-artwork\//.test(c.img||''),ids=[...new Set(Object.values(own).flat().filter(bare).map(c=>c.id))];let hit=0;
+  for(const id of ids){const p=await sxPic(id);if(p)Object.values(own).flat().forEach(c=>{if(c.id===id&&bare(c)){Object.assign(c,p);hit++}})}
+  if(hit){save();renderHome();if(!$('#v-dex').hidden)renderGrid()}}
+(async()=>{do await wait(2500);while(!DEX.length||!FLAV.length);await fixNoPics()})().catch(()=>{}); // drawing the pages needs the Pokémon list first
+function tdxMap(c,no,pic){const img=c.image?c.image+'/low.webp':pic?.img,big=c.image?c.image+'/high.webp':pic?.imgL,lang=CARD_LANG;
   const out={id:`tdx-${lang}-${c.id}`,name:c.name,number:c.localId||'',rarity:rarOf(c.rarity),supertype:'Pokémon',_lang:lang,
     images:{small:img||ART(no),large:big||ART(no)},set:{id:`tdx-${lang}-${c.set?.id||''}`,name:c.set?.name||'',printedTotal:c.set?.cardCount?.official||''},
     nationalPokedexNumbers:(c.dexId&&c.dexId.length?c.dexId:[no])};
@@ -27,7 +41,7 @@ const isPocket=c=>/\/tcgp\//.test(c?.image||'')||(CARD_LANG==='en'&&/^(P-[A-Z]|[
 async function worldCards(no){let L=await tdx(`/cards?dexId=eq:${no}`);
   if(!Array.isArray(L)||!L.length){const nm=await localName(no);if(nm)L=await tdx(`/cards?name=${encodeURIComponent(nm)}`)}
   if(!Array.isArray(L))return null;L=L.filter(c=>!isPocket(c)).slice(-40).reverse();const out=[];let k=0;
-  const work=async()=>{while(k<L.length){const i=k++,b=L[i],c=await tdx(`/cards/${encodeURIComponent(b.id)}`,1);if(c&&c.category!=='Trainer'&&c.category!=='Energy')out[i]=tdxMap(c,no)}};
+  const work=async()=>{while(k<L.length){const i=k++,b=L[i],c=await tdx(`/cards/${encodeURIComponent(b.id)}`,1);if(c&&c.category!=='Trainer'&&c.category!=='Energy')out[i]=tdxMap(c,no,c.image||CARD_LANG!=='en'?null:await sxPic('tdx-en-'+c.id))}};
   await Promise.all([work(),work(),work(),work(),work(),work()]);return out.filter(Boolean)}
 
 /* ---------- the switch on Add ---------- */
