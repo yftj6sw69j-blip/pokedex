@@ -1,0 +1,49 @@
+/* finish.css: Finish Line (finish.js). Every class starts fl-. No looping animation in this file. */
+/* the track: the ball runs from the left edge to the flag, 30px ball, 30px kept free for the flag */
+.fl-tr{position:relative;display:block;height:46px;margin-top:10px;container-type:inline-size}
+.fl-tr>i{position:absolute;left:0;right:14px;bottom:0;height:10px;border-radius:9px;background:#0007;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff1c}
+.fl-tr>i::after{content:"";position:absolute;inset:0;border-radius:9px;transform-origin:left;transform:scaleX(calc((var(--p)*(100cqw - 60px) + 15px)/(100cqw - 14px)));background:linear-gradient(90deg,#1fa36b,#8ff0b8)}
+@supports not (width:calc(1px*(100cqw/1px))){.fl-tr>i::after{transform:scaleX(var(--p))}}
+.fl-run{position:absolute;left:0;bottom:10px;width:30px;height:30px;transform:translateX(calc(var(--p)*(100cqw - 60px)))}
+.fl-run .ball{display:block;width:30px;height:30px;animation:none}
+.fl-flag{position:absolute;right:0;bottom:4px;width:30px;height:41px}
+.fl-h{position:relative;padding:18px 18px 20px;border-radius:24px;background:linear-gradient(140deg,#14533c,#0f2a3a);overflow:hidden}
+.fl-h.won{background:linear-gradient(140deg,#7a5406,#2c1f08)}
+.fl-logo{position:absolute;right:16px;top:16px;height:44px;max-width:38%;object-fit:contain;object-position:100% 0;filter:drop-shadow(0 3px 8px #0009)}
+.fl-big{font:600 17px/1.1 var(--display);color:#d8ece3}.fl-big b{display:block;font:700 68px/1 var(--display);letter-spacing:-.05em;color:#fff;font-variant-numeric:tabular-nums}
+.fl-say{margin-top:6px;font:600 17px/1.3 var(--display);color:#8ff0b8}.won .fl-say{color:var(--gold1)}
+/* where is the finish line? */
+.fl-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.fl-seg button{padding:11px 10px;border-radius:16px;font:600 15px/1.2 var(--display);background:var(--panel);border:2px solid transparent;color:var(--fg)}
+.fl-seg small{display:block;margin-top:2px;font:500 13px var(--body);color:var(--muted)}.fl-seg [aria-pressed=true]{border-color:#5fe3a6;background:#14382d}
+.fl-tk{display:grid;gap:3px;width:100%;margin-top:12px;padding:14px 16px;border-radius:18px;text-align:left;background:#3a2f12;color:#fff}.fl-tk b{font:600 16px/1.2 var(--display);color:var(--gold1)}.fl-tk span{font-size:14px;line-height:1.4}
+/* the answers */
+.fl-s{margin-top:30px}.fl-s h3{margin:0 0 8px;font:700 22px/1.15 var(--display);letter-spacing:-.03em}.fl-s p{margin:10px 0 0;font-size:16px;line-height:1.45}.fl-s p.hint{font-size:13.5px}
+.fl-pct b{display:block;font:700 76px/1.05 var(--display);letter-spacing:-.05em;color:var(--gold1);font-variant-numeric:tabular-nums}.fl-pct span{font:600 18px/1.3 var(--display)}
+.fl-ten{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:14px}
+.fl-ten i{position:relative;aspect-ratio:5/8;border-radius:4px;background:#232a3f;overflow:hidden}.fl-ten i::before{content:"";position:absolute;left:0;right:0;top:0;height:16%;background:#ffffff1f}
+.fl-ten i.on{background:linear-gradient(160deg,#ff7a5c,#c8243d)}.fl-ten i.on::after{content:"";position:absolute;left:50%;top:56%;width:44%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:linear-gradient(#fff 42%,#14151b 42% 58%,#fff 58%)}
+.fl-w{margin-top:14px;border-radius:16px;background:var(--panel);padding:0 16px}.fl-w summary{padding:14px 0;font:600 15.5px var(--display);cursor:pointer}
+.fl-w>div{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.fl-w>div span{flex:1;min-width:0}.fl-w b{display:block;font:600 15px/1.25 var(--display)}.fl-w small{font-size:13px;color:var(--muted)}.fl-w em{font:700 20px var(--display);font-style:normal;color:var(--gold1);font-variant-numeric:tabular-nums}
+.fl-w p{margin:0;padding:12px 0 15px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+/* what if */
+.fl-cv{position:relative;height:150px;margin:14px 0 4px}.fl-cv svg{display:block;width:100%;height:100%;overflow:visible}.fl-cv path{vector-effect:non-scaling-stroke;fill:none}
+.fl-cv .fin{stroke:#ffffff59;stroke-width:1.5;stroke-dasharray:4 5}.fl-cv .ln{stroke:#5fe3a6;stroke-width:3.5}.fl-cv .ar{fill:#5fe3a62b}
+.fl-cv small{position:absolute;left:0;top:-10px;font-size:12.5px;color:var(--muted)}.fl-dot{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--gold1);border:3px solid #14151b}
+.fl-wh{min-height:3em}.fl-wh b{font:700 18px var(--display);color:var(--gold1)}
+/* packs or singles */
+.fl-ans b{display:block;margin-bottom:4px;font:700 34px/1.1 var(--display);letter-spacing:-.04em;color:var(--gold1)}
+.fl-bars{display:grid;gap:12px;margin-top:18px}.fl-bars>div{display:grid;grid-template-columns:1fr auto;gap:5px 10px;align-items:center}.fl-bars span{grid-column:1/-1;font-size:14.5px}
+.fl-bars i{height:22px;border-radius:7px;transform-origin:left;transform:scaleX(max(var(--p),.01));background:#e2495c}.fl-bars .v i{background:#5fe3a6}.fl-bars b{font:700 18px var(--display);min-width:58px;text-align:right;font-variant-numeric:tabular-nums}
+.fl-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.fl-two>div{padding:14px;border-radius:18px;background:var(--panel)}.fl-two small{display:block;font-size:13.5px;line-height:1.3;color:var(--muted);min-height:2.6em}.fl-two b{display:block;margin-top:6px;font:700 20px/1.15 var(--display);letter-spacing:-.03em}.fl-two span{font-size:14px;color:var(--muted)}
+.fl-set{margin-top:16px;border-radius:18px;background:var(--panel);padding:2px 14px}.fl-set>div{display:flex;align-items:center;gap:8px;padding:9px 0}.fl-set>div+div{border-top:1px solid var(--line)}.fl-set span{flex:1;font-size:15px;line-height:1.25}
+.fl-set button{width:44px;height:44px;border-radius:13px;background:#ffffff14;font:600 24px/1 var(--display);transition:transform var(--sp-snap-ms) var(--sp-snap)}.fl-set button:active{transform:scale(.9)}.fl-set b{min-width:56px;text-align:center;font:700 17px var(--display);font-variant-numeric:tabular-nums}
+/* the cards he needs */
+#flNeed{scroll-margin-top:84px}.fl-f{margin-bottom:12px}.fl-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px;margin-bottom:16px}.fl-cards>.hint{grid-column:1/-1}.fl-c{min-width:0;display:flex;flex-direction:column;gap:2px}
+.fl-im{display:block;width:100%;aspect-ratio:63/88;border-radius:8px;overflow:hidden;background:#1c2133;margin-bottom:5px}.fl-im img{display:block;width:100%;height:100%;object-fit:cover}
+.fl-c b{font:600 13.5px/1.25 var(--display);overflow-wrap:anywhere}.fl-c small{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}.fl-c em{font:700 15px var(--display);font-style:normal;color:var(--gold1)}.fl-c em i{font:500 12px var(--body);color:var(--muted)}
+.fl-got{min-height:44px;margin-top:auto;border-radius:12px;font:600 14px var(--display);background:#ffffff14}.fl-got.on{background:#5fe3a6;color:#0d2419}
+/* list of sets */
+.fl-list{display:grid;gap:10px;margin-bottom:8px}#flQ{margin-bottom:12px}
+.fl-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:0 12px;align-items:center;width:100%;padding:13px 16px;border-radius:18px;background:var(--panel);text-align:left;transition:transform var(--sp-snap-ms) var(--sp-snap)}.fl-row:active{transform:scale(.98)}
+.fl-sy{width:34px;height:34px;object-fit:contain}.fl-rt{display:grid;gap:2px;grid-column:2}.fl-rt b{font:600 16.5px/1.2 var(--display)}.fl-rt small{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}.fl-row .chev{grid-column:3}.fl-row .fl-tr{grid-column:1/-1;margin-top:4px}
+.fl-door{border-color:#5fe3a640;background:linear-gradient(120deg,#123f30,#132b3b)}.fl-door .fl-flag{position:static;width:22px;height:30px}
