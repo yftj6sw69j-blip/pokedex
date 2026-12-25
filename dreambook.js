@@ -10,14 +10,13 @@
    REAL ODDS: only for sets whose packs somebody has counted (NM_ODDS in nums.js). Never put a guess in here.
    KEPT IN DREAM (so it is in family sync and the backup file): hall = records, nine = his favourite nine.
      DREAM.tru[id]: 2 = he dreamed it first and got the real one later, 1 = he has both, order not known.
-   KEPT ON THIS PHONE ONLY: DL_KEY = each card's name and rarity (looked up again if lost), DLS_KEY = when the last safe copy went up,
-     DLP_KEY = prices.
+   KEPT ON THIS PHONE ONLY: DL_KEY = each card's name and rarity (looked up again if lost), DLS_KEY = when the last safe copy went up.
    Nothing in this file loops. Names start dl, classes dl-. */
 
-const DL_KEY='pokedex.dreaminfo.v1',DLS_KEY='pokedex.dreamsafe.v1',DLP_KEY='pokedex.dreamprice.v1';
+const DL_KEY='pokedex.dreaminfo.v1',DLS_KEY='pokedex.dreamsafe.v1';
 let DLI={},DLS=null;try{DLI=JSON.parse(localStorage.getItem(DL_KEY)||'{}')}catch(e){}try{DLS=JSON.parse(localStorage.getItem(DLS_KEY)||'null')}catch(e){}
 const dlSave=()=>{try{localStorage.setItem(DL_KEY,JSON.stringify(DLI))}catch(e){}};
-{const _sfDl=startFresh;startFresh=function(){localStorage.removeItem(DL_KEY);localStorage.removeItem(DLS_KEY);localStorage.removeItem(DLP_KEY);return _sfDl()}}
+{const _sfDl=startFresh;startFresh=function(){localStorage.removeItem(DL_KEY);localStorage.removeItem(DLS_KEY);return _sfDl()}}
 
 /* ---------- the score ---------- */
 const DL_PTS={com:10,unc:20,rare:50,promo:50,holo:100,dbl:250,rad:500,ultra:500,art:1000,gold:2500,sir:2500};
@@ -65,25 +64,11 @@ function dlWorth(f,id,r){const w=f.querySelector('.dl-gbp');if(!showGBP()){w.rem
   dlPrice(id,r).then(p=>{done=true;clearTimeout(t);show(p)})}
 
 /* ---------- what the real card is worth: [pounds, 1 if it is our estimate] ----------
-   TCGdex is asked first, one card at a time. The Pokémon TCG API has no prices at all for several new sets (Ascended Heroes,
-   Perfect Order, Pitch Black…) and turned down more than half of our requests when this was written (December 2026).
-   Kept apart from PRICES, which adds up his real collection. */
-let DLP={};try{DLP=JSON.parse(localStorage.getItem(DLP_KEY)||'{}')}catch(e){}
-const dlGet=async u=>{try{const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);try{const r=await fetch(u,{signal:c.signal});return r.ok?await r.json():null}finally{clearTimeout(t)}}catch(e){return null}};
-const dlGuess=(id,r,g)=>[dIsFirst(id)?Math.round((g??estOf(r,dRaw(dBase(id)))??.05)*300)/100:estOf(r,dRaw(id))??.05,1]; // no 1st Edition price: three times the normal card, as for his real cards
-const DL_TS={}; // each set's card list from TCGdex: number → its id there
-function dlTdxId(id){const b=dBase(id),s=dRaw(b);DL_TS[s]=DL_TS[s]||dlGet(`https://api.tcgdex.net/v2/en/sets/${encodeURIComponent(mvTdx(s))}`).then(d=>{if(!d?.cards){delete DL_TS[s];return null}return Object.fromEntries(d.cards.map(c=>[cardNum(c.localId).toLowerCase(),c.id]))});
-  return DL_TS[s].then(M=>M?.[cardNum(dNum(b)).toLowerCase()])}
-// TCGdex's prices in the shape value.js reads, so both libraries go through the same rules
-function dlShape(p){const c=p?.cardmarket,t=p?.tcgplayer,N={'normal':'normal','holofoil':'holofoil','unlimited':'unlimited','unlimited-holofoil':'unlimitedHolofoil','reverse-holofoil':'reverseHolofoil','1st-edition':'1stEdition','1st-edition-normal':'1stEditionNormal','1st-edition-holofoil':'1stEditionHolofoil'},tp={};
-  for(const k in N)if(t?.[k])tp[N[k]]={market:t[k].marketPrice,mid:t[k].midPrice,low:t[k].lowPrice};
-  return {...(c?{cardmarket:{prices:{trendPrice:c.trend,avg7:c.avg7,avg30:c.avg30,averageSellPrice:c.avg,avg1:c.avg1,lowPrice:c.low,reverseHoloTrend:c['trend-holo']}}}:{}),...(Object.keys(tp).length?{tcgplayer:{prices:tp}}:{})}}
-async function dlPrice(id,r){const b=dBase(id),first=dIsFirst(id),old=DLP[id],P=PRICES[b];if(old&&Date.now()-old[2]<(old[1]?864e5:6048e5))return old;
-  if(!first&&P&&!P.e&&P.g!=null&&priceFresh(b))return [P.g,0]; // the same figure as on his real card
-  let normal=null,asked=false;const read=c=>{asked=true;const g=gbpOf(c);if(g!=null)normal=normal??g;return first?variantsOf(c)?.f:g};
-  let g=null;const t=await dlTdxId(id),d=t&&await dlGet(`https://api.tcgdex.net/v2/en/cards/${encodeURIComponent(t)}`);if(d)g=read(dlShape(d.pricing));
-  if(g==null)for(let i=0;i<3;i++){const j=await dlGet(`${TCG}?q=${encodeURIComponent(`id:"${b}"`)}&select=id,cardmarket,tcgplayer`);if(j){const c=(j.data||[])[0];if(c)g=read(c);break}await wait(700)}
-  const out=g!=null?[g,0]:dlGuess(id,r,normal);if(asked){DLP[id]=[...out,Date.now()];try{localStorage.setItem(DLP_KEY,JSON.stringify(DLP))}catch(e){}}return out}
+   The same look-up and the same saved figure as his real cards (value.js), so the two can never disagree. */
+try{localStorage.removeItem('pokedex.dreamprice.v1')}catch(e){} // dream cards had their own prices until December 2026
+function dlGuess(id,r){const b=dBase(id),P=PRICES[b],g=P?.g??estOf(r,dRaw(b))??.05;if(!dIsFirst(id))return [g,priceReal(b)?0:1];
+  return P?.v?.f?[P.v.f,P.v.fe?1:0]:[Math.round(g*300)/100,1]} // no 1st Edition price: three times the normal card, as for his real cards
+async function dlPrice(id,r){await priceCards([dBase(id)]);return dlGuess(id,r)}
 
 /* ---------- turning it ---------- */
 async function dlSpin(inn,c,o){const R=rlOf(c[2]),v=dlPts(c[0],c[2]),toBack=!inn._dl,odd=dlOdds(c[0],c[2]);let f=inn.querySelector('.dl-face');

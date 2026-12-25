@@ -20,7 +20,7 @@ async function verFetch(no,force){const k=VER_KEY+no;
       try{const r=await fetch(url,{signal:ctl.signal});if(!r.ok)throw new Error('HTTP '+r.status);j=await r.json()}catch(e){if(a===3)throw e;await new Promise(r=>setTimeout(r,800*(a+1)))}finally{clearTimeout(to)}}
     (j.data||[]).forEach(c=>L.push({id:c.id,name:c.name,number:c.number,set:c.set?.name||'',date:c.set?.releaseDate||'',rarity:c.rarity||'',img:c.images?.small||'',gbp:typeof gbpOf==='function'?gbpOf(c):null}));
     if(L.length>=(j.totalCount||0)||!(j.data||[]).length)break}
-  if(typeof priceSet==='function')L.forEach(x=>priceSet(x.id,x.gbp));L.sort((a,b)=>String(b.date).localeCompare(String(a.date)));try{localStorage.setItem(k,JSON.stringify({t:Date.now(),L}))}catch(e){}return L}
+  if(typeof priceSet==='function')L.forEach(x=>{if(x.gbp!=null&&!priceReal(x.id))priceSet(x.id,x.gbp)});L.sort((a,b)=>String(b.date).localeCompare(String(a.date)));try{localStorage.setItem(k,JSON.stringify({t:Date.now(),L}))}catch(e){}return L}
 
 let verF='all';
 function verBadges(n){return `<div class="vr-badges">${VER_TIERS.map(([at,l,ic])=>`<span class="vr-b ${n>=at?'got':''}"><i>${ic}</i><b>${l}</b><small>${n>=at?'Won!':at+' versions'}</small></span>`).join('')}</div>`}
@@ -37,7 +37,7 @@ function openVersions(no){const p=byNo(no);if(!p)return;verF='all';
     if(!L){tot.innerHTML='Couldn\'t load every card right now. <button class="sec-link" id="vrRetry">Try again</button>';return}
     const extra=[...mine.values()].filter(x=>!L.some(y=>y.id===x.id)),all=[...L.map(x=>({...x,own:mine.has(x.id)})),...extra.map(x=>({...x,own:true}))],T0=all.length;
     tot.textContent=`${n} of ${T0} ${p.name} cards ever made`;
-    g.innerHTML=all.map(x=>verTile(x,x.own)).join('');g.dataset.f=verF})}
+    g.innerHTML=all.map(x=>verTile(x,x.own)).join('');g.dataset.f=verF;if(typeof priceRows==='function')priceRows(g)})}
 function verTile(x,got){return `<div class="vr-t ${got?'got':'need'}"><span class="vr-img">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy">`:''}${got?'<i class="vr-ok">✓</i>':''}</span><b>${esc(x.set||'')}</b><small>${x.number?'#'+esc(x.number):''}${x.date?' · '+esc(String(x.date).slice(0,4)):''}</small></div>`}
 
 // the back of a card he owns gets a door to it
