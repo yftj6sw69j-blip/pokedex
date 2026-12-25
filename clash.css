@@ -1,0 +1,74 @@
+/* clash.css: Number Clash (clash.js). The screen is a Poké Ball: red half, white half, black seam. Every class starts nc- */
+.nc{position:fixed;inset:0;z-index:240;overflow:hidden;background:#14161f;display:grid;grid-template-rows:1fr 60px 1fr;touch-action:none;user-select:none;-webkit-user-select:none;--red:#d5293b;--white:#f4f5fa;--ink:#191c2b}
+.nc-half{grid-row:3;min-height:0;display:grid;grid-template-rows:50px minmax(0,1fr) 40px;padding:0 14px env(safe-area-inset-bottom,0px);color:#fff;background:radial-gradient(120% 90% at 50% 0,#ee4355,var(--red) 70%);--on:#fff;--off:var(--red);--soft:#7a0f1d66;position:relative}
+.nc-half.b{grid-row:1;padding-bottom:env(safe-area-inset-top,0px);color:var(--ink);background:radial-gradient(120% 90% at 50% 0,#fff,#dfe3f0);--on:#232840;--off:#fff;--soft:#c9cfe2aa}
+.nc.face .nc-half.b{transform:rotate(180deg)}
+/* side by side: the white half stays the right way up, so its rows run from the seam upwards */
+.nc.side .nc-half.b{grid-template-rows:40px minmax(0,1fr) 50px;padding:env(safe-area-inset-top,0px) 14px 0;background:radial-gradient(120% 90% at 50% 100%,#fff,#dfe3f0)}
+.nc.side .b .nc-say{order:3}.nc.side .b .nc-mid{order:2}
+/* whoever is waiting sits in the shade */
+.nc-half::after{content:"";position:absolute;inset:0;background:#0a0c13;opacity:0;pointer-events:none;transition:opacity 200ms var(--handoff)}.nc-half.rest::after{opacity:.2}
+.nc-say{display:grid;place-items:center;padding-top:14px;font:700 17px/1.2 var(--display);letter-spacing:-.01em;text-align:center}.nc.side .b .nc-say{padding:0 0 14px}
+.nc-say svg{width:13px;height:13px;vertical-align:-1px}
+.nc-mid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;min-height:0}
+.nc-slot{width:calc(var(--ch,200px)*63/88);height:var(--ch,200px)}
+.nc-pan{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0;min-height:0}
+.nc-foot{display:flex;align-items:center;justify-content:space-between;font:700 17px/1 var(--display);letter-spacing:-.01em}
+.nc-pile{display:flex;align-items:center;gap:9px;font-size:22px;font-variant-numeric:tabular-nums}.nc-pile em{font-style:normal;min-width:1.2em;text-align:right}
+.nc-pile i{width:15px;height:21px;border-radius:3px;background:var(--on);box-shadow:3px -2px 0 -.5px var(--soft),6px -4px 0 -1px var(--soft)}
+
+/* the list of numbers */
+.nc-rows{display:grid;grid-template-rows:repeat(6,minmax(0,1fr));gap:4px;height:100%;padding-block:4px;overflow:hidden}
+.nc-row{display:grid;grid-template-columns:minmax(0,1fr) 46px 46px;gap:4px;align-items:stretch;border-radius:11px;background:var(--soft);padding:3px 3px 3px 10px;animation:ncIn var(--sp-lift-ms) var(--sp-lift) backwards;animation-delay:calc(var(--i)*50ms)}
+@keyframes ncIn{from{transform:translateX(110%)}}
+.nc-row>span{display:flex;flex-direction:column;justify-content:center;min-width:0}.nc-row small{font:600 11.500px/1.1 var(--display)}.nc-row b{font:700 18px/1.1 var(--display);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nc-row button{border-radius:9px;background:var(--on);color:var(--off);display:grid;place-items:center;transition:transform var(--sp-snap-ms) var(--sp-snap)}.nc-row button:active{transform:scale(.92)}.nc-row svg{width:20px;height:20px}
+.nc-row.off{background:none}.nc-row.off>span{opacity:.62}.nc-row em{grid-column:2/4;align-self:center;text-align:center;font:600 13px/1 var(--display);opacity:.75}
+
+/* words beside the card */
+.nc-pan .mask>span{display:block}
+.nc-t{font:700 30px/1.1 var(--display);letter-spacing:-.035em}.nc-p{font:700 18px/1.25 var(--display);letter-spacing:-.015em}.nc-s{font:600 15px/1.3 var(--display)}.nc-l{font:700 18px/1.35 var(--display);letter-spacing:-.01em}
+.nc-big{font:700 44px/1.1 var(--display);letter-spacing:-.045em;white-space:nowrap}.nc-big>span{width:max-content}.nc-big.sm{font-size:27px;letter-spacing:-.03em}.nc-do{font:700 18px/1.25 var(--display)}
+.nc-back{align-self:flex-start;margin-top:6px;padding:12px 18px;border-radius:12px;background:var(--soft);font:700 15px/1 var(--display)}
+
+/* cards */
+.nc-cards,.nc-nums{position:absolute;inset:0;pointer-events:none}
+.nc-card{position:absolute;left:0;top:0;width:calc(var(--ch,200px)*63/88);height:var(--ch,200px);perspective:900px;pointer-events:auto}.nc-card:disabled{pointer-events:none;cursor:default}
+.nc-flip{position:absolute;inset:0;transform-style:preserve-3d;border-radius:5%/3.600%}
+.nc-f,.nc-k{position:absolute;inset:0;border-radius:inherit;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 5px 14px #0006}
+.nc-k{transform:rotateY(180deg)}.nc-k .dr-back{position:absolute;inset:0;border-radius:inherit;box-shadow:none;backface-visibility:visible;-webkit-backface-visibility:visible}
+.nc-f{background:#28304f}.nc-f img{width:100%;height:100%;object-fit:cover;display:block}.nc-f.art{background:radial-gradient(circle at 50% 40%,#4a5a92,#1a2140)}.nc-f.art img{object-fit:contain;padding:6% 6% 22%}
+.nc-f b{position:absolute;left:4px;right:4px;bottom:9%;color:#fff;font:700 16px/1.1 var(--display);text-align:center}.nc-f em{position:absolute;left:8px;top:8px;padding:4px 9px;border-radius:99px;background:#fff;color:#191c2b;font:700 12px/1 var(--display);z-index:1}
+.nc-card.go .nc-flip{outline:4px solid #ffd23f;outline-offset:3px}
+
+/* the seam, what is inside the ball, and its button */
+.nc-seam{position:absolute;left:0;right:0;top:50%;height:60px;margin-top:-30px;pointer-events:none}
+.nc-hole{position:absolute;left:0;right:0;top:50%;height:60px;transform:translateY(-50%);background:radial-gradient(60% 90% at 50% 50%,#2c3563,#14161f 75%)}
+.nc.gold .nc-hole{background:radial-gradient(60% 90% at 50% 50%,#7a5a08,#14161f 75%)}
+.nc-x{position:absolute;left:8px;top:8px;min-width:44px;height:44px;border-radius:14px;color:#fff;font:600 26px/1 var(--display);pointer-events:auto}.nc-x.sure{background:#fff;color:#191c2b;font-size:16px;font-weight:700;padding-inline:14px}
+.nc-rd{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:#fff;font:700 16px/1 var(--display)}
+.nc-ball{position:absolute;left:50%;top:50%;width:76px;height:76px;border-radius:50%;transform:translate(-50%,-50%);background:#14161f;display:grid;place-items:center}
+.nc-ball span{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#fff,#d5d9e6);display:grid;place-items:center;color:#191c2b}.nc-ball svg{width:28px;height:28px}
+.nc-ball.go span{background:radial-gradient(circle at 38% 30%,#fff3bf,#ffd23f)}.nc-ball.go:active span{transform:scale(.94)}
+.nc.face .nc-ball svg{transform:rotate(0)}
+.nc-num{position:absolute;left:0;top:0;display:grid;justify-items:center;text-align:center}
+.nc-num b{font:700 var(--fs,54px)/1 var(--display);letter-spacing:-.045em;white-space:nowrap;font-variant-numeric:tabular-nums;color:#fff}.nc-num.r b{color:#ff808b}.nc-num.win b{color:#ffe27a}.nc-num.lose b{color:#8d96b8}
+.nc-num small{margin-top:3px;font:600 14px/1.1 var(--display);color:#c8cfe6}.nc-num.lose small{visibility:hidden}
+
+/* the end */
+.nc-half.end .nc-mid{grid-template-columns:1fr}.nc-half.end .nc-slot{display:none}.nc-half.end .nc-pan{align-items:center;text-align:center;gap:4px}
+.nc-fan{display:flex;justify-content:center;margin-bottom:8px;height:clamp(64px,11vh,100px)}.nc-fan img{height:100%;aspect-ratio:63/88;object-fit:cover;border-radius:5px;margin-inline:-9px;transform:rotate(calc(var(--r)*7deg)) translateY(calc(var(--r)*var(--r)*3px));transform-origin:50% 120%;box-shadow:0 3px 8px #0005}.nc-fan img.art{object-fit:contain;background:#28304f}
+.nc-btns{display:flex;gap:10px;margin-top:9px}.nc-btns button{padding:14px 20px;border-radius:14px;background:var(--on);color:var(--off);font:700 16px/1 var(--display)}.nc-btns button+button{background:var(--soft);color:inherit}
+
+/* the page before the game */
+.nc-prev{position:relative;width:148px;height:214px;margin:6px auto 18px;border-radius:26px;overflow:hidden;border:5px solid #14161f;display:grid;grid-template-rows:1fr 1fr;box-shadow:0 0 0 2px #46507a}
+.nc-prev>span{display:grid;place-items:center;padding:0 8px 12px;background:#d5293b;color:#fff;font:700 18px/1.1 var(--display);text-align:center;overflow-wrap:anywhere}.nc-prev .a{padding:12px 8px 0;order:3}.nc-prev .b{background:#eef0f7;color:#191c2b}.nc-prev b{transition:transform var(--sp-lift-ms) var(--sp-lift)}.nc-prev.face .b b{transform:rotate(180deg)}
+.nc-prev i{position:absolute;left:50%;top:50%;width:30px;height:30px;border-radius:50%;background:#fff;border:6px solid #14161f;transform:translate(-50%,-50%);z-index:1}.nc-prev::after{content:"";position:absolute;left:0;right:0;top:50%;height:9px;margin-top:-4.500px;background:#14161f}
+.nc-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}.nc-seg button{min-height:52px;padding:10px;border-radius:14px;background:var(--panel2);border:2px solid transparent;font:600 15.500px/1.2 var(--display)}.nc-seg [aria-pressed=true]{border-color:var(--gold1);background:#3a3417}
+.nc-tally{min-height:1.4em;text-align:center;font:600 16px/1.4 var(--display);color:var(--gold1);margin:10px 0 4px}
+.nc-how{margin:0;padding-left:22px;display:grid;gap:10px;font-size:16px;line-height:1.42}.nc-how b{font-weight:600}
+/* room under the line for g, p and y */
+.nc .mask{padding:.12em 0 .28em;margin:-.12em 0 -.28em}
+/* side by side, the white half's label goes above its number, away from the button */
+.nc.side .nc-num.w small{order:-1;margin:0 0 3px}
+@media (max-height:720px){.nc-half{grid-template-rows:42px minmax(0,1fr) 34px}.nc.side .nc-half.b{grid-template-rows:34px minmax(0,1fr) 42px}.nc-rows{gap:3px;padding-block:2px}.nc-row{padding-block:2px}.nc-row small{font-size:11px;line-height:1}.nc-row b{font-size:16px;line-height:1}.nc-say{font-size:16px}}
