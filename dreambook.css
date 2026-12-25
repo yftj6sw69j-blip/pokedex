@@ -39,3 +39,4 @@
 /* Dreams come true */
 .dl-true{padding:18px 14px 15px;margin-bottom:10px;border-radius:22px;text-align:center;color:#fff;background:radial-gradient(90% 80% at 50% 30%,#12805f,transparent 80%),#062d24}.dl-pics{display:flex;justify-content:center;align-items:center}.dl-pics figure{flex:none;width:min(34vw,132px);margin:0}.dl-pics figure>img{display:block;width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:8px}.dl-pics figure:first-child .cthumb{width:100%;transform:rotate(-3deg)}.dl-pics figure.r>img{transform:rotate(3deg);box-shadow:0 0 0 3px #ffe27a,0 8px 20px #0008}
 .dl-link{flex:none;width:22px;height:4px;background:#ffe27a}.dl-pics figcaption{margin-top:12px;font:600 13px var(--display);color:#ffffffd0}.dl-pics .r figcaption{color:#ffe27a}.dl-true h3{margin:10px 0 2px;font:700 20px var(--display);letter-spacing:-.02em}.dl-true p{text-wrap:balance;margin:0;font-size:14px;color:#ffffffd8}
+.dl-est{white-space:nowrap;font-size:11.5px;color:#ffffffc0}
