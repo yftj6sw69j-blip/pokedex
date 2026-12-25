@@ -6,17 +6,18 @@
    DREAM SCORE: points by rarity (DL_PTS), double for a 1st Edition, each different card once. It is a score and not money:
      nothing can be bought with it, and it is never added to what his real cards are worth.
      The only pounds here are on the back of a spun card ("The real one is worth about…"). They follow the grown-ups' £ switch
-     and only ever show a real shop price, never our own estimate.
+     and every card gets one: a real shop price if there is one, or a guess from its rarity that says it is an estimate.
    REAL ODDS: only for sets whose packs somebody has counted (NM_ODDS in nums.js). Never put a guess in here.
    KEPT IN DREAM (so it is in family sync and the backup file): hall = records, nine = his favourite nine.
      DREAM.tru[id]: 2 = he dreamed it first and got the real one later, 1 = he has both, order not known.
-   KEPT ON THIS PHONE ONLY: DL_KEY = each card's name and rarity (looked up again if lost), DLS_KEY = when the last safe copy went up.
+   KEPT ON THIS PHONE ONLY: DL_KEY = each card's name and rarity (looked up again if lost), DLS_KEY = when the last safe copy went up,
+     DLP_KEY = prices.
    Nothing in this file loops. Names start dl, classes dl-. */
 
-const DL_KEY='pokedex.dreaminfo.v1',DLS_KEY='pokedex.dreamsafe.v1';
+const DL_KEY='pokedex.dreaminfo.v1',DLS_KEY='pokedex.dreamsafe.v1',DLP_KEY='pokedex.dreamprice.v1';
 let DLI={},DLS=null;try{DLI=JSON.parse(localStorage.getItem(DL_KEY)||'{}')}catch(e){}try{DLS=JSON.parse(localStorage.getItem(DLS_KEY)||'null')}catch(e){}
 const dlSave=()=>{try{localStorage.setItem(DL_KEY,JSON.stringify(DLI))}catch(e){}};
-{const _sfDl=startFresh;startFresh=function(){localStorage.removeItem(DL_KEY);localStorage.removeItem(DLS_KEY);return _sfDl()}}
+{const _sfDl=startFresh;startFresh=function(){localStorage.removeItem(DL_KEY);localStorage.removeItem(DLS_KEY);localStorage.removeItem(DLP_KEY);return _sfDl()}}
 
 /* ---------- the score ---------- */
 const DL_PTS={com:10,unc:20,rare:50,promo:50,holo:100,dbl:250,rad:500,ultra:500,art:1000,gold:2500,sir:2500};
@@ -58,13 +59,36 @@ function dlSum(P,o){const best=[...P].sort((a,b)=>dlPts(b[0],b[2])-dlPts(a[0],a[
 
 /* ---------- the spin: his score counts up on the back of the card ----------
    inn = the .dr-in being turned (180° is the picture, 0° is the back), o = {S stage, cx, cy, w, h of the card on screen} */
-function dlWorth(f,id){const w=f.querySelector('.dl-gbp');if(!showGBP()){w.remove();return}const b=dBase(id);let k=0;
-  (function look(){if(!f.isConnected)return;const p=PRICES[b],g=p&&(dIsFirst(id)?p.v?.f:p.e?null:p.g);
-    if(p&&(priceFresh(b)||k>12)||k>24){w.innerHTML=g!=null?`The real one is worth <b>about ${fmtGBP(g)}</b>`:'No shop price for the real one yet';return}
-    if(!priceBusy&&k%8===0)fetchPrices([b]);k++;setTimeout(look,350)})()}
+function dlWorth(f,id,r){const w=f.querySelector('.dl-gbp');if(!showGBP()){w.remove();return}let done=false;
+  const show=([g,e])=>{w.innerHTML=`The real one is worth <b>about ${fmtGBP(g)}</b>${e?' <span class="dl-est">estimate</span>':''}`};
+  const t=setTimeout(()=>{if(!done)show(dlGuess(id,r))},3500); // a slow line: the estimate first, the shop price when it comes
+  dlPrice(id,r).then(p=>{done=true;clearTimeout(t);show(p)})}
+
+/* ---------- what the real card is worth: [pounds, 1 if it is our estimate] ----------
+   TCGdex is asked first, one card at a time. The Pokémon TCG API has no prices at all for several new sets (Ascended Heroes,
+   Perfect Order, Pitch Black…) and turned down more than half of our requests when this was written (December 2026).
+   Kept apart from PRICES, which adds up his real collection. */
+let DLP={};try{DLP=JSON.parse(localStorage.getItem(DLP_KEY)||'{}')}catch(e){}
+const dlGet=async u=>{try{const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);try{const r=await fetch(u,{signal:c.signal});return r.ok?await r.json():null}finally{clearTimeout(t)}}catch(e){return null}};
+const dlGuess=(id,r,g)=>[dIsFirst(id)?Math.round((g??estOf(r,dRaw(dBase(id)))??.05)*300)/100:estOf(r,dRaw(id))??.05,1]; // no 1st Edition price: three times the normal card, as for his real cards
+const DL_TS={}; // each set's card list from TCGdex: number → its id there
+function dlTdxId(id){const b=dBase(id),s=dRaw(b);DL_TS[s]=DL_TS[s]||dlGet(`https://api.tcgdex.net/v2/en/sets/${encodeURIComponent(mvTdx(s))}`).then(d=>{if(!d?.cards){delete DL_TS[s];return null}return Object.fromEntries(d.cards.map(c=>[cardNum(c.localId).toLowerCase(),c.id]))});
+  return DL_TS[s].then(M=>M?.[cardNum(dNum(b)).toLowerCase()])}
+// TCGdex's prices in the shape value.js reads, so both libraries go through the same rules
+function dlShape(p){const c=p?.cardmarket,t=p?.tcgplayer,N={'normal':'normal','holofoil':'holofoil','unlimited':'unlimited','unlimited-holofoil':'unlimitedHolofoil','reverse-holofoil':'reverseHolofoil','1st-edition':'1stEdition','1st-edition-normal':'1stEditionNormal','1st-edition-holofoil':'1stEditionHolofoil'},tp={};
+  for(const k in N)if(t?.[k])tp[N[k]]={market:t[k].marketPrice,mid:t[k].midPrice,low:t[k].lowPrice};
+  return {...(c?{cardmarket:{prices:{trendPrice:c.trend,avg7:c.avg7,avg30:c.avg30,averageSellPrice:c.avg,avg1:c.avg1,lowPrice:c.low,reverseHoloTrend:c['trend-holo']}}}:{}),...(Object.keys(tp).length?{tcgplayer:{prices:tp}}:{})}}
+async function dlPrice(id,r){const b=dBase(id),first=dIsFirst(id),old=DLP[id],P=PRICES[b];if(old&&Date.now()-old[2]<(old[1]?864e5:6048e5))return old;
+  if(!first&&P&&!P.e&&P.g!=null&&priceFresh(b))return [P.g,0]; // the same figure as on his real card
+  let normal=null,asked=false;const read=c=>{asked=true;const g=gbpOf(c);if(g!=null)normal=normal??g;return first?variantsOf(c)?.f:g};
+  let g=null;const t=await dlTdxId(id),d=t&&await dlGet(`https://api.tcgdex.net/v2/en/cards/${encodeURIComponent(t)}`);if(d)g=read(dlShape(d.pricing));
+  if(g==null)for(let i=0;i<3;i++){const j=await dlGet(`${TCG}?q=${encodeURIComponent(`id:"${b}"`)}&select=id,cardmarket,tcgplayer`);if(j){const c=(j.data||[])[0];if(c)g=read(c);break}await wait(700)}
+  const out=g!=null?[g,0]:dlGuess(id,r,normal);if(asked){DLP[id]=[...out,Date.now()];try{localStorage.setItem(DLP_KEY,JSON.stringify(DLP))}catch(e){}}return out}
+
+/* ---------- turning it ---------- */
 async function dlSpin(inn,c,o){const R=rlOf(c[2]),v=dlPts(c[0],c[2]),toBack=!inn._dl,odd=dlOdds(c[0],c[2]);let f=inn.querySelector('.dl-face');
   if(!f){f=document.createElement('span');f.className='dl-face';f.style.setProperty('--rc',R.c);f.style.setProperty('--rc2',R.c2);
-    f.innerHTML=`<small>Dream score</small><b class="dl-num">0</b>${rlChip(c[2])}${dIsFirst(c[0])?'<i>1st Edition: double points!</i>':''}<em class="dl-gbp">Checking the real one…</em>${odd?`<i>${odd}</i>`:''}`;inn.append(f);dlWorth(f,c[0])}
+    f.innerHTML=`<small>Dream score</small><b class="dl-num">0</b>${rlChip(c[2])}${dIsFirst(c[0])?'<i>1st Edition: double points!</i>':''}<em class="dl-gbp">Checking the real one…</em>${odd?`<i>${odd}</i>`:''}`;inn.append(f);dlWorth(f,c[0],c[2])}
   // the turn winds back 7% first (18% of the time), then goes round on a spring: one and a half turns to the score, half a turn home
   const a0=toBack?180:0,turn=toBack?540:180,D=toBack?1050:620,A=D*.18,num=f.querySelector('.dl-num');inn._dl=toBack;if(toBack)num.textContent='0';sfx?.('flip');buzz?.(10);
   const turned=play(D+A,t=>{const q=t<A?-.07*Math.sin(Math.PI*t/A)**2:springX((t-A)/1000,toBack?.8:.5,.08);inn.style.transform=`rotateY(${a0+turn*q}deg)`});
@@ -90,6 +114,7 @@ function dlCard(id,from){if($('.dw-ov'))return;const x=DLI[dBase(id)],nm=x?.[0]|
   const A=spot();let gone=false,turning=false,changed=false;play(620,t=>at(A,springX(t/1000,SP.lift.T,SP.lift.b))).then(()=>{if(!gone)rlSweep(ov)});
   const fav=ov.querySelector('#dlFav'),label=()=>{fav.textContent=dlNine().includes(id)?'Out of my nine':'Add to my nine'};label();
   fav.onclick=()=>{const N=dlNine(),i=N.indexOf(id),e=N.indexOf(null);if(i>=0)N[i]=null;else if(e<0){toast('Your favourite nine is full. Take one out first');return}else N[e]=id;DREAM.nine=N;saveDream();changed=true;label();toast(i>=0?'Taken out of your favourite nine':'It\'s in your favourite nine')};
+  if(x&&showGBP())dlPrice(id,r); // ready before he spins
   const spin=async()=>{if(turning||gone||!x)return;turning=true;const b=ov.querySelector('#dlSpin');b.disabled=true;await dlSpin(inn,[id,nm,r],{S,cx,cy,w:cw,h:ch});if(!gone){b.disabled=false;b.textContent=inn._dl?'Back to the picture':'Spin it again'}turning=false};
   const away=async()=>{if(gone)return;gone=true;say.innerHTML='';if(inn._dl)dlSpin(inn,[id,nm,r],{S});const B=spot();await play(380,t=>at(B,1-HAND(t/380)));S.end();ov.classList.add('off');setTimeout(()=>{ov.remove();if(changed)refreshSheet()},RM?0:260)};
   card.onclick=spin;const sb=ov.querySelector('#dlSpin');if(sb)sb.onclick=spin;ov.querySelector('#dlNo').onclick=away;ov.addEventListener('click',e=>{if(e.target===ov)away()})}
