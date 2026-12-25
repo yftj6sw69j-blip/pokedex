@@ -9,6 +9,9 @@ function myValued(){const seen=new Set(),L=[];for(const n in own)own[n].forEach(
 const cardImg=(c,no)=>c.photo||c.img?`<img src="${c.photo||esc(c.img)}" alt="" loading="lazy">`:`<img class="partart" src="${ART(no||c.no)}" alt="">`;
 const gbpOrCoins=g=>showGBP()?fmtGBP(g):'🪙'.repeat(coinsOf(g));
 
+// which copy the price is for, and whether it is only a guess
+const tzTag=c=>{if(!showGBP())return '';const v=cardGBP(c.id);return (v.ver?` <em class="vl-est">${VER_NAME[v.ver]}</em>`:'')+(v.est?' <em class="vl-est">estimate</em>':'')};
+
 /* ================= My treasures ================= */
 function openTreasures(){openSheet('My treasures',async body=>{
   body.innerHTML=`<div class="tz"><div class="tz-hero"><span class="tz-chest" aria-hidden="true"></span><div><b>My most valuable cards</b><small>Ranked by what collectors pay today</small></div></div><div id="tzBody"><p class="hint vt-load">Checking your cards' values…</p></div>
@@ -20,8 +23,8 @@ function openTreasures(){openSheet('My treasures',async body=>{
   const out=body.querySelector('#tzBody');await waitPrices(ownedIds());if(!out.isConnected)return;const L=myValued().slice(0,10);
   if(!L.length){out.innerHTML='<p class="hint">No values yet. Add some cards with pictures, and check you\'re online.</p>';return}
   const P=[L[1],L[0],L[2]].filter(Boolean),cls=L.length>1?['p2','p1','p3']:['p1'];
-  out.innerHTML=`<div class="vt-pod tz-pod">${P.map((c,k)=>`<button class="vt-pc ${cls[k]} opencard" data-no="${c.no}"><span class="vt-crown">${cls[k]==='p1'?'👑':cls[k]==='p2'?'🥈':'🥉'}</span><span class="vt-img">${cardImg(c)}</span><b>${esc(c.name)}</b><small>${gbpOrCoins(c.g)}</small><i class="vt-step">${cls[k].slice(1)}</i></button>`).join('')}</div>
-    ${L.length>3?`<div class="vt-list">${L.slice(3).map((c,i)=>`<button class="vt-row opencard" data-no="${c.no}"><span class="vt-rank">${i+4}</span><span class="vt-th">${cardImg(c)}</span><span class="vt-tx"><b>${esc(c.name)}</b><small>${esc(c.set||'')}${c.number?' · '+esc(c.number):''}</small>${valueHTML(c.rarity,c.id,c.g)}</span></button>`).join('')}</div>`:''}
+  out.innerHTML=`<div class="vt-pod tz-pod">${P.map((c,k)=>`<button class="vt-pc ${cls[k]} opencard" data-no="${c.no}"><span class="vt-crown">${cls[k]==='p1'?'👑':cls[k]==='p2'?'🥈':'🥉'}</span><span class="vt-img">${cardImg(c)}</span><b>${esc(c.name)}</b><small>${gbpOrCoins(c.g)}${tzTag(c)}</small><i class="vt-step">${cls[k].slice(1)}</i></button>`).join('')}</div>
+    ${L.length>3?`<div class="vt-list">${L.slice(3).map((c,i)=>`<button class="vt-row opencard" data-no="${c.no}"><span class="vt-rank">${i+4}</span><span class="vt-th">${cardImg(c)}</span><span class="vt-tx"><b>${esc(c.name)}</b><small>${esc(c.set||'')}${c.number?' · '+esc(c.number):''}</small>${valueHTML(c.rarity,c.id)}</span></button>`).join('')}</div>`:''}
     <button class="ghost tz-again">⛏️ Dig up my best treasure again</button>
     <p class="hint">Values are rough guides for perfect copies. Bent or scratched cards are worth less, so keep your treasures safe!</p>`;
   out.querySelector('.tz-again').onclick=()=>treasureShow(L[0],L[0].g,0);riseIn(out)})}
@@ -76,7 +79,7 @@ function openWorthCheck(prefill){openSheet('Is it worth anything?',body=>{
   const out=body.querySelector('#wcOut'),inp=body.querySelector('#wcQ');
   const run=async q=>{if(!q.trim())return;out.innerHTML='<div class="loading"><span class="ball"></span></div>';const R=await worthSearch(q);if(!out.isConnected)return;
     out.innerHTML=R===null?'<p class="hint">Couldn\'t reach the card library. Check you\'re online and try again.</p>':!R.length?'<p class="hint">No cards found. Check the number in the bottom corner, or the spelling.</p>':
-      `<div class="sec">${R.length===1?'Here it is':'Which one is it?'}</div><div class="vt-list">${R.map(worthRow).join('')}</div><p class="hint">Prices are rough guides for perfect copies.</p>`;riseIn(out)};
+      `<div class="sec">${R.length===1?'Here it is':'Which one is it?'}</div><div class="vt-list">${R.map(worthRow).join('')}</div><p class="hint">Prices are rough guides for perfect copies.</p>`;riseIn(out);priceRows(out)};
   body.addEventListener('click',e=>{const b=e.target.closest('[data-vbig]');if(b)vaultZoom(b.dataset.vbig)});
   body.querySelector('#wcForm').addEventListener('submit',e=>{e.preventDefault();inp.blur();run(inp.value)});
   body.querySelector('#wcScan')?.addEventListener('click',()=>{scanMode='check';scanCheckCb=hit=>{inp.value=hit;run(hit)};openScanner()});
@@ -95,14 +98,9 @@ function openKeepSafe(){openSheet('Keep it safe',async body=>{body.innerHTML='<p
     const sh=body.querySelector('.tz-shield');sh.querySelector('b').textContent=`${d} of ${L.length}`;sh.querySelector('i').style.setProperty('--p',L.length?d/L.length:0);if(d===L.length&&i.checked)toast('All your treasures are safe! 🛡️')})})}
 
 /* ================= Price risers ================= */
-const RISE_KEY='pokedex.risers.v1';
-async function riserData(){let C={};try{C=JSON.parse(localStorage.getItem(RISE_KEY)||'{}')}catch(e){}
-  const ids=[...new Set(ownedIds())].filter(id=>!/^manual-|^t\d|^x\d/.test(id)&&!(C[id]&&Date.now()-C[id].t<864e5));
-  for(let i=0;i<ids.length;i+=20){const part=ids.slice(i,i+20),j=await tcgTry(`${TCG}?q=${encodeURIComponent(part.map(id=>`id:"${id}"`).join(' OR '))}&pageSize=50&select=id,cardmarket`,3);if(!j)break;
-    part.forEach(id=>C[id]={t:Date.now()});(j.data||[]).forEach(c=>{const p=c.cardmarket?.prices||{};C[c.id]={t:Date.now(),now:p.trendPrice||p.avg7||null,a7:p.avg7||null,a30:p.avg30||null}})}
-  try{localStorage.setItem(RISE_KEY,JSON.stringify(C))}catch(e){}return C}
-function openRisers(){openSheet('Price risers',async body=>{body.innerHTML='<p class="hint vt-load">Checking this month\'s prices…</p>';const C=await riserData();if(!body.isConnected)return;
-  const L=[];const seen=new Set();for(const n in own)own[n].forEach(c=>{if(seen.has(c.id))return;seen.add(c.id);const x=C[c.id];if(!x||!x.now||!x.a30||x.now*EUR_GBP<.5)return;L.push({...c,no:+n,ch:(x.now-x.a30)/x.a30,g:x.now*EUR_GBP})});
+try{localStorage.removeItem('pokedex.risers.v1')}catch(e){} // its own copy of the prices, from before every page shared one
+function openRisers(){openSheet('Price risers',async body=>{body.innerHTML='<p class="hint vt-load">Checking this month\'s prices…</p>';await waitPrices(ownedIds());if(!body.isConnected)return;
+  const L=[];const seen=new Set();for(const n in own)own[n].forEach(c=>{if(seen.has(c.id))return;seen.add(c.id);const x=PRICES[c.id];if(!priceReal(c.id)||x.ch==null||x.g<.5)return;L.push({...c,no:+n,ch:x.ch,g:x.g})});
   const up=L.filter(c=>c.ch>=.08).sort((a,b)=>b.ch-a.ch),down=L.filter(c=>c.ch<=-.08).sort((a,b)=>a.ch-b.ch);
   const row=c=>`<button class="vt-row opencard" data-no="${c.no}"><span class="vt-th">${cardImg(c)}</span><span class="vt-tx"><b>${esc(c.name)}</b><small>${esc(c.set||'')}</small><span class="tz-ch ${c.ch>0?'up':'down'}">${c.ch>0?'▲':'▼'} ${Math.round(Math.abs(c.ch)*100)}%${showGBP()?' · now about '+fmtGBP(Math.round(c.g*100)/100):''}</span></span></button>`;
   body.innerHTML=`<p class="sub">How your cards' prices changed compared with the last month.</p>

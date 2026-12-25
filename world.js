@@ -20,7 +20,7 @@ function tdxMap(c,no){const img=c.image?c.image+'/low.webp':'',big=c.image?c.ima
   const out={id:`tdx-${lang}-${c.id}`,name:c.name,number:c.localId||'',rarity:rarOf(c.rarity),supertype:'Pokémon',_lang:lang,
     images:{small:img||ART(no),large:big||ART(no)},set:{id:`tdx-${lang}-${c.set?.id||''}`,name:c.set?.name||'',printedTotal:c.set?.cardCount?.official||''},
     nationalPokedexNumbers:(c.dexId&&c.dexId.length?c.dexId:[no])};
-  const e=c.pricing?.cardmarket?.trend||c.pricing?.cardmarket?.avg;if(typeof priceSet==='function'){if(e)priceSet(out.id,Math.round(e*EUR_GBP*100)/100);else if(!PRICES[out.id]||PRICES[out.id].e){const g=estOf(out.rarity,'');if(g!=null)priceSet(out.id,g,true)}}return out}
+  if(typeof priceKeep==='function'&&!priceKeep(out.id,tdxShape(c),lang+'/'+c.id,c)&&!priceReal(out.id)){const g=estOf(out.rarity,'');if(g!=null){priceSet(out.id,g,true);PRICES[out.id].s=1}}return out}
 /* TCGdex also lists Pokémon TCG Pocket, the phone game (sets A1, B1a, P-A…). Those cards are never printed on
    paper, and many borrow a real card's picture, so they are never offered as one of his cards. */
 const isPocket=c=>/\/tcgp\//.test(c?.image||'')||(CARD_LANG==='en'&&/^(P-[A-Z]|[A-Z]\d+[a-z]?)-/.test(c?.id||''));
@@ -47,8 +47,6 @@ const _findW=find;find=async function(qs){if(CARD_LANG==='en'){await _findW(qs);
   found=R;if(!R.length){title.textContent=`No ${L} cards found`;out.innerHTML=`<p class="hint">I couldn't find ${L} ${esc(byNo(q.no).name)} cards. You can still add it without the picture.</p>${manualHTML(q.no)}`;return}
   title.textContent=`${WLANG[CARD_LANG][0]} ${L} ${byNo(q.no).name} cards · tap yours`;out.innerHTML=`<div class="picks">${R.map(cardTile).join('')}</div>${manualHTML(q.no)}`};
 const _teW=toEntry;toEntry=function(c){const e=_teW(c);if(c._lang)e.lang=c._lang;return e};
-// these cards' prices come from TCGdex, so the English price lookup leaves them alone
-const _fpW=fetchPrices;fetchPrices=function(ids){return _fpW((ids||[]).filter(id=>!/^tdx-/.test(id)))};
 // a flag on the card back for non-English cards
 const _bhL=backHTML;backHTML=function(p){const h=_bhL(p),L=own[p.no]||[],o=L[Math.min(fav[p.no]||0,L.length-1)];
   return o&&o.lang&&WLANG[o.lang]?h.replace('<div class="cinfo">',`<div class="cinfo">${WLANG[o.lang][0]} ${WLANG[o.lang][1]} card · `):h};

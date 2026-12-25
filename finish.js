@@ -31,12 +31,16 @@ function flSlim(L,sid,priced){return L.map(c=>{const g=priced?gbpOf(c):null;retu
 async function flGet(sid){const L=[];let ok=true;
   for(let page=1;page<=3;page++){const j=await tcgTry(`${TCG}?q=${encodeURIComponent('set.id:'+sid)}&pageSize=250&page=${page}&select=id,name,number,rarity,supertype,images,cardmarket,tcgplayer`,4);if(!j){ok=false;break}
     L.push(...(j.data||[]));if((j.data||[]).length<250)break}
-  if(ok&&L.length)return {t:Date.now(),L:flSlim(L,sid,true)};
+  // cards that library has no price for go to the shared look-up (value.js). After 8 seconds he sees the page, and the rest arrive for next time
+  const more=X=>X.length?Promise.race([priceCards(X.map(c=>c.id)),new Promise(r=>setTimeout(r,8000))]):0;
+  if(ok&&L.length){await more(L.filter(c=>gbpOf(c)==null));return {t:Date.now(),L:flSlim(L,sid,true)}}
   // the price library is having a bad day: the same card list without prices, tried again tomorrow
-  const r=await fetch(`${FL_RAW}cards/en/${sid}.json`);if(!r.ok)throw new Error('library');return {t:Date.now()-5184e5,L:flSlim(await r.json(),sid,false)}}
-function flLoad(sid){if(flMem.has(sid))return flMem.get(sid);const p=(async()=>{const C=await spCache();let c=null;try{const r=C&&await C.match(FL_URL+sid);if(r)c=await r.json()}catch(e){}
+  const r=await fetch(`${FL_RAW}cards/en/${sid}.json`);if(!r.ok)throw new Error('library');const G=await r.json();await more(G);return {t:Date.now()-5184e5,L:flSlim(G,sid,false)}}
+// the same figure as everywhere else in the app
+function flOne(sid,c){c?.L?.forEach(x=>{const id=sid+'-'+x.k;if(priceReal(id)){x.g=PRICES[id].g;delete x.e}});return c}
+function flLoad(sid){if(flMem.has(sid))return flMem.get(sid).then(c=>flOne(sid,c));const p=(async()=>{const C=await spCache();let c=null;try{const r=C&&await C.match(FL_URL+sid);if(r)c=await r.json()}catch(e){}
     if(!c||Date.now()-c.t>6048e5)try{const d=await flGet(sid);c=d;try{C&&await C.put(FL_URL+sid,new Response(JSON.stringify(d),{headers:{'content-type':'application/json'}}))}catch(e){}}catch(e){if(!c)throw e}
-    return c})();flMem.set(sid,p);p.catch(()=>flMem.delete(sid));return p}
+    return c})();flMem.set(sid,p);p.catch(()=>flMem.delete(sid));return p.then(c=>flOne(sid,c))}
 
 /* ---------- which cards count, and which he has ---------- */
 function flSplit(sid,L){const tot=NMS.get(sid)?.tot||0,num=x=>/^\d+$/.test(x.k),main=L.filter(x=>num(x)&&(!tot||+x.k<=tot));return main.length?{main,secret:L.length-main.length}:{main:L,secret:0}}
