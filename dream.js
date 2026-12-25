@@ -9,7 +9,7 @@
    scans for real is a dream come true.
    THE PACKS: every pack ever is listed in dreamsets.js and shown by openAllPacks. A 1st Edition pack has the same cards as
    the normal one, with the stamp: its set id and card ids carry ~1 (base1~1, base1~1-4) and dBase() takes that off again.
-   Tearing the pack and turning the cards (dreamOpen) is in fx.js. Nothing in this file loops. */
+   Tearing the pack and turning the cards (dreamOpen) is in fx.js. The Dream binder, its score and records are in dreambook.js. Nothing in this file loops. */
 const DREAM_KEY='pokedex.dream.v1',DSET_KEY='pokedex.dreamset.v1';let DREAM={cards:{},lvUsed:0,day:'',opened:0};try{DREAM={...DREAM,...JSON.parse(localStorage.getItem(DREAM_KEY)||'{}')}}catch(e){}
 const saveDream=()=>{try{localStorage.setItem(DREAM_KEY,JSON.stringify(DREAM))}catch(e){}if(typeof queueSync==='function')queueSync()};
 const DR_CARDS=5,DR_WAIT=7,DR_GOLD=10,DR_GIFT=10,DR_PER={lv:2,wk:1,star:10,tru:2}; // a level already gives 1 through lvUsed, so 2 more makes 3
@@ -34,7 +34,7 @@ function dreamEarn(){if(document.readyState==='loading'||!DEX.length)return;cons
   const S=DREAM.seen,got=[],up=k=>{const d=Math.max(0,now[k]-(S[k]||0));S[k]=Math.max(S[k]||0,now[k]);return d},c=up('cards'),lv=up('lv'),wk=up('wk'),st=up('star');
   const day=dreamDaily();if(day)got.push([day,day>1?'Your free packs are here':'Your free pack for today']);
   const bulk=c>25; // a backup or another phone's cards arriving all at once: count from there, no prizes
-  const tru=Object.keys(DREAM.cards).filter(id=>R.ids.has(id)&&!DREAM.tru[id]);tru.forEach(id=>{DREAM.tru[id]=1});
+  const tru=Object.keys(DREAM.cards).filter(id=>R.ids.has(id)&&!DREAM.tru[id]);tru.forEach(id=>{DREAM.tru[id]=bulk?1:2}); // 2 = the dream came first
   if(!bulk){DREAM.cp=(DREAM.cp||0)+c;const k=Math.floor(DREAM.cp/DR_CARDS);DREAM.cp-=k*DR_CARDS;if(k)got.push([k,`${k*DR_CARDS} real cards added`]);
     if(lv)got.push([lv*DR_PER.lv,'You levelled up',lv]);if(wk)got.push([wk*DR_PER.wk,'Challenge done']);if(st)got.push([st*DR_PER.star,'Master Star']);
     tru.forEach(id=>{got.push([DR_PER.tru,'']);if(typeof celebLater==='function')celebLater({kind:'dream',id,name:dName(id),img:dImg(id)})})}
@@ -127,7 +127,7 @@ function dreamMs(s,L){const p=L.filter(c=>DREAM.cards[c[0]]).length/L.length,M=D
 // puts a pack's cards in the binder. A card he already owns for real is only marked: a dream comes true when the dream came first
 function dreamKeep(s,P,L){const real=dreamReal().ids,neu=[],mine=[];let dust=0;DREAM.sets=DREAM.sets||{};DREAM.sets[s.id]={name:s.name,n:L.length};
   P.forEach(c=>{const id=c[0],n=!DREAM.cards[id];neu.push(n);mine.push(real.has(id));if(!n)dust+=DR_DUST[rlOf(c[2]).n];else if(real.has(id))DREAM.tru[id]=1;DREAM.cards[id]=(DREAM.cards[id]||0)+1});
-  DREAM.dust=(DREAM.dust||0)+dust;const ms=dreamMs(s,L);saveDream();return {neu,mine,dust,ms}}
+  DREAM.dust=(DREAM.dust||0)+dust;const ms=dreamMs(s,L);const book=dlKept(s,P,neu);saveDream();return {neu,mine,dust,ms,...book}}
 
 /* ---------- opening one ---------- */
 let _dBusy=false;
@@ -161,7 +161,7 @@ function openDream(){dreamEarn();openSheet('Dream packs',async body=>{const n=dr
   body.innerHTML=`<div class="dw-hero">${dFan(n)}<div><b class="dw-n">${n}</b><b>dream pack${n===1?'':'s'} to open</b><small>Pretend packs, just for fun. The cards go in your Dream binder.</small></div></div>
     ${gift?`<p class="dw-gift"><b>${DR_GIFT} packs are a present for you!</b> There are new ways to win packs now, and lots more to do with your cards.</p>`:''}
     ${dMeter()}
-    <button class="vr-door" data-fn="openDreamBinder"><span class="vr-di">📘</span><span><b>My Dream binder</b><small>${dCount(got,'card')} · ${dCount(DREAM.opened,'pack')} opened · ${(DREAM.dust||0).toLocaleString('en-GB')} dream dust</small></span><span class="chev">›</span></button>
+    <button class="vr-door" data-fn="openDreamBinder"><span class="vr-di">📘</span><span><b>My Dream binder</b><small>${dCount(got,'card')} · ${dlAll().every(x=>x.known)?`${dlN(dlScore())} Dream score`:`${dCount(DREAM.opened,'pack')} opened`}</small></span><span class="chev">›</span></button>
     <div class="sec">${n?'Pick a set to open':'Newest sets'}</div><div id="drSets"><p class="hint vt-load">Finding sets…</p></div>
     <button class="vr-door dw-all" data-fn="openAllPacks"><span class="vr-di">🗂️</span><span><b>All packs</b><small>${DR_ALL.length+DR_FIRSTS.length} different packs, back to 1999. 1st Editions too!</small></span><span class="chev">›</span></button>
     <div class="sec">Time machine</div><p class="hint">Old sets from years ago. Each one opens when you've opened enough packs.</p><div class="dw-time" id="drOld"></div>
@@ -172,18 +172,9 @@ function openDream(){dreamEarn();openSheet('Dream packs',async body=>{const n=dr
   S=await recentSets();const box=body.querySelector('#drSets');if(!box?.isConnected)return;if(!S){box.innerHTML='<p class="hint">Couldn\'t reach the card library. Try again in a moment.</p>';return}
   box.innerHTML=`<div class="dr-sets">${S.slice(0,8).map(tile).join('')}</div>${n?'':'<p class="hint">No packs right now, but you can tap a set to see its album.</p>'}`;box.onclick=tap})}
 
-/* ---------- Dream binder: an album for every set ---------- */
+/* ---------- an album for every set (the Dream binder itself is in dreambook.js) ---------- */
 const dThumb=(id,real)=>`<button class="cthumb dw-c" data-vbig="${dImgBig(id)}" data-id="${esc(id)}"><img src="${dImg(id)}" alt="" loading="lazy">${dStamp(id)}${DREAM.cards[id]>1?`<span>×${DREAM.cards[id]}</span>`:''}${real?'<em class="dw-real">REAL</em>':''}</button>`;
-const dZoomer=body=>body.addEventListener('click',e=>{const b=e.target.closest('[data-vbig]');if(!b)return;vaultZoom(b.dataset.vbig);const im=$('.vt-zoom:last-of-type img');if(im&&dIsFirst(b.dataset.id)){const w=document.createElement('div');w.className='dw-zw';im.replaceWith(w);w.append(im);w.insertAdjacentHTML('beforeend',dStamp(b.dataset.id))}});
-function openDreamBinder(){openSheet('My Dream binder',async body=>{const ids=Object.keys(DREAM.cards),real=dreamReal().ids,tru=ids.filter(id=>real.has(id)),H=dHave();
-  body.innerHTML=`<div class="dw-stats"><span><b>${ids.length.toLocaleString('en-GB')}</b>cards</span><span><b>${DREAM.opened.toLocaleString('en-GB')}</b>packs</span><span><b>${tru.length}</b>yours for real</span><span><b>${(DREAM.dust||0).toLocaleString('en-GB')}</b>dream dust</span></div>
-    <p class="hint">These are pretend cards, separate from your real Pokédex. A card you already have turns into dream dust, and dust makes any card you choose.</p>
-    ${ids.length?`<div class="sec">Set albums</div><div class="dw-list" id="dwList"><p class="hint vt-load">Finding sets…</p></div>${tru.length?`<div class="sec">Yours for real</div><div class="cgrid">${tru.slice(-6).reverse().map(id=>dThumb(id,1)).join('')}</div>`:''}
-    <div class="sec">Newest dream cards</div><div class="cgrid">${ids.slice(-12).reverse().map(id=>dThumb(id,real.has(id))).join('')}</div>`:'<p class="hint">Open a dream pack to start your binder!</p>'}`;
-  dZoomer(body);dreamMend(ids);if(!ids.length)return;const S=await dreamSets(),box=body.querySelector('#dwList');if(!box?.isConnected)return;if(!S){box.innerHTML='<p class="hint">Couldn\'t reach the card library. Try again in a moment.</p>';return}
-  const L=S.filter(s=>H[s.id]).sort((a,b)=>H[b.id]/dTotal(b)-H[a.id]/dTotal(a));
-  box.innerHTML=L.map(s=>`<button class="dw-row" data-s="${esc(s.id)}">${setPic(dBase(s.id),'logo','keep')||'<img alt="">'}<span><b>${esc(s.name)}</b>${dBar(H[s.id],dTotal(s))}</span><em>${H[s.id]} of ${dTotal(s)}</em></button>`).join('');
-  box.onclick=e=>{const b=e.target.closest('.dw-row');if(b)openDreamSet(L.find(s=>s.id===b.dataset.s))}})}
+const dZoomer=body=>body.addEventListener('click',e=>{const b=e.target.closest('[data-vbig]');if(b)dlCard(b.dataset.id,b)});
 const dNum=id=>id.slice(dRaw(id).length+1),dSub=id=>DR_SUB[dRaw(id)]?1:0; // extra cards come after the set's own
 function openDreamSet(s){openSheet(s.name,async body=>{body.innerHTML='<p class="hint vt-load">Opening the album…</p>';const L=await dreamSet(s.id);if(!body.isConnected)return;if(!L||!L.length){body.innerHTML='<p class="hint">Couldn\'t open this album. Try again in a moment.</p>';return}
   const real=dreamReal().ids,h=L.filter(c=>DREAM.cards[c[0]]).length,n=dreamPacks(),Z=dMs(L.length),nx=Z.find(m=>h/L.length<m[0]),need=nx?Math.ceil(nx[0]*L.length)-h:0,C=[...L].sort((a,b)=>dSub(a[0])-dSub(b[0])||dNum(a[0]).localeCompare(dNum(b[0]),'en',{numeric:true}));
@@ -207,7 +198,7 @@ async function dreamWish(s,L,c,from){if($('.dw-ov'))return;const R=rlOf(c[2]),co
   let gone=false;const away=async()=>{if(gone)return;gone=true;say.innerHTML='';const B=spot();await play(380,t=>at(B,1-HAND(t/380)));S.end();ov.classList.add('off');setTimeout(()=>ov.remove(),RM?0:260)};
   ov.querySelector('#dwNo').onclick=away;const mk=ov.querySelector('#dwMake');if(!mk)return;
   mk.onclick=async()=>{if(gone||_dBusy||DREAM.cards[c[0]]||DREAM.dust<cost)return;_dBusy=true;mk.disabled=true;
-    try{await dreamPics(s,[c]);DREAM.dust-=cost;DREAM.cards[c[0]]=1;if(dreamReal().ids.has(c[0]))DREAM.tru[c[0]]=1;const ms=dreamMs(s,L);saveDream();
+    try{await dreamPics(s,[c]);DREAM.dust-=cost;DREAM.cards[c[0]]=1;dlNote([c]);if(dreamReal().ids.has(c[0]))DREAM.tru[c[0]]=1;const ms=dreamMs(s,L);saveDream();
       ov.querySelector('.dr-f img').src=dImg(c[0]);say.innerHTML='';sfx?.('ball');
       if(!RM)for(let i=0;i<46;i++){const a=fxRnd(0,TAU),q=fxRnd(200,340),T1=fxRnd(.45,.7);fxAdd(S,'spark',cx+Math.cos(a)*q,cy+Math.sin(a)*q,-Math.cos(a)*q/T1,-Math.sin(a)*q/T1,fxRnd(3,7),i%2?R.c:'#d9b8ff',T1,{drag:0,delay:fxRnd(0,.35)})}
       await play(800,t=>{const u=t/800;inn.style.transform=`rotate(${Math.sin(u*Math.PI*8)*u*3}deg) scale(${1+.06*u})`});let hit=false;
