@@ -7,6 +7,7 @@ A private family Pokédex for real Pokémon trading cards. Open it in a browser,
 - The real card picture is shown in the Pokédex, with levels, XP, rarity reveals, trophies and albums.
 - **Trainer → Design my own card**: make cards from a photo, a drawing on paper or a drawing made in the app. They are kept only on the device, apart from the real collection.
 - **Trainer → Friends and shop → Friends' card book**: two phones side by side swap player cards by scanning a code on the screen. No server, chat or accounts; `friends.js` lists exactly what a code holds.
+- **Trainer → Play and make → Number Clash**: a game for two people sharing one phone, dealt from the real collection (`clash.js` has the rules).
 - The collection is saved on the device only. Use **Albums → Save a backup file** now and then.
 - **Friend links** (`links/`, needs a private key): one link per friend, each opening its own empty Pokédex at `friend/`. Database setup: `links/setup.sql`.
 
