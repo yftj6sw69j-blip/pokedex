@@ -110,7 +110,7 @@ const ybRecs=D=>NM_REC.filter(R=>R[0]!=='val').map(R=>({R,b:nmTop(R[0]==='rare'?
 async function ybRecords(p,D){const L=ybRecs(D),col=ybCol('recs'),K=nmLuck(D.mine),luck=K.x!=null,top=330,step=Math.min(168,(YB_H-90-top-(luck?150:0))/L.length),ch=step-24,cw=ch*63/88,pics=L.map(({b})=>ybCardPic(b.c));p.head(D,'recs',`Records of ${D.y}`,'The biggest, smallest, oldest and strongest');
   for(let i=0;i<L.length;i++){const {R,b}=L[i],y=top+i*step,x=YB_M+cw+34,right=YB_W-YB_M;await p.card(b.c,YB_M,y,cw,0,pics[i]);const vw=p.text(R[4](b.v),right,y+ch/2+22,64,{w:700,c:col,a:'right',max:470,track:-.03});
     p.text(R[1],x,y+ch/2-6,40,{w:700,max:right-x-vw-24});p.text(b.c.name,x,y+ch/2+36,30,{c:YB_GREY,max:right-x-vw-24});if(i<L.length-1)p.line(YB_M,y+step-12,right)}
-  if(luck){const y=top+L.length*step+70;p.text(nmN(K.x,1)+'×',YB_M,y+30,92,{w:700,c:col});p.para(`My luck score. I found ${nmS(K.hits,'big hit')}, and an average collector finds about ${nmN(K.exp,1)} in that many packs.`,YB_M+230,y-14,YB_CW-230,32,{lines:3})}}
+  if(luck){const y=top+L.length*step+70;const lw=p.text(nmN(K.x,1)+'×',YB_M,y+30,92,{w:700,c:col})+36;p.para(`My luck score. I found ${nmS(K.hits,'big hit')}, and an average collector finds about ${nmN(K.exp,1)} in that many packs.`,YB_M+lw,y-14,YB_CW-lw,32,{lines:3})}}
 
 /* ---------- what they are worth: prices from the day the book was made, to look back on ---------- */
 async function ybWorth(p,D){const S=new Set(),L=D.L.slice().sort((a,b)=>xrGBP(b)-xrGBP(a)).filter(c=>xrGBP(c)>0&&!S.has(c.id)&&S.add(c.id)).slice(0,8),col=ybCol('worth'),pics=L.map(c=>ybCardPic(c));p.head(D,'worth','What my cards are worth',`Guide prices on ${ybDay(D.now)}`);
