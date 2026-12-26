@@ -1,0 +1,43 @@
+/* lens.css: Card Lens, the label that sticks to a card (lens.js) */
+.ln-door{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:12px 14px;border-radius:18px;background:var(--panel);border:1px solid var(--line);text-align:left;transition:transform var(--sp-snap-ms) var(--sp-snap)}
+.ln-door:active{transform:scale(.96)}
+.ln-door>i{flex:none;position:relative;width:34px;height:44px;border-radius:6px;background:linear-gradient(160deg,#2b6fe6,#7fe9ff)}
+.ln-door>i em{position:absolute;right:-7px;top:-6px;width:20px;height:13px;border-radius:5px;background:#ffcf3a;border:2px solid #10131f}
+.ln-door>span:nth-child(2){flex:1}.ln-door b{display:block;font:700 16px var(--display)}.ln-door small{color:var(--muted);font-size:13px;line-height:1.3}
+/* the view: no dark surround, the whole table shows. The box is only a hint of where to aim */
+.scanner.cardlens .sc-frame{place-items:start center;padding-top:calc(170px + env(safe-area-inset-top,0px))}
+.cardlens .sc-card{width:min(80vw,calc((100dvh - 430px)/1.397),420px);box-shadow:none;border-color:#ffffff59;overflow:hidden}
+.cardlens .sc-corner,.cardlens .sc-name,.cardlens .sc-type,.cardlens .pl-toggle{display:none}
+.cardlens.ln-held .sc-card{visibility:hidden}
+.cardlens .sc-msg{left:72px;right:72px;font-size:17px;line-height:1.2}
+.cardlens .sc-tip{bottom:calc(32px + env(safe-area-inset-bottom,0px))}.cardlens.ln-had .sc-tip{display:none}
+.ln-line{position:absolute;left:0;right:0;top:0;height:100%;transform:translateY(-100%);background:linear-gradient(transparent 72%,#7fe9ff40 99%,#d9fbff 99.2%);visibility:hidden}
+.ln-read .ln-line{visibility:visible;animation:scanLn calc(var(--L)/2) cubic-bezier(.2,0,0,1) infinite}
+@keyframes scanLn{to{transform:translateY(8%)}}
+/* four corners round the card */
+.ln-ring{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;z-index:1}.ln-held .ln-ring{visibility:visible}
+.ln-ring i{position:absolute;width:24%;aspect-ratio:1;border:0 solid #7fe9ff}
+.ln-ring i:nth-child(1){left:-6px;top:-6px;border-width:4px 0 0 4px;border-top-left-radius:14px}.ln-ring i:nth-child(2){right:-6px;top:-6px;border-width:4px 4px 0 0;border-top-right-radius:14px}
+.ln-ring i:nth-child(3){left:-6px;bottom:-6px;border-width:0 0 4px 4px;border-bottom-left-radius:14px}.ln-ring i:nth-child(4){right:-6px;bottom:-6px;border-width:0 4px 4px 0;border-bottom-right-radius:14px}
+/* the label: it grows out of the top edge of the card, and folds back into it */
+.ln-tag{position:absolute;left:0;top:0;z-index:2;pointer-events:none;--sx:50%;--sh:26px}
+.ln-in{display:flex;align-items:center;gap:10px;max-width:min(74vw,300px);padding:8px 14px 8px 8px;border-radius:14px;background:#0d1530;border:2px solid var(--rc,#7fe9ff);transform-origin:var(--sx) calc(100% + var(--sh));transform:scale(0);transition:transform 220ms var(--exit)}
+.ln-tag.up .ln-in{transform:none;transition:transform var(--sp-lift-ms) var(--sp-lift)}
+.ln-in img{width:42px;border-radius:4px;flex:none}.ln-in span{min-width:0;padding-left:2px}.ln-in b{display:block;font:800 19px/1.12 var(--display);color:#ffe27a}.ln-in small{display:block;margin-top:3px;font-size:13px;color:#fff}.ln-in small i{font-style:normal;color:var(--rc)}
+.ln-tag::after{content:"";position:absolute;left:calc(var(--sx) - 1.5px);top:100%;width:3px;height:var(--sh);border-radius:3px;background:#fff;transform:scaleY(0);transform-origin:bottom;transition:transform 180ms var(--exit)}
+.ln-tag.up::after{transform:none;transition:transform var(--sp-snap-ms) var(--sp-snap)}
+.ln-tally{position:absolute;left:50%;top:calc(66px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:2;padding:5px 13px;border-radius:99px;background:#000b;font:600 13px var(--display);white-space:nowrap}.ln-tally b{color:#ffe27a}.ln-tally[hidden]{display:none}
+/* the panel */
+.ln-panel{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:520px;margin:auto;z-index:4;padding:14px;border-radius:22px;background:#10162c;border:2px solid var(--rc,#ffffff30);box-shadow:0 -10px 40px #000a}
+.ln-panel[hidden]{display:none}.ln-panel.rise{animation:plUp var(--sp-lift-ms) var(--sp-lift) both}.ln-rich{background:linear-gradient(160deg,#3a2c08,#10162c 60%)}
+.ln-top{display:flex;gap:12px;align-items:center}.ln-top>img{width:58px;border-radius:5px;flex:none}.ln-tx{min-width:0}.ln-tx small{color:var(--muted);font-size:13px}
+.ln-val{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 7px;margin:2px 0;min-height:36px;font-size:15px}.ln-val b{font:800 30px/1.15 var(--display);color:#ffe27a;font-variant-numeric:tabular-nums}.ln-val i{font-style:normal;font-size:15px}.ln-val em{font-style:normal;color:var(--muted);font-size:14px}
+.ln-mvs{min-height:18px}.ln-mv{font:600 13px var(--display);color:#cfd6e6}.ln-mv.hi{color:#5be79c}.ln-mv.lo{color:#ff9aa5}
+.ln-say{display:flex;align-items:center;gap:11px;margin-top:11px;padding:9px 11px;border-radius:14px;background:#ffffff12;font-size:14px;line-height:1.3}
+.ln-say b{flex:none;padding:7px 11px;border-radius:10px;font:800 15px var(--display);background:#cfd6e6;color:#10131f}.ln-say small{display:block;color:var(--muted);font-size:12.5px}
+.ln-say.new b{background:#3ddc84;color:#032}.ln-say.wish b{background:#ffcf3a;color:#3a2600}.ln-say.more b{background:#7fe9ff;color:#04222c}
+.ln-btns{display:flex;gap:8px;margin-top:11px}.ln-btns [hidden]{display:none}.ln-btns .cta{flex:1.5;width:auto;margin:0;padding:13px 10px;font-size:17px}.ln-btns .ghost{flex:1;width:auto;margin:0;padding:0 8px;border-radius:18px;font:600 14px var(--display);white-space:nowrap}
+.ln-not{flex:none;align-self:flex-start;margin:-6px -6px 0 auto;padding:8px;color:var(--muted);font-size:12.5px;line-height:1.25;text-align:right;text-decoration:underline}
+.ln-q{font:700 18px var(--display)}.ln-pick{display:flex;gap:10px;margin:10px -14px -4px;padding:0 14px 6px;overflow-x:auto}.ln-pick button{flex:none;width:88px;transition:transform var(--sp-snap-ms) var(--sp-snap)}.ln-pick button:active{transform:scale(.94)}.ln-pick img{width:100%;border-radius:5px}.ln-pick small{display:block;margin-top:3px;font-size:12px;color:var(--muted);line-height:1.2}
+@media (prefers-reduced-motion:reduce){.ln-in,.ln-tag::after,.ln-tag.up .ln-in{transition:none}.ln-read .ln-line,.ln-panel.rise{animation:none}}
+.ln-still{position:absolute;inset:0;width:100%;height:100%}
