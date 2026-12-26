@@ -49,10 +49,11 @@ function cmClip(frame,shine){const pc=([x,y])=>`${(x/CM_W*100).toFixed(2)}% ${(y
   if(shine==='frame')return `polygon(evenodd,0% 0%,100% 0%,100% 100%,0% 100%,0% 0%,${P.join(',')},${P[0]},0% 0%)`;return 'none'}
 
 /* ---------- backgrounds behind a drawing: x 0 to 570, y 0 to 540 ---------- */
-const CM_SCENES=[['rays','Sunburst'],['hills','Hills'],['space','Space'],['sea','Under the sea'],['city','City'],['dots','Comic dots'],['paper','Paper']];
+const CM_SCENES=[['white','White'],['rays','Sunburst'],['hills','Hills'],['space','Space'],['sea','Under the sea'],['city','City'],['dots','Comic dots'],['paper','Paper']];
 const cmMix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 function cmScene(g,k,pow){const [, ,c1,c2,c3]=cmPow(pow),W=CM_AW,H=CM_AH,r=cmRnd(91);
   const lg=(a,b,m)=>{const q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,a);if(m)q.addColorStop(.55,m);q.addColorStop(1,b);return q};
+  if(k==='white'){g.fillStyle='#ffffff';g.fillRect(0,0,W,H);const q=g.createRadialGradient(W/2,H/2,W*.42,W/2,H/2,W*.74);q.addColorStop(0,c1+'00');q.addColorStop(1,c1+'70');g.fillStyle=q;g.fillRect(0,0,W,H);return}
   if(k==='paper'){g.fillStyle='#fbf8ee';g.fillRect(0,0,W,H);g.strokeStyle='#bcd3e855';g.lineWidth=1.5;for(let i=19;i<W;i+=19){g.beginPath();g.moveTo(i,0);g.lineTo(i,H);g.moveTo(0,i);g.lineTo(W,i);g.stroke()}return}
   if(k==='rays'){const q=g.createRadialGradient(W/2,H*.56,20,W/2,H*.56,430);q.addColorStop(0,c1);q.addColorStop(.5,c2);q.addColorStop(1,cmMix(c2,c3,.7));g.fillStyle=q;g.fillRect(0,0,W,H);
     g.fillStyle=c1+'48';for(let i=0;i<16;i++){const a=i*Math.PI/8,b=a+Math.PI/16;g.beginPath();g.moveTo(W/2,H*.56);g.lineTo(W/2+600*Math.cos(a),H*.56+600*Math.sin(a));g.lineTo(W/2+600*Math.cos(b),H*.56+600*Math.sin(b));g.fill()}return}
@@ -141,8 +142,8 @@ async function cmBackPaint(cv,c,w=CM_W*2,by){const icon=await cmIcon(c.power,'#f
 const cmCanvas=(w=Math.round(CM_AW*CM_K),h=Math.round(CM_AH*CM_K))=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 // pos: middle of the photo (0 to 1 across the box), size (1 = fills the box; a cut-out starts a little inside it), turn in degrees
 function cmCompose(c,S,q=1){const cv=cmCanvas(Math.round(CM_AW*CM_K*q),Math.round(CM_AH*CM_K*q)),g=cv.getContext('2d'),k=CM_K*q;g.scale(k,k);g.imageSmoothingQuality='high';cmScene(g,c.scene,c.power);
-  if(S.photo){const p=c.pos,im=S.photo,z=(c.kind==='cut'?Math.min(CM_AW*.86/im.width,CM_AH*.86/im.height):Math.max(CM_AW/im.width,CM_AH/im.height))*p.s;
-    g.save();g.translate(p.x*CM_AW,p.y*CM_AH);g.rotate(p.r*Math.PI/180);if(c.kind==='cut'){g.shadowColor='#0007';g.shadowBlur=16*k;g.shadowOffsetY=7*k}g.drawImage(im,-im.width*z/2,-im.height*z/2,im.width*z,im.height*z);g.restore()}
+  if(S.photo){const p=c.pos,im=S.photo,z=(c.kind==='cut'?Math.min(CM_AW*.95/im.width,CM_AH*.95/im.height):Math.max(CM_AW/im.width,CM_AH/im.height))*p.s;
+    g.save();g.translate(p.x*CM_AW,p.y*CM_AH);g.rotate(p.r*Math.PI/180);if(c.kind==='cut'){const W=c.scene==='white',[, , ,c2,c3]=cmPow(c.power);for(const [q,b,y] of W?[[c2+'59',34,10],[c3+'73',7,3]]:[['#00000080',30,12],['#00000073',6,3]]){g.shadowColor=q;g.shadowBlur=b*k;g.shadowOffsetY=y*k;g.drawImage(im,-im.width*z/2,-im.height*z/2,im.width*z,im.height*z)}g.shadowColor='#0000'}g.drawImage(im,-im.width*z/2,-im.height*z/2,im.width*z,im.height*z);g.restore()}
   if(S.draw)g.drawImage(S.draw,0,0,CM_AW,CM_AH);return cv}
 // photo looks, made once per choice
 const CM_LOOKS=[['','Photo'],['comic','Comic'],['glow','Glow'],['pixel','Pixels']];
@@ -157,34 +158,124 @@ function cmLook(src,look,pow){if(!look||!src)return src;const w=src.width,h=src.
   g.putImageData(D,0,0);return cv}
 
 /* ---------- a drawing on paper, lifted off the page ----------
-   The paper's own brightness is measured in patches, so a shadow across the page doesn't count as ink. Paper reached from
-   the edge of the photo is taken away; white inside his outlines stays. Small gaps in a line are closed first. */
-function cmCut(src){const w=src.width,h=src.height,N=w*h,g=src.getContext('2d',{willReadFrequently:true}),D=g.getImageData(0,0,w,h),d=D.data,n=12,bw=w/n,bh=h/n,G=[];
-  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const H=[[],[],[]];for(let q=(y*bh)|0;q<(y+1)*bh&&q<h;q+=5)for(let p=(x*bw)|0;p<(x+1)*bw&&p<w;p+=5){const j=(q*w+p)*4;for(let k=0;k<3;k++)H[k].push(d[j+k])}G.push(H.map(a=>{a.sort((u,v)=>u-v);return a[Math.floor(a.length*.85)]||255}))}
-  // the light on the page is a smooth surface: fit one through the brightest patches, drop the patches that don't belong (colour, table), fit again
+   First find the sheet: the clear, bright shape with straight sides, so a sofa or a table never comes along. Then take the
+   light out of the paper so it is truly white, and keep his drawing as one solid white shape: only paper reached from the
+   edge of the sheet is taken away, so a pale face stays filled. */
+const cmAreas=(w,h,is)=>{const N=w*h,id=new Int32Array(N),A=[null],Q=new Int32Array(N);for(let s=0;s<N;s++){if(id[s]||!is(s))continue;const a={n:0,edge:false,x0:w,y0:h,x1:0,y1:0},k=A.push(a)-1;let hd=0,tl=0;Q[tl++]=s;id[s]=k;
+    while(hd<tl){const i=Q[hd++],x=i%w,y=(i/w)|0;a.n++;if(x<a.x0)a.x0=x;if(x>a.x1)a.x1=x;if(y<a.y0)a.y0=y;if(y>a.y1)a.y1=y;if(!x||!y||x===w-1||y===h-1)a.edge=true;
+      if(x&&!id[i-1]&&is(i-1)){id[i-1]=k;Q[tl++]=i-1}if(x<w-1&&!id[i+1]&&is(i+1)){id[i+1]=k;Q[tl++]=i+1}if(y&&!id[i-w]&&is(i-w)){id[i-w]=k;Q[tl++]=i-w}if(y<h-1&&!id[i+w]&&is(i+w)){id[i+w]=k;Q[tl++]=i+w}}}return {id,A}};
+const cmGrow=(A,w,h,r)=>{const N=w*h,T=new Uint8Array(N),O=new Uint8Array(N);for(let y=0;y<h;y++){let c=0;for(let x=-r;x<w;x++){if(x+r<w&&A[y*w+x+r])c++;if(x-r-1>=0&&A[y*w+x-r-1])c--;if(x>=0&&c)T[y*w+x]=1}}
+  for(let x=0;x<w;x++){let c=0;for(let y=-r;y<h;y++){if(y+r<h&&T[(y+r)*w+x])c++;if(y-r-1>=0&&T[(y-r-1)*w+x])c--;if(y>=0&&c)O[y*w+x]=1}}return O};
+// the sheet of paper as a small mask, 1 = paper. A page that fills the photo gives all ones
+function cmSheet(src){const k=Math.min(1,320/Math.max(src.width,src.height)),w=Math.round(src.width*k),h=Math.round(src.height*k),N=w*h,s=cmCanvas(w,h),g=s.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(src,0,0,w,h);
+  const d=g.getImageData(0,0,w,h).data,L=new Float32Array(N),V=new Float32Array(N);for(let i=0;i<N;i++)V[i]=Math.min(d[i*4],d[i*4+1],d[i*4+2]);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let t=0,c=0;for(let q=-1;q<2;q++)for(let p=-1;p<2;p++)if(x+p>=0&&x+p<w&&y+q>=0&&y+q<h){t+=V[(y+q)*w+x+p];c++}L[y*w+x]=t/c}
+  const srt=Float32Array.from(L).sort(),lo=srt[(N*.02)|0],hi=srt[(N*.95)|0],C=[];
+  for(let t=1;t<20;t++){const v=lo+(hi-lo)*t/20,R=cmAreas(w,h,i=>L[i]>v);let b=0;R.A.forEach((a,j)=>{if(a&&(!b||a.n>R.A[b].n))b=j});if(!b||R.A[b].n<N*.1)continue;
+    // the outline pulled tight round it, like a rubber band
+    const P=[];for(let y=0;y<h;y++){let a=-1,z=-1;for(let x=0;x<w;x++)if(R.id[y*w+x]===b){if(a<0)a=x;z=x}if(a>=0)P.push([a,y],[z,y])}P.sort((p,q)=>p[0]-q[0]||p[1]-q[1]);
+    const cr=(o,p,q)=>(p[0]-o[0])*(q[1]-o[1])-(p[1]-o[1])*(q[0]-o[0]),half=Z=>{const H=[];for(const p of Z){while(H.length>1&&cr(H[H.length-2],H[H.length-1],p)<=0)H.pop();H.push(p)}H.pop();return H},H=[...half(P),...half([...P].reverse())];
+    const M=new Uint8Array(N);let ha=0;for(let y=0;y<h;y++){let a=1e9,z=-1e9;H.forEach((p,i)=>{const q=H[(i+1)%H.length];if((p[1]<=y&&q[1]>=y)||(q[1]<=y&&p[1]>=y)){const x=p[1]===q[1]?null:p[0]+(q[0]-p[0])*(y-p[1])/(q[1]-p[1]);for(const u of x===null?[p[0],q[0]]:[x]){if(u<a)a=u;if(u>z)z=u}}});for(let x=Math.max(0,Math.ceil(a-.01));x<=z+.01&&x<w;x++){M[y*w+x]=1;ha++}}
+    const out=cmAreas(w,h,i=>R.id[i]!==b);let holes=0;out.A.forEach(a=>{if(a&&!a.edge)holes+=a.n});const solid=Math.min(1,(R.A[b].n+holes)/ha);
+    // how sharply it drops at its sides: paper on a table does, a shadow doesn't
+    let st=0,sn=0;const cx=H.reduce((a,p)=>a+p[0],0)/H.length,cy=H.reduce((a,p)=>a+p[1],0)/H.length;H.forEach((p,i)=>{const q=H[(i+1)%H.length],l=Math.hypot(q[0]-p[0],q[1]-p[1]);if(!l)return;let nx=(q[1]-p[1])/l,ny=-(q[0]-p[0])/l;const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;if((mx-cx)*nx+(my-cy)*ny<0){nx=-nx;ny=-ny}
+      for(let u=0;u<l;u+=2){const x=p[0]+(q[0]-p[0])*u/l,y=p[1]+(q[1]-p[1])*u/l,ox=Math.round(x+nx*4),oy=Math.round(y+ny*4),ix=Math.round(x-nx*4),iy=Math.round(y-ny*4);if(ox<0||oy<0||ox>=w||oy>=h||ix<0||iy<0||ix>=w||iy>=h)continue;sn++;const I=L[iy*w+ix];if(L[oy*w+ox]<I*.86)st++}});
+    if(sn<(w+h)*.12)continue;const sc=solid**3*(st/sn);if(sc>.3)C.push({M,t:v,s:sc})}
+  // a table can look like the sheet too, with the real one inside it. Go in only when what lies between isn't just paper in shadow
+  const top=Math.max(0,...C.map(c=>c.s)),look=is=>{let n=0,a=[0,0,0],r=0;for(let i=0;i<N;i++)if(is(i)){n++;for(let c=0;c<3;c++)a[c]+=d[i*4+c];r+=Math.abs(V[i]-L[i])/(L[i]+1)}const z=a[0]+a[1]+a[2]||1;return {n,c:a.map(v=>v/z),r:r/(n||1)}};
+  let best=C.find(c=>c.s===top)||null;for(const c of C)if(best&&c.t>best.t&&c.s>top*.74){const o=best.M,z=look(i=>o[i]&&!c.M[i]),y=look(i=>c.M[i]&&L[i]>c.t);if(z.n<N*.03||Math.hypot(...z.c.map((v,k)=>v-y.c[k]))>.03||z.r>y.r*2.2)best=c}
+  const M=best?best.M:new Uint8Array(N).fill(1);
+  if(best){// slivers of table inside the rubber band, where the paper curls: they look like the table next to them
+    const B=new Float32Array(N*4),r=14;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(!M[i])continue;let near=false;for(const [p,q] of [[r,0],[-r,0],[0,r],[0,-r]]){const X=x+p,Y=y+q;if(X>=0&&Y>=0&&X<w&&Y<h&&!M[Y*w+X])near=true}if(!near||L[i]>best.t)continue;
+      let n=0,a=[0,0,0];for(let q=-r;q<=r;q+=2)for(let p=-r;p<=r;p+=2){const X=x+p,Y=y+q;if(X<0||Y<0||X>=w||Y>=h||M[Y*w+X])continue;const j=(Y*w+X)*4;n++;for(let c=0;c<3;c++)a[c]+=d[j+c]}if(n){const z=a[0]+a[1]+a[2]+1,e=[0,1,2].map(c=>{let v=0,m=0;for(let q=-2;q<3;q++)for(let p=-2;p<3;p++){const X=x+p,Y=y+q;if(X>=0&&Y>=0&&X<w&&Y<h&&M[Y*w+X]){v+=d[(Y*w+X)*4+c];m++}}return v/m}),o=e[0]+e[1]+e[2]+1;if(Math.hypot(...e.map((v,c)=>v/o-a[c]/z))<.034&&Math.abs(o-z/n)<66)B[i]=1}}
+    // only long ones: a wing or a tail that runs off the side of the page is his drawing
+    const Z=cmAreas(w,h,i=>B[i]);for(let i=0;i<N;i++)if(B[i]){const a=Z.A[Z.id[i]];if(Math.max(a.x1-a.x0,a.y1-a.y0)<Math.max(w,h)*.2)B[i]=0}
+    let go=true;while(go){go=false;for(let i=0;i<N;i++)if(M[i]&&B[i]){const x=i%w,y=(i/w)|0;if((x&&!M[i-1])||(x<w-1&&!M[i+1])||(y&&!M[i-w])||(y<h-1&&!M[i+w])){M[i]=0;go=true}}}}
+  return {M,w,h,all:!best}}
+function cmCut(src){const w=src.width,h=src.height,N=w*h,g=src.getContext('2d',{willReadFrequently:true}),D=g.getImageData(0,0,w,h),d=D.data,n=16,bw=w/n,bh=h/n,G=[],S=cmSheet(src);
+  // the sheet at full size, a hair inside its real edge
+  const off=new Uint8Array(N);for(let y=0;y<h;y++){const Y=Math.min(S.h-1,(y/h*S.h)|0);for(let x=0;x<w;x++)if(!S.M[Y*S.w+Math.min(S.w-1,(x/w*S.w)|0)])off[y*w+x]=1}
+  const rim=S.all?off:cmGrow(off,w,h,Math.round(Math.max(w,h)/170));
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const H=[[],[],[]];let seen=0;for(let q=(y*bh)|0;q<(y+1)*bh&&q<h;q+=5)for(let p=(x*bw)|0;p<(x+1)*bw&&p<w;p+=5){const i=q*w+p;seen++;if(rim[i])continue;for(let k=0;k<3;k++)H[k].push(d[i*4+k])}G.push(H[0].length>seen*.25?H.map(a=>{a.sort((u,v)=>u-v);return a[Math.floor(a.length*.8)]}):null)}
+  // the light on the page is a smooth surface: fit one through the brightest patches, drop the patches that don't belong (colour), fit again
   const base=(x,y)=>[1,x,y,x*x,x*y,y*y],lum=v=>v[0]+v[1]+v[2],at=i=>[(i%n)/n-.5,((i/n)|0)/n-.5];
   const fit=(I,k,m)=>{const A=Array.from({length:m},()=>new Float64Array(m+1));for(const i of I){const b=base(...at(i)),v=k<0?lum(G[i]):G[i][k];for(let r=0;r<m;r++){for(let c=0;c<m;c++)A[r][c]+=b[r]*b[c];A[r][m]+=b[r]*v}}
     for(let r=0;r<m;r++){A[r][r]+=1e-4*I.length;for(let q=r+1;q<m;q++){const f=A[q][r]/A[r][r];for(let c=r;c<=m;c++)A[q][c]-=f*A[r][c]}}const o=new Float64Array(m);for(let r=m-1;r>=0;r--){let v=A[r][m];for(let c=r+1;c<m;c++)v-=A[r][c]*o[c];o[r]=v/A[r][r]}return i=>{const b=base(...at(i));let v=0;for(let r=0;r<m;r++)v+=b[r]*o[r];return v}};
-  let I=[];for(let Y=0;Y<n;Y+=3)for(let X=0;X<n;X+=3){let b=Y*n+X;for(let q=0;q<3;q++)for(let p=0;p<3;p++){const i=(Y+q)*n+X+p;if(lum(G[i])>lum(G[b]))b=i}I.push(b)}
-  const all=G.map((_,i)=>i);for(let z=0;z<9;z++){const m=z<5?3:6,f=fit(I,-1,m),J=z<4?I.filter(i=>lum(G[i])>f(i)*.9):all.filter(i=>Math.abs(lum(G[i])/f(i)-1)<.1);if(J.length>=8)I=J}
+  const all=G.map((v,i)=>v?i:-1).filter(i=>i>=0);if(all.length<9)return null;
+  let I=[];for(let Y=0;Y<n;Y+=4)for(let X=0;X<n;X+=4){let b=-1;for(let q=0;q<4;q++)for(let p=0;p<4;p++){const i=(Y+q)*n+X+p;if(G[i]&&(b<0||lum(G[i])>lum(G[b])))b=i}if(b>=0)I.push(b)}
+  for(let z=0;z<9;z++){const m=z<5?3:6,f=fit(I,-1,m),J=z<4?I.filter(i=>lum(G[i])>f(i)*.9):all.filter(i=>Math.abs(lum(G[i])/f(i)-1)<.09);if(J.length>=6)I=J}
   const m=I.length>20?6:3,ff=[0,1,2].map(k=>fit(I,k,m)),ok=new Set(I),M=G.map((v,i)=>ok.has(i)?v:ff.map(f=>Math.max(40,Math.min(255,f(i)))));
-  const ink=new Uint8Array(N);for(let y=0;y<h;y++){const fy=Math.max(0,Math.min(n-1.001,y/bh-.5)),y0=fy|0,ty=fy-y0;for(let x=0;x<w;x++){const fx=Math.max(0,Math.min(n-1.001,x/bw-.5)),x0=fx|0,tx=fx-x0,a=M[y0*n+x0],b=M[y0*n+x0+1],c=M[(y0+1)*n+x0],e=M[(y0+1)*n+x0+1],i=y*w+x,j=i*4;let lo=1;
-      for(let k=0;k<3;k++){const p=(a[k]*(1-tx)+b[k]*tx)*(1-ty)+(c[k]*(1-tx)+e[k]*tx)*ty,v=Math.min(1,d[j+k]/(p*.97||1));if(v<lo)lo=v;d[j+k]=v*255}if(lo<.83)ink[i]=1}}
-  const grow=(A,r)=>{const T=new Uint8Array(N),O=new Uint8Array(N);for(let y=0;y<h;y++){let c=0;for(let x=-r;x<w;x++){if(x+r<w&&A[y*w+x+r])c++;if(x-r-1>=0&&A[y*w+x-r-1])c--;if(x>=0&&c)T[y*w+x]=1}}
-    for(let x=0;x<w;x++){let c=0;for(let y=-r;y<h;y++){if(y+r<h&&T[(y+r)*w+x])c++;if(y-r-1>=0&&T[(y-r-1)*w+x])c--;if(y>=0&&c)O[y*w+x]=1}}return O};
-  const R=Math.max(2,Math.round(w/170)),fat=grow(ink,R),Q=new Int32Array(N);
-  // joined-up areas of `is` pixels: size, and whether each touches the edge of the photo
-  const areas=is=>{const id=new Int32Array(N),A=[null];for(let s=0;s<N;s++){if(!is(s)||id[s])continue;const a={n:0,edge:false},k=A.push(a)-1;let hd=0,tl=0;Q[tl++]=s;id[s]=k;while(hd<tl){const i=Q[hd++],x=i%w,y=(i/w)|0;a.n++;if(!x||!y||x===w-1||y===h-1)a.edge=true;
-      if(x&&!id[i-1]&&is(i-1)){id[i-1]=k;Q[tl++]=i-1}if(x<w-1&&!id[i+1]&&is(i+1)){id[i+1]=k;Q[tl++]=i+1}if(y&&!id[i-w]&&is(i-w)){id[i-w]=k;Q[tl++]=i-w}if(y<h-1&&!id[i+w]&&is(i+w)){id[i+w]=k;Q[tl++]=i+w}}}return {id,A}};
-  const P=areas(i=>!fat[i]);let border=0,bi=0;for(let x=0;x<w;x++){border+=2;bi+=fat[x]+fat[N-1-x]}for(let y=0;y<h;y++){border+=2;bi+=fat[y*w]+fat[y*w+w-1]}
-  // a table showing all round the paper: then the paper is simply the biggest clear area
-  if(bi/border>.35){let b=0;P.A.forEach((a,k)=>{if(a&&(!b||a.n>P.A[b].n))b=k});if(b)P.A[b].edge=true}
-  let out=new Uint8Array(N);for(let i=0;i<N;i++)if(P.id[i]&&P.A[P.id[i]].edge)out[i]=1;out=grow(out,R);
-  const O=areas(i=>!out[i]),inner=O.A.some(a=>a&&!a.edge&&a.n>N*.02),keep=O.A.map(a=>!!a&&a.n>N*.0004&&!(inner&&a.edge));
-  let x0=w,y0=h,x1=0,y1=0,tot=0;for(let i=0;i<N;i++){if(!O.id[i]||!keep[O.id[i]]){d[i*4+3]=0;continue}tot++;const x=i%w,y=(i/w)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
-  if(tot<N*.006||tot>N*.96)return null;const t=cmCanvas(w,h);t.getContext('2d').putImageData(D,0,0);
-  // a white edge, like a sticker cut out with scissors
-  const e=Math.round(w/95),pd=e+3,cw=x1-x0+1+2*pd,ch=y1-y0+1+2*pd,wh=cmCanvas(cw,ch),q=wh.getContext('2d');for(let i=0;i<20;i++)q.drawImage(t,pd-x0+Math.cos(i*Math.PI/10)*e,pd-y0+Math.sin(i*Math.PI/10)*e);q.globalCompositeOperation='source-in';q.fillStyle='#fff';q.fillRect(0,0,cw,ch);q.globalCompositeOperation='source-over';q.drawImage(t,pd-x0,pd-y0);return wh}
+  const ink=new Uint8Array(N),lw=new Float32Array(N),up=v=>{v=(v-.07)/.89;return v<=0?0:v>=1?1:v};
+  for(let y=0;y<h;y++){const fy=Math.max(0,Math.min(n-1.001,y/bh-.5)),y0=fy|0,ty=fy-y0;for(let x=0;x<w;x++){const i=y*w+x,j=i*4;if(rim[i]){d[j]=d[j+1]=d[j+2]=255;continue}const fx=Math.max(0,Math.min(n-1.001,x/bw-.5)),x0=fx|0,tx=fx-x0,a=M[y0*n+x0],b=M[y0*n+x0+1],c=M[(y0+1)*n+x0],e=M[(y0+1)*n+x0+1],v=[0,0,0];let lo=1;
+      for(let k=0;k<3;k++){const p=(a[k]*(1-tx)+b[k]*tx)*(1-ty)+(c[k]*(1-tx)+e[k]*tx)*ty;v[k]=d[j+k]/(p||1);if(v[k]<lo)lo=v[k]}if(lo<.82)ink[i]=Math.max(...v)-Math.min(...v)>.22||lo<.4?1:2;lw[i]=lo;
+      // paper goes to pure white, pencil gets deeper and brighter
+      const l=v[0]*.3+v[1]*.59+v[2]*.11;const u=up(l)**1.3,q=Math.max(...v)-Math.min(...v),s=(1.6+1.4*clamp01(1-q*4))*clamp01((q-.012)/.025);for(let k=0;k<3;k++)d[j+k]=255*clamp01(u+(v[k]-l)*s)}}
+  // a soft grey shadow, where the paper curls, isn't pencil: pencil is darker than what's next to it
+  {const r=Math.round(Math.max(w,h)/45),I2=new Float64Array((w+1)*(h+1)),I3=new Float64Array((w+1)*(h+1)),sum=(A,a,b,c,e)=>A[e*(w+1)+b]-A[c*(w+1)+b]-A[e*(w+1)+a]+A[c*(w+1)+a];for(let y=0;y<h;y++){let a=0,n=0;for(let x=0;x<w;x++){if(!rim[y*w+x]){a+=lw[y*w+x];n++}I3[(y+1)*(w+1)+x+1]=I3[y*(w+1)+x+1]+n;I2[(y+1)*(w+1)+x+1]=I2[y*(w+1)+x+1]+a}}
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(ink[i]!==2)continue;const a=Math.max(0,x-r),b=Math.min(w,x+r+1),c=Math.max(0,y-r),e=Math.min(h,y+r+1),q=sum(I2,a,b,c,e)/sum(I3,a,b,c,e);ink[i]=lw[i]<q*.9?1:0}}
+  // other doodles that the photo or the scissors cut in half, and their neighbours, are rubbed out. Little things beside him stay
+  {const fat=cmGrow(ink,w,h,1),Z=cmAreas(w,h,i=>fat[i]),A=Z.A,cut=new Uint8Array(A.length);let b=1;A.forEach((a,k)=>{if(a&&a.n>A[b].n)b=k});if(A.length>1){const m=A[b],tx=w*.03,ty=h*.03;
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,k=Z.id[i];if(k&&(!x||!y||x===w-1||y===h-1||rim[i-1]||rim[i+1]||rim[i-w]||rim[i+w]))cut[k]=1}
+    const out=a=>a.x1<m.x0+tx||a.x0>m.x1-tx||a.y1<m.y0+ty||a.y0>m.y1-ty,big=a=>(a.x1-a.x0)*(a.y1-a.y0)>N*.002,gone=A.map((a,k)=>!!a&&k!==b&&!!cut[k]&&out(a)),
+      rub=A.map((a,k)=>!!a&&(gone[k]||k!==b&&out(a)&&A.some((g,q)=>gone[q]&&big(g)&&((a.y0>=g.y0-ty&&a.y1<=g.y1+ty)||(a.x0>=g.x0-tx&&a.x1<=g.x1+tx)))));
+    const E=cmGrow(Uint8Array.from(Z.id,k=>k&&rub[k]?1:0),w,h,3);for(let i=0;i<N;i++)if(E[i]&&!(Z.id[i]&&!rub[Z.id[i]])){ink[i]=0;d[i*4]=d[i*4+1]=d[i*4+2]=255}}}
+  // his drawing: everything that open paper at the sheet's edge can't reach. A wider join is used when a line has gaps
+  const solid=R=>{const fat=cmGrow(ink,w,h,R),P=cmAreas(w,h,i=>!fat[i]),E=new Uint8Array(P.A.length);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(P.id[i]&&(rim[i]||!x||!y||x===w-1||y===h-1))E[P.id[i]]=1}let o=new Uint8Array(N),t=0;for(let i=0;i<N;i++)if(P.id[i]&&E[P.id[i]])o[i]=1;o=cmGrow(o,w,h,R);for(let i=0;i<N;i++)if(!o[i])t++;return {o,t}};
+  const U=Math.max(w,h);let A=solid(Math.max(2,Math.round(U/260)));const B=solid(Math.round(U/95));if(B.t>A.t*1.18)A=B;
+  const O=cmAreas(w,h,i=>!A.o[i]);if(O.A.length<2)return null;let big=1;O.A.forEach((a,k)=>{if(a&&a.n>O.A[big].n)big=k});const a0=O.A[big],keep=O.A.map((a,k)=>!!a&&(k===big||a.n>N*.0004));
+  let x0=w,y0=h,x1=0,y1=0;O.A.forEach((a,k)=>{if(keep[k]){x0=Math.min(x0,a.x0);y0=Math.min(y0,a.y0);x1=Math.max(x1,a.x1);y1=Math.max(y1,a.y1)}});if(a0.n<N*.004)return null;
+  // a smooth white edge all round, like a sticker cut with scissors
+  const e=Math.round(Math.max(x1-x0,y1-y0)/42),pd=e*4,cw=x1-x0+1+2*pd,ch=y1-y0+1+2*pd,t=cmCanvas(cw,ch),q=t.getContext('2d'),T=q.createImageData(cw,ch);
+  const near=cmGrow(ink,w,h,2),K=new Uint8Array(cw*ch);for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(keep[O.id[y*w+x]])K[(y-y0+pd)*cw+x-x0+pd]=1;
+  // K is grown in a circle, small bays are closed, then the edge is rounded off
+  const pic=new Float32Array(cw*ch);{const F=1e6,dist=on=>{const f=new Float32Array(cw*ch);for(let i=0;i<f.length;i++)f[i]=on(i)?0:F;const a=1,b=Math.SQRT2;for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){const i=y*cw+x;let v=f[i];if(x)v=Math.min(v,f[i-1]+a);if(y){v=Math.min(v,f[i-cw]+a);if(x)v=Math.min(v,f[i-cw-1]+b);if(x<cw-1)v=Math.min(v,f[i-cw+1]+b)}f[i]=v}
+      for(let y=ch-1;y>=0;y--)for(let x=cw-1;x>=0;x--){const i=y*cw+x;let v=f[i];if(x<cw-1)v=Math.min(v,f[i+1]+a);if(y<ch-1){v=Math.min(v,f[i+cw]+a);if(x<cw-1)v=Math.min(v,f[i+cw+1]+b);if(x)v=Math.min(v,f[i+cw-1]+b)}f[i]=v}return f};
+    const o=dist(i=>K[i]),far=e*3.2,z=dist(i=>o[i]>far);for(let i=0;i<pic.length;i++)pic[i]=clamp01(z[i]-(far-e)+.5)}
+  for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){const i=(y*cw+x)*4,X=x-pd+x0,Y=y-pd+y0,s=X>=0&&Y>=0&&X<w&&Y<h?Y*w+X:-1,on=s>=0&&(keep[O.id[s]]||near[s]&&!O.id[s]);for(let k=0;k<3;k++)T.data[i+k]=on?Math.min(254,d[s*4+k]):255;T.data[i+3]=pic[y*cw+x]*255}
+  q.putImageData(T,0,0);const cr=pd-e-2,f=cmCanvas(cw-2*cr,ch-2*cr);f.getContext('2d').drawImage(t,-cr,-cr);return f}
+
+/* ---------- a paper drawing, redrawn on his own device ----------
+   His lines are found, smoothed and made bold; his colouring-in is spread until the white gaps close; then each shape is lit.
+   In a cut-out, pure white (255) is the sticker's edge and everything inside his drawing is 254 or less, see cmCut */
+const CM_ARTS=[['toon','Cartoon'],['','My drawing'],['bold','Bold'],['paint','Painted'],['neon','Neon']];
+// a soft blur of plain numbers: a running average, twice each way
+function cmBlur(A,w,h,r,n=2){const m=1/(2*r+1),cl=(v,t)=>v<0?0:v>t?t:v;let S=A;for(let z=0;z<n;z++){const X=new Float32Array(w*h),T=new Float32Array(w*h);
+  for(let y=0;y<h;y++){const o=y*w;let c=0;for(let k=-r;k<=r;k++)c+=S[o+cl(k,w-1)];for(let x=0;x<w;x++){X[o+x]=c*m;c+=S[o+cl(x+r+1,w-1)]-S[o+cl(x-r,w-1)]}}
+  for(let x=0;x<w;x++){let c=0;for(let k=-r;k<=r;k++)c+=X[cl(k,h-1)*w+x];for(let y=0;y<h;y++){T[y*w+x]=c*m;c+=X[cl(y+r+1,h-1)*w+x]-X[cl(y-r,h-1)*w+x]}}S=T}return S}
+function cmInk(src,style,pow){if(!style||!src)return src;const w=src.width,h=src.height,N=w*h,cv=cmCanvas(w,h),g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(src,0,0);const D=g.getImageData(0,0,w,h),d=D.data,U=Math.max(w,h);
+  const L=new Float32Array(N),C=new Float32Array(N),In=new Uint8Array(N);for(let i=0,j=0;i<N;i++,j+=4){const a=d[j],b=d[j+1],c=d[j+2];L[i]=(a*.3+b*.59+c*.11)/255;C[i]=(Math.max(a,b,c)-Math.min(a,b,c))/255;In[i]=d[j+3]>250&&(a<255||b<255||c<255)?1:0}
+  // his lines: darker than what is beside them, and greyer than colouring-in
+  const near=cmBlur(L,w,h,Math.max(3,Math.round(U/110))),raw=new Float32Array(N);for(let i=0;i<N;i++)if(In[i]){const v=(near[i]-L[i])/(near[i]+.05)-C[i]*.46,dark=L[i]<.3&&C[i]<.3?1:0;raw[i]=Math.max(clamp01((v-.03)*8),dark)}
+  // a faint stretch counts when it carries on from a clear line
+  {const Z=cmAreas(w,h,i=>raw[i]>.22),st=new Uint32Array(Z.A.length);for(let i=0;i<N;i++)if(raw[i]>.7)st[Z.id[i]]++;for(let i=0;i<N;i++){const k=Z.id[i];if(!k){raw[i]*=.5;continue}const a=Z.A[k];if(Math.max(a.x1-a.x0,a.y1-a.y0)<U/60||st[k]<a.n*.12)raw[i]=0;else raw[i]=Math.max(raw[i],.62)}}
+  const fat=style==='bold'?1.5:style==='neon'?.85:1.1,r=Math.max(1,Math.round(U/520*fat)),E=cmBlur(cmBlur(raw,w,h,r),w,h,Math.max(1,r>>1),1),ln=new Float32Array(N);for(let i=0;i<N;i++)ln[i]=clamp01((E[i]-(.29-.08*fat))*7);
+  {const f=cmBlur(raw,w,h,1,1);for(let i=0;i<N;i++)ln[i]=Math.max(ln[i],clamp01((f[i]-.42)*3.2)*.9)}
+  // his colours, spread between the lines on a smaller copy. Strong colour counts for more, so it runs into the white gaps
+  const q=Math.max(1,Math.round(U/420)),W=Math.ceil(w/q),H=Math.ceil(h/q),M=W*H;let F=[0,1,2,3].map(()=>new Float32Array(M));const wall=new Uint8Array(M),lk=new Float32Array(M),nn=new Float32Array(M);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,s=((y/q)|0)*W+((x/q)|0),j=i*4;nn[s]++;if(!In[i]){wall[s]|=2;continue}if(ln[i]>.4){lk[s]++;continue}const t=.012+C[i]**1.35;F[3][s]+=t;for(let k=0;k<3;k++)F[k][s]+=t*d[j+k]}
+  for(let s=0;s<M;s++)if(lk[s]>nn[s]*.2)wall[s]|=1;else if(wall[s]&2&&F[3][s]<=0)wall[s]|=1;
+  // two strong colours side by side stay apart (a red smile on a blue tummy): bit 1 = not to the right, bit 2 = not down
+  const A0=[0,1,2,3].map(()=>new Float32Array(M)),no=new Uint8Array(M);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,s=((y/q)|0)*W+((x/q)|0);if(In[i]){A0[3][s]++;for(let k=0;k<3;k++)A0[k][s]+=d[i*4+k]}}
+  {const v=(k,s)=>A0[k][s]/(A0[3][s]||1),str=s=>Math.max(v(0,s),v(1,s),v(2,s))-Math.min(v(0,s),v(1,s),v(2,s))>85,far=(a,b)=>str(a)&&str(b)&&Math.hypot(v(0,a)-v(0,b),v(1,a)-v(1,b),v(2,a)-v(2,b))>105;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const s=y*W+x;if(x<W-1&&(far(s,s+1)||x&&far(s-1,s+1)))no[s]|=1;if(y<H-1&&(far(s,s+W)||y&&far(s-W,s+W)))no[s]|=2}}
+  for(let z=0;z<(style==='paint'?90:170);z++){const G=F.map(a=>new Float32Array(a.length));for(let y=0;y<H;y++)for(let x=0;x<W;x++){const s=y*W+x;if(wall[s]&1)continue;let n=2,a=F[0][s]*2,b=F[1][s]*2,c=F[2][s]*2,e=F[3][s]*2;for(let t=0;t<4;t++){const o=t===0?(x&&!(no[s-1]&1)?s-1:-1):t===1?(x<W-1&&!(no[s]&1)?s+1:-1):t===2?(y&&!(no[s-W]&2)?s-W:-1):(y<H-1&&!(no[s]&2)?s+W:-1);if(o<0||wall[o]&1)continue;n++;a+=F[0][o];b+=F[1][o];c+=F[2][o];e+=F[3][o]}G[0][s]=a/n;G[1][s]=b/n;G[2][s]=c/n;G[3][s]=e/n}F=G}
+  // flatter still for the bold and cartoon looks: each shape leans towards its own average
+  if(style==='bold'||style==='toon'){const Z=cmAreas(W,H,i=>!(wall[i]&1)&&F[3][i]>1e-6),T=Z.A.map(()=>[0,0,0,0]);for(let s2=0;s2<M;s2++){const k=Z.id[s2];if(k){const t=T[k],e=F[3][s2];for(let c=0;c<3;c++)t[c]+=F[c][s2]/e;t[3]++}}
+    for(let s2=0;s2<M;s2++){const k=Z.id[s2];if(k){const t=T[k],e=F[3][s2],m=t[3]>M*.05?0:.7;for(let c=0;c<3;c++)F[c][s2]=(F[c][s2]/e*(1-m)+t[c]/t[3]*m)*e}}}
+  // under the lines the colour of whatever is beside them
+  for(let z=0;z<8;z++){const fill=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){const s=y*W+x;if(F[3][s]>1e-6)continue;for(const o of [x?s-1:-1,x<W-1?s+1:-1,y?s-W:-1,y<H-1?s+W:-1])if(o>=0&&F[3][o]>1e-6){fill.push([s,o]);break}}for(const [s,o] of fill)for(let k=0;k<4;k++)F[k][s]=F[k][o]}
+  const col=[0,1,2].map(k=>{const A=new Float32Array(M);for(let s=0;s<M;s++)A[s]=F[3][s]>1e-6?F[k][s]/F[3][s]:255;return A});
+  // each shape swells towards its middle: that is what the light falls on
+  const op=new Float32Array(N);for(let i=0;i<N;i++)op[i]=In[i]&&ln[i]<.5?1:0;const B=cmBlur(op,w,h,Math.round(U/(style==='paint'?34:46))),fig=cmBlur(Float32Array.from(In),w,h,Math.round(U/22));
+  const [, ,c1,c2,c3]=cmPow(pow),hx=v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)),n1=hx(c1),n3=hx(cmMix(c3,'#05060f',.72)),halo=style==='neon'?cmBlur(ln,w,h,Math.round(U/70)):null,st=Math.max(2,Math.round(U/200));
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,j=i*4;if(!In[i]&&!ln[i]){if(style==='neon'&&d[j+3])for(let k=0;k<3;k++)d[j+k]=n3[k]*.8+(n1[k]-n3[k])*Math.min(1,halo[i]*1.9);continue}
+    const fx=Math.max(0,Math.min(W-1.001,(x+.5)/q-.5)),fy=Math.max(0,Math.min(H-1.001,(y+.5)/q-.5)),X=fx|0,Y=fy|0,tx=fx-X,ty=fy-Y,s=Y*W+X,o=[0,0,0];for(let k=0;k<3;k++){const A=col[k];o[k]=(A[s]*(1-tx)+A[s+1]*tx)*(1-ty)+(A[s+W]*(1-tx)+A[s+W+1]*tx)*ty}
+    let l=o[0]*.3+o[1]*.59+o[2]*.11,ch=Math.max(...o)-Math.min(...o),sat=ch<3?1:1.2+3.4*clamp01(1-ch/62)**1.4;l=Math.min(l,255-ch*sat*.28);for(let k=0;k<3;k++)o[k]=Math.max(0,Math.min(255,l+(o[k]-l)*sat));
+    const x0=Math.max(0,x-st),x1=Math.min(w-1,x+st),y0=Math.max(0,y-st),y1=Math.min(h-1,y+st),lit=((B[y*w+x1]-B[y*w+x0])*.55+(B[y1*w+x]-B[y0*w+x])*.85)*U/200/st*2+(fig[y1*w+x]-fig[y0*w+x])*2.2;
+    if(style==='toon'){const a=clamp01((-lit-.2)*14),b=clamp01((lit-.3)*14);for(let k=0;k<3;k++){o[k]*=1-a*[.26,.24,.13][k];o[k]+=(255-o[k])*b*.5}}
+    if(style==='paint'){const a=clamp01(-lit*1.5),b=clamp01(lit*1.35);for(let k=0;k<3;k++){o[k]*=1-a*[.46,.44,.28][k];o[k]+=(255-o[k])*b*.62}}
+    if(style==='neon'){const e=Math.min(1,halo[i]*1.9);for(let k=0;k<3;k++)o[k]=n3[k]+o[k]*(.12+.36*clamp01((ch-4)/26))+(n1[k]-n3[k])*e*.75}
+    const m=ln[i],t=style==='neon'?[255,255,255].map((v,k)=>v*.72+n1[k]*.28):style==='paint'?o.map((v,k)=>v*.22+[28,20,40][k]):[20,20,32];for(let k=0;k<3;k++)d[j+k]=o[k]+(t[k]-o[k])*m}
+  g.putImageData(D,0,0);return cv}
 
 /* ---------- creature parts: [key, name, size on the picture, svg]. C is his colour, D a darker one ---------- */
 const CM_LN='stroke="#1b1d2b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"';
