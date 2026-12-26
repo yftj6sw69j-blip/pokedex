@@ -113,9 +113,13 @@ function lnTag(){const t=$('#scanner .ln-tag');if(!t)return;const c=LN.list?null
 const lnXP=(c,isNew)=>{const t=tierOf(c.rarity);return (isNew?100:20)+(t==='r'?150:t==='u'?400:0)};
 // what this card means for his own collection
 function lnSay(c){const no=c.nationalPokedexNumbers[0],p=byNo(no),n=(own[no]||[]).filter(x=>x.id===c.id).length;
-  if(n)return {k:'got',t:'Got it',s:n>1?`You have ${n} of this exact card`:'You have this exact card. A second one is a spare to swap'};
+  if(n)return {k:'got',t:'Got it',s:n>1?`You have ${n} of this exact card`:'You have this exact card already'};
   if(!has(no))return wish[no]?{k:'wish',t:'Wish list!',s:`You've been looking for ${p.name}`}:{k:'new',t:'New!',s:`${p.name} isn't in your Pokédex yet`};
   return {k:'more',t:'New card',s:`You have ${p.name}, but not this card`}}
+// where it lives in his real binder, using the binder's own page maths and settings. One pocket per Pokémon, so another
+// print shares the pocket. Any other kind of card: say what goes here and nothing else has to change
+function lnBinder(c){const no=c.nationalPokedexNumbers?.[0];if(!no||typeof bWhere!=='function')return '';bLayout();const w=bWhere(no),many=bBinders()>1;
+  return `<button class="ln-bind" data-ln="binder" style="--bc:${bnCol(w.b)}"><span class="ln-pg" style="--n:${w.cols}" aria-hidden="true">${Array.from({length:BD.pockets},(_,i)=>`<i${i===w.slot-1?' class="on"':''}></i>`).join('')}</span><span><b>${many?`Binder ${w.b}`:'My binder'} · Page ${w.p} · Pocket ${w.slot}</b><small>${has(no)?`Same pocket as your other ${esc(byNo(no).name)}`:`${bSide(w.p)==='left'?'Left':'Right'}-hand page, ${bSpot(w)}`}</small></span><span class="chev" aria-hidden="true">›</span></button>`}
 // how the last week compares with the last month: real Cardmarket figures, never a guess
 function lnMove(id){const P=PRICES[id];if(!priceReal(id)||typeof P.ch!=='number')return '';const n=Math.round(Math.abs(P.ch)*100);
   return n<3?'<span class="ln-mv">→ Steady this month</span>':`<span class="ln-mv ${P.ch>0?'hi':'lo'}">${P.ch>0?'↗':'↘'} ${n}% ${P.ch>0?'above':'below'} its monthly average</span>`}
@@ -123,6 +127,7 @@ async function lnShow(c,same){LN.card=c;LN.list=null;const pn=$('#scanner .ln-pa
   if(same&&pn.dataset.id===c.id&&!pn.hidden)return;pn.dataset.id=c.id;pn.style.setProperty('--rc',L.c);
   pn.innerHTML=`<div class="ln-top"><img src="${esc(c.images.small)}" alt=""><div class="ln-tx"><small>${esc(c.set?.name||'')} · ${esc(c.number)}/${esc(c.set?.printedTotal||'')}</small><div class="ln-val" aria-live="polite">Checking the value…</div><div class="ln-mvs"></div></div><button class="ln-not" data-ln="not">Not this<br>card?</button></div>
     <div class="ln-say ${y.k}"><b>${y.t}</b><span>${esc(y.s)}<small>+${xp} XP if you catch it</small></span></div>
+    ${lnBinder(c)}
     <div class="ln-btns"><button class="ghost" data-ln="wish"${has(no)?' hidden':''}>${wish[no]?'★ On wish list':'☆ Wish list'}</button><button class="ghost" data-ln="grade" hidden>Condition</button><button class="cta" data-ln="catch">Catch it</button></div>`;
   lnRise(pn);await priceCards([c.id]).catch(()=>{});if(LN.card!==c||!pn.isConnected||pn.dataset.id!==c.id)return;
   let {g,est}=cardGBP(c.id);if(g==null){g=estOf(c.rarity,c.set?.id);est=true}
@@ -143,6 +148,7 @@ async function lnTap(e){const k=e.target.closest('[data-lk]');if(k){const c=LN.l
   const b=e.target.closest('[data-ln]'),c=LN.card;if(!b||!c)return;const no=c.nationalPokedexNumbers[0];
   if(b.dataset.ln==='wish'){if(wish[no])delete wish[no];else wish[no]=1;save();b.textContent=wish[no]?'★ On wish list':'☆ Wish list';return}
   if(b.dataset.ln==='not'){const L=(await scanPrints(no).catch(()=>[])).filter(x=>x.id!==c.id);if(!L.length){toast('That is the only one I know');return}LN.seen.delete(c.id);LN.no=no;LN.list=L.slice(0,24);lnAsk();lnTag();return}
+  if(b.dataset.ln==='binder'){closeScanner();await wait(260);openBinder(no);return}
   if(b.dataset.ln==='grade'){closeScanner();await wait(260);openGrade(toEntry(c));return}
   if(b.dataset.ln==='catch'){const snap=LN.on?lnShoot():null;closeScanner();for(let i=0;i<25&&($('#scanner')&&!$('#scanner').hidden||busy);i++)await wait(60);
     // his other prints wait on the page underneath, for "No, show me others"
