@@ -23,8 +23,9 @@ function cmThumb(c){const u=CM.url.get(c.id);if(u&&u[0]===c.thumb)return u[1];if
 const cmToBlob=(cv,t='image/png',q)=>new Promise(r=>cv.toBlob(r,t,q));
 const cmImg=b=>new Promise(res=>{if(!b)return res(null);const u=URL.createObjectURL(b),im=new Image();im.onload=()=>{const c=cmCanvas(im.naturalWidth,im.naturalHeight);c.getContext('2d').drawImage(im,0,0);URL.revokeObjectURL(u);res(c)};im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u});
 // the pictures of one card, ready to paint: src = his photo as saved, photo = with its look, draw = his drawing
-async function cmOpen(c){const [src,draw]=await Promise.all([cmImg(c.photo),cmImg(c.draw)]);const S={src,draw,photo:null};cmRelook(c,S);return S}
+async function cmOpen(c){const [src,draw,red]=await Promise.all([cmImg(c.photo),cmImg(c.draw),cmImg(c.redraw)]);const S={src,draw,red,photo:null};cmRelook(c,S);return S}
 function cmRelook(c,S){if(c.kind!=='cut'){S.photo=c.kind==='photo'?cmLook(S.src,c.look,c.power):S.src;return}
+  if(c.look==='ai'&&S.red){S.photo=S.red;return}
   if(S.inkOf!==S.src){S.inkOf=S.src;S.ink={}}const k=c.look+(c.look==='neon'?c.power:'');S.photo=S.ink[k]=S.ink[k]||cmInk(S.src,c.look,c.power)}
 if(typeof startFresh==='function'){const _sfCm=startFresh;startFresh=function(){try{indexedDB.deleteDatabase(CM_DB)}catch(e){}return _sfCm()}}
 
@@ -50,7 +51,7 @@ function openMaker(){openSheet('My own cards',cmGallery)}
 function cmGallery(body){body.innerHTML='<div class="cm-gal"></div>';const box=body.firstChild,draw=()=>{const L=CM.L;
     box.innerHTML=L.length?`<button class="cta cm-make">Make a new card</button><div class="cm-grid">${[...L].reverse().map(c=>`<button class="cm-slot" data-cm="${c.id}" aria-label="${esc(c.name||'My card')}">${c.thumb?`<img src="${cmThumb(c)}" alt="">`:''}</button>`).join('')}</div>`
       :`<div class="cm-fan" aria-hidden="true"></div><h3 class="cm-t">Invent your own card</h3><p class="cm-p">Take a photo, snap a drawing you made on paper, or draw it right here. Then choose its power, its special move and how it shines.</p><button class="cta cm-make">Make my first card</button>`;
-    box.insertAdjacentHTML('beforeend','<p class="hint cm-note">Your own cards stay in here. They don\'t mix with your real collection, and your photos and drawings never leave this device.</p>');
+    box.insertAdjacentHTML('beforeend','<p class="hint cm-note">Your own cards stay in here. They don\'t mix with your real collection, and your photos and drawings stay on this device unless a grown-up shares them.</p>');
     if(!L.length)Promise.all([0,1,2].map(i=>cmShow(i,420))).then(C=>{const f=box.querySelector('.cm-fan');if(!f)return;C.forEach(c=>f.append(c));requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.add('in')))});
     if(typeof siWatch==='function')siWatch(box,'.cm-slot')};
   if(CM.L)draw();else cmLoad().then(()=>{if(box.isConnected)draw()});
@@ -88,9 +89,10 @@ const _abCm=appBack;appBack=function(){if(cmPadOn){cmPadOn.done();return}if(cmBi
 addEventListener('keydown',e=>{if(e.key==='Escape'&&(cmPadOn||cmBig)){e.stopImmediatePropagation();cmPadOn?cmPadOn.done():cmBig.home()}},true);
 
 /* ---------- print or save: the one way out of the app, so a grown-up opens it ---------- */
-function cmOut(c){const a=6+Math.floor(Math.random()*4),b=6+Math.floor(Math.random()*4);openSheet('Print or save',body=>{
+const cmOut=c=>cmAsk('Print or save',B=>cmOutBody(B,c));
+function cmAsk(title,then){const a=6+Math.floor(Math.random()*4),b=6+Math.floor(Math.random()*4);openSheet(title,body=>{
   body.innerHTML=`<p class="sub">Ask a grown-up to help with this part. What is ${a} × ${b}?</p><form class="find"><input class="search" inputmode="numeric" placeholder="Answer" aria-label="Answer"><button class="go" type="submit">Open</button></form><p class="hint" role="status"></p>`;
-  body.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(+body.querySelector('input').value===a*b)openSheet('Print or save',B=>cmOutBody(B,c),{replace:true});else body.querySelector('.hint').textContent='Not quite. Ask a grown-up to help.'})})}
+  body.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(+body.querySelector('input').value===a*b)openSheet(title,then,{replace:true});else body.querySelector('.hint').textContent='Not quite. Ask a grown-up to help.'})})}
 async function cmOutBody(body,c){body.innerHTML='<div class="cm-outp"></div><button class="cta cm-prn" disabled>Print at real card size</button><button class="ghost cm-sav" disabled>Save or share the picture</button><p class="hint">Printed at 100% it is 63 × 88 mm, the same size as a real card, so it fits a binder pocket. A picture you save or share leaves the app, so think about who will see it if it shows a face.</p>';
   let F,K;try{const S=await cmOpen(c);[F,K]=await Promise.all([cmPaint(document.createElement('canvas'),c,cmCompose(c,S),CM_W*2,cmBy()).then(v=>cmToBlob(v)),cmBackPaint(document.createElement('canvas'),c,CM_W*2,cmBy()).then(v=>cmToBlob(v))])}catch(e){}
   if(!F||!K){toast('The picture could not be made');return}if(!body.isConnected)return;const u=URL.createObjectURL(F),v=URL.createObjectURL(K),name=(c.name||'my card').replace(/[^\w -]+/g,'').trim().replace(/\s+/g,'-').toLowerCase()||'my-card';
@@ -98,8 +100,44 @@ async function cmOutBody(body,c){body.innerHTML='<div class="cm-outp"></div><but
   body.querySelector('.cm-outp').innerHTML=`<img src="${u}" alt="The front of the card"><img src="${v}" alt="The back of the card">`;body.querySelectorAll('button').forEach(b=>b.disabled=false);
   body.querySelector('.cm-prn').onclick=()=>{const p=document.createElement('div');p.className='ckprint cm-print';p.innerHTML=`<img src="${u}" alt=""><img src="${v}" alt="">`;document.body.append(p);const done=()=>{p.remove();removeEventListener('afterprint',done)};addEventListener('afterprint',done);
     Promise.all([...p.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(()=>{try{print()}catch(e){done();toast('Printing isn\'t available here. Save the picture and print that.')}})};
-  body.querySelector('.cm-sav').onclick=async()=>{const f=new File([F],name+'.png',{type:'image/png'});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}return}
-    const l=document.createElement('a');l.href=u;l.download=f.name;document.body.append(l);l.click();l.remove()}}
+  body.querySelector('.cm-sav').onclick=()=>cmGive(new File([F],name+'.png',{type:'image/png'}))}
+
+/* ---------- redraw with a grown-up ----------
+   The app never talks to an AI service. A grown-up takes the clean drawing and the words to the picture tool they use
+   themselves, and brings the new picture back. Only the drawing goes: no name, no words from the card */
+const CM_REDO=[['toon','Cartoon','a polished modern cartoon: clean bold outlines, bright flat colours and simple soft shading'],['film','3D film','a character from a 3D animated family film: soft light, rounded shapes and gentle detail'],['paint','Painted','a richly painted storybook illustration: visible brush strokes, warm light and deep colour'],['clay','Clay','a handmade clay model: rounded shapes, small fingerprints and soft studio light']];
+const cmWords=k=>`Redraw the creature in this picture as finished artwork. Style: ${CM_REDO.find(r=>r[0]===k)[2]}.
+
+Keep it the same creature: the same body shape, the same number of arms, legs, ears, wings and tails, the same face, the same pose and the same colours in the same places. Bring it to life and tidy the lines, but don't add anything that isn't in the drawing.
+
+It is an original creature, so don't make it look like any existing character or brand.
+
+Show the whole creature in the middle, on a plain pure white background. No shadow on the floor, no words, no frame.`;
+// plain white (or see-through, which is made white first) all round the edge: the creature can be lifted off it
+function cmPlain(im){const w=im.width,h=im.height,d=im.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data,P=[],m=3,st=Math.max(1,Math.round((w+h)/400));for(let x=m;x<w-m;x+=st)P.push([x,m],[x,h-1-m]);for(let y=m;y<h-m;y+=st)P.push([m,y],[w-1-m,y]);
+  return P.filter(([x,y])=>{const j=(y*w+x)*4;return Math.min(d[j],d[j+1],d[j+2])>222}).length>P.length*.8}
+function cmRedo(c,S){cmAsk('Redraw with a grown-up',body=>{let k='toon';
+  body.innerHTML=`<p class="sub">Use the AI picture tool you already have, on your own account. Only this drawing goes to it: no name and nothing else from the card.</p>
+    <div class="cm-redo"><canvas aria-label="The drawing that will be saved"></canvas><ol><li>Save the drawing</li><li>Copy the words</li><li>Give both to your picture tool</li><li>Add the new picture here</li></ol></div>
+    <h3 class="cs-h">Style</h3><div class="cs-row pills cm-rs">${CM_REDO.map(([id,n])=>`<button data-rs="${id}" aria-pressed="${id===k}">${n}</button>`).join('')}</div>
+    <button class="ghost cm-r1">1. Save or share the drawing</button><button class="ghost cm-r2">2. Copy the words</button><textarea class="search cm-rw" readonly rows="6" aria-label="The words to copy"></textarea>
+    <label class="cta cm-r3"><span>4. Add the new picture</span><input type="file" accept="image/*"></label>
+    <p class="hint">Your tool keeps what you send it under its own rules, so check those first. The new picture is saved on this device, next to the drawing it came from.</p>`;
+  const cv=body.querySelector('canvas'),im=S.src,pd=Math.round(Math.max(im.width,im.height)*.06),g=cv.getContext('2d'),tx=body.querySelector('textarea');cv.width=im.width+pd*2;cv.height=im.height+pd*2;g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,pd,pd);
+  tx.value=cmWords(k);body.querySelector('.cm-rs').onclick=e=>{const b=e.target.closest('[data-rs]');if(!b)return;k=b.dataset.rs;sfx?.('tap');body.querySelectorAll('[data-rs]').forEach(o=>o.setAttribute('aria-pressed',o===b));tx.value=cmWords(k)};
+  let file=null;cmToBlob(cv).then(b=>{file=new File([b],'drawing.png',{type:'image/png'})}); // made now, because iPhone only shares straight from the tap
+  body.querySelector('.cm-r1').onclick=()=>{if(!file)return;sfx?.('tap');cmGive(file)};
+  body.querySelector('.cm-r2').onclick=async()=>{sfx?.('tap');try{await navigator.clipboard.writeText(tx.value)}catch(e){tx.focus();tx.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}if(!ok){toast('Hold the words below to copy them');return}}toast('Words copied')};
+  body.querySelector('input[type=file]').onchange=async e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;const lab=body.querySelector('.cm-r3');if(lab.classList.contains('busy'))return;lab.classList.add('busy');
+    try{const raw=await cmImg(f);if(!raw){toast('That picture could not be opened');return}const z=Math.min(1,1400/Math.max(raw.width,raw.height)),s=cmCanvas(Math.round(raw.width*z),Math.round(raw.height*z)),q=s.getContext('2d',{willReadFrequently:true});q.fillStyle='#fff';q.fillRect(0,0,s.width,s.height);q.imageSmoothingQuality='high';q.drawImage(raw,0,0,s.width,s.height);
+      await wait(30);const cut=cmPlain(s)?cmCut(s,true):null,pic=cut||s,was={redraw:c.redraw,full:c.full,look:c.look,pos:c.pos,red:S.red};
+      Object.assign(c,{redraw:await cmToBlob(pic,cut?'image/png':'image/jpeg',.9),full:!cut,look:'ai',pos:cut?{x:.5,y:.47,s:.92,r:0}:{x:.5,y:.5,s:1,r:0}});S.red=pic;cmRelook(c,S);
+      try{await cmSave(c,S)}catch(err){Object.assign(c,{redraw:was.redraw,full:was.full,look:was.look,pos:was.pos});S.red=was.red;cmRelook(c,S);toast('No room to save on this device. Free some space first');return}
+      sfx?.('catch');buzz([20,40,30]);if(body.isConnected)backSheet()}finally{lab.classList.remove('busy')}}})}
+// share sheet where there is one, a download where there isn't
+async function cmGive(f){if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}return}const u=URL.createObjectURL(f),l=document.createElement('a');l.href=u;l.download=f.name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
+// the card and its small picture, into his own store on this device
+async function cmSave(c,S){const v=await cmPaint(document.createElement('canvas'),c,cmCompose(c,S,.6),400,cmBy());c.thumb=await cmToBlob(v,'image/jpeg',.86);c.t1=Date.now();if(!CM.L.includes(c))CM.L.push(c);await cmDo('readwrite',s=>s.put(c))}
 
 /* ---------- making a card ---------- */
 const CM_TABS=[['pic','Picture'],['words','Words'],['power','Power'],['frame','Frame'],['shine','Shine'],['stats','Scores']];
@@ -117,8 +155,8 @@ function cmEditor(body,c,S,pair,getTab,setTab){const W=358,H=Math.round(W*CM_H/C
 
   /* saving: a moment after each change, and at once when he leaves. Nothing is saved until he changes something */
   let dirty=false,timer=0,saving=Promise.resolve(),told=false;
-  const flush=()=>{clearTimeout(timer);if(!dirty)return saving;dirty=false;return saving=saving.then(async()=>{const v=await cmPaint(document.createElement('canvas'),c,cmCompose(c,S,.6),400,cmBy());c.thumb=await cmToBlob(v,'image/jpeg',.86);c.t1=Date.now();if(!CM.L.includes(c))CM.L.push(c);
-      try{await cmDo('readwrite',s=>s.put(c))}catch(e){if(!told)toast('No room to save on this device. Free some space first');told=true}
+  const flush=()=>{clearTimeout(timer);if(!dirty)return saving;dirty=false;return saving=saving.then(async()=>{
+      try{await cmSave(c,S)}catch(e){if(!told)toast('No room to save on this device. Free some space first');told=true}
       const s=cmSlot(c.id);if(s)s.innerHTML=`<img src="${cmThumb(c)}" alt="">`;else if(document.querySelector('#sheet .cm-gal'))refreshSheet()})};
   const keep=()=>{dirty=true;clearTimeout(timer);timer=setTimeout(flush,700)};cmEd={flush,touch:()=>{dirty=true}};
 
@@ -146,12 +184,12 @@ function cmEditor(body,c,S,pair,getTab,setTab){const W=358,H=Math.round(W*CM_H/C
   const paintMinis=()=>tray.querySelectorAll('canvas[data-sc]').forEach(cv=>{cv.width=210;cv.height=234;const g=cv.getContext('2d');g.scale(234/CM_AH,234/CM_AH);g.translate(-(CM_AW-CM_AH*210/234)/2,0);cmScene(g,cv.dataset.sc,c.power)});
   // the art styles, each shown on a small copy of his own drawing, one at a time so the page stays quick
   const paintInks=async()=>{const im=S.src,L=[...tray.querySelectorAll('canvas[data-ink]')];if(!im||!L.length)return;const k=Math.min(196/im.width,220/im.height),s=cmCanvas(Math.round(im.width*k*2),Math.round(im.height*k*2)),q=s.getContext('2d',{willReadFrequently:true});q.imageSmoothingQuality='high';q.drawImage(im,0,0,s.width,s.height);
-    for(const cv of L){await wait(16);if(!cv.isConnected||S.src!==im)return;const o=cmInk(s,cv.dataset.ink,c.power),g=cv.getContext('2d');cv.width=210;cv.height=234;g.imageSmoothingQuality='high';g.fillStyle=cmMix(cmPow(c.power)[2],'#ffffff',.45);g.fillRect(0,0,210,234);g.drawImage(o,105-im.width*k/2,117-im.height*k/2,im.width*k,im.height*k)}};
+    for(const cv of L){await wait(16);if(!cv.isConnected||S.src!==im)return;const ai=cv.dataset.ink==='ai',o=ai?S.red:cmInk(s,cv.dataset.ink,c.power),k=Math.min(196/(ai?o:im).width,220/(ai?o:im).height),g=cv.getContext('2d');cv.width=210;cv.height=234;g.imageSmoothingQuality='high';g.fillStyle=cmMix(cmPow(c.power)[2],'#ffffff',.45);g.fillRect(0,0,210,234);const w=(ai?o:im).width*k,h=(ai?o:im).height*k;g.drawImage(o,105-w/2,117-h/2,w,h)}};
   const mini=(f,p)=>{const cv=document.createElement('canvas');cmPaint(cv,{...c,frame:f,power:p,name:' ',title:'',move:'',text:'',no:c.no,stats:[1,1,1,1]},null,168,cmBy());return cv};
   const left=()=>CM_POINTS-c.stats.reduce((a,b)=>a+b,0);
   function draw(){const t=getTab();body.querySelectorAll('[data-cmt]').forEach(b=>{const on=b.dataset.cmt===t;b.setAttribute('aria-selected',on);if(on){const T=b.parentElement;T.scrollTo({left:b.offsetLeft-T.offsetLeft-T.clientWidth/2+b.offsetWidth/2,behavior:RM?'auto':'smooth'})}});tray.style.setProperty('--tc',cmPow(c.power)[3]);tray.scrollTop=0;
     if(t==='pic'){tray.innerHTML=`<div class="cm-src"><button data-cma="draw">${cmSvg('draw')}<b>${S.draw?'Draw more':'Draw it'}</b></button><label>${cmSvg('cam')}<b>${c.kind==='photo'?'New photo':'Add a photo'}</b><input type="file" accept="image/*" data-kind="photo"></label><label>${cmSvg('cut')}<b>Drawing on paper</b><input type="file" accept="image/*" data-kind="cut"></label></div>
-       ${S.photo?`<p class="cs-say">Slide it on the card with one finger. Two fingers make it bigger or turn it.</p><div class="cm-size"><span>Size</span><input type="range" id="cmZoom" min=".3" max="4" step=".02" value="${c.pos.s}" aria-label="Size"><button data-cma="turn">Turn</button><button data-cma="off">Take off</button></div>${c.kind==='photo'?h('Photo look')+`<div class="cs-row pills">${CM_LOOKS.map(([k,n])=>`<button data-cmv="look" data-v="${k}" aria-pressed="${c.look===k}">${n}</button>`).join('')}</div>`:''}${c.kind==='cut'?h('Art style')+row(CM_ARTS.map(([k,n])=>it('look',k,n,`<canvas class="cm-inkp" data-ink="${k}"></canvas>`,c.look===k)).join('')):''}`:''}
+       ${S.photo?`<p class="cs-say">Slide it on the card with one finger. Two fingers make it bigger or turn it.</p><div class="cm-size"><span>Size</span><input type="range" id="cmZoom" min=".3" max="4" step=".02" value="${c.pos.s}" aria-label="Size"><button data-cma="turn">Turn</button><button data-cma="off">Take off</button></div>${c.kind==='photo'?h('Photo look')+`<div class="cs-row pills">${CM_LOOKS.map(([k,n])=>`<button data-cmv="look" data-v="${k}" aria-pressed="${c.look===k}">${n}</button>`).join('')}</div>`:''}${c.kind==='cut'?h('Art style')+row([...(S.red?[['ai','Redrawn']]:[]),...CM_ARTS].map(([k,n])=>it('look',k,n,`<canvas class="cm-inkp" data-ink="${k}"></canvas>`,c.look===k)).join(''))+'<button class="cs-link" data-cma="redo">Redraw with a grown-up</button>':''}`:''}
        ${h('Background')}${row(CM_SCENES.map(([k,n])=>it('scene',k,n,`<canvas data-sc="${k}"></canvas>`,c.scene===k)).join(''))}`;paintMinis();paintInks()}
     if(t==='words')tray.innerHTML=[['name','Name',22,'What is it called?'],['title','Who is it?',30,'Guards the biscuit tin'],['move','Special move',24,'Sock Tornado'],['text','What does the move do?',100,'Makes every sock go missing']].map(([k,l,n,p])=>`<label class="fl">${l}<input data-cmw="${k}" maxlength="${n}" autocomplete="off" enterkeyhint="done" value="${esc(c[k])}" placeholder="${esc(p)}"></label>`).join('')+'<button class="cs-link" data-cma="idea">Give me an idea</button>';
     if(t==='power')tray.innerHTML=`<div class="cm-pows">${CM_POWERS.map(p=>`<button class="cs-it" data-cmv="power" data-v="${p[0]}" aria-pressed="${c.power===p[0]}"><span class="cs-pic"><canvas data-gem="${p[0]}" width="180" height="180"></canvas></span><b>${p[1]}</b></button>`).join('')}</div>`,tray.querySelectorAll('[data-gem]').forEach(async cv=>{const i=await cmIcon(cv.dataset.gem,'#ffffff');cmGem(cv.getContext('2d'),90,88,70,cv.dataset.gem,i)});
@@ -170,8 +208,9 @@ function cmEditor(body,c,S,pair,getTab,setTab){const W=358,H=Math.round(W*CM_H/C
       c.stats=c.stats.map((s,j)=>j===i?v:s);sfx?.('tap');pips();keep();quick()}
     else if(b=q('[data-cma]')){const a=b.dataset.cma;sfx?.('tap');
       if(a==='draw')cmPad(c,S,pair,()=>{keep();quick();draw()});
+      if(a==='redo'){await flush();cmRedo(c,S)}
       if(a==='turn'){c.pos={...c.pos,r:(Math.round(c.pos.r/15)*15+15)%360};keep();quick()}
-      if(a==='off'){S.src=S.photo=null;set({photo:null,kind:'',look:'',pos:{x:.5,y:.5,s:1,r:0}});draw()}
+      if(a==='off'){S.src=S.photo=S.red=null;set({photo:null,redraw:null,full:false,kind:'',look:'',pos:{x:.5,y:.5,s:1,r:0}});draw()}
       if(a==='idea'){Object.assign(c,{name:(cmPick(CM_IDEA.a)+' '+cmPick(CM_IDEA.b)).slice(0,22),title:cmPick(CM_IDEA.t),move:cmPick(CM_IDEA.m),text:cmPick(CM_IDEA.x)});tray.querySelectorAll('[data-cmw]').forEach(i=>i.value=c[i.dataset.cmw]);set({})}}});
   tray.addEventListener('input',e=>{const w=e.target.dataset?.cmw;if(w){c[w]=e.target.value;keep();quick()}if(e.target.id==='cmZoom'){c.pos={...c.pos,s:+e.target.value};keep();quick(.5)}});
   tray.addEventListener('focusin',e=>{if(e.target.dataset?.cmw)setTimeout(()=>e.target.closest('.fl')?.scrollIntoView({block:'start'}),350)});
@@ -180,7 +219,7 @@ function cmEditor(body,c,S,pair,getTab,setTab){const W=358,H=Math.round(W*CM_H/C
     let im=await cmImg(f);if(im){const k=Math.min(1,(kind==='cut'?1400:1200)/Math.max(im.width,im.height));if(k<1){const s=cmCanvas(Math.round(im.width*k),Math.round(im.height*k)),g=s.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(im,0,0,s.width,s.height);im=s}}
     if(!im){lab.classList.remove('busy');toast('That picture could not be opened');return}
     let use=kind;if(kind==='cut'){await wait(30);const cut=cmCut(im);if(cut){im=cut;if(c.kind!=='cut')c.scene='white'}else{use='photo';toast('I couldn\'t find the drawing, so here is the whole photo')}}
-    c.photo=await cmToBlob(im,use==='cut'?'image/png':'image/jpeg',.88);S.src=im;c.kind=use;c.look=use==='cut'?'toon':'';c.pos=use==='cut'?{x:.5,y:.47,s:.92,r:0}:{x:.5,y:.5,s:1,r:0};cmRelook(c,S);sfx?.('pop');set({});draw()});
+    c.redraw=null;c.full=false;S.red=null;c.photo=await cmToBlob(im,use==='cut'?'image/png':'image/jpeg',.88);S.src=im;c.kind=use;c.look=use==='cut'?'toon':'';c.pos=use==='cut'?{x:.5,y:.47,s:.92,r:0}:{x:.5,y:.5,s:1,r:0};cmRelook(c,S);sfx?.('pop');set({});draw()});
   draw()}
 // leaving in any way (back, swipe, app put away) saves first
 const _shCm=closeSheet;closeSheet=async function(a){cmEd?.flush();cmEd=null;return _shCm(a)};
