@@ -1,0 +1,27 @@
+/* yearbook.css: My Card Book (yearbook.js). Every class starts yb-. */
+.yb-st{position:relative;margin:0 -16px;min-height:320px;display:grid;place-items:center;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;background:radial-gradient(80% 60% at 50% 46%,#26304f,transparent 100%)}
+.yb-wait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;color:var(--muted);font:600 15px var(--display)}.yb-wait p{margin:0}
+.yb-bk{position:relative;perspective:2600px;perspective-origin:50% 46%}
+.yb-pg,.yb-left{position:absolute;inset:0;border-radius:2px 6px 6px 2px;background:#fff}
+.yb-un{overflow:hidden;box-shadow:0 14px 34px #0009}.yb-top{transform-origin:0 50%;transform-style:preserve-3d;background:none;will-change:transform}
+/* a quarter page of paper either way is enough: only the edge next to the spine is ever on screen */
+.yb-left{transform:translateX(-100%);border-radius:6px 2px 2px 6px;background:linear-gradient(90deg,#fff 88%,#c9cedb);box-shadow:0 14px 34px #0009}
+.yb-f,.yb-b{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:#fff;backface-visibility:hidden;-webkit-backface-visibility:hidden}.yb-b{transform:rotateY(180deg);background:linear-gradient(90deg,#fff 88%,#c9cedb)}
+.yb-pg canvas{display:block;width:100%;height:100%}
+.yb-f::after,.yb-b::after,.yb-un::after{content:"";position:absolute;inset:0;background:#0b1026;opacity:var(--s,0);pointer-events:none}
+.yb-f::before,.yb-un::before{content:"";position:absolute;z-index:1;inset:0 auto 0 0;width:7%;background:linear-gradient(90deg,#0b102638,transparent);pointer-events:none}
+.yb-bar{display:flex;align-items:center;gap:12px;margin-top:12px}.yb-bar>span{flex:1;min-width:0;text-align:center}.yb-bar b{display:block;font:700 18px/1.25 var(--display);letter-spacing:-.02em}.yb-bar small{font-size:14px;color:var(--muted)}
+.yb-bar button{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);color:var(--fg)}.yb-bar button:disabled{opacity:.3}.yb-bar svg{width:22px;height:22px}
+.yb-p{margin:0 0 12px}
+.yb-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.yb-pics>*{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden}.yb-pics img{display:block;width:100%;height:100%;object-fit:cover}
+.yb-add{display:grid;place-content:center;justify-items:center;gap:6px;border:2px dashed var(--line);font:600 14px var(--display);color:var(--fg);cursor:pointer}.yb-add svg{width:26px;height:26px}.yb-add input{position:absolute;inset:0;opacity:0;font-size:16px;cursor:pointer}
+.yb-add:focus-within{border-color:var(--gold1)}
+.yb-list{display:grid;border-radius:20px;overflow:hidden;background:var(--panel)}
+.yb-list>button{position:relative;display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 16px 10px 0;text-align:left;color:var(--fg)}.yb-list>button+button{box-shadow:inset 0 1px var(--line)}
+.yb-list>button>span:nth-child(2){flex:1;min-width:0}.yb-list b{display:block;font:600 16px/1.25 var(--display)}.yb-list small{font-size:13.5px;color:var(--muted)}
+.yb-tab{flex:none;align-self:stretch;margin:-4px 0;width:10px;border-radius:0 6px 6px 0;background:var(--c)}.yb-list>button:disabled{cursor:default}.yb-list>button:disabled b,.yb-list>button:disabled .yb-tab,.yb-list>button:disabled .yb-tg{opacity:.4}
+.yb-tg{position:relative;flex:none;width:50px;height:30px;border-radius:99px;background:#ffffff2e}.yb-tg i{position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform var(--sp-snap-ms) var(--sp-snap)}
+[aria-checked=true]>.yb-tg{background:#2fae63}[aria-checked=true]>.yb-tg i{transform:translateX(20px)}
+.yb-big{display:block;max-width:100%;max-height:46vh;margin:4px auto 16px;border-radius:16px}.yb-w{margin-bottom:14px}.yb-w textarea{width:100%;min-height:88px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:500 16px/1.4 var(--body);resize:none}
+.yb-prog{height:12px;border-radius:99px;overflow:hidden;background:var(--panel2);margin:14px 0}.yb-prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold1),var(--gold2));transform:scaleX(0);transform-origin:0 50%;transition:transform 300ms var(--glide)}
+a.yb-dl{text-decoration:none;color:var(--fg)}.yb-tips{display:grid;gap:14px;margin:20px 0 6px}.yb-tips p{margin:0;font-size:15px;line-height:1.45;color:var(--muted)}.yb-tips b{display:block;font:700 17px var(--display);color:var(--fg)}
