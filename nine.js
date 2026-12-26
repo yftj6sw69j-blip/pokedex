@@ -78,13 +78,13 @@ const npSrc=c=>{if(c.cid)for(const n in own){const x=own[n].find(x=>x.id===c.cid
 function npCard(c,i){const src=npSrc(c),art=`<span class="np-art"><img src="${ART(c.no)}" alt=""><b>${esc(c.name)}</b>${c.loan?'<em>Loan</em>':''}</span>`;
   return `<button class="np-card" data-i="${i}" style="--c:${tc(c.types[0])[0]};--d:${tc(c.types[0])[1]}" aria-label="${esc(c.name)}, number ${c.no}, ${c.hp} HP, ${c.types.map(t=>T[t]?.[3]||t).join(' and ')}"><span class="np-in">${src?`<img class="np-pic" src="${esc(src)}" alt="" draggable="false">`:art}<span class="np-ty">${c.types.map(npTy).join('')}</span><span class="np-band"><b>#${c.no}</b><em>${c.hp}<small>HP</small></em></span></span></button>`}
 // a picture that can't be loaded: show the Pokémon instead
-document.addEventListener('error',e=>{const im=e.target;if(!im.classList?.contains('np-pic')||!NG)return;const c=NG.G.hand[+im.closest('.np-card').dataset.i];im.outerHTML=`<span class="np-art"><img src="${ART(c.no)}" alt=""><b>${esc(c.name)}</b></span>`},true);
+document.addEventListener('error',e=>{const im=e.target;if(!im.classList?.contains('np-pic')||!NPG)return;const c=NPG.G.hand[+im.closest('.np-card').dataset.i];im.outerHTML=`<span class="np-art"><img src="${ART(c.no)}" alt=""><b>${esc(c.name)}</b></span>`},true);
 
 /* ---------- the page ---------- */
-let NG=null; // the game on screen: {G, B body, mode 'day'|'prac', view 'play'|'count'|'end'|'best', sel, geo, els, at, run}
-const npPage=()=>{const P=Array(9).fill(null);NG.G.pos.forEach((p,i)=>{if(p>=0)P[p]=NG.G.hand[i]});return P};
+let NPG=null; // the game on screen: {G, B body, mode 'day'|'prac', view 'play'|'count'|'end'|'best', sel, geo, els, at, run}
+const npPage=()=>{const P=Array(9).fill(null);NPG.G.pos.forEach((p,i)=>{if(p>=0)P[p]=NPG.G.hand[i]});return P};
 function openNine(){openSheet('Nine Pocket',npOpen)}
-async function npOpen(body){NG=null;
+async function npOpen(body){NPG=null;
   if(!Object.keys(own).length){body.innerHTML='<div class="np-none"><b>You need a card to play</b><p>Add your first card, then come back. One is enough: we will lend you the rest.</p></div>';return}
   if(!NP.seen){npHow(body,true);return}
   body.innerHTML='<p class="hint vt-load">Dealing your cards…</p>';await nmLoad();if(!body.isConnected)return;
@@ -98,32 +98,32 @@ function npStart(body,G,mode){const fresh=G.pos.every(p=>p<0)&&!G.ended;
       ${G.hand.map((_,i)=>`<span class="np-sl" data-s="${i}"></span>`).join('')}${G.hand.map(npCard).join('')}
       ${Array.from({length:9},(_,p)=>`<i class="np-vy" data-p="${p}"></i>`).join('')}<div class="np-end" hidden></div></div>
     <div class="np-foot"><div class="np-say" aria-live="polite"></div><button class="cta np-done">Count it up</button></div></div>`;
-  const q=s=>[...body.querySelectorAll(s)];NG={G,B:body,mode,view:'play',sel:-1,run:0,els:q('.np-card'),pk:q('.np-pk'),vy:q('.np-vy'),ln:q('.np-ln'),sl:q('.np-sl'),at:[],mv:[],shown:0};
-  npFit();npWire();npDraw();NG.shown=npScore(npPage());npPut(NG.shown);
+  const q=s=>[...body.querySelectorAll(s)];NPG={G,B:body,mode,view:'play',sel:-1,run:0,els:q('.np-card'),pk:q('.np-pk'),vy:q('.np-vy'),ln:q('.np-ln'),sl:q('.np-sl'),at:[],mv:[],shown:0};
+  npFit();npWire();npDraw();NPG.shown=npScore(npPage());npPut(NPG.shown);
   if(G.ended&&mode==='day'){npBest(true);return}
   if(fresh)npDealOut();npSay()}
 
 /* sizes: nine cards, the sums down the side and along the bottom, and a tray of 6 × 2, all worked out from the space there is.
    A card is 88/63 as tall as it is wide. */
 const NP_AR=88/63;
-function npFit(){if(!NG)return;const B=NG.B,st=B.querySelector('.np-stage'),W=st.clientWidth,L=18,GR=64,GB=62,g=6,tg=5;
+function npFit(){if(!NPG)return;const B=NPG.B,st=B.querySelector('.np-stage'),W=st.clientWidth,L=18,GR=64,GB=62,g=6,tg=5;
   const avail=innerHeight-$('#sheet .sh-top').offsetHeight-B.querySelector('.np-head').offsetHeight-B.querySelector('.np-foot').offsetHeight-22-Math.max(0,parseFloat(getComputedStyle($('#sheet')).paddingBottom)-110); // 110 = the sheet's own padding, the rest is the iPhone's home bar
   const wide=(W-L-GR-4*g)/3,tw=Math.min((W-5*tg)/6,58,avail*.1),tall=(avail-4*g-GB-12-tg-2*tw*NP_AR)/(3*NP_AR),cw=Math.max(58,Math.min(wide,tall)),ch=cw*NP_AR,th=tw*NP_AR;
   const pw=L+3*cw+4*g+GR,x0=(W-pw)/2,ph=3*ch+4*g+GB,tx=(W-6*tw-5*tg)/2,ty=ph+12;
-  NG.geo={cw,ch,tw,k:tw/cw,g};st.style.cssText=`height:${ty+2*th+tg}px;--tk:${.89*cw/tw}`;NG.B.querySelector('.np').classList.toggle('sm',cw<78);
+  NPG.geo={cw,ch,tw,k:tw/cw,g};st.style.cssText=`height:${ty+2*th+tg}px;--tk:${.89*cw/tw}`;NPG.B.querySelector('.np').classList.toggle('sm',cw<78);
   const box=(e,x,y,w,h)=>{e.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`},px=c=>x0+L+g+c*(cw+g),py=r=>g+r*(ch+g);
   box(B.querySelector('.np-paper'),x0,0,pw,ph);
-  NG.P=NG.pk.map((e,p)=>{const x=px(p%3),y=py(Math.floor(p/3));box(e,x,y,cw,ch);box(NG.vy[p],x,y,cw,ch);return {x,y}});
-  NG.ln.forEach((e,i)=>i<3?box(e,px(3)-g+2,py(i),GR-2,ch):box(e,px(i-3),py(3)-g+2,cw,GB-2));
-  NG.S=NG.sl.map((e,i)=>{const x=tx+i%6*(tw+tg),y=ty+Math.floor(i/6)*(th+tg);box(e,x,y,tw,th);return {x,y}});
+  NPG.P=NPG.pk.map((e,p)=>{const x=px(p%3),y=py(Math.floor(p/3));box(e,x,y,cw,ch);box(NPG.vy[p],x,y,cw,ch);return {x,y}});
+  NPG.ln.forEach((e,i)=>i<3?box(e,px(3)-g+2,py(i),GR-2,ch):box(e,px(i-3),py(3)-g+2,cw,GB-2));
+  NPG.S=NPG.sl.map((e,i)=>{const x=tx+i%6*(tw+tg),y=ty+Math.floor(i/6)*(th+tg);box(e,x,y,tw,th);return {x,y}});
   const en=B.querySelector('.np-end');en.style.cssText=`top:${ty}px;min-height:${2*th+tg}px`;
-  NG.els.forEach((e,i)=>{e.style.width=cw+'px';e.style.height=ch+'px';npSet(i,npHome(i))})}
-const npHome=i=>{const p=NG.G.pos[i];return p>=0?{...NG.P[p],k:1}:{...NG.S[i],k:NG.geo.k}};
-function npSet(i,a){NG.at[i]=a;const e=NG.els[i];e.style.transform=`translate(${a.x}px,${a.y}px) scale(${a.k})`;e.classList.toggle('tray',NG.G.pos[i]<0&&!e.classList.contains('drag'))}
+  NPG.els.forEach((e,i)=>{e.style.width=cw+'px';e.style.height=ch+'px';npSet(i,npHome(i))})}
+const npHome=i=>{const p=NPG.G.pos[i];return p>=0?{...NPG.P[p],k:1}:{...NPG.S[i],k:NPG.geo.k}};
+function npSet(i,a){NPG.at[i]=a;const e=NPG.els[i];e.style.transform=`translate(${a.x}px,${a.y}px) scale(${a.k})`;e.classList.toggle('tray',NPG.G.pos[i]<0&&!e.classList.contains('drag'))}
 // travel: LIFT spring along an arc (control point 18% of the distance to the side)
-function npMove(i,delay=0,D=620){const N=NG,id=N.mv[i]=(N.mv[i]||0)+1,a=N.at[i],b=npHome(i),e=N.els[i];if(Math.hypot(a.x-b.x,a.y-b.y)<1&&Math.abs(a.k-b.k)<.01){npSet(i,b);return Promise.resolve()}
-  e.classList.add('fly');return wait(delay).then(()=>play(D,t=>{if(NG!==N||N.mv[i]!==id)return;const q=t>=D?1:springX(t/1000,SP.lift.T,SP.lift.b),p=arcPoint(a,b,q,.18);npSet(i,{x:p.x,y:p.y,k:lerp(a.k,b.k,q)})})).then(()=>{if(NG===N&&N.mv[i]===id)e.classList.remove('fly')})}
-function npDealOut(){const st=NG.B.querySelector('.np-stage');NG.els.forEach((e,i)=>{npSet(i,{x:st.clientWidth/2-NG.geo.cw/2,y:-NG.geo.ch*1.6,k:NG.geo.k});setTimeout(()=>NG&&npSnd('slip'),RM?0:260+i*50);npMove(i,260+i*50)})} // one card every 3 frames at 60 fps
+function npMove(i,delay=0,D=620){const N=NPG,id=N.mv[i]=(N.mv[i]||0)+1,a=N.at[i],b=npHome(i),e=N.els[i];if(Math.hypot(a.x-b.x,a.y-b.y)<1&&Math.abs(a.k-b.k)<.01){npSet(i,b);return Promise.resolve()}
+  e.classList.add('fly');return wait(delay).then(()=>play(D,t=>{if(NPG!==N||N.mv[i]!==id)return;const q=t>=D?1:springX(t/1000,SP.lift.T,SP.lift.b),p=arcPoint(a,b,q,.18);npSet(i,{x:p.x,y:p.y,k:lerp(a.k,b.k,q)})})).then(()=>{if(NPG===N&&N.mv[i]===id)e.classList.remove('fly')})}
+function npDealOut(){const st=NPG.B.querySelector('.np-stage');NPG.els.forEach((e,i)=>{npSet(i,{x:st.clientWidth/2-NPG.geo.cw/2,y:-NPG.geo.ch*1.6,k:NPG.geo.k});setTimeout(()=>NPG&&npSnd('slip'),RM?0:260+i*50);npMove(i,260+i*50)})} // one card every 3 frames at 60 fps
 
 /* ---------- sounds: our own, made with tone() from polish.js ---------- */
 function npSnd(k,n=0){if(!soundOn||RM)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
@@ -135,33 +135,33 @@ function npSnd(k,n=0){if(!soundOn||RM)return;try{AC=AC||new (window.AudioContext
 
 /* ---------- drawing the sums ---------- */
 const npNext=s=>{const r=s%100;return r?`${100-r} to ${s+100-r}`:''};
-function npDraw(){const P=npPage(),L=npLines(P);NG.L=L;
-  NG.ln.forEach((e,i)=>{const l=L[i],on=k=>k==='climb'?l.climb:!!l[k];e.className=`np-ln ${i<3?'row':'col'} r${l.rules} ${l.n===3?'full':''} ${e.classList.contains('hot')?'hot':''}`;
+function npDraw(){const P=npPage(),L=npLines(P);NPG.L=L;
+  NPG.ln.forEach((e,i)=>{const l=L[i],on=k=>k==='climb'?l.climb:!!l[k];e.className=`np-ln ${i<3?'row':'col'} r${l.rules} ${l.n===3?'full':''} ${e.classList.contains('hot')?'hot':''}`;
     e.innerHTML=l.n?`<b>${l.sum}</b><span class="np-ics">${['trio','climb','hund'].map(k=>`<i class="${k} ${on(k)?'on':''}">${NP_IC[k]}</i>`).join('')}</span>${l.pts?`<em>+${l.pts}</em>`:`<small>${npNext(l.sum)||(l.n<3?'100 more':'')}</small>`}`:`<span class="np-ics">${['trio','climb','hund'].map(k=>`<i class="${k}">${NP_IC[k]}</i>`).join('')}</span>`;
     e.setAttribute('aria-label',`${npName(i)}: ${l.n?`${l.sum} HP, ${l.pts} points`:'empty'}. How it scores`)});
-  NG.vy.forEach((e,p)=>e.classList.toggle('in',!!P[p]));NG.sl.forEach((e,i)=>e.classList.toggle('out',NG.G.pos[i]>=0));
-  NG.B.querySelector('.np').classList.toggle('full',P.every(Boolean))}
-function npPut(v){const G=NG.G,h=NG.B.querySelector('.np-head');h.querySelector('.np-sc b').textContent=npNum(Math.round(v));h.querySelector('.np-bar i').style.transform=`scaleX(${Math.min(1,v/G.best)})`;
-  h.querySelectorAll('.np-goal').forEach((e,k)=>{const on=v>=G.at[k];if(on!==e.classList.contains('on')){e.classList.toggle('on',on);e.querySelector('.np-star').classList.toggle('on',on);if(on&&NG.view!=='best')npSnd('star')}})}
-function npRoll(to,D=420){const N=NG,id=++N.run,a=N.shown;return play(D,t=>{if(NG!==N||N.run!==id)return;N.shown=lerp(a,to,HAND(t/D));npPut(t>=D?to:N.shown)}).then(()=>{if(NG===N&&N.run===id)N.shown=to})}
+  NPG.vy.forEach((e,p)=>e.classList.toggle('in',!!P[p]));NPG.sl.forEach((e,i)=>e.classList.toggle('out',NPG.G.pos[i]>=0));
+  NPG.B.querySelector('.np').classList.toggle('full',P.every(Boolean))}
+function npPut(v){const G=NPG.G,h=NPG.B.querySelector('.np-head');h.querySelector('.np-sc b').textContent=npNum(Math.round(v));h.querySelector('.np-bar i').style.transform=`scaleX(${Math.min(1,v/G.best)})`;
+  h.querySelectorAll('.np-goal').forEach((e,k)=>{const on=v>=G.at[k];if(on!==e.classList.contains('on')){e.classList.toggle('on',on);e.querySelector('.np-star').classList.toggle('on',on);if(on&&NPG.view!=='best')npSnd('star')}})}
+function npRoll(to,D=420){const N=NPG,id=++N.run,a=N.shown;return play(D,t=>{if(NPG!==N||N.run!==id)return;N.shown=lerp(a,to,HAND(t/D));npPut(t>=D?to:N.shown)}).then(()=>{if(NPG===N&&N.run===id)N.shown=to})}
 // the sum for one line, in full
-function npSum(i){const l=NG.L[i],C=NP_LINES[i].map(p=>npPage()[p]).filter(Boolean),plus=C.map(c=>c.hp).join(' + ');if(!l.n)return `<b>${npName(i)}</b> Put three cards here to score.`;
+function npSum(i){const l=NPG.L[i],C=NP_LINES[i].map(p=>npPage()[p]).filter(Boolean),plus=C.map(c=>c.hp).join(' + ');if(!l.n)return `<b>${npName(i)}</b> Put three cards here to score.`;
   if(l.n<3)return `<b>${npName(i)}</b> ${plus}${l.n>1?` = ${l.sum}`:''} HP so far. A card with ${100-l.sum%100} HP makes ${l.sum+100-l.sum%100}.`;
   const w=[];if(l.trio)w.push(`${T[l.trio][3]} trio ${NP_PTS.trio}`);if(l.climb)w.push(l.run?`three in a row ${NP_PTS.run}`:`climb ${NP_PTS.climb}`);if(l.hund)w.push(`hundred ${NP_PTS.hund}`);
   return `<b>${npName(i)}: ${plus} = ${l.sum}</b>${w.length?`${w.join(' + ').replace(/^./,m=>m.toUpperCase())}${l.rules>1?`, × ${l.rules} = <strong>${l.pts}</strong>`:` = <strong>${l.pts}</strong>`}`:`${100-l.sum%100} HP short of ${l.sum+100-l.sum%100}. No points yet.`}`}
-function npSay(html){const s=NG.B.querySelector('.np-say'),n=NG.G.pos.filter(p=>p>=0).length;
-  if(!html){const c=NG.sel>=0&&NG.G.hand[NG.sel];html=c?`<b>${esc(c.name)}</b>#${c.no} · ${c.hp} HP${c.est?' (from the Pokédex)':''} · ${c.types.map(t=>T[t]?.[3]||t).join(' and ')}`:n<9?`<b>${n?`${9-n} pocket${n===8?'':'s'} to fill`:'Fill the nine pockets'}</b>${n?'Tap a sum to see how it scores.':'Drag a card in, or tap it and then a pocket.'}`:'<b>Page full!</b>Swap cards to score more, or count it up.'}
+function npSay(html){const s=NPG.B.querySelector('.np-say'),n=NPG.G.pos.filter(p=>p>=0).length;
+  if(!html){const c=NPG.sel>=0&&NPG.G.hand[NPG.sel];html=c?`<b>${esc(c.name)}</b>#${c.no} · ${c.hp} HP${c.est?' (from the Pokédex)':''} · ${c.types.map(t=>T[t]?.[3]||t).join(' and ')}`:n<9?`<b>${n?`${9-n} pocket${n===8?'':'s'} to fill`:'Fill the nine pockets'}</b>${n?'Tap a sum to see how it scores.':'Drag a card in, or tap it and then a pocket.'}`:'<b>Page full!</b>Swap cards to score more, or count it up.'}
   s.innerHTML=`<span>${html}</span>`}
 
 /* ---------- moving cards ---------- */
-function npSel(i){NG.sel=i;NG.els.forEach((e,j)=>e.classList.toggle('sel',j===i));NG.B.querySelector('.np').classList.toggle('picking',i>=0);npSay()}
+function npSel(i){NPG.sel=i;NPG.els.forEach((e,j)=>e.classList.toggle('sel',j===i));NPG.B.querySelector('.np').classList.toggle('picking',i>=0);npSay()}
 // puts card i in pocket p (-1 = back in the tray). Whoever was there swaps with it
-function npTo(i,p){const G=NG.G,was=G.pos[i],j=p>=0?G.pos.indexOf(p):-1,old=NG.L;if(was===p){npSel(-1);npMove(i);return}
-  G.pos[i]=p;const go=[i];if(j>=0&&j!==i){G.pos[j]=was;go.push(j)}npSel(-1);npDraw();go.forEach(k=>npMove(k));if(NG.mode==='day')npSave();
-  npSnd('slip');buzz(8);let hit=-1;NG.L.forEach((l,k)=>{if(l.pts>old[k].pts){NG.ln[k].animate?.([{scale:1},{scale:1.12},{scale:1}],{duration:360,easing:'cubic-bezier(0.2,0,0,1)'});if(hit<0||l.pts>NG.L[hit].pts)hit=k}});
-  if(hit>=0){setTimeout(()=>npSnd('line',NG?.L[hit]?.rules||1),160);npSay(npSum(hit))}
-  npRoll(NG.L.reduce((s,l)=>s+l.pts,0))}
-function npWire(){const N=NG,B=N.B,st=B.querySelector('.np-stage');let D=null,eat=0;
+function npTo(i,p){const G=NPG.G,was=G.pos[i],j=p>=0?G.pos.indexOf(p):-1,old=NPG.L;if(was===p){npSel(-1);npMove(i);return}
+  G.pos[i]=p;const go=[i];if(j>=0&&j!==i){G.pos[j]=was;go.push(j)}npSel(-1);npDraw();go.forEach(k=>npMove(k));if(NPG.mode==='day')npSave();
+  npSnd('slip');buzz(8);let hit=-1;NPG.L.forEach((l,k)=>{if(l.pts>old[k].pts){NPG.ln[k].animate?.([{scale:1},{scale:1.12},{scale:1}],{duration:360,easing:'cubic-bezier(0.2,0,0,1)'});if(hit<0||l.pts>NPG.L[hit].pts)hit=k}});
+  if(hit>=0){setTimeout(()=>npSnd('line',NPG?.L[hit]?.rules||1),160);npSay(npSum(hit))}
+  npRoll(NPG.L.reduce((s,l)=>s+l.pts,0))}
+function npWire(){const N=NPG,B=N.B,st=B.querySelector('.np-stage');let D=null,eat=0;
   const pocketAt=(x,y)=>{const g=N.geo;let b=-1,bd=g.cw*.75;N.P.forEach((p,i)=>{const d=Math.hypot(x-p.x-g.cw/2,y-p.y-g.ch/2);if(d<bd){bd=d;b=i}});return b};
   const over=p=>N.pk.forEach((e,i)=>e.classList.toggle('over',i===p));
   st.addEventListener('pointerdown',e=>{const c=e.target.closest('.np-card');if(!c||N.view!=='play'||D||e.pointerType==='mouse'&&e.button)return;D={i:+c.dataset.i,id:e.pointerId,x:e.clientX,y:e.clientY,on:false}});
@@ -171,9 +171,9 @@ function npWire(){const N=NG,B=N.B,st=B.querySelector('.np-stage');let D=null,ea
     // it grows to pocket size and sits a little above his finger, so he can see it
     const g=N.geo,q=springX((performance.now()-D.t)/1000,.25,0),bx=e.clientX-D.ox-g.cw/2,by=e.clientY-D.oy-g.ch*(e.pointerType==='touch'?.78:.5);
     npSet(D.i,{x:lerp(D.a.x+dx,bx,q),y:lerp(D.a.y+dy,by,q),k:lerp(D.a.k,1.06,q)});D.p=pocketAt(bx+g.cw/2,by+g.ch/2);over(D.p)});
-  const up=(e,no)=>{if(!D||e.pointerId!==D.id)return;const d=D;D=null;if(!d.on)return;eat=performance.now();over(-1);N.els[d.i].classList.remove('drag');if(NG!==N)return;if(no||N.view!=='play'){npSel(-1);npMove(d.i);return}npTo(d.i,d.p)};
+  const up=(e,no)=>{if(!D||e.pointerId!==D.id)return;const d=D;D=null;if(!d.on)return;eat=performance.now();over(-1);N.els[d.i].classList.remove('drag');if(NPG!==N)return;if(no||N.view!=='play'){npSel(-1);npMove(d.i);return}npTo(d.i,d.p)};
   st.addEventListener('pointerup',e=>up(e));st.addEventListener('pointercancel',e=>up(e,true));
-  B.querySelector('.np').addEventListener('click',e=>{if(performance.now()-eat<80||NG!==N)return;const t=e.target;
+  B.querySelector('.np').addEventListener('click',e=>{if(performance.now()-eat<80||NPG!==N)return;const t=e.target;
     if(t.closest('.np-q')){npSnd('pick');openSheet('How to play',b=>npHow(b));return}
     if(N.view==='count'){N.skip=true;return}
     const l=t.closest('.np-ln');if(l){npSel(-1);const i=+l.dataset.l;N.ln.forEach((x,k)=>x.classList.toggle('hot',k===i));NP_LINES[i].forEach((p,k)=>npHop(p,k*66));npSay(npSum(i));npSnd('pick');setTimeout(()=>l.classList.remove('hot'),1400);return}
@@ -184,17 +184,17 @@ function npWire(){const N=NG,B=N.B,st=B.querySelector('.np-stage');let D=null,ea
     if(c){const i=+c.dataset.i,s=N.sel;if(s===i){if(N.G.pos[i]>=0)npTo(i,-1);else npSel(-1);return}if(s>=0&&N.G.pos[i]>=0){npTo(s,N.G.pos[i]);return}npSel(i);npSnd('pick');return}
     if(k){if(N.sel>=0)npTo(N.sel,+k.dataset.p);return}
     if(N.sel>=0)npSel(-1)})}
-addEventListener('resize',()=>{if(NG?.B.isConnected)npFit()});
+addEventListener('resize',()=>{if(NPG?.B.isConnected)npFit()});
 // a hop: up 8% of its height and back, sin² so it starts and lands at rest
-function npHop(p,delay=0){const i=NG.G.pos.indexOf(p);if(i<0||RM)return;const e=NG.els[i].firstElementChild,h=NG.geo.ch*.08;wait(delay).then(()=>play(420,t=>{e.style.transform=t>=420?'':`translateY(${-h*Math.sin(Math.PI*t/420)**2}px)`}))}
+function npHop(p,delay=0){const i=NPG.G.pos.indexOf(p);if(i<0||RM)return;const e=NPG.els[i].firstElementChild,h=NPG.geo.ch*.08;wait(delay).then(()=>play(420,t=>{e.style.transform=t>=420?'':`translateY(${-h*Math.sin(Math.PI*t/420)**2}px)`}))}
 
 /* ---------- counting up ---------- */
-async function npCount(){const N=NG,G=N.G,L=N.L,total=L.reduce((s,l)=>s+l.pts,0);if(N.view!=='play'||G.pos.filter(p=>p>=0).length<9)return;npSel(-1);N.view='count';N.skip=false;const box=N.B.querySelector('.np');box.classList.add('counting');
-  const pause=async ms=>{for(let t=0;t<ms&&!N.skip&&NG===N;t+=50)await wait(50)};N.run++;N.shown=0;npPut(0);let s=0,k=0;await pause(260);
-  for(let i=0;i<6&&NG===N&&!N.skip;i++){const l=L[i];N.ln[i].classList.add('hot');npSay(npSum(i)+(i?'':' <i>Tap to skip</i>'));
+async function npCount(){const N=NPG,G=N.G,L=N.L,total=L.reduce((s,l)=>s+l.pts,0);if(N.view!=='play'||G.pos.filter(p=>p>=0).length<9)return;npSel(-1);N.view='count';N.skip=false;const box=N.B.querySelector('.np');box.classList.add('counting');
+  const pause=async ms=>{for(let t=0;t<ms&&!N.skip&&NPG===N;t+=50)await wait(50)};N.run++;N.shown=0;npPut(0);let s=0,k=0;await pause(260);
+  for(let i=0;i<6&&NPG===N&&!N.skip;i++){const l=L[i];N.ln[i].classList.add('hot');npSay(npSum(i)+(i?'':' <i>Tap to skip</i>'));
     if(l.pts){NP_LINES[i].forEach((p,j)=>npHop(p,j*66));npSnd('count',k++);buzz(10);s+=l.pts;npRoll(s,500);await pause(l.rules>1?1700:1300)}else await pause(500);N.ln[i].classList.remove('hot')} // long enough to read the sum
-  N.ln.forEach(e=>e.classList.remove('hot'));if(NG!==N||!N.B.isConnected)return;N.run++;N.shown=total;npPut(total);box.classList.remove('counting');npEnd(total)}
-function npEnd(total){const N=NG,G=N.G,st=npStars(G,total),day=N.mode==='day',better=total>G.top,rec=day&&total>NP.top&&NP.pages>0;N.view='end';
+  N.ln.forEach(e=>e.classList.remove('hot'));if(NPG!==N||!N.B.isConnected)return;N.run++;N.shown=total;npPut(total);box.classList.remove('counting');npEnd(total)}
+function npEnd(total){const N=NPG,G=N.G,st=npStars(G,total),day=N.mode==='day',better=total>G.top,rec=day&&total>NP.top&&NP.pages>0;N.view='end';
   if(day&&!G.top)NP.pages++;if(better)G.top=total;G.stars=Math.max(G.stars,st);if(day){NP.top=Math.max(NP.top,total);NP.pct=Math.max(NP.pct,Math.round(total/G.best*100));npSave()}
   const won=npPrize(G),next=G.at.find(a=>a>total),pct=Math.round(total/G.best*100);
   const say=won?'You won a dream pack!':rec?'Your best score ever!':['Good start!','One star!','Two stars!','Three stars!'][st];
@@ -204,16 +204,16 @@ function npEnd(total){const N=NG,G=N.G,st=npStars(G,total),day=N.mode==='day',be
   npPanel(true);npSay(`<b>${npNum(total)} points</b>${pct>100?'':`${pct}% of the best page, ${npNum(G.best)}`}`);
   en.querySelectorAll('.np-star.on').forEach((e,k)=>e.animate?.([{transform:'scale(0)'},{transform:'scale(1)'}],{duration:RM?0:560,delay:RM?0:120+k*130,fill:'backwards',easing:getComputedStyle(document.documentElement).getPropertyValue('--sp-lift')||'ease-out'}));
   if(st)for(let k=0;k<st;k++)setTimeout(()=>npSnd('star'),160+k*130);
-  if(won||total>=G.best){const r=en.getBoundingClientRect();setTimeout(()=>{if(NG!==N||document.hidden)return;sfx('level');buzz([20,40,30]);fxPop(document.body,innerWidth/2,Math.min(innerHeight-120,r.top+50),['#ffd23f','#ffffff','#a55bff','#5bd8ff'],50,.8)},RM?0:420)}}
+  if(won||total>=G.best){const r=en.getBoundingClientRect();setTimeout(()=>{if(NPG!==N||document.hidden)return;sfx('level');buzz([20,40,30]);fxPop(document.body,innerWidth/2,Math.min(innerHeight-120,r.top+50),['#ffd23f','#ffffff','#a55bff','#5bd8ff'],50,.8)},RM?0:420)}}
 // the result slides up over the tray like a slip of paper, and back down
-function npPanel(on){const en=NG.B.querySelector('.np-end'),box=NG.B.querySelector('.np');if(on){en.hidden=false;en.style.transition='none';en.style.clipPath='inset(0 0 100% 0)';en.style.transform='translateY(40px)';void en.offsetWidth;en.style.transition='';en.style.clipPath='inset(0 0 0 0)';en.style.transform='none'}else en.hidden=true;box.classList.toggle('ended',on);const st=NG.B.querySelector('.np-stage');st.style.minHeight=on?en.offsetTop+en.offsetHeight+'px':''}
-function npAct(b){const N=NG,k=b.dataset.np;npSnd('pick');
+function npPanel(on){const en=NPG.B.querySelector('.np-end'),box=NPG.B.querySelector('.np');if(on){en.hidden=false;en.style.transition='none';en.style.clipPath='inset(0 0 100% 0)';en.style.transform='translateY(40px)';void en.offsetWidth;en.style.transition='';en.style.clipPath='inset(0 0 0 0)';en.style.transform='none'}else en.hidden=true;box.classList.toggle('ended',on);const st=NPG.B.querySelector('.np-stage');st.style.minHeight=on?en.offsetTop+en.offsetHeight+'px':''}
+function npAct(b){const N=NPG,k=b.dataset.np;npSnd('pick');
   if(k==='on'){npPanel(false);N.view='play';npSay()}
   else if(k==='pack')openDream();
   else if(k==='prac'){const G=npGame('practice '+Date.now()+Math.random());if(G)npStart(N.B,G,'prac')}
   else if(k==='best'){ // seeing the answer ends today's puzzle, so ask once
     if(N.mode==='day'&&!N.G.ended&&!b.classList.contains('sure')){b.classList.add('sure');b.textContent=N.G.won?'Tap again to see it':'Tap again to finish today';npSay(`<b>This ends today's puzzle</b>${N.G.won?'Your pack and score are safe.':'You can still win a pack if you keep trying.'}`);return}npBest()}}
-function npBest(quiet){const N=NG,G=N.G,mine=G.top;N.view='best';N.sel=-1;if(N.mode==='day'&&!G.ended){G.ended=1;npSave()}
+function npBest(quiet){const N=NPG,G=N.G,mine=G.top;N.view='best';N.sel=-1;if(N.mode==='day'&&!G.ended){G.ended=1;npSave()}
   N.G={...G,pos:G.hand.map((_,i)=>G.sol.indexOf(i))};npDraw(); // a copy, so his own page stays as he left it
   if(quiet){N.els.forEach((_,i)=>npSet(i,npHome(i)));N.shown=G.best;npPut(G.best)}else{N.els.forEach((_,i)=>npMove(i,i*33));npRoll(G.best,900);npSnd('line',3)}
   const en=N.B.querySelector('.np-end');en.innerHTML=`<div class="np-res"><b>The best page: ${npNum(G.best)}</b><p>${mine?`Your best was ${npNum(mine)}. `:''}Tap a sum to see how it scores.${N.mode==='day'?' A new puzzle comes tomorrow.':''}</p></div><div class="np-btns"><button class="np-b gold" data-np="prac">Play a practice page</button></div>`;npPanel(true);

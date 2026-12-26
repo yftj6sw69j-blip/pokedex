@@ -21,7 +21,6 @@
 .dw-ways{display:grid;border-radius:18px;background:var(--panel);overflow:hidden}
 .dw-way{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;text-align:left}.dw-way+.dw-way{border-top:1px solid var(--line)}.dw-way>span{flex:1;display:grid;gap:3px}.dw-way b{font:700 15px var(--display)}.dw-way small{font-size:13px;color:var(--muted)}
 .dw-way em{flex:none;min-width:44px;font:700 17px var(--display);font-style:normal;text-align:right;color:#d9b8ff;white-space:nowrap}
-.dw-stats{display:grid;grid-template-columns:repeat(4,1fr);padding:14px 6px;border-radius:20px;background:#241352;text-align:center}.dw-stats span{font-size:12px;color:#e2d6fa}.dw-stats b{display:block;font:700 22px var(--display);color:#fff;font-variant-numeric:tabular-nums}
 .dw-list{display:grid;gap:8px}.dw-row{display:grid;grid-template-columns:74px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--panel);text-align:left;transition:transform var(--sp-snap-ms) var(--sp-snap)}.dw-row:active,.dw-home:active,.dw-gap:active{transform:scale(.97)}
 .dw-row img{width:74px;height:34px;object-fit:contain}.dw-row b{display:block;margin-bottom:6px;font:700 14.5px var(--display)}.dw-row em{font:500 13px var(--body);font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
 .dw-real{position:absolute;top:5px;left:5px;padding:2px 6px;border-radius:6px;background:#ffe27a;color:#2b1a00;font:700 10px var(--display);font-style:normal}
@@ -35,3 +34,10 @@
 .dw-mdc{object-fit:contain;border-radius:6px}.dw-mdl{object-fit:contain}
 .dw-home{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;padding:10px 14px 10px 12px;border-radius:22px;background:radial-gradient(80% 160% at 8% 30%,#7a3df0,transparent 72%),#25124f;color:#fff;text-align:left;transition:transform var(--sp-snap-ms) var(--sp-snap)}
 .dw-home>span:nth-child(2){flex:1}.dw-home b{display:block;font:700 18px var(--display);letter-spacing:-.02em}.dw-home small{font-size:13px;color:#e2d6fa}.dw-home .dw-fan{width:62px;height:62px}.dw-home .dw-fan i{left:14px;top:4px;width:34px;height:53px}
+/* 1st Edition stamp: on the card, under the left corner of the picture like the real one, and on a set's tile */
+.dw-1st{position:absolute;left:5%;top:48%;width:18%;aspect-ratio:1;z-index:2;pointer-events:none;filter:none}
+.dr-set{position:relative}.dr-set .dw-1st{left:auto;right:8px;top:8px;width:26px}.dw-lock .dw-1st{opacity:.5}.dw-sh{position:relative}.dw-sh .dw-1st{left:auto;right:14px;top:14px;width:44px}
+/* All packs */
+.dw-jump{display:flex;gap:8px;margin:10px -16px 0;padding:0 16px 4px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.dw-jump::-webkit-scrollbar{display:none}
+.dw-jump button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:#5a2bc0;color:#fff;font:700 14px var(--display);white-space:nowrap;transition:transform var(--sp-snap-ms) var(--sp-snap)}.dw-jump button:active{transform:scale(.95)}
+.dw-era{scroll-margin-top:64px}

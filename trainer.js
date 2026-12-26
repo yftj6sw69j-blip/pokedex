@@ -12,9 +12,9 @@
 const TP_TILES={
   'pc-recap':['award',0,'#2f7de0','#0a1c3f',1],'pc-dream':['fav',488,'#a55bff','#281052',1],'pc-nine':['fav',201,'#d9a51f','#1d3569',1],
   'pc-binder':['fav',199,'#ff8a3d','#54210a'],'pc-nums':['fav',376,'#3fa0c8','#0b2f47'],openProfile:['fav',151,'#ff6fae','#521238'],'pc-mart':['fav',52,'#3f86ff','#0f2566'],
-  'pc-maker':['play',235,'#ff6fa8','#4a1036',1],'pc-battle':['play',448,'#ff4d5e','#4a0b26'],'pc-quiz':['play',25,'#4a5bff','#12175a'],'pc-guess':['play',178,'#35b58a','#083a30'],'pc-week':['play',66,'#ffa02e','#5e2c00'],
+  'pc-clash':['play',68,'#e0384a','#3d0a1a',1],'pc-maker':['play',235,'#ff6fa8','#4a1036',1],'pc-battle':['play',448,'#ff4d5e','#4a0b26'],'pc-quiz':['play',25,'#4a5bff','#12175a'],'pc-guess':['play',178,'#35b58a','#083a30'],'pc-week':['play',66,'#ffa02e','#5e2c00'],
   'pc-deck':['play',65,'#d9982b','#4a2608'],'pc-tv':['play',137,'#4aa8ff','#12305c'],
-  openMyCards:['mine',143,'#2f9fd0','#0a2f47',1],'pc-treasure':['mine',1000,'#e8b020','#523000'],'pc-worth':['mine',53,'#24a86a','#08372a'],'pc-fam':['mine',133,'#d98a4a','#43200c'],'pc-ver':['mine',132,'#a066f0','#2a1458'],
+  openMyCards:['mine',143,'#2f9fd0','#0a2f47',1],'pc-finish':['mine',78,'#1fa36b','#0c3a30',1],'pc-treasure':['mine',1000,'#e8b020','#523000'],'pc-worth':['mine',53,'#24a86a','#08372a'],'pc-fam':['mine',133,'#d98a4a','#43200c'],'pc-ver':['mine',132,'#a066f0','#2a1458'],
   'pc-map':['mine',18,'#3d8fe8','#0c2752'],openPacks:['mine',446,'#23a3a0','#07383d'],
   'pc-hof':['award',149,'#ffb02e','#5a2600',1],openTrophies:['award',257,'#f0563c','#4d1010'],openLevels:['award',130,'#3f8fe0','#0b2550'],'pc-cert':['award',765,'#9a7be8','#2b1b57'],'pc-wrapped':['award',479,'#ff6a3d','#4f0f1e'],
   'pc-friends':['swap',572,'#2fa7a0','#0a3b42',1],'pc-trade':['swap',311,'#f2604f','#4b1220',1],'pc-sale':['swap',352,'#35b06a','#0b3a22'],openSpares:['swap',84,'#c98f4e','#40220c'],'pc-match':['swap',370,'#ff6fae','#521238'],openWish:['swap',385,'#e8b83a','#4d3205'],
