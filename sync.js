@@ -33,14 +33,14 @@ function useKeep(b){const d=JSON.parse(JSON.stringify(b.d)),top=(x,y)=>{if(!y)re
   saveDream();if(had)keepMine()}
 const forgetKeeps=()=>{DKEEP={id:'',by:{}};saveKeep()}; // another family's code: never carry copies across
 function snapshot(){keepMine();const strip=o=>{const r={};for(const n in o)r[n]=o[n].map(c=>{const {photo,...rest}=c;return rest});return r};
-  return {own:strip(own),fav,wish,gone:GONE,dreams:JSON.parse(JSON.stringify(DKEEP.by)),extra:{prof,packs,seenTiers,celebrated}}}
+  const other=typeof ocSnap==='function'?ocSnap():undefined;return {own:strip(own),fav,wish,gone:GONE,...(other?{other}:{}),dreams:JSON.parse(JSON.stringify(DKEEP.by)),extra:{prof,packs,seenTiers,celebrated}}}
 // two copies of one card saved under the same copy number: the later one gets the next free number, so sync can tell them apart
 function splitCopies(L){const used=new Set(),again=[];[...L].sort((a,b)=>(a.date||'')<(b.date||'')?-1:(a.date||'')>(b.date||'')?1:0).forEach(c=>{const k=c.id+'~'+(c.copy||0);used.has(k)?again.push(c):used.add(k)});
   again.forEach(c=>{let i=1;while(used.has(c.id+'~'+i))i++;c.copy=i;used.add(c.id+'~'+i)});return L}
 // merge: every card from both sides (matched by tag, then by copy number, keeping a local photo) except the ones taken out on
 // either side, the newest shiny/holo ticks, wish/fav from both, packs from both, newest profile.
 // A device still on an old version sends no "gone" list and may send a removed card again: ours is kept, so it stays out here.
-function mergeIn(d){if(!d||!d.own)return;takeKeeps(d.dreams);const front={};for(const n in fav)front[n]=(own[n]||[])[fav[n]];
+function mergeIn(d){if(!d||!d.own)return;takeKeeps(d.dreams);if(typeof ocMerge==='function')ocMerge(d.other);const front={};for(const n in fav)front[n]=(own[n]||[])[fav[n]];
   for(const k in d.gone||{})GONE[k]=[...new Set([...(GONE[k]||[]),...d.gone[k]])].sort();
   for(const n of new Set([...Object.keys(own),...Object.keys(d.own)])){const stay=c=>liveTags(n,c).length>0;
     const mine=splitCopies(own[n]||[]).filter(stay),theirs=splitCopies(d.own[n]||[]).filter(stay),left=new Set(mine),hit=new Map();

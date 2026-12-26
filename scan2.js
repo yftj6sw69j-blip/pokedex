@@ -46,7 +46,7 @@ async function readCard(v,mode=++rcN%2?1:2){const cv=boxCrop(v,-.1,-.06,1.1,1.06
   if(!nm&&fr.length){const f=matchName((data.words||[]).filter(small).sort((a,b)=>a.bbox.x0-b.bbox.x0).map(x=>x.text).join(' ')),k=f&&kids[f.no]||[];
     if(f&&k.length===1)nm={no:k[0],d:1,len:byNo(k[0]).name.length};else if(f&&!k.length)nm={...f,d:1}}
   // no name at all (shiny full-art cards): its attack or ability often gives it away
-  bagAdd(data.words||[],H);if(!nm)nm=await moveName(data.words||[],H);return {nm,hit}}
+  bagAdd(data.words||[],H);if(!nm)nm=await moveName(data.words||[],H);return {nm,hit,W:data.words||[],H}} // W: every word, for trainer and energy cards (other.js)
 /* moves.txt: every attack and ability name printed on an English card, and which Pokémon have it ("resoluteheart:25").
    Names shared by more than 12 Pokémon are left out: they say nothing. Clues add up from frame to frame. */
 let mvP=null;const moveBook=()=>mvP||(mvP=fetch('moves.txt?v=1').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>new Map(t.trim().split('\n').map(l=>{const [k,n]=l.split(':');return [k,n.split(',').map(Number)]}))).catch(()=>{mvP=null;return new Map()}));
@@ -83,8 +83,8 @@ const _osW=openScanner;openScanner=async function(){nameVotes=[];numVotes=[];sca
   await r;setTimeout(()=>{const t=scanStream?.getVideoTracks()[0],c=t?.getCapabilities?.();const b=$('#scanner .sc-torch');if(b)b.hidden=!(c&&c.torch)},400);
   nameWorker().catch(()=>{});return r};
 scanLoop=async function(){const ov=$('#scanner');if(!ov||ov.hidden||!scanStream)return;if(pileWait){scanTimer=setTimeout(scanLoop,350);return}const v=ov.querySelector('video');
-  try{const sig=sigFromVideo(v);const {hit,nm}=await readCard(v).catch(()=>({}));
-    if(!ov.isConnected||ov.hidden)return;
+  try{const sig=sigFromVideo(v);const rd=await readCard(v).catch(()=>({})),{hit,nm}=rd;
+    if(!ov.isConnected||ov.hidden)return;if(typeof ocScan==='function'&&await ocScan(rd)||!ov.isConnected||ov.hidden)return;
     if(hit){numVotes.push(hit);numVotes=numVotes.slice(-3)}
     // the tiny number is easy to misread, so trust it when it's read twice or the name agrees
     const numSure=hit&&(numVotes.filter(x=>x===hit).length>=2||nm);
