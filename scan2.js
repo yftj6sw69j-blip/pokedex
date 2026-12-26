@@ -15,10 +15,11 @@ function boxCrop(v,fx0,fy0,fx1,fy1,outW,filter){const vw=v.videoWidth,vh=v.video
   // keep the crop inside the camera picture: Safari draws nothing at all when asked for pixels past the edge
   sx=Math.max(0,sx);sy=Math.max(0,sy);ex=Math.min(vw,ex);ey=Math.min(vh,ey);
   const w=Math.max(8,ex-sx),h=Math.max(8,ey-sy),cv=document.createElement('canvas');cv.width=outW;cv.height=Math.max(4,Math.round(outW*h/w));const g=cv.getContext('2d',{willReadFrequently:true});
-  g.drawImage(v,sx,sy,w,h,0,0,cv.width,cv.height);if(filter)inkUp(cv);return cv}
+  g.drawImage(v,sx,sy,w,h,0,0,cv.width,cv.height);if(filter)inkUp(cv,filter);return cv}
 // grey and stretch the contrast by hand: Safari ignores canvas filters, so the reader got a dull colour picture there
-function inkUp(cv){const g=cv.getContext('2d',{willReadFrequently:true}),im=g.getImageData(0,0,cv.width,cv.height),d=im.data,n=d.length/4,Y=new Uint8ClampedArray(n),H=new Uint32Array(256);
-  for(let i=0,j=0;j<n;i+=4,j++){const y=(d[i]*77+d[i+1]*150+d[i+2]*29)>>8;Y[j]=y;H[y]++}
+// mode 2 = take the brightest of red, green and blue: black ink stays dark while a colourful shiny picture behind it turns pale
+function inkUp(cv,mode){const g=cv.getContext('2d',{willReadFrequently:true}),im=g.getImageData(0,0,cv.width,cv.height),d=im.data,n=d.length/4,Y=new Uint8ClampedArray(n),H=new Uint32Array(256);
+  for(let i=0,j=0;j<n;i+=4,j++){const y=mode===2?Math.max(d[i],d[i+1],d[i+2]):(d[i]*77+d[i+1]*150+d[i+2]*29)>>8;Y[j]=y;H[y]++}
   let lo=0,hi=255,c=0;while(lo<255&&(c+=H[lo])<n*.02)lo++;c=0;while(hi>0&&(c+=H[hi])<n*.02)hi--;const k=255/Math.max(24,hi-lo);
   for(let i=0,j=0;j<n;i+=4,j++){const y=Math.max(0,Math.min(255,(Y[j]-lo)*k));d[i]=d[i+1]=d[i+2]=y}g.putImageData(im,0,0);return cv}
 // best Pokémon for the words the reader saw ("STAGE 1 Charmeleon" → Charmeleon)
@@ -29,7 +30,8 @@ function matchName(text){const W=(text||'').split(/[^A-Za-zé'.-]+/).map(w=>w.re
   return best}
 // read the whole card in one go, wherever it sits in the box (and a little past its edges): a hand-held card is
 // never lined up exactly, and the old fixed strips missed the name and number unless the card filled the box perfectly
-async function readCard(v){const cv=boxCrop(v,-.1,-.06,1.1,1.06,1000,1);if(!cv)return {};const w=await ocrWorker();const {data}=await w.recognize(cv);
+let rcN=0; // every other look uses the second kind of picture: one reads plain cards better, the other shiny ones
+async function readCard(v,mode=++rcN%2?1:2){const cv=boxCrop(v,-.1,-.06,1.1,1.06,1000,mode);if(!cv)return {};const w=await ocrWorker();const {data}=await w.recognize(cv);
   const H=cv.height,W=(data.words||[]).filter(x=>x.confidence>20),txt=f=>W.filter(f).sort((a,b)=>a.bbox.y0-b.bbox.y0||a.bbox.x0-b.bbox.x0).map(x=>x.text).join(' ');
   // "Evolves from Charmeleon" is printed on every Charizard, so names on that small line are not this card's name
   const mid=x=>(x.bbox.y0+x.bbox.y1)/2,fr=(data.words||[]).filter(x=>/^from\W?$/i.test(x.text)&&x.bbox.y1<H*.45),small=x=>fr.some(f=>x.bbox.x0>=f.bbox.x0&&Math.abs(mid(x)-mid(f))<H*.016);
@@ -43,7 +45,18 @@ async function readCard(v){const cv=boxCrop(v,-.1,-.06,1.1,1.06,1000,1);if(!cv)r
   // d:1 marks it as a guess, so it has to be seen twice. A VMAX or VSTAR evolves from its own name.
   if(!nm&&fr.length){const f=matchName((data.words||[]).filter(small).sort((a,b)=>a.bbox.x0-b.bbox.x0).map(x=>x.text).join(' ')),k=f&&kids[f.no]||[];
     if(f&&k.length===1)nm={no:k[0],d:1,len:byNo(k[0]).name.length};else if(f&&!k.length)nm={...f,d:1}}
-  bagAdd(data.words||[],H);return {nm,hit}}
+  // no name at all (shiny full-art cards): its attack or ability often gives it away
+  bagAdd(data.words||[],H);if(!nm)nm=await moveName(data.words||[],H);return {nm,hit}}
+/* moves.txt: every attack and ability name printed on an English card, and which Pokémon have it ("resoluteheart:25").
+   Names shared by more than 12 Pokémon are left out: they say nothing. Clues add up from frame to frame. */
+let mvP=null;const moveBook=()=>mvP||(mvP=fetch('moves.txt?v=1').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>new Map(t.trim().split('\n').map(l=>{const [k,n]=l.split(':');return [k,n.split(',').map(Number)]}))).catch(()=>{mvP=null;return new Map()}));
+// one letter wrong in a long name ("metalidefender") still counts
+function moveNear(M,k){for(const m of M.keys())if(Math.abs(m.length-k.length)<3&&(m[0]===k[0]&&m[1]===k[1]||m.slice(-2)===k.slice(-2))&&editDist(m,k)<=(k.length>13?2:1))return m;return null}
+async function moveName(words,H){const M=await moveBook(),W=words.filter(w=>w.confidence>30&&w.bbox.y0>H*.3).map(w=>({t:w.text.trim(),y:(w.bbox.y0+w.bbox.y1)/2,h:w.bbox.y1-w.bbox.y0})),B=scanBag&&(scanBag.mv=scanBag.mv||new Map())||new Map();
+  for(let i=0;i<W.length;i++){if(!/^[A-ZÉ]/.test(W[i].t))continue;let k='';for(let j=i;j<Math.min(W.length,i+4);j++){if(Math.abs(W[j].y-W[i].y)>W[i].h)break;k+=normName(W[j].t);
+      if(j>i&&/^[a-z]/.test(W[j].t)&&W[j].t.length>3)break;if(k.length<(j>i?6:7))continue;const f=M.has(k)?k:k.length>9&&moveNear(M,k);if(f)B.set(f,M.get(f))}} // one word on its own has to be a long one
+  const S=new Map();for(const L of B.values())for(const n of L)S.set(n,(S.get(n)||0)+1/L.length);const T=[...S].sort((a,b)=>b[1]-a[1]);
+  if(!T.length||T[0][1]<.5||T[1]&&T[0][1]<T[1][1]*1.8)return null;const p=byNo(T[0][0]);return p?{no:p.no,d:1,len:p.name.length,mv:1}:null} // d:1 = a guess, so it has to be seen twice
 // "O25/165", "025 / 165", "l2/102" → "025/165". Card numbers sit at the bottom, never past 999
 function numFrom(t){const z=(t||'').replace(/\s*\/\s*/g,'/').replace(/[^\sA-Za-z0-9/]/g,'');
   for(const tok of z.split(/\s+/)){if(!tok.includes('/'))continue;const f=tok.replace(/[Oo]/g,'0').replace(/[Il|]/g,'1').replace(/S/g,'5').replace(/B/g,'8');
@@ -132,12 +145,14 @@ function printScore(c,B){if(!B)return 0;let s=0;const tot=String(c.set?.printedT
   return s}
 // every print of a Pokémon with the details the scorer needs, kept a week in the browser's cache storage
 // (not localStorage: a few Pikachu lists would fill the space his collection is saved in)
-const SP_URL='https://pokedex.local/scanprints/',spMem=new Map();
+const SP_URL='https://pokedex.local/scanprints2/',spMem=new Map();
 async function spCache(){try{return await caches.open('pokedex-scan-v1')}catch(e){return null}}
 function scanPrints(no){if(spMem.has(no))return spMem.get(no);const p=(async()=>{const C=await spCache();try{const r=C&&await C.match(SP_URL+no);if(r){const c=await r.json();if(Date.now()-c.t<6048e5&&c.L?.length)return c.L}}catch(e){}
-    const L=[];for(let page=1;page<=3;page++){const j=await tcgTry(`${TCG}?q=${encodeURIComponent('nationalPokedexNumbers:'+no)}&orderBy=-set.releaseDate&page=${page}&pageSize=250&select=id,name,number,rarity,images,set,nationalPokedexNumbers,supertype,hp,attacks,abilities,artist`,4);
-      if(!j)throw new Error('library');(j.data||[]).forEach(c=>{if(c.supertype==='Pokémon'&&c.nationalPokedexNumbers?.length)L.push({...c,attacks:(c.attacks||[]).map(a=>({name:a.name})),abilities:(c.abilities||[]).map(a=>({name:a.name})),set:{id:c.set?.id,name:c.set?.name,printedTotal:c.set?.printedTotal,total:c.set?.total,series:c.set?.series,releaseDate:c.set?.releaseDate,images:c.set?.images}})});
-      if(L.length>=(j.totalCount||0)||!(j.data||[]).length)break}
+    // the library forgot the Pokédex number on some cards (Teal Mask Ogerpon ex 211/167), so ask by name as well
+    const nm=byNo(no).name,q=/^[A-Za-z ]{4,}$/.test(nm)?`(nationalPokedexNumbers:${no} OR name:"*${nm}*")`:`nationalPokedexNumbers:${no}`,ours=c=>c.nationalPokedexNumbers?.length?c.nationalPokedexNumbers.includes(no):matchName(c.name)?.no===no;
+    const L=[];for(let page=1;page<=3;page++){const j=await tcgTry(`${TCG}?q=${encodeURIComponent(q)}&orderBy=-set.releaseDate&page=${page}&pageSize=250&select=id,name,number,rarity,images,set,nationalPokedexNumbers,supertype,hp,attacks,abilities,artist`,4);
+      if(!j)throw new Error('library');(j.data||[]).forEach(c=>{if(c.supertype==='Pokémon'&&ours(c))L.push({...c,nationalPokedexNumbers:c.nationalPokedexNumbers?.length?c.nationalPokedexNumbers:[no],attacks:(c.attacks||[]).map(a=>({name:a.name})),abilities:(c.abilities||[]).map(a=>({name:a.name})),set:{id:c.set?.id,name:c.set?.name,printedTotal:c.set?.printedTotal,total:c.set?.total,series:c.set?.series,releaseDate:c.set?.releaseDate,images:c.set?.images}})});
+      if(page*250>=(j.totalCount||0)||!(j.data||[]).length)break}
     try{C&&await C.put(SP_URL+no,new Response(JSON.stringify({t:Date.now(),L}),{headers:{'content-type':'application/json'}}))}catch(e){}return L})();
   spMem.set(no,p);p.catch(()=>spMem.delete(no));return p}
 // order the prints: what the camera read first, the colour fingerprint for near-ties. sure = one clear winner
