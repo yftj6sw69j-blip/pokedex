@@ -49,12 +49,14 @@ function lnBox(){const v=$('#scanner video').getBoundingClientRect(),b=$('#scann
 /* ---------- which print is it? words first, then the picture ---------- */
 async function lnWhich(no,num,run,given){let L=given||await scanPrints(no);if(!L.length)return null;
   if(num){const q=parseQuery(num),N=L.filter(c=>String(c.number).replace(/^0+(?=\d)/,'').toLowerCase()===q.num.toLowerCase()&&(String(c.set?.printedTotal)===q.tot||String(c.set?.total)===q.tot));if(N.length)L=N}
-  const S=L.map((c,i)=>({c,i,t:printScore(c,scanBag),n:null})).sort((a,b)=>b.t-a.t||a.i-b.i),pool=S.filter(x=>x.t>=S[0].t-20).slice(0,24);
+  const S=L.map((c,i)=>({c,i,t:printScore(c,scanBag),n:null})).sort((a,b)=>b.t-a.t||a.i-b.i),pool=given?S.slice(0,110):S.filter(x=>x.t>=S[0].t-20).slice(0,24);
   await Promise.all(pool.map(async x=>{const im=await loadCors(x.c.images?.small);if(im)try{x.tpl=lnTplOf(im)}catch(e){}}));
   const v=$('#scanner video');if(run!==LN.run||!v)return null;const P=pool.filter(x=>x.tpl);let at=null;
   // find the card with the likeliest few pictures, then hold every picture against that same place
   const I=lnFrame(v,128);if(I)for(const x of P.slice(0,4)){const r=lnFind(I,x.tpl);if(!at||r.s>at.s)at=r;if(r.s>.75)break;await new Promise(r=>setTimeout(r));if(run!==LN.run)return null}
-  if(I){const from=at&&at.s>.4?at.p:lnBox();for(const x of P){const r=lnClimb(I,x.tpl,from,.04,2);x.n=r.s;x.p=r.p}}
+  if(I){const from=at&&at.s>.4?at.p:lnBox(),G=given?[from,lnBox()]:[from]; // a list of trainer cards has no likeliest picture, so the box itself is tried too
+    if(given)P.forEach(x=>{x.c0=Math.max(...G.map(p=>lnDot(lnLook(I,p,...LN_C),x.tpl.c)))});const T=given?P.sort((a,b)=>b.c0-a.c0).slice(0,16):P;if(given)P.forEach(x=>{x.n=Math.min(.4,Math.max(0,x.c0))});
+    for(const x of T)for(const p of G){const r=lnClimb(I,x.tpl,p,.04,2);if(!x.p||r.s>x.n){x.n=r.s;x.p=r.p}}}
   const f=x=>x.t+(x.n==null?.2:x.n)*60;S.sort((a,b)=>f(b)-f(a)||a.i-b.i);const a=S[0],b=S[1];
   // sure: the only one left, or clearly ahead of the next print. Reprints with the same picture stay a question
   const sure=!b||a.t>=100&&b.t<100||f(a)-f(b)>=8&&((a.n||0)>=.5||a.t>=30);
@@ -66,6 +68,7 @@ async function lensLoop(){const ov=$('#scanner');if(!ov||ov.hidden||!scanStream|
   if(/number/.test(msg.textContent)&&!LN.votes.length)msg.textContent='Point at a card';
   lnReading(true);let r={};try{r=await readCard(v)}catch(e){}
   if(run!==LN.run||!ov.isConnected||ov.hidden)return;const {nm,hit}=r;
+  if(typeof ocLens==='function'&&await ocLens(r,run)){again();return}if(run!==LN.run)return; // a trainer or energy card (other.js)
   if(hit){LN.nums.push(hit);LN.nums=LN.nums.slice(-3)}if(nm){LN.votes.push(nm.no);LN.votes=LN.votes.slice(-3);scanPrints(nm.no).catch(()=>{})}
   // no name, but the same corner number twice: ask the library which card has it. The picture has to agree
   const numb=!nm&&LN.nums.find(h=>LN.nums.filter(x=>x===h).length>=2);
@@ -108,36 +111,36 @@ function lnPlace(){const ov=$('#scanner'),r=ov?.querySelector('.ln-ring'),t=ov?.
 
 /* ---------- what it says ---------- */
 function lnTag(){const t=$('#scanner .ln-tag');if(!t)return;const c=LN.list?null:LN.card,p=byNo(LN.no),L=c&&rlOf(c);t.style.setProperty('--rc',L?L.c:'#7fe9ff');
-  t.querySelector('.ln-in').innerHTML=`${c?`<img src="${esc(c.images.small)}" alt="">`:''}<span><b>${esc(c?c.name:p.name)}</b><small>${c?`<i>${L.s}</i> ${esc(c.rarity||'Promo')}`:'Which one is it?'}</small></span>`;
+  t.querySelector('.ln-in').innerHTML=`${c?`<img src="${esc(c.images.small)}" alt="">`:''}<span><b>${esc(c?c.name:p?.name||LN.nm)}</b><small>${c?`<i>${L.s}</i> ${esc(c.rarity||'Promo')}`:'Which one is it?'}</small></span>`;
   LN.tw=t.offsetWidth;LN.th=t.offsetHeight;t.classList.remove('up');if(LN.on){lnPlace();void t.offsetWidth;t.classList.add('up')}}
 const lnXP=(c,isNew)=>{const t=tierOf(c.rarity);return (isNew?100:20)+(t==='r'?150:t==='u'?400:0)};
 // what this card means for his own collection
-function lnSay(c){const no=c.nationalPokedexNumbers[0],p=byNo(no),n=(own[no]||[]).filter(x=>x.id===c.id).length;
+function lnSay(c){if(ocIs(c))return ocSay(c);const no=c.nationalPokedexNumbers[0],p=byNo(no),n=(own[no]||[]).filter(x=>x.id===c.id).length;
   if(n)return {k:'got',t:'Got it',s:n>1?`You have ${n} of this exact card`:'You have this exact card already'};
   if(!has(no))return wish[no]?{k:'wish',t:'Wish list!',s:`You've been looking for ${p.name}`}:{k:'new',t:'New!',s:`${p.name} isn't in your Pokédex yet`};
   return {k:'more',t:'New card',s:`You have ${p.name}, but not this card`}}
 // where it lives in his real binder, using the binder's own page maths and settings. One pocket per Pokémon, so another
 // print shares the pocket. Any other kind of card: say what goes here and nothing else has to change
-function lnBinder(c){const no=c.nationalPokedexNumbers?.[0];if(!no||typeof bWhere!=='function')return '';bLayout();const w=bWhere(no),many=bBinders()>1;
+function lnBinder(c){const no=c.nationalPokedexNumbers?.[0];if(!no&&typeof ocBind==='function')return ocBind(c);if(!no||typeof bWhere!=='function')return '';bLayout();const w=bWhere(no),many=bBinders()>1;
   return `<button class="ln-bind" data-ln="binder" style="--bc:${bnCol(w.b)}"><span class="ln-pg" style="--n:${w.cols}" aria-hidden="true">${Array.from({length:BD.pockets},(_,i)=>`<i${i===w.slot-1?' class="on"':''}></i>`).join('')}</span><span><b>${many?`Binder ${w.b}`:'My binder'} · Page ${w.p} · Pocket ${w.slot}</b><small>${has(no)?`Same pocket as your other ${esc(byNo(no).name)}`:`${bSide(w.p)==='left'?'Left':'Right'}-hand page, ${bSpot(w)}`}</small></span><span class="chev" aria-hidden="true">›</span></button>`}
 // how the last week compares with the last month: real Cardmarket figures, never a guess
 function lnMove(id){const P=PRICES[id];if(!priceReal(id)||typeof P.ch!=='number')return '';const n=Math.round(Math.abs(P.ch)*100);
   return n<3?'<span class="ln-mv">→ Steady this month</span>':`<span class="ln-mv ${P.ch>0?'hi':'lo'}">${P.ch>0?'↗':'↘'} ${n}% ${P.ch>0?'above':'below'} its monthly average</span>`}
-async function lnShow(c,same){LN.card=c;LN.list=null;const pn=$('#scanner .ln-panel'),no=c.nationalPokedexNumbers[0],y=lnSay(c),L=rlOf(c),xp=lnXP(c,!has(no));if(!pn)return;$('#scMsg').textContent='Tap Catch it if this card is yours';
+async function lnShow(c,same){LN.card=c;LN.list=null;const pn=$('#scanner .ln-panel'),no=c.nationalPokedexNumbers[0],y=lnSay(c),L=rlOf(c),xp=lnXP(c,!has(no));if(!pn)return;const oc=ocIs(c);$('#scMsg').textContent=oc?'Trainer and energy cards have their own binder':'Tap Catch it if this card is yours';
   if(same&&pn.dataset.id===c.id&&!pn.hidden)return;pn.dataset.id=c.id;pn.style.setProperty('--rc',L.c);
   pn.innerHTML=`<div class="ln-top"><img src="${esc(c.images.small)}" alt=""><div class="ln-tx"><small>${esc(c.set?.name||'')} · ${esc(c.number)}/${esc(c.set?.printedTotal||'')}</small><div class="ln-val" aria-live="polite">Checking the value…</div><div class="ln-mvs"></div></div><button class="ln-not" data-ln="not">Not this<br>card?</button></div>
-    <div class="ln-say ${y.k}"><b>${y.t}</b><span>${esc(y.s)}<small>+${xp} XP if you catch it</small></span></div>
+    <div class="ln-say ${y.k}"><b>${y.t}</b><span>${esc(y.s)}${oc?'':`<small>+${xp} XP if you catch it</small>`}</span></div>
     ${lnBinder(c)}
-    <div class="ln-btns"><button class="ghost" data-ln="wish"${has(no)?' hidden':''}>${wish[no]?'★ On wish list':'☆ Wish list'}</button><button class="ghost" data-ln="grade" hidden>Condition</button><button class="cta" data-ln="catch">Catch it</button></div>`;
+    <div class="ln-btns"><button class="ghost" data-ln="wish"${oc||has(no)?' hidden':''}>${wish[no]?'★ On wish list':'☆ Wish list'}</button><button class="ghost" data-ln="grade" hidden>Condition</button><button class="cta" data-ln="catch">${oc?'Put in my binder':'Catch it'}</button></div>`;
   lnRise(pn);await priceCards([c.id]).catch(()=>{});if(LN.card!==c||!pn.isConnected||pn.dataset.id!==c.id)return;
   let {g,est}=cardGBP(c.id);if(g==null){g=estOf(c.rarity,c.set?.id);est=true}
   const val=pn.querySelector('.ln-val');if(!val)return;if(g==null){val.textContent='No price yet';return}
   const n=coinsOf(g),money=showGBP();val.innerHTML=`${money?'<em>about</em> <b></b>':''}<i aria-label="Value ${n} of 5">${'🪙'.repeat(n)}</i>${est?'<em>estimate</em>':''}`;
   if(money){pn.querySelector('.ln-mvs').innerHTML=lnMove(c.id);const b=val.querySelector('b'),d=700;play(d,t=>{b.textContent=fmtGBP(Math.max(.01,Math.round(g*GLIDE(Math.min(1,t/d))*100)/100))}).then(()=>{b.textContent=fmtGBP(g)})}
-  if(g>=20)pn.querySelector('[data-ln=grade]').hidden=false;if(g>=10){pn.classList.add('ln-rich');sfx?.('bingo')}else pn.classList.remove('ln-rich');
+  if(g>=20&&!oc)pn.querySelector('[data-ln=grade]').hidden=false;if(g>=10){pn.classList.add('ln-rich');sfx?.('bingo')}else pn.classList.remove('ln-rich');
   LN.seen.set(c.id,g);lnTally()}
 function lnAsk(){const pn=$('#scanner .ln-panel');if(!pn)return;LN.card=null;pn.dataset.id='';pn.classList.remove('ln-rich');pn.style.removeProperty('--rc');$('#scMsg').textContent='So close! Tap the one that matches';
-  pn.innerHTML=`<div class="ln-q">Which ${esc(byNo(LN.no).name)} is it?</div><div class="ln-pick">${LN.list.map((c,i)=>`<button data-lk="${i}" aria-label="${esc(c.name)}, ${esc(c.set?.name)} ${esc(c.number)}"><img src="${esc(c.images.small)}" alt=""><small>${esc(c.set?.name)}</small></button>`).join('')}</div>`;lnRise(pn)}
+  pn.innerHTML=`<div class="ln-q">Which ${esc(byNo(LN.no)?.name||LN.nm)} is it?</div><div class="ln-pick">${LN.list.map((c,i)=>`<button data-lk="${i}" aria-label="${esc(c.name)}, ${esc(c.set?.name)} ${esc(c.number)}"><img src="${esc(c.images.small)}" alt=""><small>${esc(c.set?.name)}</small></button>`).join('')}</div>`;lnRise(pn)}
 // a different card is in view: the last one's panel leaves, so he can't catch the wrong one
 function lnAway(){const pn=$('#scanner .ln-panel');LN.card=null;if(!pn||pn.hidden)return;pn.dataset.id='';const a=pn.animate([{transform:'none'},{transform:'translateY(110%)'}],{duration:RM?1:220,easing:'cubic-bezier(.3,0,.8,.15)',fill:'forwards'});a.onfinish=()=>{if(!pn.dataset.id&&!LN.list)pn.hidden=true;a.cancel()}}
 function lnRise(pn){pn.hidden=false;pn.classList.remove('rise');void pn.offsetWidth;pn.classList.add('rise')}
@@ -145,7 +148,7 @@ function lnTally(){const e=$('#scanner .ln-tally');if(!e||LN.seen.size<2)return;
 
 /* ---------- his taps ---------- */
 async function lnTap(e){const k=e.target.closest('[data-lk]');if(k){const c=LN.list?.[+k.dataset.lk];if(c){sfx?.('tap');lnShow(c);lnTag()}return}
-  const b=e.target.closest('[data-ln]'),c=LN.card;if(!b||!c)return;const no=c.nationalPokedexNumbers[0];
+  const b=e.target.closest('[data-ln]'),c=LN.card;if(!b||!c)return;if(ocIs(c)){ocLnTap(b.dataset.ln,c);return}const no=c.nationalPokedexNumbers[0];
   if(b.dataset.ln==='wish'){if(wish[no])delete wish[no];else wish[no]=1;save();b.textContent=wish[no]?'★ On wish list':'☆ Wish list';return}
   if(b.dataset.ln==='not'){const L=(await scanPrints(no).catch(()=>[])).filter(x=>x.id!==c.id);if(!L.length){toast('That is the only one I know');return}LN.seen.delete(c.id);LN.no=no;LN.list=L.slice(0,24);lnAsk();lnTag();return}
   if(b.dataset.ln==='binder'){closeScanner();await wait(260);openBinder(no);return}

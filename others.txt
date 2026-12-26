@@ -1,0 +1,3392 @@
+!Uncommon|Common|Ultra Rare|Special Illustration Rare|Rare Holo|Rare Ultra|Rare|Hyper Rare|ACE SPEC Rare|Promo|Rare Rainbow|Rare Secret|Classic Collection|Rare Prism Star||Rare ACE
+#me6|Delta Reign|103|2026-11-06
+89|Aarune|0|5|S|$
+90|Adventure Lantern|0|4|T|$
+91|Custom Vest|0|3|T|$
+92|Emcee's Hype|1|3|S|$
+93|Grisham|0|2|S|$
+94|Legendary Pyroduct|0|18|D|$
+95|Legendary Pyroduct|0|17|D|$
+96|Legendary Summit|0|8|D|$
+97|Legendary Summit|0|8|D|$
+98|Legendary Trench|0|9|D|$
+99|Legendary Trench|0|8|D|$
+100|Mega Rayquaza Cap|0|4|T|$
+101|Tasty Rice Ball|1|5|I|$
+102|Tate & Liza's Training|0|3|S|$
+103|Zinnia's Trust|0|3|S|$
+125|Aarune|2|240|S|$
+126|Adventure Lantern|2|195|T|$
+127|Custom Vest|2|126|T|$
+128|Emcee's Hype|2|188|S|$
+129|Pokémon Catcher|2|136|I|$
+130|Tate & Liza's Training|2|192|S|$
+131|Zinnia's Trust|2|349|S|$
+132|Bubbly Water Energy|2|197|E|$
+133|Growing Grass Energy|2|226|E|$
+134|Nitro Fire Energy|2|151|E|$
+139|Aarune|3|1291|S|$
+140|Zinnia's Trust|3|1822|S|$
+#me55c|30th Celebration: Classic Collection|30|2026-09-16
+18|Misty|4|3928|I|$
+69|Erika's Jigglypuff|1||I|$
+101|N|5||S|$
+#me55|30th Celebration|128|2026-09-16
+126|Poké Pad|1|14|I|$
+127|Switch|1|7|I|$
+128|Ultra Ball|1|8|I|$
+#me5|Pitch Black|84|2026-07-17
+72|Antique Armor Fossil|1|2|I|$
+73|Antique Skull Fossil|1|2|I|$
+74|Backtrack Badge|0|2|T|$
+75|Dark Bell|0|3|I|$
+76|Fossil Quarry|0|3|D|$
+77|Gladion's Final Battle|0|2|S|$
+78|Gwynn|0|5|S|$
+79|Jett|0|2|S|$
+80|Misty's Vitality|0|3|S|$
+81|Rust Syndicate Grunt|0|2|S|$
+82|Tremendous Bomb|0|3|T|$
+83|Shadowy Darkness Energy|6|6|E|$
+84|Voltaic Lightning Energy|6|9|E|$
+104|Brave Bangle|2|231|T|$
+105|Crushing Hammer|2|299|I|$
+106|Dark Bell|2|146|I|$
+107|Energy Switch|2|280|I|$
+108|Gladion's Final Battle|2|217|S|$
+109|Gwynn|2|511|S|$
+110|Iron Defender|2|120|I|$
+111|Misty's Vitality|2|787|S|$
+112|Rust Syndicate Grunt|2|149|S|$
+113|Tremendous Bomb|2|112|T|$
+118|Gladion's Final Battle|3|1657|S|$
+119|Gwynn|3|1677|S|$
+#me4|Chaos Rising|86|2026-05-22
+74|Adversity Policy|0|2|T|$
+75|Ange Floette|0|2|D|$
+76|AZ's Tranquility|0|3|S|$
+77|Emma|0|3|S|$
+78|Great Haul Net|0|4|I|$
+79|Philippe|0|3|S|$
+80|Prism Tower|0|3|D|$
+81|Roxie's Performance|0|3|S|$
+82|Special Red Card|0|9|I|$
+83|Transformation Tome|0|3|I|$
+84|Bubbly Water Energy|6|7|E|$
+85|Magnetic Metal Energy|6|3|E|$
+86|Nitro Fire Energy|6|6|E|$
+106|AZ's Tranquility|2|142|S|$
+107|Emma|2|155|S|$
+108|Energy Retrieval|2|159|I|$
+109|Jumbo Ice Cream|2|186|I|$
+110|Philippe|2|132|S|$
+111|Prism Tower|2|211|D|$
+112|Roxie's Performance|2|143|S|$
+113|Special Red Card|2|260|I|$
+114|Surfing Beach|2|264|D|$
+115|Tool Scrapper|2|108|I|$
+120|AZ's Tranquility|3|1515|S|$
+121|Roxie's Performance|3|1113|S|$
+#me3|Perfect Order|88|2026-03-27
+68|Antique Jaw Fossil|1|3|I|$
+69|Antique Sail Fossil|1|3|I|$
+70|Core Memory|0|3|T|$
+71|Crushing Hammer|1|10|I|$
+72|Energy Search|1|5|I|$
+73|Energy Swatter|0|3|I|$
+74|Hole-Digging Shovel|1|3|I|$
+75|Jacinthe|0|2|S|$
+76|Judge|0|6|S|$
+77|Lumiose City|0|3|D|$
+78|Lumiose Galette|0|3|I|$
+79|Naveen|0|3|S|$
+80|Poké Ball|1|3|I|$
+81|Poké Pad|0|19|I|$
+82|Pokémon Catcher|1|4|I|$
+83|Potion|1|3|I|$
+84|Rosa's Encouragement|0|3|S|$
+85|Tarragon|0|3|S|$
+86|Growing Grass Energy|6|7|E|$
+87|Rocky Fighting Energy|6|13|E|$
+88|Telepathic Psychic Energy|6|56|E|$
+108|Energy Recycler|2|240|I|$
+109|Forest of Vitality|2|444|D|$
+110|Jacinthe|2|206|S|$
+111|Lumiose City|2|144|D|$
+112|Naveen|2|179|S|$
+113|Poké Pad|2|838|I|$
+114|Rosa's Encouragement|2|405|S|$
+115|Sacred Ash|2|219|I|$
+116|Tarragon|2|156|S|$
+117|Wondrous Patch|2|316|I|$
+122|Jacinthe|3|1639|S|$
+123|Rosa's Encouragement|3|2762|S|$
+#me2pt5|Ascended Heroes|217|2026-01-30
+180|Acerola's Mischief|0|3|S|$
+181|Air Balloon|0|9|T|$
+182|Anthea & Concordia|0|3|S|$
+183|Boss's Orders|0|18|S|$
+184|Buddy-Buddy Poffin|1|11|I|$
+185|Canari|0|5|S|$
+186|Counter Gain|1|3|T|$
+187|Fighting Gong|0|5|I|$
+188|Forest of Vitality|0|9|D|$
+189|Glass Trumpet|1|3|I|$
+190|Iris's Fighting Spirit|0|3|S|$
+191|Light Ball|0|6|T|$
+192|Lillie's Determination|0|35|S|$
+193|Mega Signal|1|4|I|$
+194|Mystery Garden|0|5|D|$
+195|N's PP Up|0|3|I|$
+196|Night Stretcher|1|14|I|$
+197|Nighttime Mine|0|8|D|$
+198|Poké Pad|1|20|I|$
+199|Premium Power Pro|0|4|I|$
+200|Surfer|1|3|S|$
+201|Team Rocket's Archer|0|6|S|$
+202|Team Rocket's Ariana|0|7|S|$
+203|Team Rocket's Factory|0|6|D|$
+204|Team Rocket's Giovanni|0|6|S|$
+205|Team Rocket's Great Ball|0|3|I|$
+206|Team Rocket's Hypnotizer|0|3|T|$
+207|Team Rocket's Petrel|0|25|S|$
+208|Team Rocket's Proton|0|6|S|$
+209|Team Rocket's Transceiver|0|9|I|$
+210|Team Rocket's Watchtower|0|9|D|$
+211|Thick Scale|0|3|T|$
+212|Tool Scrapper|1|3|I|$
+213|Ultra Ball|1|11|I|$
+214|Urbain|0|3|S|$
+215|Waitress|1|4|S|$
+216|Prism Energy|0|5|E|$
+217|Team Rocket's Energy|0|11|E|$
+254|Anthea & Concordia|2|98|S|$
+255|Black Belt's Training|2|83|S|$
+256|Boss's Orders|2|418|S|$
+257|Canari|2|171|S|$
+258|Cheren|2|77|S|$
+259|Counter Gain|2|54|T|$
+260|Glass Trumpet|2|73|I|$
+261|Jamming Tower|2|68|D|$
+262|N's PP Up|2|90|I|$
+263|Team Rocket's Transceiver|2|122|I|$
+264|Ultra Ball|2|396|I|$
+291|Canari|3|1527|S|$
+292|Iris's Fighting Spirit|3|1796|S|$
+293|Surfer|3|1150|S|$
+#me2|Phantasmal Flames|94|2025-11-14
+85|Battle Cage|0|19|D
+86|Blowtorch|0|10|I
+87|Dawn|0|23|S
+88|Dizzying Valley|0|12|D
+89|Firebreather|0|9|S
+90|Grimsley's Move|0|13|S
+91|Jumbo Ice Cream|0|16|I
+92|Punk Helmet|0|15|T
+93|Sacred Charm|0|14|T
+94|Wondrous Patch|0|16|I
+116|Battle Cage|2|91|D
+117|Blowtorch|2|47|I
+118|Dawn|2|353|S
+119|Firebreather|2|73|S
+120|Grimsley's Move|2|64|S
+121|Punk Helmet|2|48|T
+122|Sacred Charm|2|42|T
+123|Switch|2|92|I
+124|Ignition Energy|2|94|E
+129|Dawn|3|1381|S
+#me1|Mega Evolution|132|2025-09-26
+113|Acerola's Mischief|0|12|S
+114|Boss's Orders|0|21|S
+115|Energy Switch|1|19|I
+116|Fighting Gong|0|11|I
+117|Forest of Vitality|0|20|D
+118|Iron Defender|0|9|I
+119|Lillie's Determination|0|24|S
+120|Lt. Surge's Bargain|0|13|S
+121|Mega Signal|0|17|I
+122|Mystery Garden|0|11|D
+123|Pokémon Center Lady|1|17|S
+124|Premium Power Pro|0|12|I
+125|Rare Candy|1|18|I
+126|Repel|0|16|I
+127|Risky Ruins|0|16|D
+128|Strange Timepiece|0|13|I
+129|Surfing Beach|0|16|D
+130|Switch|1|10|I
+131|Ultra Ball|1|18|I
+132|Wally's Compassion|0|19|S
+165|Acerola's Mischief|2|159|S
+166|Air Balloon|2|202|T
+167|Buddy-Buddy Poffin|2|412|I
+168|Fighting Gong|2|125|I
+169|Lillie's Determination|2|1512|S
+170|Lt. Surge's Bargain|2|81|S
+171|Mega Signal|2|66|I
+172|Mystery Garden|2|74|D
+173|Night Stretcher|2|455|I
+174|Premium Power Pro|2|136|I
+175|Rare Candy|2|312|I
+176|Wally's Compassion|2|217|S
+183|Acerola's Mischief|3|2123|S
+184|Lillie's Determination|3|4001|S
+185|Lt. Surge's Bargain|3|1103|S
+186|Wally's Compassion|3|1608|S
+#zsv10pt5|Black Bolt|86|2025-07-18
+60|Antique Cover Fossil|1|3|I|https://images.pokemontcg.io/zsv10pt5/80.png|zsv10pt5-80
+79|Air Balloon|0|44|T
+81|Energy Coin|0|3|I
+82|Fennel|0|3|S
+83|N's Plan|0|6|S
+84|Pokégear 3.0|0|18|I
+85|Professor's Research|0|4|S
+86|Prism Energy|0|10|E
+162|Fennel|2|99|S
+163|N's Plan|2|197|S
+170|N's Plan|3|3415|S
+#rsv10pt5|White Flare|86|2025-07-18
+79|Antique Plume Fossil|1|3|I
+80|Brave Bangle|0|15|T
+81|Cheren|0|5|S
+82|Energy Retrieval|0|7|I
+83|Harlequin|0|3|S
+84|Hilda|0|89|S
+85|Tool Scrapper|0|11|I
+86|Ignition Energy|0|13|E
+163|Harlequin|2|81|S
+164|Hilda|2|475|S
+171|Hilda|3|2693|S
+#sv10|Destined Rivals|182|2025-05-30
+161|Arven's Sandwich|0|3|I
+162|Cynthia's Power Weight|0|7|T
+163|Emcee's Hype|1|3|S
+164|Energy Recycler|0|5|I
+165|Ethan's Adventure|0|10|S
+166|Granite Cave|0|3|D
+167|Judge|0|6|S
+168|Sacred Ash|0|6|I
+169|Spikemuth Gym|0|5|D
+170|Team Rocket's Archer|0|4|S
+171|Team Rocket's Ariana|0|4|S
+172|Team Rocket's Bother-Bot|0|3|I
+173|Team Rocket's Factory|0|7|D
+174|Team Rocket's Giovanni|0|3|S
+175|Team Rocket's Great Ball|0|4|I
+176|Team Rocket's Petrel|0|7|S
+177|Team Rocket's Proton|0|3|S
+178|Team Rocket's Transceiver|0|7|I
+179|Team Rocket's Venture Bomb|0|4|I
+180|Team Rocket's Watchtower|0|12|D
+181|TM Machine|0|5|I
+182|Team Rocket's Energy|0|21|E
+220|Emcee's Hype|2|289|S
+221|Ethan's Adventure|2|487|S
+222|Judge|2|234|S
+223|Team Rocket's Archer|2|397|S
+224|Team Rocket's Ariana|2|394|S
+225|Team Rocket's Giovanni|2|736|S
+226|Team Rocket's Petrel|2|443|S
+227|Team Rocket's Proton|2|401|S
+236|Ethan's Adventure|3|4507|S
+237|Team Rocket's Ariana|3|3189|S
+238|Team Rocket's Giovanni|3|3825|S
+243|Jamming Tower|7|1806|D
+244|Levincia|7|1740|D
+#sv9|Journey Together|159|2025-03-28
+142|Billy & O'Nare|1|3|S
+143|Black Belt's Training|1|3|S
+144|Black Belt's Training|1|4|S
+145|Black Belt's Training|1|4|S
+146|Brock's Scouting|0|8|S
+147|Hop's Bag|0|3|I
+148|Hop's Choice Band|0|3|T
+149|Iris's Fighting Spirit|0|3|S
+150|Levincia|0|5|D
+151|Lillie's Pearl|0|4|T
+152|N's Castle|0|4|D
+153|N's PP Up|0|3|I
+154|Postwick|0|3|D
+155|Professor's Research|1|6|S
+156|Redeemable Ticket|0|4|I
+157|Ruffian|0|4|S
+158|Super Potion|0|3|I
+159|Spiky Energy|0|3|E
+179|Brock's Scouting|2|270|S
+180|Iris's Fighting Spirit|2|151|S
+181|Ruffian|2|76|S
+190|Spiky Energy|7|702|E
+#sv8pt5|Prismatic Evolutions|131|2025-01-17
+93|Amarys|1|5|S
+94|Area Zero Underdepths|0|19|D
+95|Binding Mochi|0|17|T
+96|Black Belt's Training|1|11|S
+97|Black Belt's Training|1|12|S
+98|Black Belt's Training|1|10|S
+99|Black Belt's Training|1|6|S
+100|Briar|0|14|S
+101|Buddy-Buddy Poffin|0|17|I
+102|Bug Catching Set|0|12|I
+103|Carmine|0|14|S
+104|Ciphermaniac's Codebreaking|0|16|S
+105|Crispin|0|19|S
+106|Earthen Vessel|0|16|I
+107|Explorer's Guidance|0|15|S
+108|Festival Grounds|0|16|D
+109|Friends in Paldea|1|11|S
+110|Glass Trumpet|0|10|I
+111|Haban Berry|1|5|T
+112|Janine's Secret Art|0|16|S
+113|Kieran|0|16|S
+114|Lacey|0|8|S
+115|Larry's Skill|1|13|S
+116|Max Rod|8|34|I
+117|Maximum Belt|8|34|T
+118|Ogre's Mask|0|6|I
+119|Prime Catcher|8|37|I
+120|Professor Sada's Vitality|0|11|S
+121|Professor Turo's Scenario|0|6|S
+122|Professor's Research|1|16|S
+123|Professor's Research|1|12|S
+124|Professor's Research|1|14|S
+125|Professor's Research|1|10|S
+126|Rescue Board|0|12|T
+127|Roto-Stick|1|10|I
+128|Scoop Up Cyclone|8|21|I
+129|Sparkling Crystal|8|25|T
+130|Techno Radar|0|3|I
+131|Treasure Tracker|8|24|I
+132|Amarys|2|49|S
+133|Atticus|2|46|S
+134|Atticus|2|55|S
+135|Brassius|2|48|S
+136|Eri|2|75|S
+137|Friends in Paldea|2|66|S
+138|Giacomo|2|41|S
+139|Larry's Skill|2|46|S
+140|Mela|2|50|S
+141|Ortega|2|46|S
+142|Raifort|2|48|S
+143|Tyme|2|42|S
+170|Amarys|3|921|S
+171|Crispin|3|1784|S
+172|Drayton|3|1023|S
+173|Janine's Secret Art|3|1569|S
+174|Kieran|3|1318|S
+175|Lacey|3|1661|S
+#sv8|Surging Sparks|191|2024-11-08
+162|Amulet of Hope|8|45|T
+163|Babiri Berry|0|3|T
+164|Brilliant Blender|8|96|I
+165|Call Bell|0|3|I
+166|Chill Teaser Toy|0|2|I
+167|Clemont's Quick Wit|0|3|S
+168|Colbur Berry|0|3|T
+169|Counter Gain|0|7|T
+170|Cyrano|0|7|S
+171|Deduction Kit|0|2|I
+172|Dragon Elixir|0|3|I
+173|Drasna|1|3|S
+174|Drayton|0|3|S
+175|Dusk Ball|0|7|I
+176|Energy Search Pro|8|103|I
+177|Gravity Mountain|0|8|D
+178|Jasmine's Gaze|0|3|S
+179|Lisia's Appeal|0|4|S
+180|Lively Stadium|0|8|D
+181|Meddling Memo|0|3|I
+182|Megaton Blower|8|45|I
+183|Miracle Headset|8|47|I
+184|Passho Berry|0|2|T
+185|Precious Trolley|8|342|I
+186|Scramble Switch|8|48|I
+187|Surfer|0|3|S
+188|Technical Machine: Fluorite|0|3|T
+189|Tera Orb|0|7|I
+190|Tyme|0|6|S
+191|Enriching Energy|8|152|E
+229|Clemont's Quick Wit|2|110|S
+230|Cyrano|2|187|S
+231|Drasna|2|108|S
+232|Drayton|2|127|S
+233|Jasmine's Gaze|2|203|S
+234|Lisia's Appeal|2|307|S
+235|Surfer|2|92|S
+243|Clemont's Quick Wit|3|1039|S
+244|Drayton|3|1041|S
+245|Jasmine's Gaze|3|1827|S
+246|Lisia's Appeal|3|2584|S
+249|Counter Gain|7|607|T
+250|Gravity Mountain|7|877|D
+251|Night Stretcher|7|1211|I
+252|Jet Energy|7|735|E
+#sv7|Stellar Crown|142|2024-09-13
+129|Antique Cover Fossil|1|4|I
+130|Antique Root Fossil|1|4|I
+131|Area Zero Underdepths|0|8|D
+132|Briar|0|4|S
+133|Crispin|0|11|S
+134|Deluxe Bomb|8|18|T
+135|Glass Trumpet|0|6|I
+136|Grand Tree|8|30|D
+137|Gravity Gemstone|0|6|T
+138|Kofu|0|3|S
+139|Lacey|0|3|S
+140|Occa Berry|0|3|T
+141|Payapa Berry|0|3|T
+142|Sparkling Crystal|8|31|T
+163|Briar|2|175|S
+164|Crispin|2|424|S
+165|Kofu|2|102|S
+166|Lacey|2|165|S
+171|Briar|3|1457|S
+172|Lacey|3|1651|S
+174|Area Zero Underdepths|7|926|D
+175|Bravery Charm|7|937|T
+#sv6pt5|Shrouded Fable|64|2024-08-02
+54|Academy at Night|0|4|D
+55|Binding Mochi|0|3|T
+56|Cassiopeia|0|3|S
+57|Colress's Tenacity|0|5|S
+58|Dangerous Laser|8|45|I
+59|Janine's Secret Art|0|4|S
+60|Neutralization Zone|8|59|D
+61|Night Stretcher|0|47|I
+62|Poké Vital A|8|64|I
+63|Powerglass|0|4|T
+64|Xerosic's Machinations|0|6|S
+86|Cassiopeia|2|186|S
+87|Colress's Tenacity|2|234|S
+88|Janine's Secret Art|2|263|S
+89|Xerosic's Machinations|2|213|S
+94|Cassiopeia|3|2444|S
+96|Earthen Vessel|7|2693|I
+97|Powerglass|7|1701|T
+98|Basic Darkness Energy|7|3053|E
+99|Basic Metal Energy|7|2939|E
+#sv6|Twilight Masquerade|167|2024-05-24
+142|Accompanying Flute|0|7|I
+143|Bug Catching Set|0|8|I
+144|Caretaker|1|4|S
+145|Carmine|0|12|S
+146|Community Center|0|3|D
+147|Cook|0|3|S
+148|Enhanced Hammer|0|9|I
+149|Festival Grounds|0|6|D
+150|Handheld Fan|0|5|T
+151|Hassel|0|4|S
+152|Hyper Aroma|8|39|I
+153|Jamming Tower|0|16|D
+154|Kieran|0|9|S
+155|Lana's Aid|0|9|S
+156|Love Ball|0|4|I
+157|Lucian|0|4|S
+158|Lucky Helmet|0|4|T
+159|Ogre's Mask|0|4|I
+160|Perrin|0|5|S
+161|Raifort|0|3|S
+162|Scoop Up Cyclone|8|49|I
+163|Secret Box|8|1200|I
+164|Survival Brace|8|45|T
+165|Unfair Stamp|8|97|I
+166|Boomerang Energy|0|8|E
+167|Legacy Energy|8|117|E
+203|Caretaker|2|97|S
+204|Carmine|2|412|S
+205|Hassel|2|106|S
+206|Kieran|2|172|S
+207|Lana's Aid|2|260|S
+208|Lucian|2|89|S
+209|Perrin|2|218|S
+217|Carmine|3|3736|S
+218|Kieran|3|1893|S
+219|Lana's Aid|3|1606|S
+220|Perrin|3|4942|S
+223|Buddy-Buddy Poffin|7|1216|I
+224|Enhanced Hammer|7|449|I
+225|Rescue Board|7|445|T
+226|Luminous Energy|7|690|E
+#sv5|Temporal Forces|162|2024-03-22
+140|Ancient Booster Energy Capsule|0|6|T
+141|Awakening Drum|8|40|I
+142|Bianca's Devotion|0|4|S
+143|Boxed Order|0|4|I
+144|Buddy-Buddy Poffin|0|16|I
+145|Ciphermaniac's Codebreaking|0|9|S
+146|Eri|0|9|S
+147|Explorer's Guidance|0|4|S
+148|Full Metal Lab|0|6|D
+149|Future Booster Energy Capsule|0|3|T
+150|Hand Trimmer|0|3|I
+151|Heavy Baton|0|6|T
+152|Hero's Cape|8|459|T
+153|Master Ball|8|105|I
+154|Maximum Belt|8|104|T
+155|Morty's Conviction|0|6|S
+156|Perilous Jungle|0|5|D
+157|Prime Catcher|8|92|I
+158|Reboot Pod|8|57|I
+159|Rescue Board|0|4|T
+160|Salvatore|0|5|S
+161|Mist Energy|0|17|E
+162|Neo Upper Energy|8|1019|E
+197|Bianca's Devotion|2|188|S
+198|Ciphermaniac's Codebreaking|2|332|S
+199|Eri|2|185|S
+200|Explorer's Guidance|2|161|S
+201|Morty's Conviction|2|199|S
+202|Salvatore|2|118|S
+209|Bianca's Devotion|3|1924|S
+210|Eri|3|1186|S
+211|Morty's Conviction|3|3512|S
+212|Salvatore|3|900|S
+#sv4pt5|Paldean Fates|91|2024-01-26
+76|Artazon|0|7|D
+77|Atticus|0|2|S
+78|Clive|0|3|S
+79|Electric Generator|0|3|I
+80|Iono|0|13|S
+81|Moonlit Hill|0|3|D
+82|Nemona|1|4|S
+83|Nemona's Backpack|0|3|I
+84|Nest Ball|0|13|I
+85|Paldean Student|1|3|S
+86|Paldean Student|1|3|S
+87|Professor's Research|6|8|S
+88|Professor's Research|6|3|S
+89|Rare Candy|1|6|I
+90|Technical Machine: Crisis Punch|0|4|T
+91|Ultra Ball|0|9|I
+227|Clive|2|32|S
+228|Judge|2|44|S
+229|Nemona|2|57|S
+230|Paldean Student|2|44|S
+231|Paldean Student|2|35|S
+235|Arven|3|897|S
+236|Clive|3|1036|S
+237|Iono|3|1751|S
+238|Nemona|3|427|S
+239|Penny|3|1059|S
+#sv4|Paradox Rift|182|2023-11-03
+159|Ancient Booster Energy Capsule|0|27|T
+160|Counter Catcher|0|95|I
+161|Cursed Duster|0|3|T
+162|Defiance Vest|0|4|T
+163|Earthen Vessel|0|18|I
+164|Future Booster Energy Capsule|0|8|T
+165|Larry|1|4|S
+166|Luxurious Cape|0|9|T
+167|Mela|0|4|S
+168|Norman|0|3|S
+169|Parasol Lady|1|4|S
+170|Professor Sada's Vitality|0|4|S
+171|Professor Turo's Scenario|0|11|S
+172|Rika|0|4|S
+173|Roark|0|4|S
+174|Shauntal|0|6|S
+175|Snorlax Doll|0|4|I
+176|Technical Machine: Blindside|0|5|T
+177|Technical Machine: Devolution|0|14|T
+178|Technical Machine: Evolution|0|20|T
+179|Technical Machine: Turbo Energize|0|12|T
+180|Techno Radar|0|5|I
+181|Tulip|0|8|S
+182|Medical Energy|0|3|E
+235|Larry|2|111|S
+236|Mela|2|210|S
+237|Norman|2|133|S
+238|Parasol Lady|2|277|S
+239|Professor Sada's Vitality|2|334|S
+240|Professor Turo's Scenario|2|354|S
+241|Rika|2|203|S
+242|Roark|2|113|S
+243|Shauntal|2|152|S
+244|Tulip|2|266|S
+254|Mela|3|539|S
+255|Parasol Lady|3|976|S
+256|Professor Sada's Vitality|3|813|S
+257|Professor Turo's Scenario|3|696|S
+258|Rika|3|624|S
+259|Tulip|3|579|S
+263|Beach Court|7|248|D
+264|Counter Catcher|7|499|I
+265|Luxurious Cape|7|252|T
+266|Reversal Energy|7|273|E
+#sv3pt5|151|165|2023-09-22
+152|Antique Dome Fossil|1|5|I
+153|Antique Helix Fossil|1|5|I
+154|Antique Old Amber|1|6|I
+155|Big Air Balloon|0|4|T
+156|Bill's Transfer|0|10|S
+157|Cycling Road|0|4|D
+158|Daisy's Help|0|4|S
+159|Energy Sticker|0|10|I
+160|Erika's Invitation|0|4|S
+161|Giovanni's Charisma|0|6|S
+162|Grabber|0|15|I
+163|Leftovers|0|5|T
+164|Protective Goggles|0|8|T
+165|Rigid Band|0|4|T
+194|Bill's Transfer|2|475|S
+195|Daisy's Help|2|386|S
+196|Erika's Invitation|2|851|S
+197|Giovanni's Charisma|2|687|S
+203|Erika's Invitation|3|1533|S
+204|Giovanni's Charisma|3|1525|S
+206|Switch|7|294|I
+207|Basic Psychic Energy|7|354|E
+#sv3|Obsidian Flames|197|2023-08-11
+186|Arven|0|92|S
+187|Brassius|0|6|S
+188|Geeta|6|5|S
+189|Letter of Encouragement|0|6|I
+190|Ortega|0|5|S
+191|Patrol Cap|0|4|T
+192|Pokémon League Headquarters|0|15|D
+193|Poppy|0|4|S
+194|Ryme|1|5|S
+195|Team Star Grunt|0|5|S
+196|Town Store|1|15|D
+197|Vengeful Punch|0|9|T
+218|Geeta|2|110|S
+219|Ortega|2|110|S
+220|Poppy|2|102|S
+221|Ryme|2|94|S
+226|Geeta|3|256|S
+227|Poppy|3|204|S
+229|Artazon|7|249|D
+230|Basic Fire Energy|7|275|E
+#sv2|Paldea Evolved|193|2023-06-09
+171|Artazon|0|12|D
+172|Boss's Orders (Ghetsis)|6|53|S
+173|Bravery Charm|0|66|T
+174|Calamitous Snowy Mountain|0|9|D
+175|Calamitous Wasteland|0|8|D
+176|Choice Belt|0|4|T
+177|Clavell|1|4|S
+178|Delivery Drone|0|4|I
+179|Dendra|0|3|S
+180|Falkner|0|3|S
+181|Fighting Au Lait|0|4|I
+182|Giacomo|0|3|S
+183|Great Ball|1|5|I
+184|Grusha|0|4|S
+185|Iono|0|17|S
+186|Practice Studio|0|7|D
+187|Saguaro|0|7|S
+188|Super Rod|1|15|I
+189|Superior Energy Retrieval|0|33|I
+190|Jet Energy|0|27|E
+191|Luminous Energy|0|87|E
+192|Reversal Energy|0|11|E
+193|Therapeutic Energy|0|8|E
+248|Boss's Orders (Ghetsis)|2|568|S
+249|Clavell|2|81|S
+250|Dendra|2|141|S
+251|Falkner|2|92|S
+252|Giacomo|2|93|S
+253|Grusha|2|193|S
+254|Iono|2|808|S
+255|Saguaro|2|99|S
+265|Boss's Orders (Ghetsis)|3|938|S
+266|Dendra|3|559|S
+267|Giacomo|3|316|S
+268|Grusha|3|842|S
+269|Iono|3|3064|S
+270|Saguaro|3|510|S
+276|Super Rod|7|500|I
+277|Superior Energy Retrieval|7|360|I
+278|Basic Grass Energy|7|485|E
+279|Basic Water Energy|7|448|E
+#sve|Scarlet & Violet Energies|16|2023-03-31
+1|Basic Grass Energy|1|3|E
+2|Basic Fire Energy|1|2|E
+3|Basic Water Energy|1|3|E
+4|Basic Lightning Energy|1|3|E
+5|Basic Psychic Energy|1|3|E
+6|Basic Fighting Energy|1|2|E
+7|Basic Darkness Energy|1|2|E
+8|Basic Metal Energy|1|3|E
+9|Basic Grass Energy|1|3|E
+10|Basic Fire Energy|1|4|E
+11|Basic Water Energy|1|3|E
+12|Basic Lightning Energy|1|3|E
+13|Basic Psychic Energy|1|4|E
+14|Basic Fighting Energy|1|7|E
+15|Basic Darkness Energy|1|3|E
+16|Basic Metal Energy|1|3|E
+#sv1|Scarlet & Violet|198|2023-03-31
+166|Arven|0|115|S
+167|Beach Court|0|5|D
+168|Crushing Hammer|1|7|I
+169|Defiance Band|0|8|T
+170|Electric Generator|0|7|I
+171|Energy Retrieval|1|8|I
+172|Energy Search|1|9|I
+173|Energy Switch|1|8|I
+174|Exp. Share|0|9|T
+175|Jacq|0|7|S
+176|Judge|0|5|S
+177|Katy|0|4|S
+178|Mesagoza|0|9|D
+179|Miriam|0|8|S
+180|Nemona|1|3|S
+181|Nest Ball|0|18|I
+182|Pal Pad|1|19|I
+183|Penny|0|14|S
+184|Picnic Basket|0|7|I
+185|Poké Ball|1|4|I
+186|Pokégear 3.0|1|40|I
+187|Pokémon Catcher|1|7|I
+188|Potion|1|4|I
+189|Professor's Research (Professor Sada)|6|8|S
+190|Professor's Research (Professor Turo)|6|9|S
+191|Rare Candy|1|8|I
+192|Rock Chestplate|0|4|T
+193|Rocky Helmet|0|5|T
+194|Switch|1|6|I
+195|Team Star Grunt|0|3|S
+196|Ultra Ball|0|8|I
+197|Vitality Band|0|5|T
+198|Youngster|0|3|S
+235|Arven|2|615|S
+236|Jacq|2|252|S
+237|Katy|2|132|S
+238|Miriam|2|377|S
+239|Penny|2|349|S
+240|Professor's Research (Professor Sada)|2|333|S
+241|Professor's Research (Professor Turo)|2|169|S
+242|Team Star Grunt|2|152|S
+249|Arven|3|601|S
+250|Jacq|3|394|S
+251|Miriam|3|1302|S
+252|Penny|3|475|S
+255|Nest Ball|7|633|I
+256|Rare Candy|7|522|I
+257|Basic Lightning Energy|7|298|E
+258|Basic Fighting Energy|7|370|E
+#swsh12pt5gg|Crown Zenith Galarian Gallery|70|2023-01-20
+GG57|Adaman|5|480|S
+GG58|Cheren's Care|5|403|S
+GG59|Colress's Experiment|5|358|S
+GG60|Cynthia's Ambition|5|1699|S
+GG61|Gardenia's Vigor|5|892|S
+GG62|Grant|5|278|S
+GG63|Irida|5|638|S
+GG64|Melony|5|427|S
+GG65|Raihan|5|411|S
+GG66|Roxanne|5|445|S
+#swsh12pt5|Crown Zenith|159|2023-01-20
+123|Bea|4|25|S
+124|Bede|4|24|S
+125|Crushing Hammer|0|3|I
+126|Digging Duo|0|3|S
+127|Energy Retrieval|1|4|I
+128|Energy Search|1|4|I
+129|Energy Switch|0|8|I
+130|Friends in Hisui|0|3|S
+131|Friends in Sinnoh|0|3|S
+132|Great Ball|0|6|I
+133|Hop|4|20|S
+134|Leon|4|24|S
+135|Lost Vacuum|0|3|I
+136|Nessa|4|37|S
+137|Poké Ball|1|3|I
+138|Pokémon Catcher|0|3|I
+139|Potion|1|5|I
+140|Raihan|4|31|S
+141|Rare Candy|0|5|I
+142|Rescue Carrier|0|3|I
+143|Sky Seal Stone|4|18|T
+144|Switch|1|4|I
+145|Trekking Shoes|0|2|I
+146|Ultra Ball|0|9|I
+147|Elesa's Sparkle|5|1528|S
+148|Friends in Hisui|5|528|S
+149|Friends in Sinnoh|5|679|S
+150|Professor's Research|5|286|S
+151|Volo|5|194|S
+152|Grass Energy|5|197|E
+153|Fire Energy|5|194|E
+154|Water Energy|5|216|E
+155|Lightning Energy|5|177|E
+156|Psychic Energy|5|220|E
+157|Fighting Energy|5|188|E
+158|Darkness Energy|5|256|E
+159|Metal Energy|5|175|E
+#svp|Scarlet & Violet Black Star Promos|215|2023-01-01
+45|Paradise Resort|9|9834|D
+114|Picnicker|9|29|S
+124|Iono|9|887|S
+150|Paradise Resort|9|41958|D
+#swsh12tg|Silver Tempest Trainer Gallery|30|2022-11-11
+TG23|Friends in Galar|5|548|S
+TG24|Gordie|5|156|S
+TG25|Judge|5|508|S
+TG26|Professor Burnet|5|276|S
+TG27|Raihan|5|286|S
+TG28|Sordward & Shielbert|5|185|S
+#swsh12|Silver Tempest|195|2022-11-11
+151|Brandon|0|3|S
+152|Candice|0|3|S
+153|Capturing Aroma|0|8|I
+154|Earthen Seal Stone|4|16|T
+155|Emergency Jelly|0|3|T
+156|Forest Seal Stone|4|32|T
+157|Furisode Girl|0|4|S
+158|Gym Trainer|0|3|S
+159|Lance|0|5|S
+160|Leafy Camo Poncho|0|2|T
+161|Primordial Altar|0|3|D
+162|Professor Laventon|0|3|S
+163|Quad Stone|0|2|I
+164|Serena|0|4|S
+165|Unidentified Fossil|0|2|I
+166|Wallace|0|4|S
+167|Worker|0|3|S
+168|Regenerative Energy|0|4|E
+169|V Guard Energy|0|3|E
+188|Brandon|5|559|S
+189|Candice|5|626|S
+190|Furisode Girl|5|467|S
+191|Gym Trainer|5|156|S
+192|Lance|5|439|S
+193|Serena|5|947|S
+194|Wallace|5|696|S
+195|Worker|5|254|S
+203|Brandon|10|386|S
+204|Candice|10|559|S
+205|Furisode Girl|10|586|S
+206|Lance|10|424|S
+207|Serena|10|702|S
+208|Wallace|10|422|S
+209|Worker|10|458|S
+212|Energy Switch|11|485|I
+213|Gapejaw Bog|11|239|D
+214|Leafy Camo Poncho|11|177|T
+215|V Guard Energy|11|204|E
+#swsh11tg|Lost Origin Trainer Gallery|30|2022-09-09
+TG23|Adventurer's Discovery|5|268|S
+TG24|Boss's Orders|5|491|S
+TG25|Cook|5|167|S
+TG26|Kabu|5|117|S
+TG27|Nessa|5|1122|S
+TG28|Opal|5|151|S
+#swsh11|Lost Origin|196|2022-09-09
+152|Arc Phone|0|3|I
+153|Arezu|0|3|S
+154|Box of Disaster|0|3|T
+155|Colress's Experiment|0|8|S
+156|Damage Pump|0|3|I
+157|Fantina|0|3|S
+158|Iscan|0|3|S
+159|Lady|0|4|S
+160|Lake Acuity|0|5|D
+161|Lost City|0|5|D
+162|Lost Vacuum|0|4|I
+163|Mirage Gate|0|8|I
+164|Miss Fortune Sisters|0|3|S
+165|Panic Mask|0|3|T
+166|Riley|0|3|S
+167|Thorton|0|3|S
+168|Tool Box|0|3|I
+169|Volo|4|18|S
+170|Windup Arm|0|3|T
+171|Gift Energy|0|8|E
+189|Arezu|5|271|S
+190|Colress's Experiment|5|174|S
+191|Fantina|5|181|S
+192|Iscan|5|122|S
+193|Lady|5|268|S
+194|Miss Fortune Sisters|5|266|S
+195|Thorton|5|170|S
+196|Volo|5|188|S
+204|Arezu|10|387|S
+205|Colress's Experiment|10|307|S
+206|Fantina|10|299|S
+207|Iscan|10|348|S
+208|Lady|10|394|S
+209|Miss Fortune Sisters|10|367|S
+210|Thorton|10|280|S
+211|Volo|10|325|S
+214|Box of Disaster|11|223|T
+215|Collapsed Stadium|11|261|D
+216|Dark Patch|11|267|I
+217|Lost Vacuum|11|191|I
+#pgo|Pokémon GO|78|2022-07-01
+64|Blanche|0|3|S
+65|Candela|0|3|S
+66|Egg Incubator|0|3|I
+67|Lure Module|0|4|I
+68|PokéStop|0|11|D
+69|Rare Candy|0|6|I
+70|Spark|0|3|S
+78|Professor's Research|5|232|S
+82|Blanche|10|1022|S
+83|Candela|10|1080|S
+84|Professor's Research|10|1257|S
+85|Spark|10|1220|S
+87|Egg Incubator|11|480|I
+88|Lure Module|11|462|I
+#swsh10tg|Astral Radiance Trainer Gallery|30|2022-05-27
+TG24|Allister|5|398|S
+TG25|Bea|5|370|S
+TG26|Melony|5|312|S
+TG27|Milo|5|233|S
+TG28|Piers|5|326|S
+#swsh10|Astral Radiance|189|2022-05-27
+135|Adaman|4|30|S
+136|Canceling Cologne|0|5|I
+137|Choy|0|2|S
+138|Cyllene|0|3|S
+139|Dark Patch|0|6|I
+140|Energy Loto|0|3|I
+141|Feather Ball|0|6|I
+142|Gapejaw Bog|0|3|D
+143|Gardenia's Vigor|0|6|S
+144|Grant|0|3|S
+145|Gutsy Pickaxe|0|3|I
+146|Hisuian Heavy Ball|0|9|I
+147|Irida|4|29|S
+148|Jubilife Village|0|3|D
+149|Kamado|0|3|S
+150|Roxanne|0|12|S
+151|Spicy Seasoned Curry|0|3|I
+152|Supereffective Glasses|0|3|T
+153|Sweet Honey|0|3|I
+154|Switch Cart|0|24|I
+155|Temple of Sinnoh|0|4|D
+156|Trekking Shoes|0|6|I
+157|Unidentified Fossil|0|3|I
+158|Wait and See Turbo|0|2|I
+159|Zisu|0|3|S
+181|Adaman|5|291|S
+182|Choy|5|207|S
+183|Cyllene|5|252|S
+184|Gardenia's Vigor|5|570|S
+185|Grant|5|196|S
+186|Irida|5|674|S
+187|Kamado|5|169|S
+188|Roxanne|5|412|S
+189|Zisu|5|173|S
+199|Adaman|10|395|S
+200|Choy|10|461|S
+201|Cyllene|10|486|S
+202|Gardenia's Vigor|10|512|S
+203|Grant|10|443|S
+204|Irida|10|826|S
+205|Kamado|10|409|S
+206|Roxanne|10|510|S
+207|Zisu|10|432|S
+211|Choice Belt|11|247|T
+212|Jubilife Village|11|386|D
+213|Path to the Peak|11|505|D
+214|Temple of Sinnoh|11|528|D
+215|Trekking Shoes|11|350|I
+216|Double Turbo Energy|11|358|E
+#swsh9tg|Brilliant Stars Trainer Gallery|30|2022-02-25
+TG24|Acerola's Premonition|5|475|S
+TG25|Café Master|5|183|S
+TG26|Gloria|5|362|S
+TG27|Rapid Strike Style Mustard|5|163|S
+TG28|Single Strike Style Mustard|5|126|S
+#swsh9|Brilliant Stars|172|2022-02-25
+129|Acerola's Premonition|0|5|S
+130|Barry|0|2|S
+131|Blunder Policy|0|4|T
+132|Boss's Orders|4|28|S
+133|Café Master|0|4|S
+134|Cheren's Care|0|3|S
+135|Choice Belt|0|3|T
+136|Cleansing Gloves|0|3|T
+137|Collapsed Stadium|0|5|D
+138|Cynthia's Ambition|0|4|S
+139|Fresh Water Set|0|3|I
+140|Friends in Galar|0|4|S
+141|Gloria|0|3|S
+142|Hunting Gloves|0|2|T
+143|Kindler|0|3|S
+144|Magma Basin|0|4|D
+145|Marnie's Pride|0|6|S
+146|Pot Helmet|0|3|T
+147|Professor's Research|4|7|S
+148|Roseanne's Backup|0|4|S
+149|Team Yell's Cheer|0|3|S
+150|Ultra Ball|0|7|I
+151|Double Turbo Energy|0|12|E
+167|Barry|5|150|S
+168|Cheren's Care|5|139|S
+169|Cynthia's Ambition|5|629|S
+170|Kindler|5|129|S
+171|Marnie's Pride|5|530|S
+172|Roseanne's Backup|5|244|S
+177|Cheren's Care|10|228|S
+178|Cynthia's Ambition|10|395|S
+179|Kindler|10|170|S
+180|Roseanne's Backup|10|197|S
+185|Magma Basin|11|332|D
+186|Ultra Ball|11|1466|I
+#swsh8|Fusion Strike|264|2021-11-12
+224|Adventurer's Discovery|0|4|S
+225|Battle VIP Pass|0|14|I
+226|Bug Catcher|0|3|S
+227|Chili & Cilan & Cress|0|3|S
+228|Cook|0|3|S
+229|Cram-o-matic|0|3|I
+230|Cross Switcher|0|3|I
+231|Crossceiver|0|2|I
+232|Dancer|0|3|S
+233|Elesa's Sparkle|0|4|S
+234|Farewell Bell|0|2|T
+235|Judge|0|8|S
+236|Power Tablet|0|3|I
+237|Quick Ball|0|15|I
+238|Schoolboy|0|3|S
+239|Schoolgirl|0|3|S
+240|Shauna|0|5|S
+241|Sidney|0|3|S
+242|Skaters' Park|0|3|D
+243|Spongy Gloves|0|3|T
+244|Fusion Strike Energy|0|3|E
+258|Chili & Cilan & Cress|5|239|S
+259|Dancer|5|170|S
+260|Elesa's Sparkle|5|387|S
+261|Schoolboy|5|201|S
+262|Schoolgirl|5|249|S
+263|Shauna|5|263|S
+264|Sidney|5|143|S
+273|Chili & Cilan & Cress|10|514|S
+274|Dancer|10|340|S
+275|Elesa's Sparkle|10|533|S
+276|Schoolboy|10|381|S
+277|Schoolgirl|10|371|S
+278|Shauna|10|482|S
+279|Sidney|10|424|S
+281|Power Tablet|11|195|I
+282|Training Court|11|245|D
+283|Grass Energy|11|435|E
+284|Fire Energy|11|439|E
+#cel25c|Celebrations: Classic Collection|25|2021-10-08
+15|Here Comes Team Rocket!|12|56|I|https://images.pokemontcg.io/cel25c/15_B.png|cel25c-15_A2
+73|Imposter Professor Oak|12|33|I|https://images.pokemontcg.io/cel25c/73_A.png|cel25c-73_A
+86|Rocket's Admin.|12|36|S|https://images.pokemontcg.io/cel25c/86_A.png|cel25c-86_A
+#cel25|Celebrations|25|2021-10-08
+23|Professor's Research (Professor Oak)|4|18|S
+24|Professor's Research (Professor Oak)|5|113|S
+#swsh7|Evolving Skies|203|2021-08-27
+141|Aroma Lady|0|3|S
+142|Boost Shake|0|4|I
+143|Copycat|0|3|S
+144|Crystal Cave|0|4|D
+145|Digging Gloves|0|3|T
+146|Dream Ball|0|3|I
+147|Elemental Badge|0|3|T
+148|Full Face Guard|0|3|T
+149|Gordie|0|3|S
+150|Lucky Ice Pop|0|3|I
+151|Moon & Sun Badge|0|3|T
+152|Raihan|0|5|S
+153|Rapid Strike Scroll of the Flying Dragon|0|3|T
+154|Rescue Carrier|0|5|I
+155|Ribbon Badge|0|3|T
+156|Rubber Gloves|0|3|T
+157|Shopping Center|0|3|D
+158|Single Strike Scroll of the Fanged Dragon|0|3|T
+159|Snow Leaf Badge|0|3|T
+160|Spirit Mask|0|3|T
+161|Stormy Mountains|0|8|D
+162|Switching Cups|0|3|I
+163|Toy Catcher|0|3|I
+164|Zinnia's Resolve|0|4|S
+165|Treasure Energy|0|4|E
+199|Aroma Lady|5|1184|S
+200|Copycat|5|239|S
+201|Gordie|5|336|S
+202|Raihan|5|528|S
+203|Zinnia's Resolve|5|472|S
+221|Aroma Lady|10|712|S
+222|Copycat|10|408|S
+223|Gordie|10|360|S
+224|Raihan|10|479|S
+225|Zinnia's Resolve|10|505|S
+229|Boost Shake|11|358|I
+230|Crystal Cave|11|516|D
+231|Full Face Guard|11|423|T
+232|Stormy Mountains|11|472|D
+233|Toy Catcher|11|361|I
+234|Turffield Stadium|11|579|D
+235|Lightning Energy|11|990|E
+236|Darkness Energy|11|1611|E
+237|Metal Energy|11|1186|E
+#swsh6|Chilling Reign|198|2021-06-18
+129|Agatha|0|3|S
+130|Avery|0|5|S
+131|Brawly|0|3|S
+132|Caitlin|0|2|S
+133|Crushing Gloves|0|3|T
+134|Doctor|0|3|S
+135|Dyna Tree Hill|0|2|D
+136|Echoing Horn|0|3|I
+137|Expedition Uniform|0|3|I
+138|Fire-Resistant Gloves|0|3|T
+139|Flannery|0|3|S
+140|Fog Crystal|0|5|I
+141|Galarian Chestplate|0|3|T
+142|Honey|0|3|S
+143|Justified Gloves|0|3|T
+144|Karen's Conviction|0|2|S
+145|Klara|0|7|S
+146|Melony|0|4|S
+147|Old Cemetery|0|3|D
+148|Path to the Peak|0|5|D
+149|Peonia|0|3|S
+150|Peony|0|4|S
+151|Rapid Strike Scroll of the Skies|0|3|T
+152|Rugged Helmet|0|3|T
+153|Siebold|0|3|S
+154|Single Strike Scroll of Piercing|0|2|T
+155|Weeding Gloves|0|3|T
+156|Welcoming Lantern|0|3|I
+157|Impact Energy|0|3|E
+158|Lucky Energy|0|6|E
+159|Spiral Energy|0|3|E
+186|Agatha|5|445|S
+187|Avery|5|359|S
+188|Brawly|5|274|S
+189|Caitlin|5|1845|S
+190|Doctor|5|650|S
+191|Flannery|5|1156|S
+192|Honey|5|560|S
+193|Karen's Conviction|5|1142|S
+194|Klara|5|1354|S
+195|Melony|5|375|S
+196|Peonia|5|863|S
+197|Peony|5|405|S
+198|Siebold|5|375|S
+210|Agatha|10|444|S
+211|Avery|10|601|S
+212|Brawly|10|575|S
+213|Caitlin|10|700|S
+214|Doctor|10|610|S
+215|Flannery|10|511|S
+216|Karen's Conviction|10|447|S
+217|Klara|10|631|S
+218|Melony|10|586|S
+219|Peonia|10|643|S
+220|Peony|10|497|S
+221|Siebold|10|444|S
+225|Echoing Horn|11|365|I
+226|Fan of Waves|11|353|I
+227|Fog Crystal|11|470|I
+228|Rugged Helmet|11|391|T
+229|Urn of Vitality|11|362|I
+230|Welcoming Lantern|11|357|I
+231|Water Energy|11|994|E
+232|Psychic Energy|11|819|E
+233|Fighting Energy|11|923|E
+#swsh5|Battle Styles|163|2021-03-19
+121|Bruno|0|5|S
+122|Camping Gear|0|5|I
+123|Cheryl|0|3|S
+124|Energy Recycler|0|5|I
+125|Escape Rope|0|11|I
+126|Exp. Share|0|9|T
+127|Fan of Waves|0|3|I
+128|Korrina's Focus|0|4|S
+129|Level Ball|0|19|I
+130|Phoebe|0|3|S
+131|Rapid Strike Scroll of Swirls|0|3|T
+132|Rapid Strike Style Mustard|0|3|S
+133|Single Strike Scroll of Scorn|0|4|T
+134|Single Strike Style Mustard|0|6|S
+135|Sordward & Shielbert|0|3|S
+136|Tool Jammer|0|5|T
+137|Tower of Darkness|0|3|D
+138|Tower of Waters|0|3|D
+139|Urn of Vitality|0|5|I
+140|Rapid Strike Energy|0|8|E
+141|Single Strike Energy|0|4|E
+158|Bruno|5|236|S
+159|Cheryl|5|737|S
+160|Korrina's Focus|5|442|S
+161|Phoebe|5|1289|S
+162|Rapid Strike Style Mustard|5|162|S
+163|Single Strike Style Mustard|5|218|S
+172|Bruno|10|486|S
+173|Cheryl|10|639|S
+174|Korrina's Focus|10|535|S
+175|Phoebe|10|770|S
+176|Rapid Strike Style Mustard|10|357|S
+177|Single Strike Style Mustard|10|408|S
+180|Exp. Share|11|543|T
+181|Level Ball|11|731|I
+182|Rapid Strike Energy|11|319|E
+183|Single Strike Energy|11|320|E
+#swsh45|Shining Fates|72|2021-02-19
+57|Ball Guy|0|10|S
+58|Boss's Orders|6|26|S
+59|Gym Trainer|0|5|S
+60|Professor's Research|6|27|S
+61|Rusted Shield|0|3|T
+62|Rusted Sword|0|3|T
+63|Team Yell Towel|0|3|I
+65|Ball Guy|5|228|S
+66|Bird Keeper|5|194|S
+67|Cara Liss|5|150|S
+68|Gym Trainer|5|108|S
+69|Piers|5|194|S
+70|Poké Kid|5|566|S
+71|Rose|5|104|S
+72|Skyla|5|868|S
+#swsh4|Vivid Voltage|185|2020-11-13
+146|Allister|0|3|S
+147|Bea|0|4|S
+148|Beauty|0|4|S
+149|Cara Liss|0|3|S
+150|Circhester Bath|0|4|D
+151|Drone Rotom|0|4|I
+152|Hero's Medal|0|4|T
+153|League Staff|0|3|S
+154|Leon|4|27|S
+155|Memory Capsule|0|5|T
+156|Moomoo Cheese|0|4|I
+157|Nessa|0|8|S
+158|Opal|0|3|S
+159|Rocky Helmet|0|4|T
+160|Telescopic Sight|0|3|T
+161|Wyndon Stadium|0|3|D
+162|Aromatic Grass Energy|0|9|E
+163|Coating Metal Energy|0|6|E
+164|Stone Fighting Energy|0|5|E
+165|Wash Water Energy|0|5|E
+179|Allister|5|428|S
+180|Bea|5|710|S
+181|Beauty|5|391|S
+182|Leon|5|715|S
+183|Nessa|5|838|S
+184|Opal|5|202|S
+185|Pokémon Center Lady|5|2227|S
+192|Allister|10|510|S
+193|Bea|10|577|S
+194|Beauty|10|549|S
+195|Leon|10|681|S
+196|Nessa|10|788|S
+197|Opal|10|399|S
+200|Cape of Toughness|11|270|T
+201|Hero's Medal|11|307|T
+202|Memory Capsule|11|339|T
+203|Telescopic Sight|11|296|T
+#swsh35|Champion's Path|73|2020-09-25
+50|Bede|0|7|S
+51|Full Heal|0|3|I
+52|Great Ball|0|8|I
+53|Hop|0|4|S
+54|Hyper Potion|0|11|I
+55|Kabu|0|5|S
+56|Marnie|4|25|S
+57|Milo|0|6|S
+58|Piers|0|7|S
+59|Poké Ball|1|3|I
+60|Pokémon Center Lady|0|6|S
+61|Potion|1|3|I
+62|Professor's Research (Professor Magnolia)|4|24|S
+63|Rotom Bike|0|4|I
+64|Rotom Phone|0|8|I
+65|Sonia|0|10|S
+66|Suspicious Food Tin|0|6|I
+67|Team Yell Grunt|0|6|S
+68|Turffield Stadium|0|8|D
+73|Hop|5|186|S
+77|Kabu|10|413|S
+78|Piers|10|384|S
+80|Suspicious Food Tin|11|205|I
+#swsh3|Darkness Ablaze|189|2020-08-14
+157|Big Parasol|0|5|T
+158|Billowing Smoke|0|5|T
+159|Bird Keeper|0|11|S
+160|Cape of Toughness|0|9|T
+161|Familiar Bell|0|7|I
+162|Glimwood Tangle|0|13|D
+163|Kabu|0|3|S
+164|Old PC|0|5|I
+165|Piers|0|4|S
+166|Pokémon Breeder's Nurturing|0|8|S
+167|Rare Fossil|0|5|I
+168|Rose|0|6|S
+169|Rose Tower|0|3|D
+170|Spikemuth|0|6|D
+171|Struggle Gloves|0|4|T
+172|Turbo Patch|0|5|I
+173|Yell Horn|0|5|I
+174|Heat Fire Energy|0|17|E
+175|Hiding Darkness Energy|0|14|E
+176|Powerful Colorless Energy|0|19|E
+186|Kabu|5|171|S
+187|Piers|5|255|S
+188|Pokémon Breeder's Nurturing|5|270|S
+189|Rose|5|178|S
+195|Pokémon Breeder's Nurturing|10|395|S
+196|Rose|10|444|S
+199|Big Parasol|11|301|T
+200|Turbo Patch|11|323|I
+201|Capture Energy|11|413|E
+#swsh2|Rebel Clash|192|2020-05-01
+154|Boss's Orders|4|133|S
+155|Burning Scarf|0|7|T
+156|Capacious Bucket|0|17|I
+157|Cursed Shovel|0|9|T
+158|Dan|0|4|S
+159|Full Heal|0|5|I
+160|Galar Mine|0|8|D
+161|Milo|0|5|S
+162|Nugget|0|8|I
+163|Oleana|0|9|S
+164|Poké Ball|0|7|I
+165|Scoop Up Net|0|34|I
+166|Skyla|0|12|S
+167|Sonia|0|4|S
+168|Tool Scrapper|0|9|I
+169|Training Court|0|19|D
+170|Turffield Stadium|0|8|D
+171|Capture Energy|0|19|E
+172|Horror Psychic Energy|0|13|E
+173|Speed Lightning Energy|0|27|E
+174|Twin Energy|0|14|E
+189|Boss's Orders|5|4228|S
+190|Milo|5|301|S
+191|Oleana|5|475|S
+192|Sonia|5|1884|S
+200|Boss's Orders|10|2238|S
+201|Milo|10|554|S
+202|Oleana|10|590|S
+203|Sonia|10|1203|S
+206|Big Charm|11|467|T
+207|Scoop Up Net|11|471|I
+208|Tool Scrapper|11|1473|I
+209|Twin Energy|11|447|E
+#swsh1|Sword & Shield|202|2020-02-07
+156|Air Balloon|0|81|T
+157|Bede|0|3|S
+158|Big Charm|0|8|T
+159|Crushing Hammer|0|5|I
+160|Energy Retrieval|0|9|I
+161|Energy Search|0|8|I
+162|Energy Switch|0|10|I
+163|Evolution Incense|0|15|I
+164|Great Ball|0|3|I
+165|Hop|0|3|S
+166|Hyper Potion|0|7|I
+167|Lucky Egg|0|5|T
+168|Lum Berry|0|5|T
+169|Marnie|4|23|S
+170|Metal Saucer|0|5|I
+171|Ordinary Rod|0|13|I
+172|Pal Pad|0|17|I
+173|Poké Kid|0|8|S
+174|Pokégear 3.0|0|47|I
+175|Pokémon Catcher|0|5|I
+176|Pokémon Center Lady|0|8|S
+177|Potion|0|3|I
+178|Professor's Research (Professor Magnolia)|4|14|S
+179|Quick Ball|0|10|I
+180|Rare Candy|0|7|I
+181|Rotom Bike|0|6|I
+182|Sitrus Berry|0|5|T
+183|Switch|0|5|I
+184|Team Yell Grunt|0|6|S
+185|Vitality Band|0|9|T
+186|Aurora Energy|0|21|E
+199|Bede|5|485|S
+200|Marnie|5|2859|S
+201|Professor's Research (Professor Magnolia)|5|495|S
+202|Team Yell Grunt|5|402|S
+207|Bede|10|455|S
+208|Marnie|10|1659|S
+209|Professor's Research (Professor Magnolia)|10|465|S
+210|Team Yell Grunt|10|470|S
+213|Air Balloon|11|2512|T
+214|Metal Saucer|11|454|I
+215|Ordinary Rod|11|526|I
+216|Quick Ball|11|1277|I
+#swshp|SWSH Black Star Promos|307|2019-11-15
+SWSH120|Marnie|9|81|S
+SWSH121|Marnie|9|872|S
+SWSH146|Poké Ball|9|1630|I
+SWSH152|Professor's Research|9|213|S
+SWSH167|Professor Burnet|9|35|S
+SWSH178|Professor's Research|9|41|S
+SWSH226|Spark|9|141|S
+SWSH227|Blanche|9|176|S
+SWSH228|Candela|9|155|S
+SWSH251|Boss's Orders|9|519|S
+SWSH296|Champions Festival|9|34752|D
+SWSH302|Klara|9|183|S
+#sm12|Cosmic Eclipse|236|2019-11-01
+185|Beastite|0|7|T
+186|Bellelba & Brycen-Man|0|18|S
+187|Chaotic Swell|0|27|D
+188|Clay|0|14|S
+189|Cynthia & Caitlin|0|134|S
+190|Dragonium Z: Dragon Claw|0|8|T
+191|Erika|0|7|S
+192|Great Catcher|0|17|I
+193|Guzma & Hala|0|382|S
+194|Island Challenge Amulet|0|8|T
+195|Lana's Fishing Rod|0|9|I
+196|Lillie's Full Force|0|10|S
+197|Lillie's Poké Doll|0|12|I
+198|Mallow & Lana|0|30|S
+199|Misty & Lorelei|0|21|S
+200|N's Resolve|0|12|S
+201|Professor Oak's Setup|0|10|S
+202|Red & Blue|0|24|S
+203|Roller Skater|0|8|S
+204|Rosa|4|271|S
+205|Roxie|0|11|S
+206|Tag Call|0|25|I
+207|Unidentified Fossil|0|8|I
+208|Will|0|10|S
+209|Draw Energy|0|22|E
+228|Cynthia & Caitlin|5|10265|S
+229|Guzma & Hala|5|1774|S
+230|Lillie's Full Force|5|9647|S
+231|Mallow & Lana|5|5809|S
+232|N's Resolve|5|4304|S
+233|Professor Oak's Setup|5|3792|S
+234|Red & Blue|5|7938|S
+235|Roller Skater|5|1536|S
+236|Rosa|5|11143|S
+263|Giant Hearth|11|1234|D
+264|Great Catcher|11|438|I
+265|Island Challenge Amulet|11|596|T
+266|Lana's Fishing Rod|11|650|I
+267|Lillie's Poké Doll|11|1108|I
+268|Martial Arts Dojo|11|752|D
+269|Power Plant|11|869|D
+270|Tag Call|11|799|I
+271|Draw Energy|11|688|E
+#sma|Hidden Fates Shiny Vault|94|2019-08-23
+SV81|Aether Foundation Employee|5|959|S
+SV82|Cynthia|5|11844|S
+SV83|Fisherman|5|554|S
+SV84|Guzma|5|1232|S
+SV85|Hiker|5|383|S
+SV86|Lady|5|1584|S
+SV87|Aether Paradise Conservation Area|11|799|D
+SV88|Brooklet Hill|11|1145|D
+SV89|Mt. Coronet|11|936|D
+SV90|Shrine of Punishment|11|772|D
+#sm115|Hidden Fates|68|2019-08-23
+51|Bill's Analysis|6|13|S
+52|Blaine's Last Stand|6|12|S
+53|Brock's Grit|0|7|S
+54|Brock's Pewter City Gym|0|5|D
+55|Brock's Training|4|22|S
+56|Erika's Hospitality|6|12|S
+57|Giovanni's Exile|0|6|S
+58|Jessie & James|4|66|S
+59|Koga's Trap|0|7|S
+60|Lt. Surge's Strategy|0|10|S
+61|Misty's Cerulean City Gym|0|4|D
+62|Misty's Determination|0|5|S
+63|Misty's Water Command|4|45|S
+64|Pokémon Center Lady|0|7|S
+65|Sabrina's Suggestion|0|6|S
+67|Giovanni's Exile|5|464|S
+68|Jessie & James|5|3431|S
+#sm11|Unified Minds|236|2019-08-02
+186|Blaine's Quiz Show|0|18|S
+187|Blizzard Town|0|16|D
+188|Blue's Tactics|0|16|S
+189|Bug Catcher|0|8|S
+190|Channeler|0|18|S
+191|Cherish Ball|0|16|I
+191a|Cherish Ball|0|247|I
+192|Coach Trainer|0|18|S
+193|Dark City|0|25|D
+194|Ear-Ringing Bell|0|15|T
+195|Flyinium Z: Air Slash|0|14|T
+196|Giant Bomb|0|17|T
+197|Giant Hearth|0|46|D
+198|Great Potion|0|10|I
+199|Grimsley|0|16|S
+200|Hapu|0|15|S
+201|Karate Belt|0|13|T
+202|Misty's Favor|0|28|S
+203|Normalium Z: Tackle|0|13|T
+204|Poké Maniac|0|13|S
+205|Pokémon Research Lab|0|25|D
+206|Reset Stamp|0|19|I
+206a|Reset Stamp|0|26|I
+207|Slumbering Forest|0|19|D
+208|Stadium Nav|0|30|I
+209|Tag Switch|0|11|I
+210|Unidentified Fossil|0|11|I
+211|U-Turn Board|0|414|T
+212|Recycle Energy|0|34|E
+213|Weakness Guard Energy|0|51|E
+231|Blue's Tactics|5|1992|S
+232|Channeler|5|1252|S
+233|Coach Trainer|5|1247|S
+234|Grimsley|5|516|S
+235|Misty's Favor|5|12832|S
+236|Poké Maniac|5|837|S
+250|Cherish Ball|11|891|I
+251|Giant Bomb|11|542|T
+252|Karate Belt|11|543|T
+253|Reset Stamp|11|717|I
+254|Tag Switch|11|459|I
+255|U-Turn Board|11|1116|T
+256|Viridian Forest|11|2340|D
+257|Recycle Energy|11|780|E
+258|Weakness Guard Energy|11|472|E
+#sm10|Unbroken Bonds|214|2019-05-03
+164|Beast Bringer|0|8|T
+165|Chip-Chip Ice Axe|0|8|I
+166|Devolution Spray Z|0|10|I
+167|Dusk Stone|0|14|I
+168|Dust Island|0|9|D
+169|Electromagnetic Radar|0|10|I
+170|Energy Spinner|0|10|I
+171|Fairy Charm Ability|0|10|T
+172|Fairy Charm Lightning|0|8|T
+173|Fire Crystal|0|21|I
+174|Giovanni's Exile|0|11|S
+175|Green's Exploration|0|26|S
+176|Janine|0|10|S
+177|Koga's Trap|0|12|S
+178|Lt. Surge's Strategy|0|13|S
+179|Martial Arts Dojo|0|25|D
+180|Metal Core Barrier|0|13|T
+181|Molayne|0|9|S
+182|Pokégear 3.0|0|149|I
+182a|Pokégear 3.0|0|1861|I
+182b|Pokégear 3.0|0|265|I
+183|Power Plant|0|17|D
+184|Red's Challenge|4|42|S
+185|Samson Oak|0|8|S
+186|Stealthy Hood|0|17|T
+187|Surprise Box|0|12|I
+188|Ultra Forest Kartenvoy|0|8|S
+189|Welder|0|34|S
+189a|Welder|0|749|S
+190|Triple Acceleration Energy|0|27|E
+209|Green's Exploration|5|5902|S
+210|Janine|5|1394|S
+211|Koga's Trap|5|1669|S
+212|Molayne|5|530|S
+213|Red's Challenge|5|4757|S
+214|Welder|5|2313|S
+229|Beast Bringer|11|371|T
+230|Electromagnetic Radar|11|434|I
+231|Fire Crystal|11|616|I
+232|Metal Core Barrier|11|496|T
+233|Pokégear 3.0|11|3090|I
+234|Triple Acceleration Energy|11|617|E
+#sm9|Team Up|181|2019-02-01
+133|Bill's Analysis|4|301|S
+134|Black Market ◇|13|163|D
+135|Brock's Grit|0|8|S
+136|Buff Padding|0|15|T
+137|Dana|0|12|S
+138|Dangerous Drill|0|11|I
+139|Electrocharger|0|9|I
+140|Erika's Hospitality|4|16|S
+141|Evelyn|0|15|S
+142|Fairy Charm UB|0|9|T
+143|Grass Memory|0|9|T
+144|Ingo & Emmet|0|12|S
+145|Jasmine|0|13|S
+146|Judge Whistle|0|9|I
+147|Lavender Town|0|10|D
+148|Metal Goggles|0|19|T
+149|Morgan|0|13|S
+150|Nanu|0|9|S
+151|Nita|0|9|S
+152|Pokémon Communication|0|53|I
+152a|Pokémon Communication|0|2948|I
+152b|Pokémon Communication|0|55|I
+153|Return Label|0|12|I
+154|Sabrina's Suggestion|0|8|S
+155|Unidentified Fossil|0|13|I
+156|Viridian Forest|0|23|D
+157|Water Memory|0|6|T
+158|Wondrous Labyrinth ◇|13|90|D
+172|Brock's Grit|5|5072|S
+173|Dana|5|3360|S
+174|Erika's Hospitality|5|8231|S
+175|Evelyn|5|2415|S
+176|Ingo & Emmet|5|3040|S
+177|Jasmine|5|4030|S
+178|Morgan|5|2540|S
+179|Nanu|5|1164|S
+180|Nita|5|3097|S
+181|Sabrina's Suggestion|5|7255|S
+192|Dangerous Drill|11|714|I
+193|Electrocharger|11|433|I
+194|Judge Whistle|11|490|I
+195|Metal Goggles|11|435|T
+196|Pokémon Communication|11|837|I
+#sm8|Lost Thunder|214|2018-11-02
+167|Adventure Bag|0|40|I
+168|Aether Foundation Employee|0|9|S
+169|Choice Helmet|0|7|T
+170|Counter Gain|0|19|T
+171|Custom Catcher|0|13|I
+172|Electropower|0|192|I
+172a|Electropower|0|39|I
+173|Faba|0|25|S
+174|Fairy Charm Grass|0|7|T
+175|Fairy Charm Psychic|0|8|T
+176|Fairy Charm Fighting|0|8|T
+177|Fairy Charm Dragon|0|10|T
+178|Heat Factory ◇|13|90|D
+179|Kahili|0|9|S
+180|Life Forest ◇|13|96|D
+181|Lost Blender|0|17|I
+182|Lusamine ◇|13|99|S
+183|Mina|0|8|S
+184|Mixed Herbs|0|8|I
+185|Moomoo Milk|0|9|I
+186|Morty|0|13|S
+187|Net Ball|0|99|I
+187a|Net Ball|0|75|I
+188|Professor Elm's Lecture|0|1411|S
+188a|Professor Elm's Lecture|0|449|S
+189|Sightseer|0|15|S
+189a|Sightseer|0|233|S
+190|Spell Tag|0|27|T
+191|Thunder Mountain ◇|13|121|D
+192|Wait and See Hammer|0|6|I
+193|Whitney|0|20|S
+194|Memory Energy|0|18|E
+208|Faba|5|969|S
+209|Judge|5|1634|S
+210|Kahili|5|2334|S
+211|Mina|5|3641|S
+212|Morty|5|1260|S
+213|Professor Elm's Lecture|5|6071|S
+214|Whitney|5|3800|S
+228|Adventure Bag|11|825|I
+229|Choice Helmet|11|722|T
+230|Counter Gain|11|1864|T
+231|Custom Catcher|11|904|I
+232|Electropower|11|923|I
+233|Lost Blender|11|1356|I
+234|Net Ball|11|1744|I
+235|Spell Tag|11|852|T
+236|Wait and See Hammer|11|827|I
+#sm75|Dragon Majesty|70|2018-09-07
+58|Blaine's Last Stand|4|40|S
+59|Dragon Talon|0|31|T
+60|Fiery Flint|0|40|I
+60a|Fiery Flint|0|50|I
+61|Lance ◇|13|108|S
+62|Switch Raft|0|60|I
+63|Wela Volcano Park|0|22|D
+64|Zinnia|0|26|S
+69|Blaine's Last Stand|5|1914|S
+70|Zinnia|5|4764|S
+75|Dragon Talon|11|1336|T
+76|Fiery Flint|11|1489|I
+77|Switch Raft|11|1696|I
+#sm7|Celestial Storm|168|2018-08-03
+123|Acro Bike|0|34|I
+123a|Acro Bike|0|55|I
+124|Apricorn Maker|0|19|S
+125|Beast Ball|0|14|I
+126|Bill's Maintenance|0|12|S
+127|Copycat|0|314|S
+128|Energy Recycle System|0|11|I
+129|Energy Switch|0|39|I
+130|Fisherman|0|11|S
+131|Friend Ball|0|22|I
+132|Hau|0|3|S
+133|Hiker|0|18|S
+134|Hustle Belt|0|18|T
+135|Last Chance Potion|0|12|I
+136|Life Herb|0|10|I
+137|Lisia|0|15|S
+138|Lure Ball|0|21|I
+139|The Masked Royal|0|13|S
+140|PokéNav|0|13|I
+141|Rainbow Brush|0|11|I
+142|Rare Candy|0|51|I
+143|Shrine of Punishment|0|85|D
+144|Sky Pillar|0|28|D
+145|Steven's Resolve|4|66|S
+146|Super Scoop Up|0|15|I
+147|Switch|0|8|I
+148|Tate & Liza|0|31|S
+148a|Tate & Liza|0|321|S
+149|TV Reporter|0|8|S
+150|Underground Expedition|0|11|S
+151|Rainbow Energy|0|54|E
+161|Apricorn Maker|5|1368|S
+162|Bill's Maintenance|5|1105|S
+163|Copycat|5|2091|S
+164|Lisia|5|12703|S
+165|Steven's Resolve|5|2507|S
+166|Tate & Liza|5|2455|S
+167|TV Reporter|5|3310|S
+168|Underground Expedition|5|2816|S
+178|Acro Bike|11|1112|I
+179|Hustle Belt|11|817|T
+180|Life Herb|11|669|I
+181|PokéNav|11|724|I
+182|Rainbow Brush|11|1225|I
+183|Rainbow Energy|11|2379|E
+#sm6|Forbidden Light|131|2018-05-04
+102|Beast Ring|6|45|I
+102a|Beast Ring|6|229|I
+103|Bonnie|0|9|S
+104|Crasher Wake|0|11|S
+105|Diantha|4|789|S
+106|Eneporter|0|11|I
+107|Fossil Excavation Map|0|13|I
+108|Judge|0|23|S
+109|Lady|0|8|S
+110|Lysandre ◇|13|119|S
+111|Lysandre Labs|0|15|D
+112|Metal Frying Pan|0|18|T
+112a|Metal Frying Pan|0|47|T
+113|Mysterious Treasure|0|409|I
+113a|Mysterious Treasure|0|55|I
+114|Ultra Recon Squad|0|8|S
+115|Ultra Space|0|42|D
+116|Unidentified Fossil|0|10|I
+117|Beast Energy ◇|13|113|E
+118|Unit Energy FightingDarknessFairy|0|21|E
+128|Bonnie|5|1381|S
+129|Crasher Wake|5|654|S
+130|Diantha|5|1682|S
+131|Ultra Recon Squad|5|1970|S
+141|Beast Ring|11|690|I
+142|Eneporter|11|855|I
+143|Energy Recycler|11|2422|I
+144|Metal Frying Pan|11|745|T
+145|Mysterious Treasure|11|1458|I
+146|Unit Energy FightingDarknessFairy|11|1142|E
+#sm5|Ultra Prism|156|2018-02-02
+118|Ancient Crystal|0|5|T
+119|Cynthia|0|26|S
+119a|Cynthia|0|3455|S
+120|Cyrus ◇|13|112|S
+121|Electric Memory|0|5|T
+122|Escape Board|0|59|T
+122a|Escape Board|0|26|T
+123|Fire Memory|0|6|T
+124|Gardenia|0|16|S
+125|Lillie|0|169|S
+125a|Lillie|0|2651|S
+126|Looker|0|6|S
+127|Looker Whistle|0|8|I
+128|Mars|0|10|S
+129|Missing Clover|0|7|I
+130|Mt. Coronet|0|22|D
+131|Order Pad|0|14|I
+132|Pal Pad|0|126|I
+133|Pokémon Fan Club|0|5|S
+134|Unidentified Fossil|0|9|I
+135|Volkner|0|49|S
+135a|Volkner|0|298|S
+136|Super Boost Energy ◇|13|131|E
+137|Unit Energy GrassFireWater|0|28|E
+138|Unit Energy LightningPsychicMetal|0|29|E
+148|Cynthia|5|7421|S
+149|Gardenia|5|2590|S
+150|Lana|5|2503|S
+151|Lillie|5|24730|S
+152|Looker|5|762|S
+153|Lusamine|5|5673|S
+153a|Lusamine|5|344|S
+154|Mars|5|3834|S
+155|Pokémon Fan Club|5|1200|S
+156|Volkner|5|1758|S
+166|Crushing Hammer|11|1950|I
+167|Escape Board|11|669|T
+168|Missing Clover|11|764|I
+169|Peeking Red Card|11|586|I
+170|Unit Energy GrassFireWater|11|1037|E
+171|Unit Energy LightningPsychicMetal|11|861|E
+#sm4|Crimson Invasion|111|2017-11-03
+91|Counter Catcher|0|33|I
+92|Dashing Pouch|0|3|T
+93|Devoured Field|0|7|D
+94|Fighting Memory|0|5|T
+95|Gladion|0|621|S
+96|Lusamine|0|21|S
+97|Peeking Red Card|0|3|I
+98|Psychic Memory|0|6|T
+99|Sea of Nothingness|0|6|D
+100|Counter Energy|0|34|E
+109|Gladion|5|1101|S
+110|Lusamine|5|2223|S
+111|Olivia|5|1395|S
+120|Counter Catcher|11|1060|I
+121|Wishful Baton|11|538|T
+122|Counter Energy|11|631|E
+123|Warp Energy|11|394|E
+124|Water Energy|11|1121|E
+#sm35|Shining Legends|73|2017-10-06
+58|Damage Mover|0|10|I
+59|Energy Retrieval|0|10|I
+60|Great Ball|0|8|I
+61|Hau|0|8|S
+62|Lillie|0|12|S
+63|Pokémon Breeder|0|11|S
+64|Pokémon Catcher|0|7|I
+65|Sophocles|0|8|S
+66|Super Scoop Up|0|7|I
+67|Switch|0|12|I
+68|Ultra Ball|0|23|I
+68a|Ultra Ball|0|1248|I
+69|Double Colorless Energy|0|45|E
+70|Warp Energy|0|11|E
+73|Pokémon Breeder|5|611|S
+#sm3|Burning Shadows|147|2017-08-05
+112|Acerola|0|8|S
+112a|Acerola|0|361|S
+113|Bodybuilding Dumbbells|0|7|T
+114|Escape Rope|0|7|I
+115|Guzma|0|193|S
+115a|Guzma|0|1659|S
+116|Kiawe|0|7|S
+116a|Kiawe|0|45|S
+117|Lana|0|6|S
+118|Mount Lanakila|0|6|D
+119|Olivia|0|5|S
+120|Plumeria|0|5|S
+121|Po Town|0|4|D
+122|Rotom Dex Poké Finder Mode|0|5|I
+123|Sophocles|0|4|S
+124|Super Scoop Up|0|6|I
+125|Tormenting Spray|0|5|I
+126|Weakness Policy|0|6|T
+127|Wicke|0|4|S
+128|Wishful Baton|0|10|T
+142|Acerola|5|1473|S
+143|Guzma|5|1208|S
+144|Kiawe|5|726|S
+145|Plumeria|5|840|S
+146|Sophocles|5|650|S
+147|Wicke|5|1463|S
+161|Bodybuilding Dumbbells|11|647|T
+162|Choice Band|11|384|T
+163|Escape Rope|11|1404|I
+164|Multi Switch|11|433|I
+165|Rescue Stretcher|11|710|I
+166|Super Scoop Up|11|475|I
+167|Fire Energy|11|1070|E
+168|Darkness Energy|11|1932|E
+169|Fairy Energy|11|3148|E
+#sm2|Guardians Rising|145|2017-05-05
+116|Aether Paradise Conservation Area|0|6|D
+117|Altar of the Moone|0|7|D
+118|Altar of the Sunne|0|5|D
+119|Aqua Patch|0|12|I
+120|Brooklet Hill|0|13|D
+121|Choice Band|0|41|T
+121a|Choice Band|0|1140|T
+122|Energy Loto|0|8|I
+123|Energy Recycler|0|8|I
+124|Enhanced Hammer|0|12|I
+124a|Enhanced Hammer|0|66|I
+125|Field Blower|0|30|I
+125a|Field Blower|0|88|I
+126|Hala|0|3|S
+127|Mallow|0|8|S
+128|Max Potion|0|6|I
+128a|Max Potion|0|34|I
+129|Multi Switch|0|4|I
+130|Rescue Stretcher|0|19|I
+130a|Rescue Stretcher|0|93|I
+143|Hala|5|311|S
+144|Hau|5|1046|S
+145|Mallow|5|1687|S
+161|Aqua Patch|11|471|I
+162|Enhanced Hammer|11|631|I
+163|Field Blower|11|988|I
+164|Max Potion|11|727|I
+165|Rare Candy|11|1610|I
+166|Double Colorless Energy|11|1451|E
+167|Grass Energy|11|1687|E
+168|Lightning Energy|11|1462|E
+169|Fighting Energy|11|811|E
+#smp|SM Black Star Promos|248|2017-02-03
+SM78|Champions Festival|9|7288|D
+SM148|Champions Festival|9|8345|D
+SM231|Champions Festival|9|7285|D
+SM246|Sabrina & Brycen|9|49|S
+#sm1|Sun & Moon|149|2017-02-03
+114|Big Malasada|0|4|I
+115|Crushing Hammer|0|4|I
+116|Energy Retrieval|0|7|I
+117|Energy Switch|0|17|I
+118|Exp. Share|0|10|T
+119|Great Ball|0|12|I
+120|Hau|0|10|S
+121|Ilima|0|6|S
+122|Lillie|0|8|S
+123|Nest Ball|0|30|I
+124|Poison Barb|0|11|T
+125|Poké Ball|0|4|I
+126|Pokémon Catcher|0|4|I
+127|Potion|0|7|I
+128|Professor Kukui|0|323|S
+129|Rare Candy|0|18|I
+130|Repel|0|5|I
+131|Rotom Dex|0|8|I
+132|Switch|0|20|I
+133|Team Skull Grunt|0|6|S
+134|Timer Ball|0|8|I
+135|Ultra Ball|0|62|I
+136|Double Colorless Energy|0|41|E
+137|Rainbow Energy|0|135|E
+146|Ilima|5|288|S
+147|Lillie|5|2543|S
+148|Professor Kukui|5|360|S
+149|Team Skull Grunt|5|584|S
+158|Nest Ball|11|1523|I
+159|Rotom Dex|11|504|I
+160|Switch|11|839|I
+161|Ultra Ball|11|2208|I
+162|Psychic Energy|11|894|E
+163|Metal Energy|11|906|E
+164|Grass Energy|1|3|E
+165|Fire Energy|1|3|E
+166|Water Energy|1|3|E
+167|Lightning Energy|1|3|E
+168|Psychic Energy|1|1127|E
+169|Fighting Energy|1|4|E
+170|Darkness Energy|1|3|E
+171|Metal Energy|1|995|E
+172|Fairy Energy|1|8|E
+#xy12|Evolutions|108|2016-11-02
+73|Blastoise Spirit Link|0|12|T
+74|Brock's Grit|0|12|S
+75|Charizard Spirit Link|0|24|T
+76|Devolution Spray|0|8|I
+77|Energy Retrieval|0|9|I
+78|Full Heal|0|8|I
+79|Maintenance|0|9|I
+80|Misty's Determination|0|18|S
+81|Pidgeot Spirit Link|0|10|T
+82|Pokédex|0|11|I
+83|Potion|0|8|I
+84|Professor Oak's Hint|0|8|S
+85|Revive|0|11|I
+86|Slowbro Spirit Link|0|7|T
+87|Super Potion|0|8|I
+88|Switch|0|14|I
+89|Venusaur Spirit Link|0|13|T
+90|Double Colorless Energy|0|27|E
+91|Grass Energy|1|14|E
+92|Fire Energy|1|44|E
+93|Water Energy|1|72|E
+94|Lightning Energy|1|14|E
+95|Psychic Energy|1|10|E
+96|Fighting Energy|1|12|E
+97|Darkness Energy|1|76|E
+98|Metal Energy|1|34|E
+99|Fairy Energy|1|39|E
+107|Brock's Grit|5|906|S
+108|Misty's Determination|5|2134|S
+113|Here Comes Team Rocket!|11|155|S
+#xy11|Steam Siege|114|2016-08-03
+98|Armor Fossil Shieldon|0|7|I
+99|Captivating Poké Puff|0|8|I
+100|Claw Fossil Anorith|0|7|I
+101|Gardevoir Spirit Link|0|11|T
+102|Greedy Dice|0|4|I
+103|Ninja Boy|0|11|S
+104|Pokémon Ranger|0|11|S
+105|Special Charge|0|16|I
+106|Steelix Spirit Link|0|7|T
+113|Pokémon Ranger|5|557|S
+114|Professor Sycamore|5|4|S
+#xy10|Fates Collide|124|2016-05-02
+90|Alakazam Spirit Link|0|18|T
+91|Altaria Spirit Link|0|15|T
+92|Audino Spirit Link|0|15|T
+93|Bent Spoon|0|14|T
+94|Chaos Tower|0|31|D
+95|Devolution Spray|0|13|I
+96|Dome Fossil Kabuto|0|13|I
+97|Energy Pouch|0|8|T
+98|Energy Reset|0|18|I
+99|Fairy Drop|0|11|I
+100|Fairy Garden|0|13|D
+101|Fossil Excavation Kit|0|12|I
+102|Helix Fossil Omanyte|0|15|I
+103|Lass's Special|0|14|S
+104|Mega Catcher|0|16|I
+105|N|0|147|S
+105a|N|5|16908|S
+106|Old Amber Aerodactyl|0|11|I
+107|Pokémon Fan Club|0|6|S
+108|Power Memory|0|10|T
+109|Random Receiver|0|24|I
+110|Scorched Earth|0|17|D
+111|Shauna|0|3|S
+111a|Shauna|5|4009|S
+112|Team Rocket's Handiwork|0|27|S
+113|Ultra Ball|0|29|I
+114|Double Colorless Energy|0|61|E
+115|Strong Energy|0|20|E
+124|Team Rocket's Handiwork|5|2258|S
+#g1|Generations|83|2016-02-22
+RC26|Floral Crown|1|34|T
+RC27|Wally|0|104|S
+59|Clemont|0|17|S
+60|Crushing Hammer|0|24|I
+61|Energy Switch|0|18|I
+62|Evosoda|0|33|I
+63|Imakuni?|0|101|S
+64|Maintenance|0|11|I
+65|Max Revive|0|14|I
+66|Olympia|0|20|S
+67|Poké Ball|0|10|I
+68|Pokémon Center Lady|0|10|S
+69|Pokémon Fan Club|0|16|S
+70|Revitalizer|0|50|I
+71|Red Card|0|28|I
+72|Shauna|0|14|S
+73|Team Flare Grunt|0|26|S
+73a|Team Flare Grunt|5|2171|S
+74|Double Colorless Energy|0|57|E
+75|Grass Energy|1|16|E
+76|Fire Energy|1|32|E
+77|Water Energy|1|4|E
+78|Lightning Energy|1|18|E
+79|Psychic Energy|1|56|E
+80|Fighting Energy|1|16|E
+81|Darkness Energy|1|34|E
+82|Metal Energy|1|13|E
+83|Fairy Energy|1|54|E
+#xy9|BREAKpoint|122|2016-02-03
+96|All-Night Party|0|66|D
+97|Bursting Balloon|0|13|T
+98|Delinquent|0|23|S
+98a|Delinquent|0|20|S
+98b|Delinquent|5|5563|S
+99|Fighting Fury Belt|0|59|T
+100|Great Ball|0|12|I
+101|Gyarados Spirit Link|0|16|T
+102|Max Elixir|0|29|I
+103|Max Potion|0|13|I
+104|Misty's Determination|0|12|S
+105|Pokémon Catcher|0|17|I
+106|Potion|0|6|I
+107|Professor Sycamore|0|69|S
+107a|Professor Sycamore|0|123|S
+108|Psychic's Third Eye|0|9|S
+109|Puzzle of Time|0|26|I
+110|Reverse Valley|0|48|D
+111|Scizor Spirit Link|0|16|T
+112|Tierno|0|4|S
+113|Splash Energy|0|39|E
+122|Skyla|5|3372|S
+#xy8|BREAKthrough|162|2015-11-04
+133|Assault Vest|0|18|T
+134|Brigette|0|165|S
+135|Buddy-Buddy Rescue|0|20|I
+136|Fisherman|0|18|S
+137|Float Stone|0|80|T
+138|Giovanni's Scheme|0|19|S
+139|Glalie Spirit Link|0|15|T
+140|Heavy Ball|0|195|I
+141|Heavy Boots|0|11|T
+142|Houndoom Spirit Link|0|27|T
+143|Judge|0|40|S
+144|Mewtwo Spirit Link|0|51|T
+145|Parallel City|0|80|D
+146|Professor's Letter|0|17|I
+146a|Professor's Letter|0|17|I
+147|Reserved Ticket|0|12|I
+148|Skyla|0|39|S
+149|Super Rod|0|8|I
+150|Town Map|0|157|I
+151|Burning Energy|0|129|E
+152|Rainbow Energy|0|60|E
+161|Brigette|5|2237|S
+162|Giovanni's Scheme|5|1945|S
+#xy7|Ancient Origins|98|2015-08-12
+69|Ace Trainer|0|6|S
+70|Ampharos Spirit Link|0|13|T
+71|Eco Arm|0|11|I
+72|Energy Recycler|0|13|I
+73|Faded Town|0|13|D
+74|Forest of Giant Plants|0|48|D
+75|Hex Maniac|0|195|S
+75a|Hex Maniac|5|15540|S
+76|Level Ball|0|29|I
+77|Lucky Helmet|0|10|T
+78|Lysandre|0|18|S
+79|Paint Roller|0|17|I
+80|Sceptile Spirit Link|0|15|T
+81|Tyranitar Spirit Link|0|12|T
+82|Dangerous Energy|0|15|E
+83|Flash Energy|0|18|E
+95|Steven|5|2229|S
+99|Energy Retrieval|11|1637|I
+100|Trainers' Mail|11|56|I
+#xy6|Roaring Skies|108|2015-05-06
+83|Gallade Spirit Link|0|13|T
+84|Healing Scarf|0|11|T
+85|Latios Spirit Link|0|14|T
+86|Mega Turbo|0|18|I
+87|Rayquaza Spirit Link|0|38|T
+88|Revive|0|10|I
+89|Sky Field|0|115|D
+90|Steven|0|22|S
+91|Switch|0|6|I
+92|Trainers' Mail|0|177|I
+92a|Trainers' Mail|0|378|I
+93|Ultra Ball|0|39|I
+94|Wally|0|12|S
+95|Wide Lens|0|9|T
+96|Winona|0|25|S
+97|Double Dragon Energy|0|348|E
+107|Wally|5|1289|S
+108|Winona|5|2589|S
+109|Energy Switch|11|1982|I
+110|VS Seeker|11|53|I
+#dc1|Double Crisis|34|2015-03-25
+23|Aqua Diffuser|0|177|T
+24|Magma Pointer|0|197|T
+25|Team Aqua Admin|0|102|S
+26|Team Aqua Grunt|0|186|S
+27|Team Aqua's Great Ball|0|276|I
+28|Team Aqua's Secret Base|0|172|D
+29|Team Magma Admin|0|114|S
+30|Team Magma Grunt|0|152|S
+31|Team Magma's Great Ball|0|875|I
+32|Team Magma's Secret Base|0|232|D
+33|Double Aqua Energy|0|184|E
+34|Double Magma Energy|0|165|E
+#xy5|Primal Clash|160|2015-02-04
+122|Acro Bike|0|13|I
+123|Aggron Spirit Link|0|15|T
+124|Archie's Ace in the Hole|0|58|S
+125|Dive Ball|0|272|I
+126|Energy Retrieval|0|16|I
+127|Escape Rope|0|77|I
+128|Exp. Share|0|19|T
+129|Fresh Water Set|0|10|I
+130|Gardevoir Spirit Link|0|21|T
+131|Groudon Spirit Link|0|18|T
+132|Kyogre Spirit Link|0|16|T
+133|Maxie's Hidden Ball Trick|0|32|S
+134|Professor Birch's Observations|0|13|S
+135|Rare Candy|0|43|I
+136|Repeat Ball|0|34|I
+137|Rough Seas|0|29|D
+138|Scorched Earth|0|22|D
+139|Shrine of Memories|0|30|D
+140|Silent Lab|0|290|D
+141|Teammates|0|252|S
+142|Weakness Policy|0|18|T
+143|Shield Energy|0|79|E
+144|Wonder Energy|0|66|E
+157|Archie's Ace in the Hole|5|1980|S
+158|Maxie's Hidden Ball Trick|5|1558|S
+159|Professor Birch's Observations|5|1029|S
+160|Teammates|5|2535|S
+161|Dive Ball|11|1836|I
+162|Enhanced Hammer|11|1663|I
+163|Switch|11|2152|I
+164|Weakness Policy|11|750|T
+#xy4|Phantom Forces|119|2014-11-05
+91|AZ|0|26|S
+92|Battle Compressor Team Flare Gear|0|57|I
+93|Dimension Valley|0|116|D
+94|Enhanced Hammer|0|27|I
+95|Gengar Spirit Link|0|194|T
+96|Hand Scope|0|12|I
+97|Head Ringer Team Flare Hyper Gear|4|247|I
+98|Jamming Net Team Flare Hyper Gear|4|218|I
+99|Lysandre's Trump Card|0|20|S
+100|Manectric Spirit Link|0|11|T
+101|Professor Sycamore|0|36|S
+102|Robo Substitute Team Flare Gear|0|28|I
+103|Roller Skates|0|14|I
+104|Shauna|0|8|S
+105|Steel Shelter|0|18|D
+106|Target Whistle Team Flare Gear|0|18|I
+107|Tierno|0|5|S
+108|Trick Coin|0|14|T
+109|VS Seeker|0|213|I
+110|Xerosic|0|23|S
+111|Double Colorless Energy|0|55|E
+112|Mystery Energy|0|192|E
+117|AZ|5|1336|S
+118|Lysandre's Trump Card|5|995|S
+119|Xerosic|5|607|S
+#xy3|Furious Fists|111|2014-08-13
+88|Battle Reporter|0|92|S
+89|Energy Switch|0|11|I
+90|Fighting Stadium|0|17|D
+91|Focus Sash|0|70|T
+92|Fossil Researcher|0|17|S
+93|Full Heal|0|13|I
+94|Jaw Fossil|0|18|I
+95|Korrina|0|134|S
+96|Maintenance|0|11|I
+97|Mountain Ring|0|14|D
+98|Sail Fossil|0|8|I
+99|Sparkling Robe|0|11|T
+100|Super Scoop Up|0|18|I
+101|Tool Retriever|0|16|I
+102|Training Center|0|13|D
+103|Herbal Energy|0|43|E
+104|Strong Energy|0|50|E
+109|Battle Reporter|5|748|S
+110|Fossil Researcher|5|1695|S
+111|Korrina|5|1992|S
+#xy2|Flashfire|106|2014-05-07
+88|Blacksmith|0|73|S
+88a|Blacksmith|5|2160|S
+89|Fiery Torch|0|66|I
+90|Lysandre|0|29|S
+91|Magnetic Storm|0|70|D
+92|Pal Pad|0|39|I
+93|Pokémon Center Lady|0|9|S
+94|Pokémon Fan Club|0|7|S
+95|Protection Cube|0|13|T
+96|Sacred Ash|0|36|I
+97|Startling Megaphone|0|18|I
+98|Trick Shovel|0|16|I
+99|Ultra Ball|0|14|I
+104|Lysandre|5|1676|S
+105|Pokémon Center Lady|5|2529|S
+106|Pokémon Fan Club|5|926|S
+#xy1|XY|146|2014-02-05
+115|Cassius|0|13|S
+116|Evosoda|0|29|I
+117|Fairy Garden|0|17|D
+118|Great Ball|0|8|I
+119|Hard Charm|0|13|T
+120|Max Revive|0|13|I
+121|Muscle Band|0|148|T
+122|Professor Sycamore|0|26|S
+123|Professor's Letter|0|207|I
+124|Red Card|0|34|I
+125|Roller Skates|0|6|I
+126|Shadow Circle|0|12|D
+127|Shauna|0|8|S
+128|Super Potion|0|13|I
+129|Team Flare Grunt|0|13|S
+130|Double Colorless Energy|0|55|E
+131|Rainbow Energy|0|51|E
+132|Grass Energy|1|16|E
+133|Fire Energy|1|6|E
+134|Water Energy|1|15|E
+135|Lightning Energy|1|24|E
+136|Psychic Energy|1|23|E
+137|Fighting Energy|1|15|E
+138|Darkness Energy|1|29|E
+139|Metal Energy|1|18|E
+140|Fairy Energy|1|29|E
+#xy0|Kalos Starter Set|39|2013-11-08
+34|Crushing Hammer|14|22|I
+35|Poké Ball|14|6|I
+36|Pokémon Catcher|14|234|I
+37|Potion|14|11|I
+38|Switch|14|7|I
+39|Tierno|14|39|S
+#bw11|Legendary Treasures|113|2013-11-06
+RC20|Elesa|1|59|S
+109|Bianca|0|92|S
+110|Cedric Juniper|0|27|S
+111|Crushing Hammer|0|35|I
+112|Energy Switch|0|26|I
+113|Double Colorless Energy|0|61|E
+#xyp|XY Black Star Promos|211|2013-10-12
+XY27|Champions Festival|9|7495|D
+XY33|Trevor|9|447|S
+XY91|Champions Festival|9|6755|D
+XY99|Aerodactyl Spirit Link|9|492|T
+XY105|Mawile Spirit Link|9|369|T
+XY159|Beedrill Spirit Link|9|231|T
+XY169|Garchomp Spirit Link|9|2125|T
+XY172|Salamence Spirit Link|9|808|T
+XY176|Champions Festival|9|10894|D
+XY177|Karen|9|297|S
+XY177a|Karen|9|4836|S
+XY199|Camerupt Spirit Link|9|160|T
+XY201|Sharpedo Spirit Link|9|247|T
+XY203|Gym Badge|9|1518|I
+XY204|Gym Badge|9|1205|I
+XY205|Gym Badge|9|522|I
+XY206|Gym Badge|9|667|I
+XY207|Gym Badge|9|545|I
+XY208|Gym Badge|9|579|I
+XY209|Gym Badge|9|491|I
+XY210|Gym Badge|9|452|I
+XY211|Lucario Spirit Link|9|291|T
+#bw10|Plasma Blast|101|2013-08-14
+78|Caitlin|0|8|S
+79|Cover Fossil|0|19|I
+80|Energy Retrieval|0|31|I
+81|Iris|0|39|S
+82|Plume Fossil|0|31|I
+83|Pokémon Catcher|0|25|I
+84|Professor Juniper|0|21|S
+85|Rare Candy|0|43|I
+86|Reversal Trigger|0|14|T
+87|Root Fossil Lileep|0|18|I
+88|Silver Bangle|0|22|T
+89|Silver Mirror|0|17|T
+90|Ultra Ball|0|27|I
+91|Plasma Energy|0|16|E
+92|G Booster|15|317|T
+93|G Scope|15|265|T
+94|Master Ball|15|912|I
+95|Scoop Up Cyclone|15|963|I
+101|Iris|5|7819|S
+105|Rare Candy|11|7307|I
+#bw9|Plasma Freeze|116|2013-05-08
+99|Float Stone|0|468|T
+100|Frozen City|0|34|D
+101|Ghetsis|4|125|S
+102|Shadow Triad|0|16|S
+103|Superior Energy Retrieval|0|144|I
+104|Team Plasma Badge|0|19|T
+105|Team Plasma Ball|0|13|I
+106|Plasma Energy|0|38|E
+107|Life Dew|15|431|T
+108|Rock Guard|15|341|T
+115|Ghetsis|5|2940|S
+116|Professor Juniper|5|2978|S
+121|Max Potion|11|3162|I
+122|Ultra Ball|11|11904|I
+#bw8|Plasma Storm|135|2013-02-06
+117|Bicycle|0|283|I
+118|Colress|0|878|S
+119|Colress Machine|0|13|I
+120|Escape Rope|0|281|I
+121|Ether|0|16|I
+122|Eviolite|0|16|T
+123|Hypnotoxic Laser|0|64|I
+124|Plasma Frigate|0|19|D
+125|Team Plasma Grunt|0|8|S
+126|Virbank City Gym|0|344|D
+127|Plasma Energy|0|24|E
+128|Dowsing Machine|15|559|I
+129|Scramble Switch|15|383|I
+130|Victory Piece|15|144|T
+135|Colress|5|4429|S
+138|Random Receiver|11|1620|I
+#bw7|Boundaries Crossed|149|2012-11-07
+127|Aspertia City Gym|0|24|D
+128|Energy Search|1|7|I
+129|Great Ball|0|13|I
+130|Hugh|0|17|S
+131|Poké Ball|1|11|I
+132|Potion|1|5|I
+133|Rocky Helmet|0|19|T
+134|Skyla|0|12|S
+135|Switch|1|8|I
+136|Town Map|0|283|I
+137|Computer Search|15|965|I
+138|Crystal Edge|15|150|T
+139|Crystal Wall|15|176|T
+140|Gold Potion|15|278|I
+147|Bianca|5|5299|S
+148|Cheren|5|2713|S
+149|Skyla|5|7228|S
+153|Rocky Helmet|11|1263|T
+#dv1|Dragon Vault|20|2012-10-05
+18|Exp. Share|14|167|T
+19|First Ticket|14|139|I
+20|Super Rod|4|351|I
+#bw6|Dragons Exalted|124|2012-08-15
+113|Devolution Spray|0|18|I
+114|Giant Cape|0|12|T
+115|Rescue Scarf|0|18|T
+116|Tool Scrapper|0|43|I
+117|Blend Energy GrassFirePsychicDarkness|0|196|E
+118|Blend Energy WaterLightningFightingMetal|0|115|E
+#bw5|Dark Explorers|108|2012-05-09
+91|Cheren|0|13|S
+92|Dark Claw|0|70|T
+93|Dark Patch|0|81|I
+94|Enhanced Hammer|0|27|I
+95|Hooligans Jim & Cas|0|15|S
+96|N|0|131|S
+97|Old Amber Aerodactyl|0|19|I
+98|Professor Juniper|0|21|S
+99|Random Receiver|0|31|I
+100|Rare Candy|0|75|I
+101|Twist Mountain|0|13|D
+102|Ultra Ball|0|46|I
+111|Pokémon Catcher|11|5039|I
+#bw4|Next Destinies|99|2012-02-08
+86|Cilan|0|20|S
+87|Exp. Share|0|14|T
+88|Heavy Ball|0|54|I
+89|Level Ball|0|39|I
+90|Pokémon Center|0|21|D
+91|Skyarrow Bridge|0|18|D
+92|Double Colorless Energy|0|38|E
+93|Prism Energy|0|133|E
+#bw3|Noble Victories|101|2011-11-16
+90|Cover Fossil|0|34|I
+91|Eviolite|0|76|T
+92|N|0|118|S
+93|Plume Fossil|0|14|I
+94|Rocky Helmet|0|22|T
+95|Super Rod|0|23|I
+96|Xtransceiver|0|25|I
+101|N|5|3867|S
+#bw2|Emerging Powers|98|2011-08-31
+90|Bianca|0|11|S
+91|Cheren|0|10|S
+92|Crushing Hammer|0|24|I
+93|Great Ball|0|13|I
+94|Max Potion|0|29|I
+95|Pokémon Catcher|0|1792|I
+96|Recycle|0|20|I
+#bw1|Black & White|114|2011-04-25
+92|Energy Retrieval|0|13|I
+93|Energy Search|1|8|I
+94|Energy Switch|0|12|I
+95|Full Heal|0|13|I
+96|PlusPower|0|18|I
+97|Poké Ball|0|11|I
+98|Pokédex|0|34|I
+99|Pokémon Communication|0|7|I
+100|Potion|1|8|I
+101|Professor Juniper|0|12|S
+102|Revive|0|10|I
+103|Super Scoop Up|0|13|I
+104|Switch|1|8|I
+105|Grass Energy|1|402|E
+106|Fire Energy|1|258|E
+107|Water Energy|1|327|E
+108|Lightning Energy|1|858|E
+109|Psychic Energy|1|370|E
+110|Fighting Energy|1|312|E
+111|Darkness Energy|1|639|E
+112|Metal Energy|1|353|E
+#bwp|BW Black Star Promos|101|2011-03-01
+BW28|Tropical Beach|9|17477|D
+BW29|Victory Cup|9|3832|I
+BW30|Victory Cup|9|9491|I
+BW31|Victory Cup|9|9420|I
+BW39|Battle City|9|394|D
+BW50|Tropical Beach|9|4646|D
+BW95|Champions Festival|9|11606|D
+BW100|N|9|144|S
+#col1|Call of Legends|95|2011-02-09
+76|Cheerleader's Cheer|0|29|S
+77|Copycat|0|100|S
+78|Dual Ball|0|43|I
+79|Interviewer's Questions|0|28|S
+80|Lost Remover|0|38|I
+81|Lost World|0|76|D
+82|Professor Elm's Training Method|0|26|S
+83|Professor Oak's New Theory|0|37|S
+84|Research Record|0|29|I
+85|Sage's Training|0|17|S
+86|Darkness Energy|0|67|E
+87|Metal Energy|0|75|E
+88|Grass Energy|1|5930|E
+89|Fire Energy|1|1683|E
+90|Water Energy|1|2195|E
+91|Lightning Energy|1|4439|E
+92|Psychic Energy|1|3174|E
+93|Fighting Energy|1|2785|E
+94|Darkness Energy|1|9657|E
+95|Metal Energy|1|1487|E
+#hgss4|HS—Triumphant|102|2010-11-03
+FOUR|Alph Lithograph|11|3072|I
+85|Black Belt|0|16|S
+86|Indigo Plateau|0|25|D
+87|Junk Arm|0|64|I
+88|Seeker|0|76|S
+89|Twins|0|41|S
+90|Rescue Energy|0|38|E
+#hgss3|HS—Undaunted|90|2010-08-18
+THREE|Alph Lithograph|11|3238|I
+71|Burned Tower|0|27|D
+72|Defender|0|24|I
+73|Energy Exchanger|0|7|I
+74|Flower Shop Lady|0|31|S
+75|Legend Box|0|19|I
+76|Ruins of Alph|0|16|D
+77|Sage's Training|0|18|S
+78|Team Rocket's Trickery|0|16|S
+79|Darkness Energy|0|44|E
+80|Metal Energy|0|77|E
+#hgss2|HS—Unleashed|95|2010-05-12
+TWO|Alph Lithograph|11|1734|I
+71|Cheerleader's Cheer|0|9|S
+72|Dual Ball|0|24|I
+73|Emcee's Chatter|0|18|S
+74|Energy Returner|0|13|I
+75|Engineer's Adjustments|0|7|S
+76|Good Rod|0|13|I
+77|Interviewer's Questions|0|12|S
+78|Judge|0|71|S
+79|Life Herb|0|11|I
+80|PlusPower|0|18|I
+81|Pokémon Circulator|0|15|I
+82|Rare Candy|0|141|I
+83|Super Scoop Up|0|523|I
+#hsp|HGSS Black Star Promos|25|2010-02-10
+HGSS18|Tropical Tidal Wave|9|46796|I
+#hgss1|HeartGold & SoulSilver|123|2010-02-10
+ONE|Alph Lithograph|11|3429|I
+89|Bill|0|11|S
+90|Copycat|0|148|S
+91|Energy Switch|0|123|I
+92|Fisherman|0|47|S
+93|Full Heal|0|12|I
+94|Moomoo Milk|0|14|I
+95|Poké Ball|0|14|I
+96|Pokégear 3.0|0|417|I
+97|Pokémon Collector|0|194|S
+98|Pokémon Communication|0|38|I
+99|Pokémon Reversal|0|18|I
+100|Professor Elm's Training Method|0|13|S
+101|Professor Oak's New Theory|0|19|S
+102|Switch|0|25|I
+103|Double Colorless Energy|0|131|E
+104|Rainbow Energy|0|831|E
+115|Grass Energy|1|937|E
+116|Fire Energy|1|1063|E
+117|Water Energy|1|1200|E
+118|Lightning Energy|1|867|E
+119|Psychic Energy|1|1364|E
+120|Fighting Energy|1|659|E
+121|Darkness Energy|1|1587|E
+122|Metal Energy|1|882|E
+#pl4|Arceus|99|2009-11-04
+82|Beginning Door|0|26|I
+83|Bench Shield|0|18|T
+84|Buffer Piece|0|14|T
+85|Department Store Girl|0|17|S
+86|Energy Restore|0|8|I
+87|Expert Belt|0|24|T
+88|Lucky Egg|0|13|T
+89|Old Amber|1|12|I
+90|Professor Oak's Visit|0|10|S
+91|Ultimate Zone|0|12|D
+92|Dome Fossil|1|11|I
+93|Helix Fossil|1|12|I
+#pl3|Supreme Victors|147|2009-08-19
+134|Battle Tower|0|24|D
+135|Champion's Room|0|24|D
+136|Cynthia's Guidance|0|30|S
+137|Cyrus's Initiative|0|18|S
+138|Night Teleporter|0|10|I
+139|Palmer's Contribution|0|25|S
+140|VS Seeker|0|448|I
+#pl2|Rising Rivals|111|2009-05-16
+RT6|Charon's Choice|6|329|S
+88|Aaron's Collection|0|11|S
+89|Bebe's Search|0|93|S
+90|Bertha's Warmth|0|25|S
+91|Flint's Willpower|0|23|S
+92|Lucian's Assignment|0|292|S
+93|Pokémon Contest Hall|0|24|D
+94|Sunyshore City Gym|0|17|D
+95|Team Galactic's Invention G-107 Technical Machine G|0|11|I
+96|Team Galactic's Invention G-109 SP Radar|0|382|I
+97|Underground Expedition|0|9|S
+98|Volkner's Philosophy|0|12|S
+99|Darkness Energy|0|23|E
+100|Metal Energy|0|17|E
+101|SP Energy|0|17|E
+102|Upper Energy|0|186|E
+#pl1|Platinum|127|2009-02-11
+104|Broken Time-Space|0|148|D
+105|Cyrus's Conspiracy|0|42|S
+106|Galactic HQ|0|28|D
+107|Level Max|0|19|I
+108|Life Herb|0|7|I
+109|Looker's Investigation|0|27|S
+110|Memory Berry|0|23|T
+111|Miasma Valley|0|19|D
+112|PlusPower|0|21|I
+113|Poké Ball|0|8|I
+114|Pokédex HANDY910is|0|7|I
+115|Pokémon Rescue|0|16|I
+116|Team Galactic's Invention G-101 Energy Gain|0|62|T
+117|Team Galactic's Invention G-103 Power Spray|0|60|I
+118|Team Galactic's Invention G-105 Poké Turn|0|137|I
+119|Armor Fossil|1|10|I
+120|Skull Fossil|1|15|I
+121|Rainbow Energy|0|44|E
+#dp7|Stormfront|100|2008-11-01
+82|Conductive Quarry|0|24|D
+83|Energy Link|0|16|T
+84|Energy Switch|0|16|I
+85|Great Ball|0|20|I
+86|Luxury Ball|0|25|I
+87|Marley's Request|0|18|S
+88|Poké Blower +|0|29|I
+89|Poké Drawer +|0|39|I
+90|Poké Healer +|0|24|I
+91|Premier Ball|0|31|I
+92|Potion|1|4|I
+93|Switch|1|12|I
+94|Cyclone Energy|0|24|E
+95|Warp Energy|0|27|E
+#pop8|POP Series 8|17|2008-09-01
+9|Night Maintenance|0|268|I
+10|Rare Candy|0|291|I
+11|Roseanne's Research|0|523|S
+#dp6|Legends Awakened|146|2008-08-01
+129|Bubble Coat|0|44|T
+130|Buck's Training|0|46|S
+131|Cynthia's Feelings|0|18|S
+132|Energy Pickup|0|37|I
+133|Poké Radar|0|12|I
+134|Snowpoint Temple|0|22|D
+135|Stark Mountain|0|44|D
+136|Technical Machine TS-1|0|15|I
+137|Technical Machine TS-2|0|36|I
+138|Claw Fossil|1|14|I
+139|Root Fossil|1|12|I
+#dp5|Majestic Dawn|100|2008-05-01
+79|Dawn Stadium|0|69|D
+80|Dusk Ball|0|11|I
+81|Energy Restore|0|20|I
+82|Fossil Excavator|0|16|S
+83|Mom's Kindness|0|8|S
+84|Old Amber|0|22|I
+85|Poké Ball|0|33|I
+86|Quick Ball|0|20|I
+87|Super Scoop Up|0|29|I
+88|Warp Point|0|25|I
+89|Dome Fossil|1|24|I
+90|Energy Search|1|6|I
+91|Helix Fossil|1|12|I
+92|Call Energy|0|261|E
+93|Darkness Energy|0|58|E
+94|Health Energy|0|31|E
+95|Metal Energy|0|42|E
+96|Recover Energy|0|47|E
+#dp4|Great Encounters|106|2008-02-01
+97|Amulet Coin|0|13|T
+98|Felicity's Drawing|0|82|S
+99|Leftovers|0|22|T
+100|Moonlight Stadium|0|50|D
+101|Premier Ball|0|36|I
+102|Rare Candy|0|95|I
+#dp3|Secret Wonders|132|2007-11-01
+119|Bebe's Search|0|14|S
+120|Night Maintenance|0|13|I
+121|PlusPower|0|8|I
+122|Professor Oak's Visit|0|5|S
+123|Professor Rowan|0|18|S
+124|Rival|0|17|S
+125|Roseanne's Research|0|271|S
+126|Team Galactic's Mars|0|22|S
+127|Potion|1|5|I
+128|Switch|1|13|I
+129|Darkness Energy|0|28|E
+130|Metal Energy|0|53|E
+#dp2|Mysterious Treasures|123|2007-08-01
+109|Bebe's Search|0|28|S
+110|Dusk Ball|0|14|I
+111|Fossil Excavator|0|21|S
+112|Lake Boundary|0|38|D
+113|Night Maintenance|0|24|I
+114|Quick Ball|0|36|I
+115|Team Galactic's Wager|0|38|S
+116|Armor Fossil|1|15|I
+117|Skull Fossil|1|12|I
+118|Multi Energy|6|108|E
+119|Darkness Energy|0|56|E
+120|Metal Energy|0|74|E
+124|Time-Space Distortion|11|2033|I
+#dpp|DP Black Star Promos|56|2007-05-01
+DP05|Tropical Wind|9|44850|I
+DP25|Tropical Wind|9||I
+DP48|Tropical Wind|9|19422|I
+DP54|Beginning Door|9||I
+DP55|Ultimate Zone|9||D
+#dp1|Diamond & Pearl|130|2007-05-01
+105|Double Full Heal|0|13|I
+106|Energy Restore|0|18|I
+107|Energy Switch|0|18|I
+108|Night Pokémon Center|0|10|I
+109|PlusPower|0|8|I
+110|Poké Ball|0|10|I
+111|Pokédex HANDY910is|0|11|I
+112|Professor Rowan|0|18|S
+113|Rival|0|10|S
+114|Speed Stadium|0|14|D
+115|Super Scoop Up|0|16|I
+116|Warp Point|0|18|I
+117|Energy Search|1|5|I
+118|Potion|1|6|I
+119|Switch|1|24|I
+123|Grass Energy|1|20|E
+124|Fire Energy|1|12|E
+125|Water Energy|1|12|E
+126|Lightning Energy|1|103|E
+127|Psychic Energy|1|23|E
+128|Fighting Energy|1|28|E
+129|Darkness Energy|1|28|E
+130|Metal Energy|1|18|E
+#pop5|POP Series 5|17|2007-03-01
+4|Double Rainbow Energy|6|975|E
+6|Bill's Maintenance|0|263|S
+7|Rare Candy|0|710|I
+8|Boost Energy|0|420|E
+9|δ Rainbow Energy|0|360|E
+#ex16|Power Keepers|108|2007-02-02
+71|Battle Frontier|0|113|D
+72|Drake's Stadium|0|60|D
+73|Energy Recycle System|0|50|I
+74|Energy Removal 2|0|15|I
+75|Energy Switch|0|18|I
+76|Glacia's Stadium|0|67|D
+77|Great Ball|0|62|I
+78|Master Ball|0|12|I
+79|Phoebe's Stadium|0|18|D
+80|Professor Birch|0|17|S
+81|Scott|0|26|S
+82|Sidney's Stadium|0|13|D
+83|Steven's Advice|0|74|S
+84|Claw Fossil|1|12|I
+85|Mysterious Fossil|1|14|I
+86|Root Fossil|1|14|I
+87|Darkness Energy|6|28|E
+88|Metal Energy|6|40|E
+89|Multi Energy|6|81|E
+90|Cyclone Energy|0|62|E
+91|Warp Energy|0|44|E
+103|Grass Energy|4|186|E
+104|Fire Energy|4|230|E
+105|Water Energy|4|141|E
+106|Lightning Energy|4|185|E
+107|Psychic Energy|4|291|E
+108|Fighting Energy|4|167|E
+#ex15|Dragon Frontiers|101|2006-11-01
+72|Buffer Piece|0|11|T
+73|Copycat|0|97|S
+74|Holon Legacy|0|73|D
+75|Holon Mentor|0|190|S
+76|Island Hermit|0|53|S
+77|Mr. Stone's Project|0|66|S
+78|Old Rod|0|34|I
+79|Professor Elm's Training Method|0|58|S
+80|Professor Oak's Research|0|106|S
+81|Strength Charm|0|19|T
+82|TV Reporter|0|17|S
+83|Switch|1|15|I
+84|Holon Energy FF|6|93|E
+85|Holon Energy GL|6|113|E
+86|Holon Energy WP|6|119|E
+87|Boost Energy|0|87|E
+88|δ Rainbow Energy|0|37|E
+89|Scramble Energy|0|118|E
+#pop4|POP Series 4|17|2006-08-01
+8|Heal Energy|0|680|E
+9|Pokémon Fan Club|0|10357|S
+10|Scramble Energy|0|441|E
+#ex14|Crystal Guardians|100|2006-08-01
+71|Bill's Maintenance|0|14|S
+72|Castaway|0|204|S
+73|Celio's Network|0|21|S
+74|Cessation Crystal|0|200|T
+75|Crystal Beach|0|142|D
+76|Crystal Shard|0|50|T
+77|Double Full Heal|0|29|I
+78|Dual Ball|0|24|I
+79|Holon Circle|0|71|D
+80|Memory Berry|0|55|T
+81|Mysterious Shard|0|76|T
+82|Poké Ball|0|18|I
+83|PokéNav|0|14|I
+84|Warp Point|0|20|I
+85|Windstorm|0|365|I
+86|Energy Search|1|9|I
+87|Potion|1|8|I
+88|Double Rainbow Energy|6|156|E
+#ex13|Holon Phantoms|110|2006-05-01
+85|Holon Adventurer|0|20|S
+86|Holon Fossil|0|72|I
+87|Holon Lake|0|23|D
+88|Mr. Stone's Project|0|52|S
+89|Professor Cozmo's Discovery|0|15|S
+90|Rare Candy|0|231|I
+91|Claw Fossil|1|28|I
+92|Mysterious Fossil|1|19|I
+93|Root Fossil|1|27|I
+94|Darkness Energy|6|165|E
+95|Metal Energy|6|54|E
+96|Multi Energy|6|109|E
+97|Dark Metal Energy|0|101|E
+98|δ Rainbow Energy|0|64|E
+105|Grass Energy|4|331|E
+106|Fire Energy|4|302|E
+107|Water Energy|4|240|E
+108|Lightning Energy|4|210|E
+109|Psychic Energy|4|372|E
+110|Fighting Energy|4|198|E
+#pop3|POP Series 3|17|2006-04-01
+10|High Pressure System|0|220|D
+11|Low Pressure System|0|396|D
+#tk2b|EX Trainer Kit 2 Minun|12|2006-03-01
+8|Celio's Network|14||S
+9|Energy Search|14||I
+10|Potion|14||I
+11|Fire Energy|14||E
+12|Lightning Energy|14||E
+#tk2a|EX Trainer Kit 2 Plusle|12|2006-03-01
+8|Energy Search|14||I
+9|Potion|14||I
+10|Professor Cozmo's Discovery|14||S
+11|Lightning Energy|14||E
+12|Psychic Energy|14||E
+#ex12|Legend Maker|92|2006-02-01
+72|Cursed Stone|0|113|D
+73|Fieldworker|0|18|S
+74|Full Flame|0|49|D
+75|Giant Stump|0|87|D
+76|Power Tree|0|29|D
+77|Strange Cave|0|39|D
+78|Claw Fossil|1|15|I
+79|Mysterious Fossil|1|28|I
+80|Root Fossil|1|8|I
+81|Rainbow Energy|6|153|E
+82|React Energy|0|15|E
+#ex11|Delta Species|113|2005-10-31
+89|Dual Ball|0|35|I
+90|Great Ball|0|26|I
+91|Holon Farmer|0|220|S
+92|Holon Lass|0|35|S
+93|Holon Mentor|0|246|S
+94|Holon Research Tower|0|118|D
+95|Holon Researcher|0|38|S
+96|Holon Ruins|0|155|D
+97|Holon Scientist|0|139|S
+98|Holon Transceiver|0|1184|I
+99|Master Ball|0|26|I
+100|Super Scoop Up|0|72|I
+101|Potion|1|21|I
+102|Switch|1|13|I
+103|Darkness Energy|6|167|E
+104|Holon Energy FF|6|52|E
+105|Holon Energy GL|6|112|E
+106|Holon Energy WP|6|105|E
+107|Metal Energy|6|31|E
+#pop2|POP Series 2|17|2005-08-01
+8|Mr. Briney's Compassion|0|478|S
+9|Multi Technical Machine 01|0|322|I
+10|Pokémon Park|0|415|D
+11|TV Reporter|0|246|S
+#ex10|Unseen Forces|115|2005-08-01
+80|Curse Powder|0|72|T
+81|Energy Recycle System|0|60|I
+82|Energy Removal 2|0|25|I
+83|Energy Root|0|44|T
+84|Energy Switch|0|35|I
+85|Fluffy Berry|0|19|T
+86|Mary's Request|0|38|S
+87|Poké Ball|0|57|I
+88|Pokémon Reversal|0|77|I
+89|Professor Elm's Training Method|0|17|S
+90|Protective Orb|0|42|T
+91|Sitrus Berry|0|97|T
+92|Solid Rage|0|58|T
+93|Warp Point|0|54|I
+94|Energy Search|1|8|I
+95|Potion|1|11|I
+96|Darkness Energy|6|83|E
+97|Metal Energy|6|68|E
+98|Boost Energy|0|66|E
+99|Cyclone Energy|0|56|E
+100|Warp Energy|0|63|E
+#ex9|Emerald|106|2005-05-01
+75|Battle Frontier|0|134|D
+76|Double Full Heal|0|53|I
+77|Lanette's Net Search|0|109|S
+78|Lum Berry|0|36|T
+79|Mr. Stone's Project|0|52|S
+80|Oran Berry|0|18|T
+81|PokéNav|0|24|I
+82|Professor Birch|0|31|S
+83|Rare Candy|0|196|I
+84|Scott|0|138|S
+85|Wally's Training|0|18|S
+86|Darkness Energy|6|71|E
+87|Double Rainbow Energy|6|159|E
+88|Metal Energy|6|89|E
+89|Multi Energy|6|125|E
+101|Grass Energy|4|417|E
+102|Fire Energy|4|287|E
+103|Water Energy|4|348|E
+104|Lightning Energy|4|496|E
+105|Psychic Energy|4|418|E
+106|Fighting Energy|4|292|E
+#ex8|Deoxys|107|2005-02-01
+84|Balloon Berry|0|92|T
+85|Crystal Shard|0|54|T
+86|Energy Charge|0|113|I
+87|Lady Outing|0|21|S
+88|Master Ball|0|26|I
+89|Meteor Falls|0|41|D
+90|Professor Cozmo's Discovery|0|19|S
+91|Space Center|0|101|D
+92|Strength Charm|0|29|T
+93|Boost Energy|0|92|E
+94|Heal Energy|0|244|E
+95|Scramble Energy|0|155|E
+#ex7|Team Rocket Returns|109|2004-11-01
+83|Copycat|0|171|S
+84|Pokémon Retriever|0|81|I
+85|Pow! Hand Extension|0|1709|I
+86|Rocket's Admin.|0|491|S
+87|Rocket's Hideout|0|275|D
+88|Rocket's Mission|0|56|S
+89|Rocket's Poké Ball|0|173|I
+90|Rocket's Tricky Gym|0|235|D
+91|Surprise! Time Machine|0|522|I
+92|Swoop! Teleporter|0|751|I
+93|Venture Bomb|0|276|I
+94|Dark Metal Energy|0|253|E
+95|R Energy|0|633|E
+111|Here Comes Team Rocket!|11|11757|S
+#ex6|FireRed & LeafGreen|112|2004-09-01
+87|Bill's Maintenance|0|18|S
+88|Celio's Network|0|28|S
+89|Energy Removal 2|0|67|I
+90|Energy Switch|0|104|I
+91|EXP.ALL|0|107|T
+92|Great Ball|0|106|I
+93|Life Herb|0|19|I
+94|Mt. Moon|0|94|D
+95|Poké Ball|0|149|I
+96|PokéDex HANDY909|0|75|I
+97|Pokémon Reversal|0|122|I
+98|Prof. Oak's Research|0|91|S
+99|Super Scoop Up|0|54|I
+100|VS Seeker|0|394|I
+101|Potion|1|3|I
+102|Switch|1|16|I
+103|Multi Energy|6|97|E
+#tk1b|EX Trainer Kit Latios|10|2004-06-01
+8|Potion|14||I
+9|Energy Search|14||I
+10|Lightning Energy|14||E
+#tk1a|EX Trainer Kit Latias|10|2004-06-01
+8|Potion|14||I
+9|Energy Search|14||I
+10|Fire Energy|14||E
+#ex5|Hidden Legends|101|2004-06-01
+84|Ancient Technical Machine [Ice]|0|65|I
+85|Ancient Technical Machine [Rock]|0|114|I
+86|Ancient Technical Machine [Steel]|0|78|I
+87|Ancient Tomb|0|92|D
+88|Desert Ruins|0|171|D
+89|Island Cave|0|140|D
+90|Life Herb|0|18|I
+91|Magnetic Storm|0|84|D
+92|Steven's Advice|0|44|S
+#ex4|Team Magma vs Team Aqua|95|2004-03-01
+69|Team Aqua Schemer|1|29|S
+70|Team Magma Schemer|1|18|S
+71|Archie|0|160|S
+72|Dual Ball|0|110|I
+73|Maxie|0|174|S
+74|Strength Charm|0|82|T
+75|Team Aqua Ball|0|50|I
+76|Team Aqua Belt|0|106|T
+77|Team Aqua Conspirator|0|42|S
+78|Team Aqua Hideout|0|52|D
+79|Team Aqua Technical Machine 01|0|57|I
+80|Team Magma Ball|0|45|I
+81|Team Magma Belt|0|70|T
+82|Team Magma Conspirator|0|51|S
+83|Team Magma Hideout|0|64|D
+84|Team Magma Technical Machine 01|0|118|I
+85|Warp Point|0|83|I
+86|Aqua Energy|0|197|E
+87|Magma Energy|0|144|E
+88|Double Rainbow Energy|6|224|E
+#ex3|Dragon|97|2003-11-24
+82|Balloon Berry|0|29|T
+83|Buffer Piece|0|59|T
+84|Energy Recycle System|0|29|I
+85|High Pressure System|0|32|D
+86|Low Pressure System|0|29|D
+87|Mr. Briney's Compassion|0|234|S
+88|TV Reporter|0|23|S
+#np|Nintendo Black Star Promos|40|2003-10-01
+26|Tropical Wind|9|21250|I
+27|Tropical Tidal Wave|9|39483|I
+28|Championship Arena|9|220458|D
+36|Tropical Tidal Wave|9|26021|I
+#ex2|Sandstorm|100|2003-09-18
+86|Double Full Heal|0|9|I
+87|Lanette's Net Search|0|48|S
+88|Rare Candy|0|186|I
+89|Wally's Training|0|43|S
+90|Claw Fossil|1|13|I
+91|Mysterious Fossil|1|23|I
+92|Root Fossil|1|15|I
+93|Multi Energy|6|1763|E
+#ex1|Ruby & Sapphire|109|2003-07-01
+80|Energy Removal 2|0|28|I
+81|Energy Restore|0|20|I
+82|Energy Switch|0|95|I
+83|Lady Outing|0|53|S
+84|Lum Berry|0|72|T
+85|Oran Berry|0|1047|T
+86|Poké Ball|0|28|I
+87|Pokémon Reversal|0|71|I
+88|PokéNav|0|21|I
+89|Professor Birch|0|34|S
+90|Energy Search|1|7|I
+91|Potion|1|8|I
+92|Switch|1|16|I
+93|Darkness Energy|6|2071|E
+94|Metal Energy|6|69|E
+95|Rainbow Energy|6|39|E
+104|Grass Energy|1|27|E
+105|Fighting Energy|1|4|E
+106|Water Energy|1|27|E
+107|Psychic Energy|1|76|E
+108|Fire Energy|1|26|E
+109|Lightning Energy|1|13|E
+#ecard3|Skyridge|144|2003-05-12
+119|Ancient Ruins|0|137|D
+120|Relic Hunter|0|265|S
+121|Apricorn Maker|0|219|S
+122|Crystal Shard|0|90|T
+123|Desert Shaman|0|469|S
+124|Fast Ball|0|100|I
+125|Fisherman|0|102|S
+126|Friend Ball|0|233|I
+127|Hyper Potion|0|166|I
+128|Lure Ball|0|251|I
+129|Miracle Sphere α|0|68|I
+130|Miracle Sphere β|0|61|I
+131|Miracle Sphere γ|0|79|I
+132|Mirage Stadium|0|134|D
+133|Mystery Plate α|0|718|I
+134|Mystery Plate β|0|162|I
+135|Mystery Plate γ|0|134|I
+136|Mystery Plate δ|0|141|I
+137|Mystery Zone|0|270|D
+138|Oracle|0|190|S
+139|Star Piece|0|115|T
+140|Underground Expedition|0|361|S
+141|Underground Lake|0|237|D
+142|Bounce Energy|0|675|E
+143|Cyclone Energy|0|186|E
+144|Retro Energy|0|117|E
+#ecard2|Aquapolis|147|2003-01-15
+118|Apricorn Forest|6|376|D
+119|Darkness Cube 01|0|235|I
+120|Energy Switch|0|590|I
+121|Fighting Cube 01|0|71|I
+122|Fire Cube 01|0|32|I
+123|Forest Guardian|0|86|S
+124|Grass Cube 01|0|83|I
+125|Healing Berry|0|64|T
+126|Juggler|0|61|S
+127|Lightning Cube 01|0|56|I
+128|Memory Berry|0|152|T
+129|Metal Cube 01|0|71|I
+130|Pokémon Fan Club|0|236|S
+131|Pokémon Park|0|317|D
+132|Psychic Cube 01|0|92|I
+133|Seer|0|107|S
+134|Super Energy Removal 2|0|71|I
+135|Time Shard|0|129|T
+136|Town Volunteers|0|123|S
+137|Traveling Salesman|0|60|S
+138|Undersea Ruins|0|225|D
+139|Power Plant|0|202|D
+140|Water Cube 01|0|62|I
+141|Weakness Guard|0|286|I
+142|Darkness Energy|6|165|E
+143|Metal Energy|6|218|E
+144|Rainbow Energy|6|232|E
+145|Boost Energy|0|97|E
+146|Crystal Energy|0|180|E
+147|Warp Energy|0|100|E
+#bp|Best of Game|9|2002-12-01
+3|Professor Elm|9|1900|I
+#ecard1|Expedition Base Set|165|2002-09-15
+137|Bill's Maintenance|0|33|S
+138|Copycat|0|65|S
+139|Dual Ball|0|80|I
+140|Energy Removal 2|0|45|I
+141|Energy Restore|0|61|I
+142|Mary's Impulse|0|83|S
+143|Master Ball|0|72|I
+144|Multi Technical Machine 01|0|107|I
+145|Pokémon Nurse|0|150|S
+146|Pokémon Reversal|0|89|I
+147|Power Charge|0|61|I
+148|Professor Elm's Training Method|0|60|S
+149|Professor Oak's Research|0|89|S
+150|Strength Charm|0|85|T
+151|Super Scoop Up|0|88|I
+152|Warp Point|0|99|I
+153|Energy Search|1|28|I
+154|Full Heal|1|29|I
+155|Moo-Moo Milk|1|31|I
+156|Potion|1|14|I
+157|Switch|1|50|I
+158|Darkness Energy|6|103|E
+159|Metal Energy|6|286|E
+160|Fighting Energy|14|87|E
+161|Fire Energy|14|51|E
+162|Grass Energy|14|71|E
+163|Lightning Energy|14|73|E
+164|Psychic Energy|14|84|E
+165|Water Energy|14|46|E
+#base6|Legendary Collection|110|2002-05-24
+100|Full Heal Energy|0|1326|E
+101|Potion Energy|0|48|E
+102|Pokémon Breeder|6|470|I
+103|Pokémon Trader|6|408|I
+104|Scoop Up|6|381|I
+105|The Boss's Way|0|40|I
+106|Challenge!|0|52|I
+107|Energy Retrieval|0|33|I
+108|Bill|1|14|I
+109|Mysterious Fossil|1|16|I
+110|Potion|1|18|I
+#neo4|Neo Destiny|105|2002-02-28
+16|Miracle Energy|4|2267|E
+92|Broken Ground Gym|6|1027|D
+93|EXP.ALL|6|941|T
+94|Impostor Professor Oak's Invention|6|511|I
+95|Radio Tower|6|481|D
+96|Thought Wave Machine|6|479|I
+97|Counterattack Claws|0|122|T
+98|Energy Amplifier|0|80|I
+99|Energy Stadium|0|91|D
+100|Lucky Stadium|0|272|D
+101|Magnifier|0|93|I
+102|Pokémon Personality Test|0|555|I
+103|Team Rocket's Evil Deeds|0|412|I
+104|Heal Powder|1|47|I
+105|Mail from Bill|1|45|I
+#neo3|Neo Revelation|64|2001-09-21
+60|Balloon Berry|0|35|T
+61|Healing Field|0|66|D
+62|Pokémon Breeder Fields|0|230|I
+63|Rocket's Hideout|0|226|D
+64|Old Rod|1|26|I
+#neo2|Neo Discovery|75|2001-06-01
+72|Fossil Egg|0|66|I
+73|Hyper Devolution Spray|0|38|I
+74|Ruin Wall|0|41|I
+75|Energy Ark|1|21|I
+#neo1|Neo Genesis|111|2000-12-16
+19|Metal Energy|4|664|E
+83|Arcade Game|6|161|I
+84|Ecogym|6|207|D
+85|Energy Charge|6|153|I
+86|Focus Band|6|525|T
+87|Mary|6|140|I
+88|PokéGear|6|203|I
+89|Super Energy Retrieval|6|159|I
+90|Time Capsule|6|111|I
+91|Bill's Teleporter|0|67|I
+92|Card-Flip Game|0|75|I
+93|Gold Berry|0|115|T
+94|Miracle Berry|0|61|T
+95|New Pokédex|0|56|I
+96|Professor Elm|0|51|I
+97|Sprout Tower|0|102|D
+98|Super Scoop Up|0|74|I
+99|Berry|1|28|T
+100|Double Gust|1|59|I
+101|Moo-Moo Milk|1|36|I
+102|Pokémon March|1|63|I
+103|Super Rod|1|21|I
+104|Darkness Energy|6|233|E
+105|Recycle Energy|6|270|E
+106|Fighting Energy|14|70|E
+107|Fire Energy|14|44|E
+108|Grass Energy|14|76|E
+109|Lightning Energy|14|34|E
+110|Psychic Energy|14|34|E
+111|Water Energy|14|29|E
+#gym2|Gym Challenge|132|2000-10-16
+17|Blaine|4|4018|I
+18|Giovanni|4|4880|I
+19|Koga|4|3941|I
+20|Sabrina|4|4337|I
+100|Blaine|6|718|I
+101|Brock's Protection|6|956|I
+102|Chaos Gym|6|880|D
+103|Erika's Kindness|6|1454|I
+104|Giovanni|6|793|I
+105|Giovanni's Last Resort|6|1095|I
+106|Koga|6|624|I
+107|Lt. Surge's Secret Plan|6|660|I
+108|Misty's Wish|6|1068|I
+109|Resistance Gym|6|738|D
+110|Sabrina|6|846|I
+111|Blaine's Quiz #2|0|463|I
+112|Blaine's Quiz #3|0|451|I
+113|Cinnabar City Gym|0|146|D
+114|Fuchsia City Gym|0|121|D
+115|Koga's Ninja Trick|0|294|I
+116|Master Ball|0|315|I
+117|Max Revive|0|262|I
+118|Misty's Tears|0|1469|I
+119|Rocket's Minefield Gym|0|174|D
+120|Rocket's Secret Experiment|0|595|I
+121|Sabrina's Psychic Control|0|425|I
+122|Saffron City Gym|0|99|D
+123|Viridian City Gym|0|105|D
+124|Fervor|1|87|I
+125|Transparent Walls|1|97|I
+126|Warp Point|1|96|I
+127|Fighting Energy|14|86|E
+128|Fire Energy|14|32|E
+129|Grass Energy|14|33|E
+130|Lightning Energy|14|119|E
+131|Psychic Energy|14|60|E
+132|Water Energy|14|161|E
+#gym1|Gym Heroes|132|2000-08-14
+15|Brock|4|3010|I
+16|Erika|4|2956|I
+17|Lt. Surge|4|3220|I
+18|Misty|4|4613|I
+19|The Rocket's Trap|4|2622|I
+97|Blaine's Quiz #1|6|843|I
+98|Brock|6|370|I
+99|Charity|6|781|I
+100|Erika|6|369|I
+101|Lt. Surge|6|1146|I
+102|Misty|6|465|I
+103|No Removal Gym|6|965|D
+104|The Rocket's Training Gym|6|1165|D
+105|Blaine's Last Resort|0|161|I
+106|Brock's Training Method|0|124|I
+107|Celadon City Gym|0|111|D
+108|Cerulean City Gym|0|106|D
+109|Erika's Maids|0|180|I
+110|Erika's Perfume|0|141|I
+111|Good Manners|0|394|I
+112|Lt. Surge's Treaty|0|134|I
+113|Minion of Team Rocket|0|453|I
+114|Misty's Wrath|0|644|I
+115|Pewter City Gym|0|113|D
+116|Recall|0|530|I
+117|Sabrina's ESP|0|270|I
+118|Secret Mission|0|176|I
+119|Tickling Machine|0|360|I
+120|Vermilion City Gym|0|90|D
+121|Blaine's Gamble|1|40|I
+122|Energy Flow|1|54|I
+123|Misty's Duel|1|167|I
+124|Narrow Gym|1|105|D
+125|Sabrina's Gaze|1|84|I
+126|Trash Exchange|1|115|I
+127|Fighting Energy|14|47|E
+128|Fire Energy|14|154|E
+129|Grass Energy|14|66|E
+130|Lightning Energy|14|34|E
+131|Psychic Energy|14|105|E
+132|Water Energy|14|57|E
+#base5|Team Rocket|82|2000-04-24
+15|Here Comes Team Rocket!|4|3070|I
+16|Rocket's Sneak Attack|4|2937|I
+17|Rainbow Energy|4|2586|E
+71|Here Comes Team Rocket!|6|874|I
+72|Rocket's Sneak Attack|6|870|I
+73|The Boss's Way|0|103|I
+74|Challenge!|0|160|I
+75|Digger|0|141|I
+76|Imposter Oak's Revenge|0|251|I
+77|Nightly Garbage Run|0|108|I
+78|Goop Gas Attack|1|45|I
+79|Sleep!|1|60|I
+80|Rainbow Energy|6|821|E
+81|Full Heal Energy|0|102|E
+82|Potion Energy|0|169|E
+#base4|Base Set 2|130|2000-02-24
+101|Computer Search|6|191|I
+102|Imposter Professor Oak|6|305|I
+103|Item Finder|6|496|I
+104|Lass|6|272|I
+105|Pokémon Breeder|6|359|I
+106|Pokémon Trader|6|275|I
+107|Scoop Up|6|439|I
+108|Super Energy Removal|6|193|I
+109|Defender|0|33|I
+110|Energy Retrieval|0|28|I
+111|Full Heal|0|32|I
+112|Maintenance|0|71|I
+113|PlusPower|0|35|I
+114|Pokémon Center|0|76|I
+115|Pokédex|0|33|I
+116|Professor Oak|0|97|I
+117|Super Potion|0|24|I
+118|Bill|1|24|I
+119|Energy Removal|1|14|I
+120|Gust of Wind|1|12|I
+121|Poké Ball|1|29|I
+122|Potion|1|6|I
+123|Switch|1|9|I
+124|Double Colorless Energy|0|231|E
+125|Fighting Energy|14|11|E
+126|Fire Energy|14|21|E
+127|Grass Energy|14|8|E
+128|Lightning Energy|14|16|E
+129|Psychic Energy|14|12|E
+130|Water Energy|14|8|E
+#base3|Fossil|62|1999-10-10
+58|Mr. Fuji|0|144|I
+59|Energy Search|1|40|I
+60|Gambler|1|187|I
+61|Recycle|1|34|I
+62|Mysterious Fossil|1|35|I
+#basep|Wizards Black Star Promos|53|1999-07-01
+16|Computer Error|9|624|I
+40|Pokémon Center|9|62280|I
+41|Lucky Stadium|9|63540|D
+42|Pokémon Tower|9|1314|D
+#base2|Jungle|64|1999-06-16
+64|Poké Ball|1|40|I
+#base1|Base|102|1999-01-09
+70|Clefairy Doll|6|613|I
+71|Computer Search|6|1560|I
+72|Devolution Spray|6|531|I
+73|Impostor Professor Oak|6|2218|I
+74|Item Finder|6|702|I
+75|Lass|6|789|I
+76|Pokémon Breeder|6|722|I
+77|Pokémon Trader|6|2021|I
+78|Scoop Up|6|2266|I
+79|Super Energy Removal|6|252|I
+80|Defender|0|965|I
+81|Energy Retrieval|0|148|I
+82|Full Heal|0|637|I
+83|Maintenance|0|239|I
+84|PlusPower|0|502|I
+85|Pokémon Center|0|879|I
+86|Pokémon Flute|0|264|I
+87|Pokédex|0|60|I
+88|Professor Oak|0|88|I
+89|Revive|0|1508|I
+90|Super Potion|0|32|I
+91|Bill|1|227|I
+92|Energy Removal|1|409|I
+93|Gust of Wind|1|266|I
+94|Potion|1|23|I
+95|Switch|1|23|I
+96|Double Colorless Energy|0|1836|E
+97|Fighting Energy|14|21|E
+98|Fire Energy|14|197|E
+99|Grass Energy|14|17|E
+100|Lightning Energy|14|257|E
+101|Psychic Energy|14|26|E
+102|Water Energy|14|24|E
