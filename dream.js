@@ -3,7 +3,7 @@
 
    HOW HE WINS PACKS (dreamEarn): every day 1 (2 on Saturday and Sunday, missed days wait up to DR_WAIT days),
    every 5 real cards 1, every level 3, every weekly challenge 1, a dream that comes true 2, a set milestone
-   1 to 10, a Master Star 10, plus the Reward road chests (rewards.js).
+   1 to 10, a Master Star 10, a good Nine Pocket page 1 a day (nine.js), plus the Reward road chests (rewards.js).
    THINGS TO DO WITH THEM: every 10th pack is golden; each set has an album to fill; a repeat turns into dream dust,
    which makes any card he picks; old sets open up the more packs he has opened; and a dream card he later
    scans for real is a dream come true.
@@ -43,7 +43,8 @@ function dreamEarn(){if(document.readyState==='loading'||!DEX.length)return;cons
 // says so once nothing else is happening on screen
 function dreamTell(n,why){let k=0;(function f(){if((busy||open||(typeof catching!=='undefined'&&catching)||document.hidden||$('.dr-ov,.lvreveal,.rw-ov,.tz-found,.fx-cel')||$('#scanner')&&!$('#scanner').hidden)&&k++<200){setTimeout(f,900);return}
   toast(`${why?why+'! ':''}+${dCount(n,'dream pack')}`)})()}
-let _dEarnT=0;const dreamSoon=()=>{clearTimeout(_dEarnT);_dEarnT=setTimeout(()=>{const n=dreamPacks();dreamEarn();if(dreamPacks()!==n)dreamHome()},350)};
+let _dEarnT=0;const dreamSoon=()=>{clearTimeout(_dEarnT);_dEarnT=setTimeout(()=>{if(!DEX.length)return; // too early: the home screen calls this again once the Pokémon list is in
+  const n=dreamPacks();dreamEarn();if(dreamPacks()!==n)dreamHome()},350)};
 {const _rhDr=renderHome;renderHome=function(){_rhDr();dreamHome();dreamSoon()}}
 {const _svDr=save;save=function(){_svDr();dreamSoon()}}
 addEventListener('DOMContentLoaded',dreamSoon);document.addEventListener('visibilitychange',()=>{if(!document.hidden)dreamSoon()});
@@ -143,7 +144,7 @@ const dBar=(h,t)=>`<span class="dw-bar"><i style="--p:${t?Math.min(1,h/t):0}"></
 const dFan=n=>`<span class="dw-fan" aria-hidden="true">${[0,1,2].slice(0,Math.max(1,Math.min(3,n))).map(i=>`<i style="--k:${i}"></i>`).join('')}</span>`;
 function dMeter(){const k=DREAM.opened%DR_GOLD,left=DR_GOLD-k;return `<div class="dw-gold ${left===1?'on':''}"><span><b>${left===1?'Your next pack is golden!':`Golden pack in ${left} packs`}</b><small>A golden pack always has a super rare card inside.</small></span><span class="dw-pips" aria-hidden="true">${Array.from({length:DR_GOLD},(_,i)=>`<i class="${i<k?'on':''} ${i===DR_GOLD-1?'g':''}"></i>`).join('')}</span></div>`}
 function dWays(){const wk=typeof challengeState==='function'?challengeState().filter(c=>!c.claimed).length:0,wkd=[0,6].includes(new Date().getUTCDay());
-  const W=[['Add real cards',`${DREAM.cp||0} of ${DR_CARDS} to your next pack`,1,(DREAM.cp||0)/DR_CARDS],['Level up',`You're level ${lvNow()}`,1+DR_PER.lv],['Finish a weekly challenge',wk?`${wk} left this week`:'All done this week',DR_PER.wk,,'openChallenges'],
+  const W=[['Add real cards',`${DREAM.cp||0} of ${DR_CARDS} to your next pack`,1,(DREAM.cp||0)/DR_CARDS],['Level up',`You're level ${lvNow()}`,1+DR_PER.lv],['Finish a weekly challenge',wk?`${wk} left this week`:'All done this week',DR_PER.wk,,'openChallenges'],...(typeof npWay==='function'?[npWay()]:[]),
     ['Come back tomorrow',wkd?'2 on Saturdays and Sundays. They wait for you':'1 a day, 2 at weekends. They wait for you',1],['Make a dream come true','Get a real card you already dreamed',DR_PER.tru],['Fill a set album','Prizes on the way, and a big one for all of it','1–10']];
   return `<div class="dw-ways">${W.map(([a,b,n,p,fn])=>`<${fn?`button data-fn="${fn}"`:'div'} class="dw-way"><span><b>${a}</b><small>${b}</small>${p!==undefined?dBar(p,1):''}</span><em>+${n}</em></${fn?'button':'div'}>`).join('')}</div>`}
 const dTile=(s,H)=>{const h=H[s.id]||0,t=dTotal(s),lock=s.at&&DREAM.opened<s.at;return `<button class="dr-set ${lock?'dw-lock':''}" data-s="${esc(s.id)}" ${lock?'disabled':''}>${setPic(dBase(s.id),'logo','')}${dStamp(s.id)}<small>${esc(s.name)}</small>${lock?`<em>${s.at-DREAM.opened} more pack${s.at-DREAM.opened===1?'':'s'}</em>`:`${dBar(h,t)}<em>${DREAM.sets?.[s.id]?.n?`${h} of ${t}`:h?dCount(h,'card'):s.year||'Not started'}</em>`}</button>`};
