@@ -141,9 +141,9 @@ async function cmBackPaint(cv,c,w=CM_W*2,by){const icon=await cmIcon(c.power,'#f
 /* ---------- his picture: background, then his photo or cut-out, then his drawing ---------- */
 const cmCanvas=(w=Math.round(CM_AW*CM_K),h=Math.round(CM_AH*CM_K))=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 // pos: middle of the photo (0 to 1 across the box), size (1 = fills the box; a cut-out starts a little inside it), turn in degrees
-function cmCompose(c,S,q=1){const cv=cmCanvas(Math.round(CM_AW*CM_K*q),Math.round(CM_AH*CM_K*q)),g=cv.getContext('2d'),k=CM_K*q;g.scale(k,k);g.imageSmoothingQuality='high';cmScene(g,c.scene,c.power);
-  if(S.photo){const p=c.pos,im=S.photo,z=(c.kind==='cut'?Math.min(CM_AW*.95/im.width,CM_AH*.95/im.height):Math.max(CM_AW/im.width,CM_AH/im.height))*p.s;
-    g.save();g.translate(p.x*CM_AW,p.y*CM_AH);g.rotate(p.r*Math.PI/180);if(c.kind==='cut'){const W=c.scene==='white',[, , ,c2,c3]=cmPow(c.power);for(const [q,b,y] of W?[[c2+'59',34,10],[c3+'73',7,3]]:[['#00000080',30,12],['#00000073',6,3]]){g.shadowColor=q;g.shadowBlur=b*k;g.shadowOffsetY=y*k;g.drawImage(im,-im.width*z/2,-im.height*z/2,im.width*z,im.height*z)}g.shadowColor='#0000'}g.drawImage(im,-im.width*z/2,-im.height*z/2,im.width*z,im.height*z);g.restore()}
+function cmCompose(c,S,q=1){const cut=c.kind==='cut'&&!(c.look==='ai'&&c.full),cv=cmCanvas(Math.round(CM_AW*CM_K*q),Math.round(CM_AH*CM_K*q)),g=cv.getContext('2d'),k=CM_K*q;g.scale(k,k);g.imageSmoothingQuality='high';cmScene(g,c.scene,c.power);
+  if(S.photo){const p=c.pos,im=S.photo,z=(cut?Math.min(CM_AW*.95/im.width,CM_AH*.95/im.height):Math.max(CM_AW/im.width,CM_AH/im.height))*p.s;
+    g.save();g.translate(p.x*CM_AW,p.y*CM_AH);g.rotate(p.r*Math.PI/180);if(cut){const W=c.scene==='white',[, , ,c2,c3]=cmPow(c.power);for(const [q,b,y] of W?[[c2+'59',34,10],[c3+'73',7,3]]:[['#00000080',30,12],['#00000073',6,3]]){g.shadowColor=q;g.shadowBlur=b*k;g.shadowOffsetY=y*k;g.drawImage(im,-im.width*z/2,-im.height*z/2,im.width*z,im.height*z)}g.shadowColor='#0000'}g.drawImage(im,-im.width*z/2,-im.height*z/2,im.width*z,im.height*z);g.restore()}
   if(S.draw)g.drawImage(S.draw,0,0,CM_AW,CM_AH);return cv}
 // photo looks, made once per choice
 const CM_LOOKS=[['','Photo'],['comic','Comic'],['glow','Glow'],['pixel','Pixels']];
@@ -192,9 +192,10 @@ function cmSheet(src){const k=Math.min(1,320/Math.max(src.width,src.height)),w=M
     const Z=cmAreas(w,h,i=>B[i]);for(let i=0;i<N;i++)if(B[i]){const a=Z.A[Z.id[i]];if(Math.max(a.x1-a.x0,a.y1-a.y0)<Math.max(w,h)*.2)B[i]=0}
     let go=true;while(go){go=false;for(let i=0;i<N;i++)if(M[i]&&B[i]){const x=i%w,y=(i/w)|0;if((x&&!M[i-1])||(x<w-1&&!M[i+1])||(y&&!M[i-w])||(y<h-1&&!M[i+w])){M[i]=0;go=true}}}}
   return {M,w,h,all:!best}}
-function cmCut(src){const w=src.width,h=src.height,N=w*h,g=src.getContext('2d',{willReadFrequently:true}),D=g.getImageData(0,0,w,h),d=D.data,n=16,bw=w/n,bh=h/n,G=[],S=cmSheet(src);
+// clean: the picture is finished art on plain white, not a photo of paper. Its colours are left exactly as they are
+function cmCut(src,clean){const w=src.width,h=src.height,N=w*h,g=src.getContext('2d',{willReadFrequently:true}),D=g.getImageData(0,0,w,h),d=D.data,n=16,bw=w/n,bh=h/n,G=[],S=clean?{all:true}:cmSheet(src),own=clean?new Uint8ClampedArray(d):d;
   // the sheet at full size, a hair inside its real edge
-  const off=new Uint8Array(N);for(let y=0;y<h;y++){const Y=Math.min(S.h-1,(y/h*S.h)|0);for(let x=0;x<w;x++)if(!S.M[Y*S.w+Math.min(S.w-1,(x/w*S.w)|0)])off[y*w+x]=1}
+  const off=new Uint8Array(N);if(!S.all)for(let y=0;y<h;y++){const Y=Math.min(S.h-1,(y/h*S.h)|0);for(let x=0;x<w;x++)if(!S.M[Y*S.w+Math.min(S.w-1,(x/w*S.w)|0)])off[y*w+x]=1}
   const rim=S.all?off:cmGrow(off,w,h,Math.round(Math.max(w,h)/170));
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){const H=[[],[],[]];let seen=0;for(let q=(y*bh)|0;q<(y+1)*bh&&q<h;q+=5)for(let p=(x*bw)|0;p<(x+1)*bw&&p<w;p+=5){const i=q*w+p;seen++;if(rim[i])continue;for(let k=0;k<3;k++)H[k].push(d[i*4+k])}G.push(H[0].length>seen*.25?H.map(a=>{a.sort((u,v)=>u-v);return a[Math.floor(a.length*.8)]}):null)}
   // the light on the page is a smooth surface: fit one through the brightest patches, drop the patches that don't belong (colour), fit again
@@ -231,7 +232,7 @@ function cmCut(src){const w=src.width,h=src.height,N=w*h,g=src.getContext('2d',{
   const pic=new Float32Array(cw*ch);{const F=1e6,dist=on=>{const f=new Float32Array(cw*ch);for(let i=0;i<f.length;i++)f[i]=on(i)?0:F;const a=1,b=Math.SQRT2;for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){const i=y*cw+x;let v=f[i];if(x)v=Math.min(v,f[i-1]+a);if(y){v=Math.min(v,f[i-cw]+a);if(x)v=Math.min(v,f[i-cw-1]+b);if(x<cw-1)v=Math.min(v,f[i-cw+1]+b)}f[i]=v}
       for(let y=ch-1;y>=0;y--)for(let x=cw-1;x>=0;x--){const i=y*cw+x;let v=f[i];if(x<cw-1)v=Math.min(v,f[i+1]+a);if(y<ch-1){v=Math.min(v,f[i+cw]+a);if(x<cw-1)v=Math.min(v,f[i+cw+1]+b);if(x)v=Math.min(v,f[i+cw-1]+b)}f[i]=v}return f};
     const o=dist(i=>K[i]),far=e*3.2,z=dist(i=>o[i]>far);for(let i=0;i<pic.length;i++)pic[i]=clamp01(z[i]-(far-e)+.5)}
-  for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){const i=(y*cw+x)*4,X=x-pd+x0,Y=y-pd+y0,s=X>=0&&Y>=0&&X<w&&Y<h?Y*w+X:-1,on=s>=0&&(keep[O.id[s]]||near[s]&&!O.id[s]);for(let k=0;k<3;k++)T.data[i+k]=on?Math.min(254,d[s*4+k]):255;T.data[i+3]=pic[y*cw+x]*255}
+  for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){const i=(y*cw+x)*4,X=x-pd+x0,Y=y-pd+y0,s=X>=0&&Y>=0&&X<w&&Y<h?Y*w+X:-1,on=s>=0&&(keep[O.id[s]]||near[s]&&!O.id[s]);for(let k=0;k<3;k++)T.data[i+k]=on?Math.min(254,own[s*4+k]):255;T.data[i+3]=pic[y*cw+x]*255}
   q.putImageData(T,0,0);const cr=pd-e-2,f=cmCanvas(cw-2*cr,ch-2*cr);f.getContext('2d').drawImage(t,-cr,-cr);return f}
 
 /* ---------- a paper drawing, redrawn on his own device ----------
