@@ -12,20 +12,20 @@ const ksPts=(x,y,R,r,n)=>Array.from({length:n*2},(_,i)=>{const a=-Math.PI/2+i*Ma
 const ksStar=(x,y,R,f,s,w=1.4)=>`<polygon points="${ksPts(x,y,R,R*.45,5)}" fill="${f}" ${s?`stroke="${s}" stroke-width="${w}" stroke-linejoin="round"`:''}/>`;
 // two stars sit on a slope and three in a pyramid, just like on the card
 const ksTwo=(a,b)=>ksStar(8.4,9,6.6,...a)+ksStar(20.6,14,6.6,...b);
-const KS_INK='#15161c',KS_GOLD=['#f6ae1e','#b87400',.8],KS_SILVER=['#b9c0cc','#6b7382',.9];
-const KS_ART={
-  com:[`<circle cx="12" cy="12" r="7.4" fill="${KS_INK}"/>`],unc:[`<path d="M12 2.6 20.4 12 12 21.4 3.6 12z" fill="${KS_INK}"/>`],rare:[ksStar(12,12.8,10,KS_INK)],
-  dbl:[ksTwo([KS_INK],[KS_INK]),29],ultra:[ksTwo(KS_SILVER,KS_SILVER),29],art:[ksStar(12,12.8,10,...KS_GOLD)],sir:[ksTwo(KS_GOLD,KS_GOLD),29],
-  mega:[`<polygon points="${ksPts(12,12,11,4.4,4)}" fill="#ffd21f" stroke="${KS_INK}" stroke-width="1.6" stroke-linejoin="round"/><polygon points="${ksPts(12,12,5,2,4)}" fill="${KS_INK}"/>`],
-  hyper:[ksStar(14.5,6.6,5.6,...KS_GOLD)+ksStar(8,17,5.6,...KS_GOLD)+ksStar(21,17,5.6,...KS_GOLD),29],ace:[ksStar(12,12.8,10,'#f0409a','#a3125e',.8)],
+const KSYM_INK='#15161c',KSYM_GOLD=['#f6ae1e','#b87400',.8],KSYM_SILVER=['#b9c0cc','#6b7382',.9];
+const KSYM_ART={
+  com:[`<circle cx="12" cy="12" r="7.4" fill="${KSYM_INK}"/>`],unc:[`<path d="M12 2.6 20.4 12 12 21.4 3.6 12z" fill="${KSYM_INK}"/>`],rare:[ksStar(12,12.8,10,KSYM_INK)],
+  dbl:[ksTwo([KSYM_INK],[KSYM_INK]),29],ultra:[ksTwo(KSYM_SILVER,KSYM_SILVER),29],art:[ksStar(12,12.8,10,...KSYM_GOLD)],sir:[ksTwo(KSYM_GOLD,KSYM_GOLD),29],
+  mega:[`<polygon points="${ksPts(12,12,11,4.4,4)}" fill="#ffd21f" stroke="${KSYM_INK}" stroke-width="1.6" stroke-linejoin="round"/><polygon points="${ksPts(12,12,5,2,4)}" fill="${KSYM_INK}"/>`],
+  hyper:[ksStar(14.5,6.6,5.6,...KSYM_GOLD)+ksStar(8,17,5.6,...KSYM_GOLD)+ksStar(21,17,5.6,...KSYM_GOLD),29],ace:[ksStar(12,12.8,10,'#f0409a','#a3125e',.8)],
   attack:[ksTwo(['#ff9ccb','#e0218a'],['#8fdcae','#0f9a5c']),29],shiny:[ksStar(12,12.8,8.8,'#fff','#f6a500',2.6)],shinyu:[ksTwo(['#fff','#f6a500',2.2],['#fff','#f6a500',2.2]),29],
   bw:[ksTwo(['#e2333c','#e2333c',1],['#fff','#e2333c',1.4]),29],
-  promo:[ksStar(12,12.8,11,KS_INK)+`<rect x="1" y="10" width="22" height="6.4" rx="1.4" fill="#fff" stroke="${KS_INK}" stroke-width="1"/><text x="12" y="15" text-anchor="middle" font-size="5.6" font-weight="800" font-family="Inter Tight,Arial,sans-serif" fill="${KS_INK}">PROMO</text>`]};
-const ksSym=k=>{const [a,w=24]=KS_ART[k];return `<svg class="ks-s" viewBox="0 0 ${w} 24" style="aspect-ratio:${w}/24" aria-hidden="true">${a}</svg>`};
+  promo:[ksStar(12,12.8,11,KSYM_INK)+`<rect x="1" y="10" width="22" height="6.4" rx="1.4" fill="#fff" stroke="${KSYM_INK}" stroke-width="1"/><text x="12" y="15" text-anchor="middle" font-size="5.6" font-weight="800" font-family="Inter Tight,Arial,sans-serif" fill="${KSYM_INK}">PROMO</text>`]};
+const ksSym=k=>{const [a,w=24]=KSYM_ART[k];return `<svg class="ks-s" viewBox="0 0 ${w} 24" style="aspect-ratio:${w}/24" aria-hidden="true">${a}</svg>`};
 
 /* ---------- what each one means ----------
    [name, how it looks, what it is, example card (TCGdex), its name, colour class in rarity.css, how often] */
-const KS={
+const KSYM={
   com:['Common','One black circle','The cards you see the most.','me/me05/001','Tropius','com','4 in every pack'],
   unc:['Uncommon','One black diamond','A bit harder to find than a common.','me/me05/024','Manectric','unc','3 in every pack'],
   rare:['Rare','One black star','The picture is shiny.','me/me05/028','Miraidon','rare','A rare or better in every pack'],
@@ -41,37 +41,37 @@ const KS={
   shinyu:['Shiny ultra rare','Two hollow gold stars','A shiny Pokémon ex that fills the whole card.','sv/sv04.5/217','Gardevoir ex','gold'],
   bw:['Black White rare','One full star and one hollow star','All one colour! Only in Black Bolt and White Flare.','sv/sv10.5b/171','Victini','ultra'],
   promo:['Promo','A star that says PROMO','From a box, tin or event, not a normal pack.','sv/svp/001','Sprigatito','promo']};
-const KS_MAIN=['com','unc','rare','dbl','ultra','art','sir','mega'],KS_MORE=Object.keys(KS).filter(k=>!KS_MAIN.includes(k));
-const ksImg=k=>`https://assets.tcgdex.net/en/${KS[k][3]}/high.webp`;
+const KSYM_MAIN=['com','unc','rare','dbl','ultra','art','sir','mega'],KSYM_MORE=Object.keys(KSYM).filter(k=>!KSYM_MAIN.includes(k));
+const ksImg=k=>`https://assets.tcgdex.net/en/${KSYM[k][3]}/high.webp`;
 // the symbol on one of his cards. '' = an older card whose rarity has no symbol of its own
-const KS_RAR={common:'com',uncommon:'unc',rare:'rare','rare holo':'rare','holo rare':'rare','double rare':'dbl','ultra rare':'ultra','illustration rare':'art','special illustration rare':'sir','mega hyper rare':'mega','hyper rare':'hyper','ace spec rare':'ace','mega attack rare':'attack','shiny rare':'shiny','shiny ultra rare':'shinyu','black white rare':'bw'};
-function ksOf(r,setId){const sid=cardSet(setId||''),k=KS_RAR[nmRar(r)];if(nmRar(r)==='promo')return /^(svp|mep)$/.test(sid)?'promo':'';
+const KSYM_RAR={common:'com',uncommon:'unc',rare:'rare','rare holo':'rare','holo rare':'rare','double rare':'dbl','ultra rare':'ultra','illustration rare':'art','special illustration rare':'sir','mega hyper rare':'mega','hyper rare':'hyper','ace spec rare':'ace','mega attack rare':'attack','shiny rare':'shiny','shiny ultra rare':'shinyu','black white rare':'bw'};
+function ksOf(r,setId){const sid=cardSet(setId||''),k=KSYM_RAR[nmRar(r)];if(nmRar(r)==='promo')return /^(svp|mep)$/.test(sid)?'promo':'';
   return k&&(['com','unc','rare'].includes(k)||/^(sv|me|zsv|rsv)/.test(sid))?k:''}
 // the "What is my card?" page shows the same drawing
 rarSym=function(r,setId){const k=ksOf(r,setId);return k?`<span class="ks-p">${ksSym(k)}</span>`:''};
-function ksOdds(k){const v=KS[k][6];if(!v)return '';const p=NM_ODDS.me5.r[v];return p?`About 1 in ${nmIn(p)} packs`:v}
+function ksOdds(k){const v=KSYM[k][6];if(!v)return '';const p=NM_ODDS.me5.r[v];return p?`About 1 in ${nmIn(p)} packs`:v}
 
 /* ---------- the page ---------- */
 let ksNow='com',ksRun=0;
-const ksTile=(k,n)=>`<button class="ks-t rl-${KS[k][5]}" data-ks="${k}" aria-pressed="${k===ksNow}"><span class="ks-p">${ksSym(k)}</span><b>${KS[k][0]}</b>${n?`<em aria-label="you have ${n}">${n}</em>`:''}</button>`;
+const ksTile=(k,n)=>`<button class="ks-t rl-${KSYM[k][5]}" data-ks="${k}" aria-pressed="${k===ksNow}"><span class="ks-p">${ksSym(k)}</span><b>${KSYM[k][0]}</b>${n?`<em aria-label="you have ${n}">${n}</em>`:''}</button>`;
 const ksLens=k=>`<span class="ks-z">${ksSym(k)}<i style="background-image:url('${ksImg(k)}')"></i></span>`;
-function ksSay(k,mine){const [nm,look,what,,ex]=KS[k],odds=ksOdds(k),L=mine[k]||[];
+function ksSay(k,mine){const [nm,look,what,,ex]=KSYM[k],odds=ksOdds(k),L=mine[k]||[];
   return `<div class="mask"><span class="ks-n"><span class="ks-p">${ksSym(k)}</span>${nm}</span></div><p><b>${look}.</b> ${what}</p>
    <div class="ks-f">${odds?`<span>${odds}</span>`:''}<span class="${L.length?'y':''}">${L.length?`You have ${nmN(L.length)}`:'Still to find'}</span></div>`}
 // what he has, sorted by symbol
 function ksMine(){const M={};nmMine().forEach(c=>{const k=ksOf(c.rarity,c.setId);if(k)(M[k]=M[k]||[]).push(c)});return M}
-const KS_BOX=[['n','#15161c','Black box','The normal card','No shine. This is the main one to collect.'],['h','#d2263c','Red box','The shiny card','This card only comes shiny, like every Pokémon ex.'],['r','#2b62d9','Blue box','The reverse holo','A second version of the same card. Everything shines except the picture.']];
-function openSymbols(k){ksNow=KS[k]?k:'com';openSheet('Card symbols',body=>{const M=ksMine();
-  body.innerHTML=`<div class="ks-top rl-${KS[ksNow][5]}"><div class="ks-st" role="img" aria-label="A real card with its symbol made bigger">
+const KSYM_BOX=[['n','#15161c','Black box','The normal card','No shine. This is the main one to collect.'],['h','#d2263c','Red box','The shiny card','This card only comes shiny, like every Pokémon ex.'],['r','#2b62d9','Blue box','The reverse holo','A second version of the same card. Everything shines except the picture.']];
+function openSymbols(k){ksNow=KSYM[k]?k:'com';openSheet('Card symbols',body=>{const M=ksMine();
+  body.innerHTML=`<div class="ks-top rl-${KSYM[ksNow][5]}"><div class="ks-st" role="img" aria-label="A real card with its symbol made bigger">
      <svg class="ks-beam" viewBox="0 0 340 226" aria-hidden="true"><path d="M44.5 192.4 196.5 41.1 278.6 178.6 50.3 212.3z"/><circle cx="49" cy="202" r="11"/></svg>
      <span class="ks-c"><img alt="" src="${ksImg(ksNow)}"></span><span class="ks-l"><span class="ks-r">${ksLens(ksNow)}</span></span></div>
      <div class="ks-say">${ksSay(ksNow,M)}</div></div>
-   <div class="ks-g main">${KS_MAIN.map(k=>ksTile(k,M[k]?.length)).join('')}</div>
+   <div class="ks-g main">${KSYM_MAIN.map(k=>ksTile(k,M[k]?.length)).join('')}</div>
    <p class="hint">Green numbers are how many you have. The pack numbers are for Pitch Black, counted by people who opened thousands of packs.</p>
    <h3 class="ks-h">The boxes on the paper list</h3><p class="ks-i">The card list that comes with your cards has little boxes to tick. The colour tells you which version it means.</p>
-   <div class="ks-b">${KS_BOX.map(([v,c,b,t,s])=>`<div><span class="ks-p"><i style="border-color:${c}"></i></span><span class="ks-m ${v}" aria-hidden="true"><i></i></span><span><small>${b}</small><b>${t}</b>${s}</span></div>`).join('')}</div>
+   <div class="ks-b">${KSYM_BOX.map(([v,c,b,t,s])=>`<div><span class="ks-p"><i style="border-color:${c}"></i></span><span class="ks-m ${v}" aria-hidden="true"><i></i></span><span><small>${b}</small><b>${t}</b>${s}</span></div>`).join('')}</div>
    <h3 class="ks-h">Special symbols</h3><p class="ks-i">These are only in some sets. Tap one to see it.</p>
-   <div class="ks-g">${KS_MORE.map(k=>ksTile(k,M[k]?.length)).join('')}</div>
+   <div class="ks-g">${KSYM_MORE.map(k=>ksTile(k,M[k]?.length)).join('')}</div>
    <h3 class="ks-h">Two more clues</h3>
    <div class="ks-b tips"><div><span class="ks-num"><b>116</b>/084</span><span><b>A secret extra card</b>If the first number is bigger than the second, it’s an extra card, and usually a rare one.</span></div>
    <div><span class="ks-num old">${ksSym('com')}${ksSym('unc')}${ksSym('rare')}</span><span><b>Older cards</b>Most cards from before 2023 only use a circle, a diamond or a star. Sometimes the star is white.</span></div></div>`;
@@ -87,7 +87,7 @@ async function ksGo(body,k,M){const top=body.querySelector('.ks-top'),sh=$('#she
   await Promise.race([im.decode().catch(()=>{}),wait(1200)]); // have the picture ready before the turn starts
   if(id!==ksRun||!body.isConnected)return;
   while(r.children.length>1)r.firstElementChild.remove();r.insertAdjacentHTML('beforeend',ksLens(k));const [a,b]=r.children;let done=false;
-  const swap=()=>{if(done)return;done=true;im.onerror=()=>im.remove();c.replaceChildren(...(im.complete&&!im.naturalWidth?[]:[im]));top.className='ks-top rl-'+KS[k][5]};
+  const swap=()=>{if(done)return;done=true;im.onerror=()=>im.remove();c.replaceChildren(...(im.complete&&!im.naturalWidth?[]:[im]));top.className='ks-top rl-'+KSYM[k][5]};
   // half a turn on one Hand-off curve: the card changes at 90°, when it is edge-on. The lens strip follows 2 frames (33 ms) behind
   await play(620,t=>{if(id!==ksRun)return;const d=180*HAND(clamp01(t/580)),q=HAND(clamp01((t-33)/580));if(d>=90)swap();
     c.style.transform=`perspective(900px) rotateY(${d<90?d:d-180}deg)`;a.style.transform=`translateX(${-100*q}%)`;b.style.transform=`translateX(${100-100*q}%)`});
