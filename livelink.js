@@ -13,7 +13,7 @@
    BATTERY: one request when the app opens or comes back (at most once a minute), one a few seconds after his cards change, and
      every 15 s only while a friend's page is open in front of him. Loads after together.js. Names start lv. */
 const LV_KEY='pokedex.live.v1',LV_CAP=1200,LV_KEEP=14*864e5;
-let LV={id:'',key:'',on:0,f:{},wait:{},out:[],got:{},won:{},sum:'',code:[]},lvBusy=null,lvAsked=0,lvPage=null,lvT=0;
+let LV={id:'',key:'',on:0,f:{},wait:{},out:[],got:{},won:{},sum:'',code:[],sent:[],ask:[]},lvBusy=null,lvAsked=0,lvPage=null,lvT=0;
 try{const s=JSON.parse(localStorage.getItem(LV_KEY)||'{}');LV={...LV,...s}}catch(e){}
 const lvSave=()=>{try{localStorage.setItem(LV_KEY,JSON.stringify(LV))}catch(e){toast('This device is full, so friends’ cards could not be saved')}};
 const lvHex=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>b.toString(16).padStart(2,'0')).join('');
@@ -51,10 +51,13 @@ async function lvPull(){const have={};for(const s in LV.f)have[s]=LV.f[s].at;con
   for(const l of r.links||[]){if(!/^[0-9a-f]{16}$/.test(l.id))continue;now.add(l.id);if(!l.data)continue;const v=lvRead(l.data);if(!v)continue;const old=lvFr(l.id),was=LV.f[l.id],first=!was;
     const ids=old?new Set(old.c.map(c=>c.id)):null,nw=ids?v.c.filter(c=>!ids.has(c.id)).map(c=>c.id):[];
     LV.f[l.id]={at:l.at,data:l.data,nw:[...new Set([...nw,...(was?.nw||[])])].slice(0,60)};delete LV.wait[l.id];tgKeep(v.team);fbKeep(v.card);if(first)news.push([v,'new']);else if(nw.length)news.push([v,nw])}
+  for(const s in LV.wait){if(!LV.wait[s].at)LV.wait[s]={n:'',at:Date.now()};if(Date.now()-LV.wait[s].at>LV_KEEP)delete LV.wait[s]} // nobody is told about a no: the waiting just stops after two weeks
   let gone=0;for(const s in LV.f)if(!now.has(s)){delete LV.f[s];lvMemo.delete(s);gone++}
-  lvSave();return {ask:(r.ask||[]).filter(a=>/^[0-9a-f]{16}$/.test(a.id)),news,changed:news.length+gone}}
+  const ask=(r.ask||[]).filter(a=>/^[0-9a-f]{16}$/.test(a.id)).map(a=>({id:a.id,name:fbName(a.name)||'Someone'})),old=LV.ask.map(a=>a.id),fresh=ask.filter(a=>!old.includes(a.id)).length,moved=fresh||ask.length!==old.length;
+  LV.sent=LV.sent.filter(t=>Date.now()-t<30*864e5).slice(fresh);LV.ask=ask; // one invitation is used up for each new person who asks
+  lvSave();lvHome();return {ask,news,changed:news.length+gone+moved}}
 async function lvSync(){if(!LV.on||!DEX.length)return null;if(lvBusy)return lvBusy;lvAsked=Date.now();
-  lvBusy=(async()=>{try{for(const c of [...LV.code]){const r=await lvCall('live_join',{p_code:c});LV.code=LV.code.filter(x=>x!==c);if(r&&!LV.f[r])LV.wait[r]=1;lvSave()}await lvPush();const r=await lvPull();lvTell(r);return r}catch(e){return null}finally{lvBusy=null}})();return lvBusy}
+  lvBusy=(async()=>{try{for(const c of [...LV.code]){const r=await lvCall('live_join',{p_code:c});LV.code=LV.code.filter(x=>x!==c);if(r&&!LV.f[r])LV.wait[r]={n:'',at:Date.now()};lvSave()}await lvPush();const r=await lvPull();lvTell(r);return r}catch(e){return null}finally{lvBusy=null}})();return lvBusy}
 // one thing at a time, and only when nothing else is going on
 function lvTell(r){if(r.changed&&lvPage?.isConnected)lvPage.lvDraw?.();
   if(r.ask.length){lvIdle(()=>lvAsk(r.ask[0]));return}
@@ -65,19 +68,42 @@ function lvBox(html){$('.du-box')?.remove();const o=document.createElement('div'
   o.shut=()=>{if(RM){o.remove();return}o.firstChild.animate([{transform:'none'},{transform:'translateY(110%)'}],{duration:240,easing:'cubic-bezier(.3,0,.8,.15)',fill:'forwards'}).onfinish=()=>o.remove()};return o}
 let lvLater=new Set();
 function lvAsk(a){const nm=fbName(a.name)||'Someone';if(lvLater.has(a.id)||$('.du-box'))return;const o=lvBox(`<div class="du-ball"></div><h2>${esc(nm)} wants to connect</h2><p>They used your invitation. If you say yes, you’ll see each other’s cards, and they’ll stay up to date.</p><p><b>Is this someone you know in real life?</b></p><button class="cta" data-y="1">Yes, connect with ${esc(nm)}</button><button class="ghost" data-y="0">No, don’t connect</button><button class="ghost" data-y="">Ask me later</button>`);
-  o.onclick=async e=>{const b=e.target.closest('[data-y]');if(!b)return;lvLater.add(a.id);if(!b.dataset.y){o.shut();return}o.querySelectorAll('button').forEach(x=>{x.disabled=true});
-    try{await lvCall('live_answer',{p_who:a.id,p_yes:b.dataset.y==='1'});o.shut();if(b.dataset.y==='1'){await lvBusy;await lvSync()}}catch(x){lvLater.delete(a.id);toast('That didn’t go through. Check the internet and try again');o.shut()}}}
+  o.onclick=async e=>{const b=e.target.closest('[data-y]');if(!b)return;lvLater.add(a.id);if(!b.dataset.y){o.shut();return}const done=()=>{LV.ask=LV.ask.filter(x=>x.id!==a.id);lvSave();lvHome();if(lvPage?.isConnected)lvPage.lvDraw?.()};o.querySelectorAll('button').forEach(x=>{x.disabled=true});
+    try{await lvCall('live_answer',{p_who:a.id,p_yes:b.dataset.y==='1'});done();o.shut();if(b.dataset.y==='1'){await lvBusy;await lvSync()}}catch(x){lvLater.delete(a.id);toast('That didn’t go through. Check the internet and try again');o.shut()}}}
 function lvHello(v){const o=lvBox(`<div class="fb-stage"></div><h2>You and ${esc(v.name)} are connected!</h2><button class="cta">See what you can do together</button><button class="ghost">Close</button>`),st=o.querySelector('.fb-stage');st.innerHTML=`<span class="du-mini">${fbMini(v.card)}</span>`;sfx?.('catch');buzz([12,40,18]);
   if(!RM)play(900,t=>{const q=springX(t/1000,.62,.08);st.firstChild.style.transform=`perspective(700px) scale(${lerp(.18,1,q)}) rotateY(${360*(1-springX(t/1000,.8,0))}deg)`});
   o.onclick=e=>{const b=e.target.closest('button');if(!b)return;o.shut();if(b.classList.contains('cta'))openDuo(v.team.id)}}
 
 /* ---------- invitations ---------- */
-const LV_CODE=/(?:connect\/#|PKDXL)([0-9a-f]{24})(?![0-9a-f])/;
+// the name after the code is only there so the page can say who it is from. It is cleaned like every other name
+const LV_CODE=/(?:connect\/#|PKDXL)([0-9a-f]{24})(?![0-9a-f])(?:\/([^\s"<>]{1,80}))?/;
+const lvFrom=t=>{const m=LV_CODE.exec(String(t||'').slice(0,20000));try{return m&&m[2]?fbName(decodeURIComponent(m[2])):''}catch(e){return ''}};
 async function lvInvite(){await lvStart();return lvCall('live_invite',{})}
 // ok: what to say. false: could not. null: that isn't an invitation
-async function lvUse(t){const m=LV_CODE.exec(String(t||'').slice(0,20000));if(!m)return null;await lvStart();const r=await lvCall('live_join',{p_code:m[1]});if(!r)return false;if(!LV.f[r]){LV.wait[r]=1;lvSave()}lvSync();return r}
+async function lvUse(t){const m=LV_CODE.exec(String(t||'').slice(0,20000));if(!m)return null;await lvStart();const r=await lvCall('live_join',{p_code:m[1]});if(!r)return false;if(!LV.f[r]){LV.wait[r]={n:lvFrom(t),at:Date.now()};lvSave();lvHome()}lvSync();return r}
 async function lvUnlink(fid){const v=lvBy(fid);if(!v)return true;try{await lvCall('live_answer',{p_who:v.sid,p_yes:false})}catch(e){return false}delete LV.f[v.sid];lvMemo.delete(v.sid);lvSave();return true}
-async function lvOff(){try{await lvCall('live_off',{})}catch(e){return false}LV={...LV,id:'',key:'',on:0,f:{},wait:{},out:[],sum:'',code:[]};lvMemo.clear();lvSave();return true}
+async function lvOff(){try{await lvCall('live_off',{})}catch(e){return false}LV={...LV,id:'',key:'',on:0,f:{},wait:{},out:[],sum:'',code:[],sent:[],ask:[]};lvMemo.clear();lvSave();return true}
+
+/* ---------- the one row on Home: only there while something is waiting ----------
+   somebody wants to connect → your friend has to say yes → your invitation hasn't been used yet → got an invitation? */
+const lvWaits=()=>Object.values(LV.wait).map(w=>w.n||'');
+function lvRow(){const a=LV.ask[0],w=lvWaits(),any=Object.keys(LV.f).length;
+  if(a)return ['ask',`${a.name} wants to connect!`,'Tap here to say yes'];
+  if(w.length)return ['wait',`Waiting for ${w[0]||'your friend'} to say yes`,'It happens next time they open their app'];
+  if(LV.sent.length)return ['wait','Waiting for your friend to join','They need to tap the link you sent'];
+  return any||!DEX.length?null:['got','Got an invitation?','Tap here to connect with a friend']}
+function lvHome(){const at=$('#drHome')||$('#v-home .hm-acts');if(!at)return;const n=lvRow();let b=$('#lvHome');if(!n){b?.remove();return}
+  if(!b){b=document.createElement('button');b.id='lvHome';b.onclick=()=>{const k=b.dataset.k;sfx?.('tap');if(k==='ask'){lvLater.delete(LV.ask[0]?.id);if(LV.ask[0])lvAsk(LV.ask[0])}else if(k==='got')lvGot();else openConnect()}}
+  const top=(n[0]==='ask'||n[0]==='got'&&window.FRIEND)&&$('#v-home .trainer');if(top){if(top.nextElementSibling!==b)top.after(b)}else if(at.nextElementSibling!==b)at.after(b); // somebody waiting for a yes, or a friend's own copy: under the player card, where it is seen without scrolling
+  b.dataset.k=n[0];b.className='lv-home '+n[0];const h=`<i aria-hidden="true"></i><span><b>${esc(n[1])}</b><small>${esc(n[2])}</small></span><span class="chev" aria-hidden="true">›</span>`;if(b._h!==h){b._h=h;b.innerHTML=h}}
+{const _rhLv=renderHome;renderHome=function(...a){const r=_rhLv(...a);lvHome();return r}}
+// read what was copied, inside the tap (iPhone shows its own Paste button for this), then go straight on with it
+async function lvGot(){let t='';try{t=await navigator.clipboard.readText()}catch(e){}openConnect.use=LV_CODE.test(t)?t:'';openConnect.box=!openConnect.use;openConnect()}
+// connect/ can hand an invitation straight to a Pokédex in the same browser: it leaves it here with the name of the save it is for
+const LV_MINE=window.FRIEND?window.FRIEND.save:/\/kid\//.test(location.pathname)?'kid:':'';
+function lvHanded(){let h=null;try{h=JSON.parse(localStorage.getItem('connect.go')||'null');if(!h||h.to!==LV_MINE)return;localStorage.removeItem('connect.go')}catch(e){return}
+  if(Date.now()-h.at<6e5&&LV_CODE.test(h.t))lvIdle(()=>{openConnect.use=h.t;openConnect()})}
+{const t=setInterval(()=>{if(!DEX.length)return;clearInterval(t);lvHome();if(prof.onboarded)lvHanded()},500)}
 
 /* ---------- when ---------- */
 {const _svLv=save;save=function(){_svLv();if(LV.on){clearTimeout(lvT);lvT=setTimeout(lvSync,4000)}}}

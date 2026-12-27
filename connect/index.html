@@ -9,20 +9,47 @@
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../friend/friend.css?v=2">
+<style>
+.fr{overflow:hidden}.fr h1{font-size:33px}.fr p{font-size:17px}.fr button.main{min-height:58px;font-size:19px}
+.pane.in{animation:pin 520ms var(--glide)}@keyframes pin{from{clip-path:inset(0 0 0 100%);transform:translateX(28px)}to{clip-path:inset(0);transform:none}}
+/* a picture of the row to look for on their own Home page: .lv-home in together.css */
+.look{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;margin:4px 0 20px;padding:14px 16px;border-radius:22px;background:#1c6f76}
+.look i{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle,#fff 0 17%,#151515 18% 24%,transparent 25%),linear-gradient(180deg,#ff5866,#e3283a 46%,#151515 46% 54%,#f4f5f8 54%,#d9dbe3)}
+.look b{display:block;font:700 17px/1.2 var(--display)}.look small{font-size:14px;color:#ffffffd8}.fr ol li{font-size:17px;border:0;padding:9px 0}
+.fr details{font-size:15px;color:var(--muted)}.fr summary{padding:8px 0;color:var(--fg);font-weight:600}.fr details p{font-size:15px}
+</style>
 </head>
 <body>
-<main class="fr" id="fr"><div class="fr-ball" aria-hidden="true"></div><h1 id="t">Connect your Pokédexes</h1>
-<div id="ok" hidden><p>Then you can see each other’s cards, find swaps, battle, and send dream packs.</p>
-<button class="main wide" id="copy">Copy the invitation</button><p class="msg" id="m" role="status"></p>
-<ol><li><span>Tap <b>Copy the invitation</b>.</span></li><li><span>Open <b>your</b> Pokédex the way you always do, from your home screen.</span></li><li><span>Tap <b>Trainer</b>, <b>Friends and shop</b>, then <b>Connect</b>.</span></li><li><span>Tap <b>I’ve been invited</b>.</span></li></ol>
-<p class="note">Don’t have a Pokédex yet? Ask the person who sent this. The invitation works once.</p></div>
-<p id="no" hidden>This link is missing its last part. Go back to the message, copy all of it, then open your Pokédex and tap Trainer, Friends and shop, Connect.</p>
+<main class="fr"><div class="fr-ball" aria-hidden="true"></div>
+<section class="pane" id="a" hidden><h1 id="t">Connect your Pokédexes</h1><p>You’ll see each other’s cards, find swaps, battle and send dream packs.</p>
+<div id="here"></div><button class="main wide" id="go">Connect</button><p class="msg" id="m" role="status"></p></section>
+<section class="pane" id="b" hidden><h1>Now open your Pokédex</h1>
+<ol><li><span>Open it the way you always do.</span></li><li><span>On the first page, tap this:</span></li></ol>
+<div class="look" aria-hidden="true"><i></i><span><b>Got an invitation?</b><small>Tap here to connect with a friend</small></span><span>›</span></div>
+<p id="p">If your phone asks, tap <b>Paste</b>.</p>
+<details><summary>I can’t see that button</summary><p>It may be further down the first page. If it isn’t there, close your Pokédex fully and open it again. Or tap <b>Trainer</b>, <b>Friends and shop</b>, <b>Connect</b>, then <b>I’ve been invited</b>.</p></details>
+<details><summary>I don’t have a Pokédex yet</summary><p>Ask the person who sent this for a link to one. Then come back and tap their invitation again.</p></details></section>
+<section class="pane" id="no" hidden><h1>This link isn’t complete</h1><p>Go back to the message and tap the whole link. If that doesn’t work, ask your friend to send a new one.</p></section>
 </main>
 <script>
-/* Where an invitation lands (tgSendPage in together.js makes it). The code is after the #, so it is never sent to the web host.
-   An app on an iPhone's home screen keeps its own storage, so this page can't hand the code over by itself: it copies it. */
-(()=>{const $=i=>document.getElementById(i),m=/^#([0-9a-f]{24})$/.exec(location.hash);if(!m){$('no').hidden=false;return}$('ok').hidden=false;
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText('PKDXL'+m[1]);$('m').textContent='Copied. Now open your Pokédex.'}catch(e){$('m').textContent='This phone wouldn’t copy it. Go back and copy the whole message instead.'}}})();
+/* Where an invitation lands (tgSendPage in together.js makes it): connect/#<code>/<nickname of who sent it>. All of it is after
+   the #, so none of it is sent to the web host. Opening this page doesn't use the invitation up.
+   A Pokédex in this same browser can be handed the invitation straight away (lvHanded in livelink.js). One on an iPhone's home
+   screen keeps its own storage, so there the code is copied and the app reads it when they tap "Got an invitation?". */
+(()=>{const $=i=>document.getElementById(i),m=/^#([0-9a-f]{24})(?:\/([^\s]{1,80}))?$/.exec(location.hash);if(!m){$('no').hidden=false;return}
+let who='';try{who=decodeURIComponent(m[2]||'').replace(/[^\p{L}\p{M}\p{N} '’.-]/gu,'').trim().slice(0,12)}catch(e){}
+if(who){$('t').textContent=who+' wants to connect Pokédexes with you!';document.title='Connect with '+who}
+const text='PKDXL'+m[1]+(who?'/'+encodeURIComponent(who):''),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+$('a').hidden=false;
+const L=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),q=/^(kid:|fr:([0-9a-f]{16}):)?pokedex\.extra\.v1$/.exec(k);if(!q)continue;const p=JSON.parse(localStorage.getItem(k)||'{}').prof||{};if(!p.onboarded)continue;
+  L.push({to:q[1]||'',name:String(p.name||'').trim().split(/\s+/)[0].slice(0,14)||'My',url:q[2]?'../friend/#'+q[2]:q[1]?'../kid/':'../'})}}catch(e){}
+L.slice(0,4).forEach(x=>{const b=document.createElement('button');b.className='wide'+(ios?'':' main');b.textContent=x.name==='My'?'Connect my Pokédex':`Connect ${x.name}’s Pokédex`+(ios?' in this browser':'');
+  b.onclick=()=>{try{localStorage.setItem('connect.go',JSON.stringify({t:text,to:x.to,at:Date.now()}));location.href=x.url}catch(e){copy()}};$('here').append(b)});
+if(L.length){$('go').textContent=ios?'Connect from my home screen':'My Pokédex is somewhere else';if(ios)$('a').insertBefore($('go'),$('here'));else $('go').classList.remove('main')}
+async function copy(){let ok=true;try{await navigator.clipboard.writeText(text)}catch(e){ok=false}
+  if(!ok){$('m').textContent='This phone wouldn’t copy it. Go back to the message, copy it, then open your Pokédex.';return}
+  $('a').hidden=true;$('b').hidden=false;$('b').classList.add('in');if(!ios)$('p').textContent='If your phone asks, allow it to paste.';scrollTo(0,0)}
+$('go').onclick=copy})();
 </script>
 </body>
 </html>
