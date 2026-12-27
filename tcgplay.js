@@ -37,7 +37,7 @@ function kgSays(a){const W=o=>{const v=parseInt(o.slice(1))||0,k=o[0],nm=kgBadIs
     H:`${v} more damage if the other Pokémon is already hurt.`,I:`${v} more damage if it is hurt itself.`,V:`${v} more damage if the other Pokémon has evolved.`}[k]||''};return a.o.map(W).join(' ')}
 
 /* ---------- what the coach says ---------- */
-const kgN=(G,u)=>{for(const P of G.P){const m=kgAll(P).find(x=>x.u===u);if(m)return kgMon(G,m).n;const c=[...P.hand,...P.disc].find(x=>x.u===u);if(c&&c.k==='m')return G.D[c.c].n}return 'it'};
+const kgN=(G,u)=>{for(const P of G.P){const m=kgAll(P).find(x=>x.u===u);if(m)return kgMon(G,m).n;const c=[...P.hand,...P.disc].find(x=>x.u===u);if(c&&c.k==='m')return G.D[c.c].n;for(const q of kgAll(P)){const o=q.under.find(x=>x.u===u);if(o)return G.D[o.c].n}}return 'it'};
 const KG_WHY={
   start:(G,m)=>`Choose who fights first. I’d pick ${kgN(G,m.act)}. The others wait on your Bench.`,
   evolve:(G,m)=>`Evolve ${kgN(G,m.on)} into ${kgN(G,m.u)}! More HP and better attacks. Tap ${kgN(G,m.u)} in your hand.`,
@@ -171,7 +171,7 @@ async function kgOne(v,T){const G=v.G,me=v.p===T.view,who=esc(G.names[v.p]??''),
   if(k==='bench'){kgSpeak(me?(v.nest?`Nest Ball found <b>${N(v.u)}</b>.`:`<b>${N(v.u)}</b> joins your Bench.`):`${who} puts <b>${N(v.u)}</b> on the Bench.`);sfx?.('pop');await kgDraw(G);if(!me||v.nest)await kgSaid(T.ov.querySelector('.kg-say').dataset.h,900);return}
   if(k==='none'){await kgSaid('No Basic Pokémon left in the deck.');return}
   if(k==='energy'){if(!me)kgSpeak(`${who} gives <b>${N(v.on)}</b> an Energy.`);await kgDraw(G);sfx?.('tap');const o=T.el.get(v.on);kgPulse(o);if(!me)await kgSaid(T.ov.querySelector('.kg-say').dataset.h,900);return}
-  if(k==='evolve'){kgSpeak(`<b>${N(v.was)==='it'?'It':N(v.was)} evolves into ${N(v.u)}!</b>`);await kgDraw(G);sfx?.('bingo');buzz(20);const c=kgMon(G,kgFind(G.P[v.p],v.u)),w=T.at.get(v.u);fxPop(T.ov,w.x,w.y,[KG_COL[c.t][0],'#ffffff','#ffe27a'],40,.9);kgPulse(e(),1.12);await kgSaid(`<b>${N(v.u)}</b> has ${c.hp} HP.`,1200);if(me)await kgTeach('evolve');return}
+  if(k==='evolve'){kgSpeak(`<b>${N(v.was)} evolves into ${N(v.u)}!</b>`);await kgDraw(G);sfx?.('bingo');buzz(20);const c=kgMon(G,kgFind(G.P[v.p],v.u)),w=T.at.get(v.u);fxPop(T.ov,w.x,w.y,[KG_COL[c.t][0],'#ffffff','#ffe27a'],40,.9);kgPulse(e(),1.12);await kgSaid(`<b>${N(v.u)}</b> has ${c.hp} HP.`,1200);if(me)await kgTeach('evolve');return}
   if(k==='play'){const c=KG_TR[v.c];await kgReveal(G,v.u,v.c,!me);kgSpeak(`${You} play${s} <b>${esc(c[0])}</b>. ${me?'':c[3]}`);if(!me)await kgSaid(`${who} plays <b>${esc(c[0])}</b>. ${c[3]}`);await kgDraw(G);if(c[1]==='Supporter')await kgTeach('sup');return}
   if(k==='toss'){await kgDraw(G);return}
   if(k==='heal'){const w=T.at.get(v.u);sfx?.('bingo');await kgDraw(G);kgNum(w,'+'+v.n,'heal');await kgSaid(`<b>${N(v.u)}</b> heals ${v.n}.`,1000);return}
