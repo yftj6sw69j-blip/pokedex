@@ -1,0 +1,2229 @@
+me1-133,me1-1|Bulbasaur|1|80|G|0||R||2|1|Bind Down~G~10~r
+me1-2,me1-134|Ivysaur|2|110|G|1|Bulbasaur|R||3|1|Razor Leaf~GG~60~
+me1-5,me1-135|Exeggutor|103|140|G|1|Exeggcute|R||2|1|Guard Press~G~30~w30;Stomping Wood~CCC~60~T30G
+me1-8|Chikorita|152|70|G|0||R||1|1|Razor Leaf~G~20~
+me1-13|Seedot|273|60|G|0||R||1|1|Nap~C~0~h20;Seed Bomb~GC~20~
+me1-14|Nuzleaf|274|100|G|1|Seedot|R||2|1|Pound~G~30~;Low Kick~GC~50~
+me1-16|Nincada|290|50|G|0||R||1|1|Scratch~C~20~
+me1-26|Scorbunny|813|70|R|0||W||1|1|Wild Kick~C~30~t
+me1-29|Sizzlipede|850|80|R|0||W||2|1|Ram~R~10~;Combustion~RRC~50~
+me1-19,me1-138|Vulpix|37|70|R|0||W||1|1|Stampede~C~10~;Combustion~RC~20~
+me1-27|Raboot|814|100|R|1|Scorbunny|W||1|1|Jumping Kick~C~0~a40
+me1-23,me1-139|Litleo|667|70|R|0||W||2|1|Flare~RC~30~
+me1-33|Corphish|341|80|W|0||L||2|1|Vise Grip~C~10~;Take Down~CC~30~s10
+me1-35,me1-140|Snover|459|90|W|0||M||3|1|Beat~W~10~;Icy Snow~WW~30~
+me1-37|Clauncher|692|80|W|0||L||2|1|Wave Splash~WW~50~
+me1-39|Sobble|816|70|W|0||L||1|1|Surprise Attack~W~30~t
+me1-40|Drizzile|817|100|W|1|Sobble|L||1|1|Double Stab~W~30~m2
+me1-44|Eiscue|875|110|W|0||M||1|1|Freezing Headbutt~C~20~fp;Tackle~WCC~90~
+me1-46|Magneton|82|90|L|1|Magnemite|F||2|1|Thunder Shock~L~30~fp
+me1-42|Snom|872|50|W|0||M||1|1|Hide~W~0~g
+me1-45|Magnemite|81|70|L|0||F||1|1|Beam~L~10~
+me1-49|Electrike|309|70|L|0||F||1|1|Thunder Jolt~L~30~s10
+me1-52,me1-143|Helioptile|694|70|L|0||F||1|1|Double Scratch~C~10~m2
+me1-54|Abra|63|50|P|0||D|F30|1|1|Teleportation Attack~P~10~S
+me1-57|Jynx|124|110|P|0||D|F30|1|1|Psychic~PP~30~E30
+me2pt5-87!,me1-58|Ralts|280|70|P|0||D|F30|1|1|Collect~C~0~d1;Headbutt~P~10~
+me1-62|Spoink|325|70|P|0||D|F30|1|1|Triple Spin~P~10~m3
+me1-65|Greavard|971|80|P|0||D|F30|3|1|Stampede~P~10~;Take Down~PC~40~s10
+me1-67|Gimmighoul|999|70|P|0||D|F30|2|1|Slap~C~10~
+me1-68|Sandshrew|27|70|F|0||G||1|1|Dig Claws~C~10~;Mud-Slap~FC~20~
+me1-72|Makuhita|296|80|F|0||P||2|1|Corkscrew Punch~F~10~;Confront~FF~30~
+me1-70|Onix|95|120|F|0||G||4|1|Bind~CC~30~fp;Strength~CCCC~100~
+me1-78|Croagunk|453|70|F|0||P||1|1|Smack~F~20~
+me1-79|Toxicroak|454|130|F|1|Croagunk|P||1|1|Reckless Charge~F~70~s20
+me1-82|Nacli|932|70|F|0||G||2|1|Ram~C~10~
+me1-83|Naclstack|933|110|F|1|Nacli|G||3|1|Rock Hurl~FC~50~R
+me1-88|Yveltal|717|110|D|0||L|F30|0|1|Clutch~D~20~r;Dark Feather~DDC~110~
+me1-89|Nickit|827|70|D|0||G||1|1|Darkness Fang~D~20~
+me1-96|Tinkatink|957|70|M|0||R|G30|1|1|Beat~M~20~
+me1-181,me1-163,me1-100|Mega Latias ex|380|280|N|0||||1|3|Strafe~C~40~S1;Illusory Impulse~RPC~300~e9
+me1-103|Fearow|22|100|C|1|Spearow|L|F30|1|1|Repeating Drill~C~30~m5
+me1-108|Lopunny|428|110|C|1|Buneary|F||1|1|Dashing Kick~C~0~B50;Spiral Kick~CC~60~
+me1-109|Yungoos|734|70|C|0||F||1|1|Collect~C~0~d1;Gnaw~CC~20~
+me1-154,me1-111|Stufful|759|70|C|0||F||2|1|Light Punch~C~10~;Flop~CC~20~
+me2-1|Oddish|43|50|G|0||R||1|1|Seed Bomb~G~20~
+me2-5|Lotad|270|70|G|0||R||1|1|Headbutt~GC~30~
+me2-6|Lombre|271|90|G|1|Lotad|R||1|1|Mega Drain~GC~30~h30
+me2-96,me2-9|Nymble|919|50|G|0||R||1|1|Flail Around~G~10~m3
+me2-12|Charmeleon|5|110|R|1|Charmander|W||2|1|Steady Firebreathing~R~40~
+me2-15|Darumaka|554|80|R|0||W||2|1|Blaze Ball~CCC~10~T20R
+me2-16|Darmanitan|555|150|R|1|Darumaka|W||3|1|Blaze Ball~CCCC~40~T40R
+me2-17|Reshiram|643|130|R|0||W||2|1|Combustion~R~30~;Burning Flare~RRRR~240~s60
+me2-21|Seel|86|80|W|0||L||2|1|Bubble Drain~WC~20~h20
+me2-23|Swinub|220|70|W|0||M||2|1|Stampede~C~10~;Icy Snow~WC~20~
+me2-24|Piloswine|221|100|W|1|Swinub|M||3|1|Rising Lunge~CC~30~u30;Frost Smash~WCC~70~
+me2-28|Prinplup|394|100|W|1|Piplup|L||2|1|Peck~C~20~;Targeted Dive~CCC~0~B70
+me2-99,me2-30|Yamper|835|70|L|0||F||1|1|Play Rough~LC~20~u20
+me2-31|Boltund|836|130|L|1|Yamper|F||1|1|Electric Run~LC~70~u70
+me2-33|Pawmo|922|90|L|1|Pawmi|F||1|1|Electric Punch~LL~60~
+me2-35|Misdreavus|200|70|P|0||D|F30|1|1|Petty Grudge~P~20~
+me2-37|Snubbull|209|70|P|0||M||1|1|Tackle~PC~20~
+me2-38|Granbull|210|130|P|1|Snubbull|M||2|1|Bite~PC~50~;Finishing Blow~PPC~90~H90
+me2-43|Milcery|868|50|P|0||M||1|1|Draining Kiss~P~10~h10
+me2-51|Trapinch|328|70|F|0||G||1|1|Double Headbutt~F~10~m2
+me2-52|Vibrava|329|90|F|1|Trapinch|G||1|1|Super Vibration~FF~60~
+me2pt5-123!,me2-54|Gastly|92|70|D|0||F||1|1|Petty Grudge~D~10~
+me2pt5-124!,me2-55|Haunter|93|100|D|1|Gastly|F||1|1|Spooky Shot~D~40~
+me2-57|Murkrow|198|60|D|0||L|F30|1|1|Ambush~D~10~u20
+me2-60|Carvanha|318|70|D|0||G||1|1|Reckless Charge~D~30~s10
+me2-61,me2-127,me2-113|Mega Sharpedo ex|319|330|D|1|Carvanha|G||0|3|Greedy Fang~D~70~d2;Hungry Jaws~DD~120~I150
+me2-63|Absol|359|110|D|0||G||1|1|Allure~C~0~d2;Dark Cutter~DC~60~
+me2-64|Sandile|551|70|D|0||G||2|1|Ram~D~10~;Rear Kick~DC~20~
+me2-65|Krokorok|552|100|D|1|Sandile|G||2|1|Bite~D~30~;Confront~DCC~60~
+me2-74|Duraludon|884|130|M|0||R|G30|2|1|Hyper Beam~MMM~70~jo
+me2-76|Jigglypuff|39|70|C|0||F||1|1|Ball Roll~C~20~m0
+me2-81|Zigzagoon|263|70|C|0||F||1|1|Surprise Attack~C~30~t
+me2-83|Buneary|427|70|C|0||F||1|1|Run Around~C~0~S;Kick~CC~20~
+me2-102,sv9-93|Paldean Wooper|194|60|D|0||F||1|1|Trip Over~D~10~u20
+me2-106,sv6pt5-48|Meowth|52|70|C|0||F||1|1|Fury Swipes~CC~20~m3
+me2pt5-1!|Erika's Oddish|43|60|G|0||R||1|1|Reckless Charge~G~30~s10
+me2pt5-4!|Erika's Bellsprout|69|60|G|0||R||1|1|Vine Slap~G~20~
+me2pt5-9!|Bayleef|153|100|G|1|Chikorita|R||2|1|Leaf Step~GG~60~
+me2pt5-272!,me2pt5-10!|Mega Meganium ex|154|360|G|2|Bayleef|R||2|3|Giant Bouquet~CCC~70~T50G
+me2pt5-11!|Wurmple|265|60|G|0||R||1|1|Bug Bite~G~20~
+me2pt5-14!|Cascoon|268|90|G|1|Wurmple|R||3|1|Trading Places~G~0~S
+me2pt5-17!,sv7-9|Grubbin|736|70|G|0||R||2|1|Ambush~CC~10~u30
+me2pt5-18!,sv10-19|Team Rocket's Tarountula|917|50|G|0||R||1|1|Take Down~G~30~s10
+me2pt5-20!|Charmander|4|80|R|0||W||1|1|Fire Claws~RC~30~
+me2pt5-21!|Charmeleon|5|100|R|1|Charmander|W||1|1|Heat Blast~RC~50~
+me2pt5-23!,sv10-35|Ethan's Slugma|218|80|R|0||W||2|1|Steady Firebreathing~R~20~
+me2pt5-29!|Tepig|498|80|R|0||W||2|1|Steady Firebreathing~R~20~
+me2pt5-31!,me2pt5-273!|Mega Emboar ex|500|380|R|2|Pignite|W||4|3|Crimson Blast~RRC~320~s60
+me2pt5-32!,sv9-26|N's Darumaka|554|80|R|0||W||2|1|Rolling Tackle~CC~20~;Flare~RRC~50~
+me2pt5-34!,sv7-23|Salandit|757|70|R|0||W||1|1|Ember~R~30~e1
+me2pt5-36!,me2pt5-225!,sv7-26|Scorbunny|813|70|R|0||W||1|1|Quick Attack~C~10~u10
+me2pt5-37!,sv7-27,sv7-147|Raboot|814|90|R|1|Scorbunny|W||1|1|Low Sweep~R~30~;Combustion~RCC~60~
+me2pt5-41!|Totodile|158|80|W|0||L||1|1|Slight Intrusion~WW~40~s10
+me2pt5-42!|Croconaw|159|100|W|1|Totodile|L||2|1|Crunch~WW~50~fo
+me2pt5-43!,me2pt5-274!|Mega Feraligatr ex|160|370|W|2|Croconaw|L||3|3|Mortal Crunch~WWC~200~H200
+me2pt5-44!,sv6pt5-13|Sneasel|215|70|W|0||M||1|1|Cut~W~10~;Beset~WW~30~r
+me2pt5-46!,me2pt5-227!|Snorunt|361|70|W|0||M||1|1|Chilly~W~10~
+me2pt5-52!|Snom|872|50|W|0||M||1|1|Icicle~W~20~
+me2pt5-55!|Pikachu|25|70|L|0||F||1|1|Tail Smack~L~10~;Tiny Bolt~LC~30~
+me2pt5-59!,zsv10pt5-30,zsv10pt5-113|Tynamo|602|40|L|0||F||0|1|Hold Still~C~0~h10
+me2pt5-63!|Helioptile|694|70|L|0||F||1|1|Zap Kick~LC~30~
+me2pt5-65!,sv5-55,sv5-169|Charjabug|737|100|L|1|Grubbin|F||2|1|Static Shock~LL~60~
+me2pt5-69!,sv9-52|Iono's Tadbulb|938|60|L|0||F||2|1|Tiny Charge~LC~30~
+me2pt5-71!,me2pt5-231!,sv9-54|Iono's Wattrel|940|60|L|0||L|F30|1|1|Quick Attack~L~10~u20
+me2pt5-74!,sv6-78|Clefairy|35|60|P|0||M||1|1|Moon Kick~CC~40~
+me2pt5-77!|Team Rocket's Exeggcute|102|60|P|0||D|F30|1|1|Focused Wish~P~10~u20
+me2pt5-80!,sv8-70|Togepi|175|50|P|0||M||1|1|Pound~CC~30~
+me2pt5-81!,sv8-71|Togetic|176|90|P|1|Togepi|M||1|1|Draining Kiss~CC~30~h30
+me2pt5-83!,me2pt5-232!|Marill|183|70|P|0||M||1|1|Hide~C~0~g;Flop~PC~20~
+me2pt5-90!,sv9-59|Shuppet|353|60|P|0||D|F30|1|1|Spooky Shot~P~20~
+me2pt5-93!|Swirlix|684|60|P|0||M||1|1|Ram~P~20~
+me2pt5-94!,me2pt5-236!|Slurpuff|685|120|P|1|Swirlix|M||2|1|Tackle~P~40~;Magical Shot~PC~70~
+me2pt5-95!|Hop's Phantump|708|70|P|0||D|F30|2|1|Splashing Dodge~C~10~g
+me2pt5-103!|Meditite|307|70|F|0||P||1|1|Collect~C~0~d1;Gentle Slap~F~10~
+me2pt5-108!|Groudon|383|140|F|0||G||3|1|Hammer In~FFC~80~;Megaton Fall~FFCC~150~s30
+me2pt5-109!,sv10-102|Cynthia's Gible|443|70|F|0||G||1|1|Rock Hurl~F~20~R
+me2pt5-252!,me2pt5-114!|Stunfisk ex|618|210|F|0||G||2|2|Big Bite~F~30~r;Flopping Trap~FCC~100~I100
+me2pt5-115!|Pancham|674|70|F|0||P||2|1|Reckless Charge~C~20~s10
+me2pt5-118!|Rolycoly|837|80|F|0||G||3|1|Mud-Slap~F~20~
+me2pt5-119!|Carkol|838|110|F|1|Rolycoly|G||3|1|Guard Press~F~20~w20;Power Gem~FCC~60~
+me2pt5-128!,sv5-105|Poochyena|261|70|D|0||G||1|1|Gnaw Off~DC~30~u20
+me2pt5-130!|Galarian Zigzagoon|263|70|D|0||G||1|1|Gnaw~D~10~
+me2pt5-131!|Galarian Linoone|264|90|D|1|Galarian Zigzagoon|G||2|1|Gnaw~D~20~;Claw Slash~DC~50~
+me2pt5-136!,sv9-97,svp-189|N's Zorua|570|70|D|0||G||1|1|Scratch~D~20~
+me2pt5-138!|Vullaby|629|70|D|0||L|F30|1|1|Flap~CC~20~
+me2pt5-147!|Bisharp|625|120|M|1|Pawniard|R|G30|1|1|Rapid Draw~M~50~d2
+me2pt5-150!|Dratini|147|80|N|0||||2|1|Headbutt~WL~30~
+me2pt5-247!,me2pt5-158!,sv8pt5-71,sv6-128|Dreepy|885|70|N|0||||1|1|Petty Grudge~P~10~;Bite~RP~40~
+me2pt5-163!|Larry's Dunsparce|206|70|C|0||F||0|1|Rising Lunge~C~10~u20
+me2pt5-165!|Skitty|300|60|C|0||F||1|1|Cat Kick~C~20~
+me2pt5-167!|Zangoose ex|335|200|C|0||F||1|2|Spike Draw~C~20~d2;Wild Scissors~CCC~180~s30
+me2pt5-169!|Larry's Staravia|397|90|C|1|Larry's Starly|L|F30|1|1|Flap~C~20~;Razor Wing~CC~50~
+me2pt5-173!|Larry's Rufflet|627|70|C|0||L|F30|1|1|Peck the Wound~CC~20~H80
+me2pt5-174!|Larry's Braviary|628|130|C|1|Larry's Rufflet|L|F30|1|1|Clutch~CC~50~r;Brave Bird~CCC~120~s30
+me2pt5-251!,svp-87|Sprigatito ex|906|200|G|0||R||1|2|Scratch~C~20~;Magical Leaf~GCC~100~h30
+me2pt5-276!,svp-106|Pikachu ex|25|200|L|0||F||1|2|Thunderbolt~LLC~120~
+me3-1!|Spinarak|167|60|G|0||R||1|1|Gooey Thread~G~10~r
+me3-7!|Scatterbug|664|40|G|0||R||1|1|Gnaw~G~20~
+me3-89!,me3-8!|Spewpa|665|80|G|1|Scatterbug|R||3|1|Hide~G~0~g
+me3-15!|Salandit|757|70|R|0||W||1|1|Fire Claws~R~20~
+me3-20!|Staryu|120|70|W|0||L||1|1|Water Gun~W~20~
+me3-95!,me3-33!|Espurr|677|60|P|0||D|F30|1|1|Nap~C~0~h20;Stampede~P~10~
+me3-37!|Nosepass|299|90|F|0||G||3|1|Rolling Rocks~FF~40~
+me3-5!|Servine|496|100|G|1|Snivy|R||1|1|Solar Cutter~G~40~
+me3-13!|Fletchinder|662|90|R|1|Fletchling|L|F30|1|1|Flare~RR~60~
+me3-18!|Seel|86|80|W|0||L||2|1|Rain Splash~W~10~;Wave Splash~WW~30~
+me3-26!|Shinx|403|70|L|0||F||1|1|Double Scratch~L~10~m2
+me3-4!|Snivy|495|70|G|0||R||1|1|Reckless Charge~G~30~s10
+me3-96!,me3-38!|Probopass|476|140|F|1|Nosepass|G||3|1|Rolling Rocks~FF~60~;Obliterating Nose~FFFC~260~e3
+me3-42!|Binacle|688|80|F|0||G||2|1|Double Draw~F~0~d2;Scratch~FF~30~
+me3-56!|Honedge|679|70|M|0||R|G30|2|1|Cut~C~10~
+me3-48!|Gastly|92|70|D|0||F||1|1|Surprise Attack~D~30~t
+me3-60!|Rattata|19|40|C|0||F||1|1|Take Down~C~30~s10
+me3-64!|Bunnelby|659|70|C|0||F||1|1|Smash Kick~C~10~
+me4-1!|Weedle|13|50|G|0||R||1|1|Surprise Attack~G~30~t
+me4-12!|Braixen|654|100|R|1|Fennekin|W||1|1|Flamethrower~RR~80~e1
+me4-14!|Litleo|667|70|R|0||W||1|1|Tackle~C~10~
+me4-87!,me4-5!|Chespin|650|70|G|0||R||2|1|Beat~G~10~;Spike Sting~GG~30~
+me4-16!|Remoraid|223|70|W|0||L||1|1|Sharp Fin~W~20~
+me4-27!|Mareep|179|70|L|0||F||2|1|Thunder Wave~LC~20~fp
+me4-88!,me4-20!|Froakie|656|70|W|0||L||1|1|Collect~C~0~d1;Water Gun~W~10~
+me4-23!|Bergmite|712|80|W|0||M||2|1|Chilly~W~10~;Frost Breath~WCC~50~
+me4-25!|Wimpod|767|70|W|0||L||2|1|Gnaw~W~10~;Corkscrew Punch~CC~20~
+me4-44!|Phanpy|231|80|F|0||G||2|1|Mud-Slap~F~10~;Rollout~CCC~40~
+me4-40!|Pumpkaboo|710|60|P|0||D|F30|2|1|Stampede~P~20~
+me4-54!|Skuntank|435|110|D|1|Stunky|F||2|1|Rear Kick~D~40~;Smash Turn~DDC~100~S
+me4-53!|Stunky|434|70|D|0||F||2|1|Scratch~D~20~
+me4-46!|Baltoy|343|70|F|0||G||2|1|Continuous Spin~F~30~m0
+me4-56!|Trubbish|568|70|D|0||F||2|1|Acid Spray~D~10~fo
+me4-66!|Goomy|704|60|N|0||||2|1|Absorb~WP~30~h30
+me4-94!,me4-60!|Metang|375|100|M|1|Beldum|R|G30|2|1|Metal Claw~M~30~;Guard Press~MMC~70~w30
+me4-58!|Skrelp|690|70|D|0||F||1|1|Hook~C~10~
+me4-59!|Beldum|374|70|M|0||R|G30|1|1|Headbutt~M~10~;Beam~MC~20~
+me4-62!|Ferroseed|597|70|M|0||R|G30|2|1|Rolling Tackle~MM~40~
+me4-95!,me4-67!|Sliggoo|705|90|N|1|Goomy|||3|1|Gentle Slap~WP~70~
+me4-72!|Minccino|572|70|C|0||F||1|1|Take Down~C~30~s10
+me5-2!|Grubbin|736|70|G|0||R||2|1|String Shot~C~10~fp
+me5-85!,me5-3!|Fomantis|753|70|G|0||R||1|1|Reckless Charge~G~30~s10
+me5-11!|Charcadet|935|80|R|0||W||2|1|Best Punch~R~40~t
+me5-87!,me5-13!|Goldeen|118|70|W|0||L||1|1|Pierce~CC~30~
+me5-15!|Wailmer|320|130|W|0||L||4|1|Water Gun~WW~40~;Wave Splash~WWW~80~
+me5-18!|Popplio|728|70|W|0||L||1|1|Pound~W~20~
+me5-19!|Brionne|729|90|W|1|Popplio|L||2|1|Hyper Voice~W~40~
+me5-23!|Electrike|309|70|L|0||F||1|1|Collect~L~0~d1;Tackle~LL~30~
+me5-21!|Finizen|963|80|W|0||L||2|1|Draining Fin~WW~20~h20
+me5-25!|Charjabug|737|100|L|1|Grubbin|F||2|1|Vise Grip~L~30~;Ram~LL~50~
+me5-36!|Litwick|607|70|P|0||D|F30|1|1|Will-O-Wisp~P~20~
+me5-43!|Primeape|57|110|F|1|Mankey|P||2|1|Corkscrew Punch~CC~50~
+me5-47!|Koraidon|1007|130|F|0||P||2|1|Battle Claw~F~30~V30;Gaia Impact~FFC~190~e9
+me5-49!|Vullaby|629|70|D|0||L|F30|1|1|Flap~D~10~;Gust~DC~20~
+me5-53!|Nickit|827|70|D|0||G||1|1|Gnaw~D~10~;Rear Kick~DC~30~
+me5-57!|Maschiff|942|70|D|0||G||2|1|Bite~DD~40~
+me5-61!|Shieldon|410|100|M|1|Antique Armor Fossil|R|G30|3|1|Smithereen Smash~MC~50~jo
+me5-66!|Pikipek|731|70|C|0||L|F30|1|1|Double Stab~C~10~m2
+me5-69!|Type: Null|772|110|C|0||F||2|1|Power Edge~CC~40~
+me55-6!|Cherubi|420|40|G|0||R||1|1|Hide~C~0~g;Flop~G~10~
+me55-9!|Vulpix|37|70|R|0||W||1|1|Wild Kick~R~30~t
+me55-10!|Ninetales|38|110|R|1|Vulpix|W||1|1|Flame Tail~R~60~
+me55-16!|Slowpoke|79|80|W|0||L||2|1|Well-Hidden~C~0~g;Water Gun~WC~20~
+me55-19!|Kyogre|382|140|W|0||L||4|1|Hydro Pump~CCCC~60~T30W
+me55-23!|Pikachu|25|70|L|0||F||1|1|Thunder Shock~LC~20~fp
+me55-24!|Pikachu|25|70|L|0||F||1|1|Volt Tackle~LCC~80~s30
+me55-25!|Pikachu|25|70|L|0||F||2|1|Spark~LC~20~B20
+me55-27!|Pikachu|25|80|L|0||F||3|1|Nap~C~0~h30
+me55-30!|Pikachu|25|60|L|0||F||1|1|Mach Bolt~L~30~
+me55-31!|Pikachu|25|50|L|0||F||0|1|Gnaw~C~10~
+me55-32!|Pikachu|25|50|L|0||F||1|1|Scurry About~C~0~S
+me55-35!|Pikachu|25|60|L|0||F||1|1|Rollout~CC~30~
+me55-36!|Pikachu|25|70|L|0||F||2|1|Slight Intrusion~LC~40~s10
+me55-38!|Pikachu|25|60|L|0||F||1|1|Targeted Spark~L~0~a20
+me55-39!|Pikachu|25|70|L|0||F||1|1|Iron Tail~C~20~m0
+me55-41!|Pikachu|25|60|L|0||F||1|1|Hang Down~C~10~;Zap Kick~LCC~40~
+me55-45!|Pikachu|25|60|L|0||F||1|1|Nightime Stroll~C~0~d1;Static Shock~LC~20~
+me55-47!|Pikachu|25|70|L|0||F||1|1|Play Rough~C~10~u20
+me55-44!|Pikachu|25|60|L|0||F||1|1|Agility~C~10~g
+me55-50!|Pikachu|25|80|L|0||F||3|1|Satisfied Spark~LLCC~100~
+me55-52!|Pikachu|25|70|L|0||F||1|1|Angry Bolt~L~10~C10
+me55-58!|Toxel|848|70|L|0||F||1|1|Ram~C~10~
+me55-74!|Cresselia|488|120|P|0||D|F30|1|1|Aurora Gain~PC~30~h30;Lunar Blast~PCC~100~
+me55-79!|Cosmoem|790|100|P|1|Cosmog|D|F30|3|1|Stiffen~CC~0~w60
+me55-78!|Cosmog|789|60|P|0||D|F30|1|1|Splash~C~10~
+me55-59!|Toxtricity|849|130|L|1|Toxel|F||2|1|Mach Bolt~LC~80~
+me55-57!|Zeraora|807|110|L|0||F||1|1|Rapid Draw~C~20~d1;Electrobullet~LC~50~B20
+me55-R!,me55-G!,me55-B!,me55-65!|Mew|151|60|P|0||D|F30|1|1|Psychic~PP~10~E40
+me55-67!|Marill|183|70|P|0||M||1|1|Tackle~PC~30~
+me55-83!|Lucario|448|120|F|1|Riolu|P||2|1|Aura Sphere~FFC~100~B60
+me55-89!,me55-139!|Alolan Meowth|52|60|D|0||G||1|1|Pay Day~~10~d1
+me55-92!|Umbreon ex|197|270|D|1|Eevee|G||2|2|Lunatic Claw~DC~100~H140
+me55-95!|Zorua|570|70|D|0||G||1|1|Darkness Fang~DD~40~
+me55-98!|Zweilous|634|100|D|1|Deino|G||2|1|Bite~D~20~;Hammer In~DC~50~
+me55-97!|Deino|633|70|D|0||G||2|1|Gnaw~D~10~;Headbutt~DC~20~
+me55-143!,me55-112!|Kommo-o|784|180|N|2|Hakamo-o|||2|1|Blazing Uppercut~LFC~250~
+me55-111!|Hakamo-o|783|90|N|1|Jangmo-o|||2|1|Sharp Fang~C~20~;Dragon Claw~LF~70~
+me55-144!,me55-113!|Meowth|52|60|C|0||F||1|1|Pay Day~CC~30~d1
+me55-145!,me55-122!|Hisuian Zorua|570|60|C|0||F||1|1|Scratch~C~20~
+me55-114!|Kangaskhan|115|130|C|0||F||2|1|Rage~CC~20~C10;Mega Punch~CCC~100~
+me55-118!,me55-117!|Eevee|133|70|C|0||F||1|1|Quick Attack~CC~20~u20
+me55c-50!,swsh4-50|Raikou|243|110|L|0||F||2|1|Amazing Shot~GLM~120~B120
+me6-1!|Heracross|214|130|G|0||R||3|1|Spike Draw~G~20~d2;High Horsepower~GGC~130~s30
+me6-4!|Cacnea|331|70|G|0||R||2|1|Knock Away~C~10~u10
+me6-7!|Vespiquen|416|120|G|1|Combee|R||1|1|Pierce~G~40~;Clean Hit~CCC~80~V80
+me6-8!|Shaymin|492|80|G|0||R||1|1|Overrun~G~20~B20
+me6-9!|Virizion|640|120|G|0||R||1|1|Double Draw~C~0~d2;Solar Beam~GGC~110~
+me6-135!,me6-118!,me6-11!|Mega Golisopod ex|768|340|G|1|Wimpod|R||3|3|Finishing Blow~G~60~H160;Quadruple Hold~CCC~160~r
+me6-12!,me6-105!|Sprigatito|906|70|G|0||R||1|1|Play Rough~G~10~u20
+me6-13!|Floragato|907|90|G|1|Sprigatito|R||1|1|Slash~GG~60~
+me6-15!|Smoliv|928|60|G|0||R||1|1|Spray Fluid~G~20~
+me6-16!|Dolliv|929|90|G|1|Smoliv|R||1|1|Leaf Step~G~40~
+me6-24!|Heatmor|631|110|R|0||W||1|1|Destructive Flame~R~30~fo
+me6-27!|Frillish|592|80|W|0||L||2|1|Hook~C~10~
+me6-32!|Jolteon|135|110|L|1|Eevee|F||0|1|Tackle~L~30~;Thunderbolt~LLL~220~e9
+me6-34!|Rotom|479|80|L|0||F||1|1|Thunder Shock~LC~50~fp
+me6-37!|Pawmi|921|60|L|0||F||1|1|Quick Attack~L~10~u20
+me6-38!|Pawmo|922|90|L|1|Pawmi|F||1|1|Electro Ball~L~40~
+me6-40!|Wattrel|940|60|L|0||L|F30|1|1|Agility~L~10~g
+me6-43!|Drowzee|96|80|P|0||D|F30|2|1|Pound~P~20~
+me6-46!|Golett|622|90|P|0||D|F30|3|1|Light Punch~PP~50~
+me6-51!|Onix|95|120|F|0||G||4|1|Guard Press~CCC~80~w30
+me6-56!|Nidorina|30|90|D|1|Nidoran♀|F||2|1|Tackle~DC~60~
+me6-61!|Carvanha|318|70|D|0||G||1|1|Ambush~DC~20~u20
+me6-62!|Sharpedo|319|120|D|1|Carvanha|G||1|1|Crunch~DC~60~fo
+me6-64!|Purrloin|509|60|D|0||G||1|1|Dig Claws~D~20~
+me6-66!,me6-112!|Zorua|570|70|D|0||G||1|1|Stampede~D~10~;Scratch~DC~30~
+me6-73!|Jangmo-o|782|70|N|0||||1|1|Hard Head~LF~30~w30
+me6-74!|Hakamo-o|783|100|N|1|Jangmo-o|||2|1|Double Smash~LF~70~m2
+me6-76!|Cyclizar|967|120|N|0||||1|1|Bite~CC~30~;Break Through~GDC~110~B30
+me6-77!|Tauros|128|130|C|0||F||2|1|Raging Horns~CC~50~C10
+me6-78!,me6-114!|Eevee|133|70|C|0||F||1|1|Nap~C~0~h20;Headbutt~C~10~
+me6-81!|Swablu|333|50|C|0||L|F30|1|1|Run Around~C~0~S;Peck~CC~20~
+me6-86!|Fletchling|661|60|C|0||L|F30|1|1|Surprise Attack~C~30~t
+me6-87!|Fletchinder|662|80|C|1|Fletchling|L|F30|0|1|Clutch~CC~40~r
+sv1-1|Pineco|204|60|G|0||R||2|1|Guard Press~CC~10~w30
+sv1-12|Gogoat|673|130|G|1|Skiddo|R||2|1|Rising Lunge~CC~30~u30;Solar Beam~GCC~110~
+sv1-13|Sprigatito|906|70|G|0||R||1|1|Scratch~C~10~;Leafage~GC~20~
+sv1-18|Tarountula|917|60|G|0||R||2|1|Surprise Attack~G~30~t
+sv1-20|Smoliv|928|50|G|0||R||1|1|Tackle~CC~30~
+sv4pt5-4,sv4pt5-105,sv1-24,sv1-201|Toedscool|948|50|G|0||R||1|1|Furious Kicks~G~10~m3
+sv1-4|Breloom|286|110|G|1|Shroomish|R||1|1|Mach Cross~G~60~
+sv1-11|Skiddo|672|60|G|0||R||1|1|Vine Whip~G~10~;Smash Kick~CC~20~
+sv1-14|Floragato|907|90|G|1|Sprigatito|R||1|1|Slash~C~20~;Leaf Step~GC~60~
+sv1-3|Shroomish|285|60|G|0||R||1|1|Absorb~G~10~h10
+sv1-199,sv1-17|Tarountula|917|40|G|0||R||1|1|String Shot~GC~20~fp
+sv1-45,sv1-225|Gyarados ex|130|300|W|1|Magikarp|L||4|2t|Waterfall~WWW~100~;Tyrannical Tail~WWWCC~180~H180
+sv1-37|Crocalor|910|100|R|1|Fuecoco|W||3|1|Bite~RC~50~;Rolling Tackle~RRC~100~
+sv1-59|Cetoddle|974|100|W|0||M||3|1|Icicle~W~10~;Sharp Fin~WCC~60~
+sv4pt5-14,sv4pt5-114,sv1-40|Charcadet|935|70|R|0||W||1|1|Heat Blast~RRC~60~
+sv1-46|Buizel|418|70|W|0||L||1|1|Rain Splash~W~10~;Razor Fin~CC~20~
+sv1-49,sv1-205|Clauncher|692|70|W|0||L||1|1|Vise Grip~W~10~
+sv1-50|Clawitzer|693|120|W|1|Clauncher|L||2|1|Water Gun~WC~50~;Aqua Cannon~WWC~160~x
+sv1-53|Quaxwell|913|100|W|1|Quaxly|L||1|1|Rain Splash~W~20~;Spiral Kick~WCC~70~
+sv4pt5-121,sv1-55,sv1-206|Wiglett|960|50|W|0||L||1|1|Twisting Strike~W~10~g
+sv1-27|Capsakid|951|60|G|0||R||1|1|Slightly Spicy~C~10~fb
+sv1-30|Growlithe|58|70|R|0||W||2|1|Relentless Flames~R~30~m0
+sv1-36|Fuecoco|909|80|R|0||W||2|1|Gnaw~C~10~;Combustion~RRC~50~
+sv1-39|Charcadet|935|60|R|0||W||1|1|Ember~R~30~e1
+sv1-47|Floatzel|419|120|W|1|Buizel|L||1|1|Hydro Pump~CC~50~T20W
+sv1-48|Alomomola|594|120|W|0||L||2|1|Surf~WC~30~;Aqua Slash~WWC~120~x
+sv1-33|Houndour|228|70|R|0||W||1|1|Bite~C~10~;Flare~RC~30~
+sv1-34|Houndoom|229|120|R|1|Houndour|W||2|1|Sharp Fang~C~30~;Fire Blast~RRC~150~e1
+sv1-52|Quaxly|912|70|W|0||L||1|1|Pound~C~10~;Kick~WC~20~
+sv1-58|Cetoddle|974|80|W|0||M||2|1|Tackle~CC~30~
+sv1-63|Magnemite|81|60|L|0||F||1|1|Magnetic Switch~C~0~S;Electro Ball~L~10~
+sv1-64|Magneton|82|90|L|1|Magnemite|F||2|1|Lightning Ball~L~20~;Explosion~LL~90~s90
+sv1-69|Rotom|479|60|L|0||F||1|1|Linear Attack~C~0~a20
+sv1-66|Mareep|179|60|L|0||F||1|1|Static Shock~L~10~;Electro Ball~LCC~40~
+sv4pt5-143,sv1-75|Pawmo|922|90|L|1|Pawmi|F||1|1|Thunder Shock~L~30~fp;Head Bolt~LLC~70~
+sv1-80,svp-13|Miraidon|1008|120|L|0||F||1|1|Sharp Fang~CC~30~;Lightning Laser~LLC~90~B30
+sv1-77|Wattrel|940|50|L|0||L|F30|1|1|Collect~C~0~d1;Glide~LC~20~
+sv1-78|Wattrel|940|60|L|0||L|F30|1|1|Static Shock~L~20~
+sv1-94|Dedenne|702|70|P|0||M||1|1|Energy Munch~P~30~fo
+sv4pt5-27,sv4pt5-153,sv1-84,sv1-211|Ralts|280|70|P|0||D|F30|1|1|Psyshot~PC~30~
+sv4pt5-38,sv1-97,svp-69|Fidough|926|50|P|0||M||1|1|Rear Kick~CC~20~
+sv4pt5-28,sv4pt5-154,sv1-85,sv1-212|Kirlia|281|90|P|1|Ralts|D|F30|1|1|Magical Shot~PC~30~;Psychic~PPC~60~E20
+sv1-98,sv1-213|Fidough|926|60|P|0||M||2|1|Springy~P~0~w30;Flop~PCC~30~
+sv1-101|Flittle|955|40|P|0||D|F30|1|1|Spinning Attack~C~20~
+sv1-91|Flabébé|669|40|P|0||M||1|1|Pollen Shot~P~20~
+sv1-67|Flaaffy|180|90|L|1|Mareep|F||2|1|Thunder Shock~L~20~fp;Electro Ball~LCC~60~
+sv1-71|Toxel|848|70|L|0||F||2|1|Gnaw~CC~20~
+sv4pt5-226,sv4pt5-142,sv1-74|Pawmi|921|60|L|0||F||1|1|Light Punch~C~10~;Zap Kick~LC~20~
+sv1-100|Flittle|955|30|P|0||D|F30|0|1|Ram~P~10~
+sv1-73|Pawmi|921|50|L|0||F||1|1|Jolt~L~0~fp
+sv1-95|Dedenne|702|70|P|0||M||1|1|Second Bite~PC~30~D10
+sv1-102|Flittle|955|40|P|0||D|F30|1|1|Dash Off~P~10~S
+sv1-103|Espathra|956|110|P|1|Flittle|D|F30|0|1|Eye Strength~P~20~r;Psychic~PCC~30~E50
+sv4pt5-45,sv4pt5-169,sv1-107|Mankey|56|60|F|0||P||1|1|Monkey Beatdown~F~30~s10
+sv4pt5-46,sv4pt5-170,sv1-108|Primeape|57|90|F|1|Mankey|P||1|1|Raging Punch~F~70~s20
+sv1-110|Meditite|307|60|F|0||P||1|1|Feint~F~10~R
+sv4pt5-173,sv1-215,sv1-113|Riolu|447|70|F|0||P||1|1|Punch~F~10~;Reckless Charge~FC~50~s20
+sv1-112|Riolu|447|70|F|0||P||1|1|Jab~C~10~;Low Kick~FC~20~
+sv1-216,sv1-115|Sandile|551|70|F|0||G||2|1|Gnaw~F~10~;Ram~FF~30~
+sv1-119|Silicobra|843|80|F|0||G||2|1|Mud-Slap~FC~30~
+sv1-124,svp-14|Koraidon|1007|130|F|0||P||2|1|Claw Slash~CCC~70~;Rampaging Fang~FFFC~190~e3
+sv4pt5-185,sv1-132|Pawniard|624|70|D|0||G||1|1|Scratch~C~10~;Pierce~DC~20~
+sv1-130|Croagunk|453|70|D|0||F||1|1|Beat~D~10~;Whap Down~DCC~40~
+sv4pt5-186,sv1-133|Bisharp|625|120|D|1|Pawniard|G||1|1|Dark Cutter~D~40~;Double-Edged Slash~DC~120~s30
+sv1-135|Maschiff|942|70|D|0||G||2|1|Rear Kick~D~10~;Darkness Fang~DC~20~
+sv1-136|Maschiff|942|80|D|0||G||3|1|Crunch~DD~30~fo
+sv1-139|Forretress|205|120|M|1|Pineco|R|G30|3|1|Continuous Spin~M~50~m0;Rolling Shell~MCC~90~w50
+sv1-141|Varoom|965|80|M|0||R|G30|2|1|Hammer In~MCC~60~
+sv1-144|Chansey|113|110|C|0||F||2|1|Pound~CC~40~;Egg Rolling~CCC~60~m0
+sv1-146|Zangoose|335|90|C|0||F||1|1|Slash~C~40~
+sv1-221,sv1-148|Starly|396|60|C|0||L|F30|1|1|Flap~C~20~
+sv1-149|Staravia|397|80|C|1|Starly|L|F30|1|1|Wing Attack~CC~40~;Speed Dive~CCC~80~
+sv1-155|Lechonk|915|60|C|0||F||1|1|Collect~C~0~d1;Tackle~CCC~30~
+sv4pt5-71,sv4pt5-207,sv1-156|Lechonk|915|70|C|0||F||1|1|Whimsy Tackle~CCC~70~t
+sv1-159|Tandemaus|924|30|C|0||F||1|1|Gnaw~C~20~
+sv1-160|Tandemaus|924|40|C|0||F||1|1|Double Hit~CC~30~m2
+sv1-164|Cyclizar|967|110|C|0||F||0|1|Touring~C~0~d2;Speed Attack~CCC~100~
+sv1-163|Cyclizar|967|110|C|0||F||1|1|Reckless Charge~CC~70~s10
+sv1-165|Flamigo|973|110|C|0||L|F30|1|1|Flap~C~30~;Nosedive~CCC~110~s20
+svp-1|Sprigatito|906|70|G|0||R||1|1|Mini Drain~G~10~h10
+svp-10|Espathra|956|110|P|1|Flittle|D|F30|0|1|Aurora Gain~C~30~h30;Super Psy Bolt~PC~60~
+svp-9|Spidops|918|120|G|1|Tarountula|R||2|1|String Truss~G~30~fp;Jet Headbutt~GCC~100~
+svp-11|Arcanine|59|130|R|1|Growlithe|W||3|1|Crunch~RC~30~fo;Fire Mane~RRC~120~
+svp-3|Quaxly|912|70|W|0||L||1|1|Water Splash~WC~20~u20
+sv4pt5-96,sv2-1|Hoppip|187|50|G|0||R||1|1|Splashing Dodge~G~10~g
+sv4pt5-99,sv4pt5-1,sv2-4,svp-61|Pineco|204|70|G|0||R||2|1|Rollout~GG~30~
+sv2-6,sv2-194|Heracross|214|130|G|0||R||3|1|Tackle~GG~50~;Smashing Horn~GGG~110~R
+sv2-13|Sprigatito|906|70|G|0||R||1|1|Dig Claws~CC~30~
+sv2-16|Tarountula|917|50|G|0||R||1|1|Bind Down~G~10~r
+sv2-17|Tarountula|917|60|G|0||R||2|1|Hook~GG~40~
+sv2-8|Combee|415|50|G|0||R||1|1|Double Spin~C~10~m2
+sv4pt5-100,sv2-10|Snover|459|90|G|0||R||3|1|Corkscrew Punch~GC~30~
+sv2-20|Nymble|919|50|G|0||R||1|1|Wild Kick~G~30~t
+sv2-23,sv2-198|Bramblin|946|50|G|0||R||1|1|Blot~G~10~h10
+sv2-19|Nymble|919|40|G|0||R||1|1|Slight Splash~C~0~g;Bug Bite~G~10~
+sv2-25|Rellor|953|40|G|0||R||1|1|Bug Bite~C~10~
+sv4pt5-108,sv2-26|Rellor|953|50|G|0||R||1|1|Ball Roll~CC~30~m0
+sv2-36,sv2-202,svp-80|Crocalor|910|110|R|1|Fuecoco|W||3|1|Steady Firebreathing~R~30~;Hyper Voice~RR~70~
+sv2-39|Charcadet|935|80|R|0||W||2|1|Live Coal~C~10~;Magnum Punch~CCC~50~
+sv2-50,svp-82|Quaxly|912|70|W|0||L||1|1|Reckless Charge~W~30~s10
+sv2-51,sv2-207,svp-83|Quaxwell|913|90|W|1|Quaxly|L||1|1|Water Gun~W~30~;Wave Splash~WC~50~
+sv2-29,sv2-199|Fletchinder|662|80|R|1|Fletchling|L|F30|1|1|Heat Dive~R~50~s10
+sv4pt5-111,sv2-28|Paldean Tauros|128|130|R|0||W||2|1|Raging Horns~CC~20~C10;Blaze Dash~RRC~120~e1
+sv2-44,sv2-204|Marill|183|70|W|0||L||1|1|Bubble Drain~WC~20~h20
+sv2-45|Azumarill|184|120|W|1|Marill|L||1|1|Bubble Drain~WC~50~h30;Slam~WCC~100~m2
+sv2-46|Delibird|225|90|W|0||M||1|1|Double Draw~C~0~d2;Ice Wing~WC~30~
+sv2-30|Talonflame|663|150|R|2|Fletchinder|L|F30|1|1|Clutch~R~50~r;Fiery Breeze~R~70~I90
+sv2-34,svp-79|Fuecoco|909|80|R|0||W||2|1|Tackle~R~20~
+sv2-38|Charcadet|935|60|R|0||W||1|1|Kick~CC~30~
+sv4pt5-120,sv2-41|Paldean Tauros|128|130|W|0||L||2|1|Raging Horns~CC~20~C10;Aqua Dive~WCC~0~a60
+sv2-48,sv2-205|Eiscue|875|110|W|0||M||1|1|Headbutt~W~20~;Frigid Block~WWW~100~e9,w100
+sv2-58|Frigibax|996|70|W|0||M||2|1|Chilly~W~10~;Bite~WWC~50~
+sv4pt5-129,sv2-59,sv2-209,svp-64|Arctibax|997|90|W|1|Frigibax|M||2|1|Sharp Fin~WC~40~;Frost Smash~WWC~80~
+sv2-57,sv2-208|Frigibax|996|60|W|0||M||1|1|Tackle~WC~30~
+sv4pt5-135,sv2-69|Shinx|403|70|L|0||F||1|1|Wild Kick~L~30~t
+sv2-77|Tadbulb|938|50|L|0||F||1|1|Thunder Wave~L~10~fp
+sv2-103|Tinkatuff|958|80|P|1|Tinkatink|M||2|1|Light Punch~C~30~;Boundless Power~PC~80~x
+sv4pt5-166,sv2-217,sv2-104|Tinkatuff|958|90|P|1|Tinkatink|M||2|1|Play Rough~CC~30~u30;Pulverizing Press~PCC~60~G
+sv2-106|Mankey|56|60|F|0||P||1|1|Low Kick~F~10~;Hang Down~FC~30~
+sv2-74|Pawmi|921|50|L|0||F||1|1|Static Shock~L~20~
+sv2-75|Pawmo|922|80|L|1|Pawmi|F||1|1|Static Shock~L~20~;Electrobullet~LL~50~B30
+sv2-76|Pawmot|922|140|L|2|Pawmo|F||1|1|Mach Bolt~L~40~;Electric Fist~LL~100~B60
+sv2-78|Tadbulb|938|60|L|0||F||1|1|Stampede~C~10~;Static Shock~LL~30~
+sv2-107|Primeape|57|110|F|1|Mankey|P||2|1|Low Kick~F~30~;Pummel~FC~60~u60
+sv2-219,sv2-109|Sudowoodo|185|110|F|0||G||1|1|Hit and Hide~F~20~g;Elbow Strike~FCC~90~
+sv2-110|Larvitar|246|70|F|0||G||2|1|Double Stab~C~10~m2
+sv2-112|Makuhita|296|90|F|0||P||3|1|Slap Push~CC~40~
+sv2-66|Voltorb|100|70|L|0||F||1|1|Lightning Ball~L~10~;Rollout~CC~20~
+sv2-67|Electrode|101|90|L|1|Voltorb|F||1|1|Lightning Ball~L~60~;Rolling Tackle~CCC~90~
+sv2-82|Kilowattrel|941|120|L|1|Wattrel|L|F30|0|1|Peck~C~20~;Jet Wing~CCC~150~x
+sv2-95,sv2-214|Sandygast|769|90|P|0||D|F30|3|1|Mumble~CC~20~;Mud Shot~PCC~40~
+sv2-102|Tinkatink|957|70|P|0||M||1|1|Brutal Swing~P~10~u20
+sv4pt5-172,sv2-218,sv2-108|Paldean Tauros|128|130|F|0||P||2|1|Raging Horns~CC~20~C10;Combat Tackle~FFC~130~s30
+sv2-111|Pupitar|247|90|F|1|Larvitar|G||1|1|Headbutt Bounce~CC~50~
+sv4pt5-136,sv2-70|Luxio|404|90|L|1|Shinx|F||1|1|Zap Kick~L~30~;Head Bolt~LCC~60~
+sv2-72|Pincurchin|871|80|L|0||F||2|1|Needle Crush~LLL~70~jo
+sv2-100|Tinkatink|957|60|P|0||M||1|1|Collect~C~0~d1;Corkscrew Punch~PC~20~
+sv2-116|Rockruff|744|70|F|0||G||1|1|Rock Throw~F~10~;Bite~FCC~40~
+sv2-120|Nacli|932|60|F|0||G||2|1|Headbutt~F~20~
+sv2-129|Paldean Wooper|194|60|D|0||F||1|1|Stampede~C~10~;Playful Kick~DC~20~
+sv2-137|Seviper|336|110|D|0||F||1|1|Sharp Fang~C~20~;Cross-Cut~DC~50~V50
+sv4pt5-62,sv2-141,svp-71|Maschiff|942|60|D|0||G||1|1|Ambush~D~10~u20
+sv2-149|Cufant|878|100|M|0||R|G30|3|1|Stampede~MC~50~
+sv2-154|Girafarig|203|100|C|0||F||2|1|Psy Bolt~CC~30~fp;Headbang~CCC~70~
+sv4pt5-177,sv2-122|Naclstack|933|100|F|1|Nacli|G||3|1|Salt Cannon~FF~60~m3
+sv4pt5-182,sv2-133|Sneasel|215|70|D|0||G||1|1|Dig Claws~D~20~
+sv4pt5-68,sv4pt5-194,sv2-152|Noibat|714|70|N|0||||1|1|Gust~PD~40~
+sv2-125|Glimmet|969|70|F|0||G||2|1|Rock Throw~F~20~
+sv2-138|Deino|633|70|D|0||G||1|1|Ambush~DC~20~u20
+sv2-142|Maschiff|942|70|D|0||G||2|1|Smash Kick~CC~20~;Sharp Fang~DCC~50~
+sv4pt5-203,sv2-158|Wingull|278|70|C|0||L|F30|1|1|Gust~CC~30~
+sv2-161|Vigoroth|288|90|C|1|Slakoth|F||2|1|Confront~CC~40~;Sharp Claws~CCC~60~u60
+sv2-163|Fletchling|661|60|C|0||L|F30|1|1|Nosedive~C~30~s10
+sv2-165|Corvisquire|822|90|C|1|Rookidee|L|F30|1|1|Glide~C~20~;Clutch~CCC~70~r
+sv4pt5-73,sv4pt5-209,sv2-166|Tandemaus|924|30|C|0||F||1|1|Collect~C~0~d2;Gentle Slap~CCC~30~
+sv2-167|Tandemaus|924|40|C|0||F||1|1|Attach~C~10~;Smash Kick~CC~20~
+svp-15|Flaaffy|180|90|L|1|Mareep|F||2|1|Static Shock~L~30~;Extreme Current~LCC~80~e1
+svp-17|Lucario ex|448|260|F|1|Riolu|P||2|2|Low Sweep~FC~60~;Aura Sphere~FFC~160~B50
+svp-25|Tinkatink|957|70|P|0||M||2|1|Smithereen Smash~P~10~fo
+sv3-6|Surskit|283|60|G|0||R||1|1|Lunge~C~20~t
+sv3-1|Oddish|43|50|G|0||R||1|1|Feelin' Fine~C~0~d1;Stampede~G~10~
+sv3-11|Phantump|708|60|G|0||R||1|1|Branch Poke~CC~20~
+sv3-27|Charmeleon|5|90|R|1|Charmander|W||2|1|Heat Tackle~RR~70~s20
+sv3-33,svp-142|Victini ex|494|190|R|0||W||1|2|Strafe~R~30~S1;Victory Flame~RRC~220~x
+sv3-35|Darmanitan|555|140|R|1|Darumaka|W||3|1|Damage Counterpunch~RCC~60~I60;Heat Blast~RCCC~140~
+sv4pt5-95,sv3-4|Scyther|123|80|G|0||R||1|1|Agility~C~10~g;Cut~CC~20~
+sv3-24|Capsakid|951|70|G|0||R||2|1|Double Headbutt~CCC~50~m2
+sv3-34|Darumaka|554|80|R|0||W||2|1|Headbutt~CC~20~;Surprise Attack~RCC~70~t
+sv3-16|Bounsweet|761|60|G|0||R||1|1|Stampede~G~10~;Reckless Charge~GG~30~s10
+sv3-19|Smoliv|928|50|G|0||R||1|1|Absorb~G~10~h10
+sv3-20|Dolliv|929|80|G|1|Smoliv|R||1|1|Sunny Wind~G~30~h30
+sv3-13|Rowlet|722|70|G|0||R||1|1|Razor Wing~G~20~
+sv3-14|Dartrix|723|90|G|1|Rowlet|R||1|1|Shoot Through~GC~40~B20
+sv3-23|Capsakid|951|50|G|0||R||1|1|Reckless Charge~C~30~s10
+sv3-26,svp-44|Charmander|4|60|R|0||W||1|1|Heat Tackle~R~30~s10
+sv3-36|Litwick|607|60|R|0||W||1|1|Firebreathing~R~10~u10
+sv3-48|Buizel|418|70|W|0||L||1|1|Quick Attack~C~10~u10
+sv3-58|Wiglett|960|60|W|0||L||1|1|Rain Splash~W~10~
+sv3-64|Magneton|82|90|L|1|Magnemite|F||2|1|Tackle~L~30~;Electro Ball~LCC~60~
+sv4pt5-140,sv3-71,svp-119|Toxel|848|70|L|0||F||1|1|Slight Intrusion~L~30~s10
+sv8pt5-33,sv3-86|Espeon|196|110|P|1|Eevee|D|F30|1|1|Psychic Assault~P~30~D10;Psy Bolt~PC~60~fp
+sv3-88|Granbull|210|130|P|1|Snubbull|M||2|1|Confront~PC~50~;Wild Tackle~PPC~160~s30
+sv3-97,svp-62|Sinistea|854|30|P|0||D|F30|1|1|Cold Tea~P~10~fp
+sv4pt5-50,sv3-108|Barboach|339|70|F|0||G||2|1|Hide~F~0~g;Mud-Slap~FC~20~
+sv3-114|Crabrawler|739|90|F|0||P||3|1|Knuckle Punch~FC~30~;Magnum Punch~FFC~60~
+sv3-115|Crabominable|740|160|F|1|Crabrawler|P||4|1|Confront~FC~50~;Knuckle Impact~FFC~170~x
+sv3-116|Rockruff|744|60|F|0||G||1|1|Bite~F~20~
+sv3-127|Paldean Wooper|194|70|D|0||F||2|1|Flop~DC~30~
+sv3-39|Heatmor|631|110|R|0||W||1|1|Energy Burner~RR~30~E30
+sv3-50|Tympole|535|70|W|0||L||1|1|Screw Tail~W~10~fo
+sv3-53|Cubchoo|613|70|W|0||M||2|1|Smash Kick~W~10~;Trip Over~WC~20~u20
+sv3-63|Magnemite|81|60|L|0||F||1|1|Ram~L~10~;Speed Ball~CC~20~
+sv3-67|Tynamo|602|40|L|0||F||1|1|Static Shock~L~10~;Tiny Bolt~LC~30~
+sv3-68|Eelektrik|603|90|L|1|Tynamo|F||2|1|Volt Wave~L~20~fp;Electric Ball~LCC~60~
+sv3-76|Tadbulb|938|60|L|0||F||2|1|Shake and Discharge~LC~20~B10
+sv3-81|Clefairy|35|60|P|0||M||1|1|Slap Slap~PP~30~m2
+sv3-87|Snubbull|209|80|P|0||M||2|1|Gnaw~P~10~;Double-Edge~PC~30~s10
+sv3-100|Greavard|971|80|P|0||D|F30|3|1|Play Rough~CCC~30~u30
+sv3-203,sv3-105|Larvitar|246|70|F|0||G||1|1|Corkscrew Punch~F~10~;Confront~FF~30~
+sv3-119|Toedscruel|949|130|F|1|Toedscool|G||2|1|Beat~CC~40~;Double Whip~FCC~100~m2
+sv3-77|Bellibolt|939|130|L|1|Tadbulb|F||2|1|Electrobullet~LC~70~B30
+sv3-90|Spoink|325|70|P|0||D|F30|1|1|Splash~P~10~;Ram~CC~20~
+sv3-99|Greavard|971|70|P|0||D|F30|2|1|Gnaw~P~10~;Spooky Shot~PC~20~
+sv3-111|Drilbur|529|70|F|0||G||2|1|Rising Lunge~C~10~u10
+sv3-38|Chandelure|609|150|R|2|Lampent|W||2|1|Combustion Chain~R~10~E50;Heat Blast~RCC~150~
+sv3-40|Larvesta|636|80|R|0||W||2|1|Flare~R~10~;Take Down~RC~40~s10
+sv3-43|Charcadet|935|70|R|0||W||1|1|Light Punch~C~10~;Combustion~RC~20~
+sv3-46,svp-93|Carvanha|318|50|W|0||L||1|1|Sharp Fang~W~20~
+sv3-51|Palpitoad|536|100|W|1|Tympole|L||2|1|Rain Splash~WW~50~
+sv3-56|Froakie|656|70|W|0||L||1|1|Try Bouncing~W~30~t
+sv3-57|Frogadier|657|90|W|1|Froakie|L||1|1|Strafe~WW~40~S1
+sv3-59|Wugtrio|961|90|W|1|Wiglett|L||1|1|Entwining Entrapment~W~50~r
+sv3-61|Finizen|963|90|W|0||L||2|1|Tail Smack~WW~30~
+sv3-75|Tadbulb|938|60|L|0||F||1|1|Thunder Jolt~LC~40~s10
+sv3-104|Dugtrio|51|90|F|1|Diglett|G||1|1|Dig~F~50~g
+sv3-118|Toedscool|948|60|F|0||G||1|1|Smash Kick~F~10~;Mud-Slap~CC~20~
+sv3-132|Houndour|228|70|D|0||G||1|1|Bite~D~10~;Darkness Fang~DDD~70~
+sv3-133|Houndoom|229|130|D|1|Houndour|G||2|1|Daring Strike~DC~50~V70;Shadow Slash~DCC~130~e1
+sv3-139|Salandit|757|70|D|0||F||1|1|Suffocating Gas~D~10~;Scratch~DC~30~
+sv3-152|Meltan|808|70|M|0||R|G30|1|1|Melt~M~20~
+sv3-158|Dragonair|148|100|N|1|Dratini|||2|1|Ram~C~30~;Dragon Tail~WL~70~m2
+sv3-207,sv3-162|Pidgey|16|60|C|0||L|F30|1|1|Gust~C~20~
+sv3-137|Inkay|686|60|D|0||G||1|1|Hug~DC~30~r
+sv3-140|Salazzle|758|120|D|1|Salandit|F||1|1|Suffocating Gas~D~40~;Gentle Slap~DC~70~
+sv3-147|Excadrill|530|120|M|1|Drilbur|R|G30|2|1|Pierce~M~60~
+sv3-157|Dratini|147|70|N|0||||1|1|Tail Snap~C~20~
+sv3-161|Drampa|780|120|N|0||||2|1|Outrage~CC~60~C10
+sv3-146|Probopass|476|150|M|1|Nosepass|R|G30|4|1|Triple Nose~MC~40~m3;Iron Buster~MMC~160~x
+sv3-148|Pawniard|624|70|M|0||R|G30|1|1|Triple Cutter~M~10~m3
+sv3-206,sv3-154|Varoom|965|60|M|0||R|G30|1|1|Spinning Draw~M~10~d1
+sv3-155|Varoom|965|70|M|0||R|G30|2|1|Suffocating Gas~MC~30~
+sv3-165|Kangaskhan|115|130|C|0||F||2|1|Headbutt~C~30~;Spike Draw~CC~60~d2
+sv3-208,sv3-163|Pidgeotto|17|90|C|1|Pidgey|L|F30|1|1|Wing Attack~CC~40~
+sv3-168|Linoone|264|110|C|1|Zigzagoon|F||0|1|Jet Headbutt~C~40~;Reckless Charge~CCC~150~s30
+sv3-167|Zigzagoon|263|70|C|0||F||1|1|Headbutt Bounce~C~10~;Claw Slash~CC~20~
+sv3-169|Swablu|333|50|C|0||L|F30|1|1|Fluffy Guard~C~0~w20;Flap~CC~20~
+sv3-170|Lillipup|506|50|C|0||F||1|1|Rear Kick~C~20~
+sv3-176|Yungoos|734|70|C|0||F||1|1|Knock Away~C~10~u10
+sv3-175|Bunnelby|659|70|C|0||F||1|1|Stompy Stomp~C~10~m2
+sv3-177|Gumshoos|735|120|C|1|Yungoos|F||2|1|Headbang~C~30~;Crunch~CC~60~jo
+sv3-209,sv3-180|Lechonk|915|60|C|0||F||1|1|Tackle~C~20~
+sv3-171|Herdier|507|90|C|1|Lillipup|F||2|1|Rear Kick~C~30~;Hammer In~CC~50~
+sv3-182|Lechonk|915|70|C|0||F||2|1|Headbutt Bounce~C~10~;Mud Shot~CC~20~
+svp-40|Pawmi|921|50|L|0||F||1|1|Static Slap~LC~20~fo
+sv3pt5-2,sv3pt5-167|Ivysaur|2|100|G|1|Bulbasaur|R||3|1|Leech Seed~GC~30~h20;Vine Whip~GGC~80~
+sv7-143,sv3pt5-166,sv3pt5-1|Bulbasaur|1|70|G|0||R||2|1|Leech Seed~GC~20~h20
+sv3pt5-19|Rattata|19|40|C|0||F||1|1|Gnaw the Wound~CC~20~D10
+sv3pt5-23|Ekans|23|70|D|0||F||2|1|Acid Spray~DD~30~fo
+sv3pt5-33|Nidorino|33|90|D|1|Nidoran ♂|F||2|1|Sharp Fang~D~30~;Superpowered Horns~DDC~100~
+sv3pt5-32|Nidoran ♂|32|60|D|0||F||1|1|Horn Attack~D~20~
+sv3pt5-51|Dugtrio|51|90|F|1|Diglett|G||1|1|Headbutt Bounce~F~40~;Mud Bomb~FF~80~
+sv3pt5-50|Diglett|50|50|F|0||G||1|1|Headbutt Bounce~F~10~;Mud-Slap~FF~30~
+sv3pt5-5,sv3pt5-169|Charmeleon|5|100|R|1|Charmander|W||2|1|Combustion~R~20~;Fire Blast~RRR~90~e1
+sv3pt5-6,sv3pt5-199,sv3pt5-183,svp-161|Charizard ex|6|330|R|2|Charmeleon|W||2|2|Brave Wing~R~60~I100;Explosive Vortex~RRRR~330~e3
+sv3pt5-13|Weedle|13|50|G|0||R||1|1|Ram~G~10~;Bug Bite~CC~20~
+sv4pt5-197,sv3pt5-17|Pidgeotto|17|80|C|1|Pidgey|L|F30|0|1|Flap~C~20~
+sv3pt5-28|Sandslash|28|120|F|1|Sandshrew|G||2|1|Rumble~F~30~r;Spike Rend~FCC~80~H100
+sv4pt5-92,sv3pt5-43|Oddish|43|60|G|0||R||1|1|Razor Leaf~CC~20~
+sv3pt5-20|Raticate|20|70|C|1|Rattata|F||0|1|Second Bite~CC~30~D30
+sv3pt5-37|Vulpix|37|70|R|0||W||1|1|Super Singe~RC~20~fb
+sv3pt5-42|Golbat|42|80|D|1|Zubat|L|F30|1|1|Skill Dive~C~0~a40
+sv3pt5-48|Venonat|48|70|G|0||R||2|1|Gnaw~C~10~;Beam~GCC~40~
+sv3pt5-60|Poliwag|60|60|W|0||L||1|1|Bubble~W~10~fp
+sv3pt5-61,sv3pt5-176|Poliwhirl|61|90|W|1|Poliwag|L||1|1|Wave Splash~W~20~;Frog Hop~WC~30~u60
+sv3pt5-92|Gastly|92|50|P|0||D|F30|1|1|Suffocating Gas~P~20~
+sv4pt5-149,sv3pt5-64|Kadabra|64|80|P|1|Abra|D|F30|1|1|Teleportation Attack~P~30~S
+sv3pt5-69|Bellsprout|69|60|G|0||R||1|1|Cut~G~10~;Bind Down~GC~20~r
+sv3pt5-72|Tentacool|72|60|W|0||L||1|1|Tingle~W~10~;Watering~CC~20~
+sv3pt5-77|Ponyta|77|70|R|0||W||1|1|Collect~R~0~d1;Flop~RCC~30~
+sv3pt5-83|Farfetch'd|83|90|C|0||L|F30|1|1|Package Deal~C~0~d2;Leek Clobber~C~30~
+sv4pt5-199,sv3pt5-84|Doduo|84|70|C|0||L|F30|1|1|Reckless Charge~C~30~s10
+sv4pt5-148,sv3pt5-63|Abra|63|50|P|0||D|F30|1|1|Psyshot~P~20~
+sv3pt5-70|Weepinbell|70|90|G|1|Bellsprout|R||2|1|Cut~G~30~;Spray Fluid~GC~50~
+sv3pt5-75|Graveler|75|110|F|1|Geodude|G||3|1|Rock Cannon~F~40~m0;Heavy Impact~FCC~60~
+sv3pt5-81|Magnemite|81|60|L|0||F||1|1|Tiny Charge~L~10~;Big Explosion~LC~60~s60
+sv3pt5-86|Seel|86|80|W|0||L||2|1|Chilly~W~20~
+sv3pt5-62|Poliwrath|62|160|W|2|Poliwhirl|L||2|1|Bubble Beam~W~50~fp;Heroic Punch~WCC~100~u150
+sv3pt5-74|Geodude|74|80|F|0||G||2|1|Stiffen~F~0~w30;Knuckle Punch~FC~20~
+sv3pt5-90|Shellder|90|70|W|0||L||2|1|Shell Press~WW~30~w30
+sv3pt5-91|Cloyster|91|130|W|1|Shellder|L||3|1|Protect Charge~WW~80~w80
+sv3pt5-105|Marowak|105|120|F|1|Cubone|G||2|1|Bone Throw~F~30~B30;Boundless Power~FC~120~x
+sv3pt5-190,sv3pt5-115,svp-55|Kangaskhan ex|115|230|C|0||F||2|2|Triple Draw~C~0~d3;Incessant Punching~CCC~100~m4
+sv3pt5-119|Seaking|119|110|W|1|Goldeen|L||2|1|Swim Freely~W~10~g;Aqua Horn~CCC~60~T30W
+sv4pt5-133,sv3pt5-100|Voltorb|100|60|L|0||F||1|1|Tumbling Attack~L~10~u20
+sv3pt5-116|Horsea|116|60|W|0||L||1|1|Rain Splash~W~10~;Sharp Fin~WCC~40~
+sv3pt5-140|Kabuto|140|90|F|1|Antique Dome Fossil|G||2|1|Double Scratch~FC~70~m2
+sv3pt5-96|Drowzee|96|80|P|0||D|F30|2|1|Zen Headbutt~PC~30~
+sv3pt5-103|Exeggutor|103|140|G|1|Exeggcute|R||3|1|Psychic~CC~30~E30;Hammer In~GGC~130~
+sv3pt5-118|Goldeen|118|70|W|0||L||1|1|Triple Strike~W~10~m3;Sprinkle Water~CC~20~
+sv3pt5-102|Exeggcute|102|60|G|0||R||1|1|Ball Roll~CC~30~m0
+sv3pt5-181,sv3pt5-148|Dragonair|148|100|N|1|Dratini|||2|1|Beat~W~20~;Aqua Slash~WL~90~x
+sv3pt5-147|Dratini|147|60|N|0||||1|1|Beat~W~10~;Draconic Whip~WL~40~
+svp-46|Bulbasaur|1|70|G|0||R||2|1|Vine Whip~GCC~50~
+svp-47|Charmander|4|70|R|0||W||1|1|Ember~RR~40~e1
+svp-48|Squirtle|7|70|W|0||L||2|1|Bubble~WW~20~fp
+svp-54,svp-132|Greninja ex|658|300|W|2|Frogadier|L||1|2|Stealthy Shuriken~C~0~a40;Torrential Slash~WW~120~H120
+sv4-1|Surskit|283|50|G|0||R||1|1|Triple Spin~G~10~m3
+sv4-6|Dwebble|557|60|G|0||R||1|1|Beat~CC~20~
+sv4-8|Bounsweet|761|60|G|0||R||1|1|Quick Blow~G~10~u20
+sv4-9|Steenee|762|90|G|1|Bounsweet|R||2|1|Spinning Attack~G~30~;Double Spin~GG~40~m2
+sv4-10|Blipbug|824|50|G|0||R||1|1|Surprise Attack~G~30~t
+sv4-184,sv4-11|Dottler|825|80|G|1|Blipbug|R||2|1|Protect~G~0~g;Zen Headbutt~CC~20~
+sv4-13|Nymble|919|40|G|0||R||0|1|Gnaw~C~10~
+sv4-14|Nymble|919|50|G|0||R||1|1|Flop~CC~30~
+sv4-16|Toedscool|948|60|G|0||R||1|1|Kick~CC~20~;Absorb~GCC~40~h20
+sv4-23|Fuecoco|909|80|R|0||W||2|1|Live Coal~R~10~;Ram~RR~30~
+sv4-25|Charcadet|935|60|R|0||W||1|1|Protect~C~0~g;Magma Punch~RC~20~
+sv4-30,svp-137|Horsea|116|60|W|0||L||1|1|Hook~W~20~
+sv4-31|Seadra|117|90|W|1|Horsea|L||1|1|Bubble Beam~WC~50~fp
+sv4-33|Remoraid|223|70|W|0||L||1|1|Sprinkle Water~C~10~
+sv4-43|Vanillite|582|60|W|0||M||1|1|Chilly~WW~40~
+sv4-44,sv4-190|Vanillish|583|90|W|1|Vanillite|M||2|1|Frost Smash~WW~60~
+sv4-47|Wimpod|767|70|W|0||L||2|1|Hide~W~0~g;Gnaw~WC~20~
+sv4-51|Wiglett|960|50|W|0||L||1|1|Fury Headbutt~W~10~m3
+sv4-52|Wiglett|960|60|W|0||L||1|1|Vibration~WC~30~
+sv4-59|Elekid|239|30|L|0||F||0|1|Crackling Shot~~0~a30
+sv4-60,sv4-193|Plusle|311|70|L|0||F||1|1|Plus Damage~CC~10~D10
+sv4-62,sv4-195|Blitzle|522|60|L|0||F||1|1|Rear Kick~L~10~;Wild Charge~LCC~50~s20
+sv4-64,sv4-196|Joltik|595|40|L|0||F||1|1|Flail Around~L~10~m3
+sv4-65|Galvantula|596|100|L|1|Joltik|F||1|1|Electrobullet~L~50~B30
+sv4-69|Toxel|848|70|L|0||F||2|1|Whimsy Tackle~LL~60~t
+sv4pt5-25,sv4pt5-151,sv4-71|Natu|177|50|P|0||D|F30|1|1|Triple Strike~P~10~m3
+sv4-73|Latios|381|110|P|0||D|F30|1|1|Glide~C~20~;Luster Purge~PPC~180~e3
+sv4-77|Pumpkaboo|710|60|P|0||D|F30|2|1|Seed Bomb~P~10~;Reckless Charge~CC~40~s20
+sv4-79|Flittle|955|40|P|0||D|F30|1|1|Quick Attack~P~10~u20
+sv4-80|Flittle|955|50|P|0||D|F30|1|1|Psychic~PP~10~E10
+sv4-83|Tinkatink|957|70|P|0||M||2|1|Boundless Power~P~40~x
+sv4-88,sv4-198|Gimmighoul|999|70|P|0||D|F30|2|1|Continuous Coin Toss~C~20~m0
+sv4-90|Onix|95|120|F|0||G||4|1|Hard Headbutt~C~20~g;Land Crush~CCC~80~
+sv4-94|Gible|443|70|F|0||G||1|1|Bite~F~20~
+sv4-95|Gabite|444|100|F|1|Gible|G||1|1|Power Blast~F~50~e1
+sv4-96|Mienfoo|619|60|F|0||P||1|1|Low Kick~F~10~;Beatdown~CC~20~
+sv4-101|Nacli|932|60|F|0||G||2|1|Rock Throw~F~10~;Stone Edge~FF~20~u20
+sv4-102|Nacli|932|70|F|0||G||3|1|Corner~F~10~r
+sv4-103|Naclstack|933|100|F|1|Nacli|G||3|1|Rocky Tackle~FF~80~s30
+sv4-106|Flamigo|973|110|F|0||L|F30|1|1|Peck~F~30~;Combat Beak~FC~20~O20
+sv4-110|Zubat|41|50|D|0||L|F30|1|1|Supersonic~D~0~fc;Razor Wing~CC~20~
+sv4-114|Purrloin|509|60|D|0||G||1|1|Stampede~D~10~;Cat Kick~CC~30~
+sv4-205,sv4-118|Yveltal|717|130|D|0||L|F30|2|1|Cross-Cut~CC~30~V60;Dark Edge~DDC~120~e1
+sv4-119|Nickit|827|70|D|0||G||1|1|Surprise Attack~C~30~t
+sv4-122|Lokix|920|120|D|1|Nymble|G||1|1|Bounce~D~30~S;Punishing Kick~DD~10~D40
+sv4-127|Ferroseed|597|70|M|0||R|G30|2|1|Spike Sting~MC~30~
+sv4-130|Honedge|679|60|M|0||R|G30|1|1|Cut Up~M~20~
+sv4-131|Honedge|679|60|M|0||R|G30|1|1|Reckless Charge~M~30~s10
+sv4-143,svp-138|Porygon2|233|90|C|1|Porygon|F||1|1|Powered Ball~C~50~e1
+sv4-211,sv4-145|Aipom|190|60|C|0||F||1|1|Filch~C~0~d1;Smack~CC~20~
+sv4-212,sv4-149|Loudred|294|100|C|1|Whismur|F||2|1|Body Slam~C~10~fp;Mega Impact~CC~40~
+sv4-153|Tandemaus|924|30|C|0||F||0|1|Damage Rush~C~10~m0
+sv4-154|Tandemaus|924|40|C|0||F||1|1|Tumble Over~CC~40~x
+sv4pt5-9|Magmar|126|80|R|0||W||2|1|Collect~R~0~d1;Steady Firebreathing~RC~40~
+sv4pt5-3|Maractus|556|110|G|0||R||2|1|Double Draw~C~0~d2;Pin Missile~CCC~30~m4
+sv4pt5-10|Magmortar|467|140|R|1|Magmar|W||3|1|Flare~R~40~;Volcanic Heat~RRC~170~x
+sv4pt5-13|Heat Rotom|479|90|R|0||W||1|1|Heat Tackle~RR~100~s40
+sv4pt5-17,sv4pt5-128|Frigibax|996|70|W|0||M||2|1|Collect~W~0~d1;Beat~WC~20~
+sv4pt5-60|Scraggy|559|70|D|0||G||1|1|Low Kick~C~10~;Headstrike~DDC~50~
+sv4pt5-32|Woobat|527|60|P|0||L|F30|1|1|Reckless Charge~P~30~s10
+sv4pt5-41,sv4pt5-164|Flittle|955|30|P|0||D|F30|1|1|Psy Bolt~PC~20~fp
+sv4pt5-44|Gimmighoul|999|50|P|0||D|F30|1|1|Chest-ouflage~C~0~g;Ram~C~10~
+sv4pt5-51|Clobbopus|852|70|F|0||P||2|1|Feint~F~20~R
+sv4pt5-70,sv4pt5-195|Cyclizar|967|120|N|0||||1|1|Acceleration Drive~GDC~100~g
+sv4pt5-34|Cottonee|546|60|P|0||M||1|1|Fickle Attack~P~30~t
+sv4pt5-35|Whimsicott|547|90|P|1|Cottonee|M||0|1|Fairy Wind~P~50~
+sv4pt5-48|Phanpy|231|80|F|0||G||2|1|Strength~CC~30~;Rolling Tackle~FFC~60~
+sv4pt5-55|Gastly|92|50|D|0||F||1|1|Allure~C~0~d1;Will-O-Wisp~DC~20~
+sv5-2|Pineco|204|70|G|0||R||2|1|Ram~CCC~50~
+sv5-3|Seedot|273|60|G|0||R||1|1|Rigidify~G~0~w30;Hang Down~CC~20~
+sv5-4|Nuzleaf|274|90|G|1|Seedot|R||1|1|Corkscrew Punch~G~20~;Comet Slap~CC~30~m3
+sv5-6|Shroomish|285|60|G|0||R||1|1|Double Headbutt~C~10~m2;Seed Bomb~GC~20~
+sv5-7|Breloom|286|120|G|1|Shroomish|R||1|1|Punch~C~30~;Knuckle Impact~GC~120~x
+sv5-164,sv5-11|Grotle|388|120|G|1|Turtwig|R||4|1|Cut~G~20~;Ramming Shell~GCC~50~w20
+sv8pt5-7,sv5-14|Cottonee|546|60|G|0||R||1|1|Triple Spin~G~10~m3
+sv5-20|Bramblin|946|50|G|0||R||1|1|Spike Sting~CC~30~
+sv5-23|Rellor|953|50|G|0||R||1|1|Slight Intrusion~C~30~s10
+sv5-27|Rapidash|78|110|R|1|Ponyta|W||0|1|Combustion~C~20~;Inferno Onrush~RC~120~s30
+sv5-32,sv5-167|Litten|725|70|R|0||W||2|1|Fake Out~R~10~fp
+sv5-35|Turtonator|776|120|R|0||W||2|1|Spit-Out Shot~RC~0~B40;Steam Artillery~RRC~100~
+sv5-36|Sizzlipede|850|80|R|0||W||2|1|Heat Dive~R~30~s10
+sv5-39|Totodile|158|70|W|0||L||1|1|Big Bite~W~10~r
+sv5-40|Croconaw|159|90|W|1|Totodile|L||2|1|Reverse Thrust~W~30~S
+sv5-42|Carvanha|318|50|W|0||L||1|1|Wave Splash~CC~30~
+sv5-44|Keldeo|647|110|W|0||L||1|1|Rapid Draw~W~20~d2;Aqua Blade~WWC~110~
+sv5-48|Finizen|963|80|W|0||L||2|1|Rain Splash~W~10~;Sharp Fin~WCC~50~
+sv5-51|Pikachu|25|70|L|0||F||1|1|Random Spark~L~0~a10
+sv5-53|Electabuzz|125|90|L|0||F||2|1|Chop~L~20~;Electric Punch~LCC~50~
+sv5-57|Zeraora|807|120|L|0||F||1|1|Shocking Knuckle~C~20~fp;Strong Volt~LLC~120~e1
+sv5-58|Yamper|835|70|L|0||F||1|1|Whimsy Tackle~C~20~t
+sv5-64|Marill|183|70|P|0||M||2|1|Ball Roll~C~10~m0;Magical Shot~PCC~40~
+sv5-65|Azumarill|184|130|P|1|Marill|M||2|1|Play Rough~C~30~u30;Power Tackle~PCC~140~x
+sv5-66|Girafarig|203|90|P|0||D|F30|1|1|Psychic Assault~PC~20~D10
+sv5-67|Latias|380|110|P|0||D|F30|1|1|Allure~C~0~d2;Lagoon Flight~PC~60~
+sv5-70|Solosis|577|40|P|0||D|F30|1|1|Surprise Attack~C~30~t
+sv5-71|Duosion|578|80|P|1|Solosis|D|F30|2|1|Double Trick~C~30~m2
+sv5-73|Elgyem|605|60|P|0||D|F30|1|1|Hide~P~0~g
+sv5-75,sv5-172|Cutiefly|742|30|P|0||M||1|1|Mini Drain~C~10~h10
+sv5-82|Meditite|307|70|F|0||P||1|1|Slap~F~10~;Kick~CC~30~
+sv5-83|Medicham|308|120|F|1|Meditite|P||1|1|Low Sweep~F~40~;High Jump Kick~CCC~110~
+sv5-86,sv5-174|Excadrill|530|130|F|1|Drilbur|G||2|1|Mud Shot~C~20~;Wild Tackle~FFC~180~s50
+sv5-89|Rockruff|744|70|F|0||G||1|1|Paw Shake Punch~C~10~
+sv5-91|Mudbray|749|80|F|0||G||2|1|Smash Kick~F~10~;Mud-Slap~FCC~50~
+sv5-93|Rolycoly|837|80|F|0||G||3|1|Rolling Tackle~F~10~;Power Gem~FC~30~
+sv5-94|Carkol|838|110|F|1|Rolycoly|G||4|1|Knock Away~F~20~u40;Boulder Crush~FCCC~80~
+sv5-177,sv5-102|Gastly|92|60|D|0||F||1|1|Mysterious Beam~D~0~fo;Suffocating Gas~DD~30~
+sv5-110|Forretress|205|130|M|1|Pineco|R|G30|3|1|Spike Cannon~M~30~m3;Steel Tackle~CCC~130~s40
+sv5-179,sv5-116|Meltan|808|80|M|0||R|G30|3|1|Headbutt~MM~50~
+sv5-113|Beldum|374|70|M|0||R|G30|1|1|Dig Claws~M~10~;Iron Tackle~MCC~50~s10
+sv5-117|Melmetal|809|160|M|1|Meltan|R|G30|4|1|Hammer In~MMC~120~;Iron Bash~MMMMC~230~
+sv5-120|Koraidon ex|1007|230|N|0||||2|2|Retribution Strike~CC~20~C10;Kaiser Tackle~RFF~280~s60
+sv5-125|Lickilicky|463|150|C|1|Lickitung|F||4|1|Body Slam~CC~50~fp;Tonguenado~CCCC~70~m4
+sv8pt5-79,sv5-128|Dunsparce|206|60|C|0||F||0|1|Gnaw~C~10~;Dig~CC~30~g
+sv5-134|Tranquill|520|80|C|1|Pidove|L|F30|0|1|Speed Dive~C~20~;Jet Wing~CC~70~x
+sv6-1|Tangela|114|80|G|0||R||2|1|Gentle Slap~C~10~;Vine Slap~GC~30~
+sv6-4|Spinarak|167|60|G|0||R||1|1|Bug Bite~G~20~
+sv6-6|Sunkern|191|40|G|0||R||1|1|Bullet Seed~G~10~m4
+sv6-8|Heracross|214|120|G|0||R||2|1|Body Slam~GCC~60~fp;Seismic Toss~GCCC~130~
+sv6-12|Phantump|708|70|G|0||R||2|1|Leech Seed~GC~20~h20
+sv6-14|Grookey|810|70|G|0||R||1|1|Smash Kick~G~10~;Branch Poke~GG~30~
+sv6-17|Applin|840|40|G|0||R||1|1|Tumbling Attack~G~10~u20
+sv6-26|Vulpix|37|70|R|0||W||1|1|Live Coal~RR~40~
+sv6-30,sv6-172|Torkoal|324|130|R|0||W||3|1|Ramming Shell~RC~30~w30;Fire Spin~RCC~110~e2
+sv6-31|Chimchar|390|60|R|0||W||1|1|Firebreathing~RC~20~u20
+sv6-32|Monferno|391|90|R|1|Chimchar|W||1|1|Chop~RC~40~;Heat Blow~RRC~80~e1
+sv6-34|Darumaka|554|80|R|0||W||2|1|Strength~R~10~;Fire Tackle~RR~50~s20
+sv6-35|Darmanitan|555|140|R|1|Darumaka|W||3|1|Rolling Tackle~RR~60~;Inferno Onrush~RRR~210~s70
+sv6-37|Lampent|608|80|R|1|Litwick|W||1|1|Live Coal~R~20~;Burn It All Up~RC~60~e9
+sv6-41|Poliwag|60|60|W|0||L||1|1|Stampede~W~10~;Tail Rap~CC~20~m2
+sv6-47|Corphish|341|80|W|0||L||2|1|Vise Grip~WWC~60~
+sv6-57|Frogadier|657|90|W|1|Froakie|L||1|1|Numbing Water~W~20~fp
+sv6-58,sv6-176|Cramorant|845|110|W|0||L||1|1|Water Gun~W~20~;Spit Shot~CCC~0~e9,a120
+sv6-59|Finizen|963|70|W|0||L||1|1|Aqua Slash~W~30~x
+sv6-65|Zapdos|145|120|L|0||L|F30|2|1|Thunder Wave~L~0~fp;Thunderbolt~LLC~190~e9
+sv6-67|Luxio|404|90|L|1|Shinx|F||1|1|Big Bite~LL~60~r
+sv6-70|Helioptile|694|60|L|0||F||1|1|Collect~C~0~d1;Static Shock~L~10~
+sv6-71,sv6-177|Heliolisk|695|100|L|1|Helioptile|F||1|1|Wild Charge~L~70~s20
+sv6-73|Tadbulb|938|50|L|0||F||1|1|Tackle~C~10~;Electro Ball~LC~20~
+sv6-74|Bellibolt|939|140|L|1|Tadbulb|F||3|1|Thunder Shock~LC~50~fp;Electric Ball~LLC~130~
+sv6-75,sv6-178|Wattrel|940|60|L|0||L|F30|1|1|Thunder Shock~L~10~fp
+sv6-81|Kadabra|64|80|P|1|Abra|D|F30|1|1|Psychic~P~10~E30
+sv6-97|Sandshrew|27|60|F|0||G||1|1|Rollout~C~10~;Double Scratch~FC~20~m2
+sv6-183,sv6-103|Timburr|532|80|F|0||P||2|1|Best Punch~F~40~t
+sv6-108|Glimmet|969|60|F|0||G||1|1|Rock Shot~F~30~e1
+sv6-113|Poochyena|261|70|D|0||G||1|1|Continuous Steps~D~10~m0;Darkness Fang~DC~20~
+sv6-120|Aron|304|70|M|0||R|G30|2|1|Double-Edge~M~20~s10
+sv6-184,sv6-121|Lairon|305|110|M|1|Aron|R|G30|3|1|Steel Tackle~M~40~s20;Metal Claw~MCC~60~
+sv6-137|Aipom|190|60|C|0||F||1|1|Hang Down~C~10~;Playful Kick~CC~20~
+sv6-139|Ducklett|580|60|C|0||L|F30|1|1|Double Draw~C~0~d2;Razor Wing~CC~20~
+svp-107|Mareep|179|60|L|0||F||1|1|Headbutt~L~10~;Lightning Ball~LC~20~
+svp-108|Flaaffy|180|90|L|1|Mareep|F||2|1|Headbutt~L~20~;Electro Ball~LC~50~
+svp-109|Ampharos|181|160|L|2|Flaaffy|F||2|1|Electric Ball~LC~110~
+svp-110|Darkrai ex|491|210|D|0||G||2|2|Wind of Darkness~DC~40~;Night Impact~DDC~110~
+svp-111|Pawniard|624|70|D|0||G||1|1|Pierce~D~10~
+svp-112|Bisharp|625|100|D|1|Pawniard|G||1|1|Cut~D~30~
+svp-113|Kingambit|983|170|D|2|Bisharp|G||2|1|Elbow Strike~D~40~;Slicing Blade~DC~100~
+svp-122|Snorlax|143|160|C|0||F||3|1|Lazy Press~CCCC~120~
+svp-148|Miraidon|1008|120|L|0||F||1|1|Electric Claws~L~30~;Mach Bolt~LL~60~
+sv6pt5-1|Joltik|595|40|G|0||R||1|1|Splashing Dodge~G~10~g
+sv6pt5-3|Rowlet|722|70|G|0||R||1|1|Add On~C~0~d1;Leafage~G~10~
+sv6pt5-7|Houndour|228|70|R|0||W||1|1|Gnaw~CC~20~;Rear Kick~RCC~50~
+sv6pt5-67,sv6pt5-10|Horsea|116|60|W|0||L||1|1|Hold Still~W~0~h30;Razor Fin~CC~20~
+sv6pt5-23|Croagunk|453|70|F|0||P||1|1|Light Punch~F~10~;Frog Hop~FC~20~u20
+sv6pt5-24|Toxicroak|454|130|F|1|Croagunk|P||1|1|Corkscrew Punch~CC~50~;Clean Hit~FCC~90~V90
+sv6pt5-28|Golbat|42|80|D|1|Zubat|L|F30|1|1|Speed Dive~D~30~;Pitch-Black Blade~DC~80~x
+sv6pt5-75,sv6pt5-31|Zorua|570|70|D|0||G||1|1|Stampede~C~10~;Double Scratch~DC~20~m2
+sv6pt5-76,sv6pt5-41|Cufant|878|100|M|0||R|G30|3|1|Tackle~MC~30~;Confront~MMC~70~
+sv6pt5-43|Varoom|965|70|M|0||R|G30|1|1|Rigidify~M~0~w30;Headbutt Bounce~MM~20~
+sv6pt5-44|Axew|610|70|N|0||||2|1|Scratch~F~10~;Sharp Fang~FM~30~
+sv6pt5-78,sv6pt5-49|Persian|53|110|C|1|Meowth|F||1|1|Fury Swipes~CC~50~m3;Slashing Claw~CCC~100~
+sv6pt5-52|Stufful|759|80|C|0||F||2|1|Take Down~C~30~s10
+sv7-2|Ledyba|165|60|G|0||R||1|1|Headbutt Bounce~CC~30~
+sv7-5,sv7-145|Lileep|345|100|G|1|Antique Root Fossil|R||2|1|Bind Down~G~50~r
+sv7-4|Celebi|251|80|G|0||R||1|1|Collect~C~0~d1;Leaf Step~G~30~
+sv7-10|Gossifleur|829|60|G|0||R||1|1|Double Spin~C~10~m2
+sv8pt5-9,sv7-12|Applin|840|40|G|0||R||1|1|Spray Fluid~G~20~
+sv7-15|Nymble|919|50|G|0||R||1|1|Tackle~C~10~
+sv7-16|Lokix|920|110|G|1|Nymble|R||1|1|Spiral Kick~C~50~
+sv7-17|Toedscool|948|60|G|0||R||1|1|Ram~G~10~;Gentle Slap~GC~20~
+sv7-18|Toedscruel|949|140|G|1|Toedscool|R||3|1|Mega Drain~GC~30~h30;Whip Smash~GCC~90~
+sv7-19|Ponyta|77|70|R|0||W||1|1|Flop~R~10~
+sv7-20|Rapidash|78|120|R|1|Ponyta|W||1|1|Burning Run~RC~60~u60
+sv7-22|Reshiram|643|130|R|0||W||2|1|Heat Blast~RCC~90~
+sv7-31|Lapras|131|130|W|0||L||2|1|Water Gun~W~20~;Surf~WCC~80~
+sv7-29|Charcadet|935|70|R|0||W||1|1|Flare~RC~30~
+sv7-33|Marill|183|70|W|0||L||1|1|Rollout~C~10~
+sv7-34|Azumarill|184|120|W|1|Marill|L||2|1|Bubble Beam~WC~60~fp
+sv7-35|Finneon|456|50|W|0||L||1|1|Sprinkle Water~W~20~
+sv7-37|Tirtouga|564|100|W|1|Antique Cover Fossil|L||3|1|Splashing Turn~WW~70~S
+sv7-39|Froakie|656|60|W|0||L||1|1|Rain Splash~WC~20~
+sv7-40|Frogadier|657|90|W|1|Froakie|L||1|1|Wave Splash~WC~40~
+sv7-41|Greninja ex|658|300|W|2|Frogadier|L||2|2|Shifting Shuriken~WC~100~u100
+sv7-43|Chewtle|833|80|W|0||L||2|1|Headbutt~CCC~60~
+sv7-46|Electabuzz|125|90|L|0||F||2|1|Collect~L~0~d1;Magnum Punch~LL~40~
+sv7-48|Chinchou|170|70|L|0||F||2|1|Double Voltage~CC~20~m2
+sv7-55,sv7-151|Zeraora|807|120|L|0||F||1|1|Combat Thunder~LC~20~O20
+sv7-56|Pawmi|921|40|L|0||F||1|1|Targeted Spark~L~0~a20
+sv7-59|Mewtwo|150|130|P|0||D|F30|2|1|Super Psy Bolt~PPC~100~
+sv7-60|Drifloon|425|70|P|0||D|F30|1|1|Expand~P~10~w10
+sv7-64,sv7-152|Milcery|868|60|P|0||M||1|1|Mumble~P~20~
+sv7-68|Flittle|955|50|P|0||D|F30|1|1|Peck~P~10~
+sv7-69|Espathra|956|130|P|1|Flittle|D|F30|1|1|Psychic Flash~P~50~
+sv7-70|Greavard|971|80|P|0||D|F30|3|1|Paw Shake Punch~CC~20~;Bite~PCC~50~
+sv7-72|Cubone|104|70|F|0||G||1|1|Reckless Charge~F~30~s10
+sv7-74|Rhyhorn|111|100|F|0||G||3|1|Horn Attack~FC~50~
+sv7-75|Rhydon|112|140|F|1|Rhyhorn|G||4|1|Destructive Horn~FCC~80~fo
+sv7-77|Meditite|307|70|F|0||P||1|1|Beat~F~10~
+sv7-78,sv7-153|Meditite|307|70|F|0||P||1|1|Calm Mind~C~0~h20;Chop~FCC~50~
+sv7-79|Medicham|308|110|F|1|Meditite|P||1|1|Double Smash~F~40~m2
+sv7-81|Riolu|447|70|F|0||P||1|1|Punch~FC~30~
+sv7-82|Lucario ex|448|250|F|1|Riolu|P||2|2|Low Kick~FC~50~;Aura Knuckle~FFC~120~
+sv7-85|Pancham|674|70|F|0||P||2|1|Leer~C~0~fp;Low Kick~CC~20~
+sv7-87|Crabrawler|739|90|F|0||P||3|1|Vise Grip~CC~20~;Crabhammer~CCC~50~
+sv7-94|Impidimp|859|70|D|0||G||1|1|Smack~C~10~;Claw Slash~DCC~40~
+sv7-95|Morgrem|860|90|D|1|Impidimp|G||1|1|Gentle Slap~CC~40~;Darkness Fang~DCC~70~
+sv7-97|Bombirdier|962|100|D|0||G||1|1|Reckless Charge~DC~70~s20
+sv7-99|Klink|599|60|M|0||R|G30|2|1|Allure~C~0~d1;Beam~CC~20~
+sv7-100|Klang|600|90|M|1|Klink|R|G30|3|1|Iron Tackle~CC~60~s20
+sv7-102|Meltan|808|60|M|0||R|G30|1|1|Stampede~M~10~;Beam~MCC~40~
+sv7-105|Melmetal ex|809|280|M|1|Meltan|R|G30|3|2|Iron Swing~MMCC~100~m2
+sv8pt5-69,sv7-106|Duraludon|884|130|M|0||R|G30|2|1|Hammer In~M~30~;Raging Hammer~MMC~80~C10
+sv7-108|Varoom|965|80|M|0||R|G30|2|1|Ram~CC~30~
+sv7-109|Revavroom|966|150|M|1|Varoom|R|G30|2|1|Outta-Control Dash~MCC~100~
+sv7-112|Tauros|128|120|C|0||F||2|1|Destructive Horn~CCC~70~fo
+sv7-114|Hoothoot|163|70|C|0||L|F30|1|1|Triple Stab~C~10~m3
+sv7-116|Glameow|431|60|C|0||F||1|1|Hook~C~20~
+sv7-117|Purugly|432|120|C|1|Glameow|F||1|1|Nyan Roll~CC~80~g
+sv7-120|Tornadus|641|110|C|0||L|F30|1|1|Knuckle Punch~CC~50~;Storm Barrier~CCC~100~w50
+sv7-122|Fletchinder|662|90|C|1|Fletchling|L|F30|1|1|Speed Dive~CC~50~
+sv7-126|Lechonk|915|50|C|0||F||1|1|Rear Kick~C~30~
+sv7-127|Cyclizar|967|110|C|0||F||1|1|Tail Snap~C~10~;Speed Attack~CC~50~
+sv8-2|Exeggcute|102|50|G|0||R||1|1|Absorb~C~10~h10
+sv8-6|Spewpa|665|80|G|1|Scatterbug|R||3|1|Wander About~C~0~S;Tackle~G~30~
+sv8-8|Morelull|755|60|G|0||R||1|1|Attach~C~10~
+sv8-12|Capsakid|951|70|G|0||R||1|1|Headbutt Bounce~CC~20~
+sv10-24,sv8-13|Rellor|953|40|G|0||R||1|1|Collect~C~0~d1;Rollout~G~10~
+sv8-16|Vulpix|37|70|R|0||W||1|1|Take Down~R~30~s10
+sv8-17|Ninetales|38|120|R|1|Vulpix|W||1|1|Fire Soul~R~50~B30
+sv8-22|Pansear|513|60|R|0||W||1|1|Combustion~R~20~
+sv8-23|Simisear|514|90|R|1|Pansear|W||1|1|Double Smash~R~70~m2
+sv8-24,sv8-196|Larvesta|636|70|R|0||W||2|1|Ram~C~10~;Steady Firebreathing~RC~20~
+sv8-27|Sizzlipede|850|80|R|0||W||2|1|Live Coal~R~10~;Hook~CCC~30~
+sv8-30|Crocalor|910|110|R|1|Fuecoco|W||3|1|Heat Breath~RC~30~u50
+sv8-32|Charcadet|935|70|R|0||W||1|1|Will-O-Wisp~R~20~
+sv8-33|Charcadet|935|80|R|0||W||2|1|Light Punch~R~10~;Flamethrower~RRC~70~e1
+sv8-40|Mantine|226|110|W|0||L||1|1|Wave Splash~W~30~;Aqua Dive~WC~0~a50
+sv8-41,sv8-198|Feebas|349|30|W|0||L||1|1|Leap Out~C~0~S
+sv8-44|Sealeo|364|100|W|1|Spheal|M||3|1|Lunge Out~W~30~;Ice Ball~WW~60~
+sv8-46|Shellos|422|70|W|0||L||2|1|Sprinkle Water~CC~30~
+sv8-50|Quaxly|912|60|W|0||L||1|1|Aerial Ace~W~10~u20
+sv8-51|Quaxwell|913|100|W|1|Quaxly|L||1|1|Aqua Edge~W~40~
+sv8-53|Cetoddle|974|100|W|0||M||3|1|Draining Fin~WC~20~h20
+sv8-58|Magnemite|81|60|L|0||F||1|1|Lightning Ball~L~20~
+sv8-62|Blitzle|522|70|L|0||F||1|1|Add On~C~0~d1;Static Shock~LC~20~
+sv8-63|Zebstrika|523|130|L|1|Blitzle|F||1|1|Kick~L~30~;Mach Bolt~LLC~120~
+sv8-66|Wattrel|940|60|L|0||L|F30|1|1|Aerial Ace~L~10~u20
+sv8-73|Marill|183|60|P|0||M||1|1|Rolling Tackle~P~20~
+sv8-77,sv8-203|Latios|381|120|P|0||D|F30|2|1|Skill Dive~PC~0~a50;Jet Headbutt~PPC~110~
+sv8-81|Sigilyph|561|110|P|0||L|F30|1|1|Double Draw~C~0~d2;Psy Bolt~PCC~60~fp
+sv8-82|Yamask|562|70|P|0||D|F30|2|1|Mumble~P~10~;Petty Grudge~PC~20~
+sv8-88|Xerneas|716|130|P|0||M||2|1|Aurora Gain~PC~30~h30;Giga Impact~PPC~130~x
+sv8-90|Sandygast|769|90|P|0||D|F30|3|1|Sand Spray~CCC~50~
+sv8-94|Flittle|955|40|P|0||D|F30|1|1|Splashing Dodge~C~10~g
+sv8-98|Mankey|56|60|F|0||P||1|1|Dual Chop~C~10~m2
+sv8-99|Primeape|57|110|F|1|Mankey|P||2|1|Sweep the Leg~F~30~fo;Mega Punch~FC~70~
+sv8-205,sv8-102|Phanpy|231|80|F|0||G||2|1|Headbutt~F~20~
+sv8-103|Donphan|232|150|F|1|Phanpy|G||4|1|Knock Flat~F~40~G;Guarded Rolling~FCC~120~e2,w100
+sv8-207,sv8-112|Clobbopus|852|70|F|0||P||2|1|Slight Intrusion~F~30~s10
+sv8-114|Glimmet|969|70|F|0||G||2|1|Rock Hurl~F~10~R
+sv8-120|Shroodle|944|60|D|0||F||1|1|Spray Fluid~D~20~
+sv8-122|Alolan Diglett|50|50|M|0||R|G30|1|1|Surprise Attack~~30~t
+sv8-209,sv8-124|Skarmory|227|110|M|0||L|F30|1|1|Steel Wing~MC~50~w30
+sv8-125|Registeel|379|130|M|0||R|G30|3|1|Raging Hammer~MC~60~C10
+sv8-126|Bronzor|436|60|M|0||R|G30|1|1|Shield Attack~MC~20~u20
+sv8-127|Bronzong|437|130|M|1|Bronzor|R|G30|3|1|Spinning Attack~MC~50~;Double Impact~MCC~100~m2
+sv8-129|Duraludon|884|130|M|0||R|G30|2|1|Confront~MM~50~;Duralubeam~MMM~130~e2
+sv8-144|Snorlax|143|150|C|0||F||3|1|Spike Draw~C~20~d1;Mega Punch~CCC~100~
+sv8-146|Vigoroth|288|90|C|1|Slakoth|F||2|1|Slashing Claw~CC~50~
+sv8-152|Rufflet|627|70|C|0||L|F30|1|1|Flap~CC~30~
+sv8-154|Helioptile|694|70|C|0||F||1|1|Tiny Bolt~C~10~;Reckless Charge~CCC~40~s10
+sv8-157|Tandemaus|924|40|C|0||F||1|1|Play Rough~C~10~u10
+svp-157|Zapdos|145|110|L|0||L|F30|1|1|Follow-Up Bolt~LC~20~D10;Drill Peck~LCC~80~
+sv8pt5-3|Pinsir|127|120|G|0||R||2|1|Slash~GC~60~
+sv8pt5-2|Exeggutor|103|140|G|1|Exeggcute|R||3|1|Mega Drain~GC~50~h30;Solar Beam~GGC~130~
+sv8pt5-1|Exeggcute|102|60|G|0||R||1|1|Ram~GC~30~
+sv8pt5-15|Litleo|667|70|R|0||W||1|1|Combustion~R~10~;Headbutt~RRC~50~
+sv8pt5-18|Slowpoke|79|70|W|0||L||2|1|Water Gun~W~10~;Tail Whap~WC~30~
+sv8pt5-24|Suicune|245|120|W|0||L||1|1|Overrun~CC~30~B30;Aurora Beam~WWC~100~
+sv8pt5-28|Pikachu ex|25|190|L|0||F||1|2t|Tail Whap~C~30~;Thunder~LLC~220~s30
+sv8pt5-16|Pyroar|668|120|R|1|Litleo|W||2|1|Fire Mane~RC~50~;Flame Tackle~RRC~160~x
+sv8pt5-38|Spritzee|682|60|P|0||M||1|1|Fairy Wind~P~20~
+sv8pt5-50|Riolu|447|70|F|0||P||1|1|Quick Attack~F~10~u20
+sv8pt5-47|Larvitar|246|70|F|0||G||1|1|Headbutt~C~10~
+sv8pt5-48|Pupitar|247|90|F|1|Larvitar|G||1|1|Sand Spray~C~20~;Hammer In~CCC~60~
+sv8pt5-52|Hippopotas|449|90|F|0||G||3|1|Tackle~CCC~70~
+sv8pt5-61|Sneasel|215|60|D|0||G||0|1|Claw Slash~D~20~
+sv8pt5-53|Hippowdon|450|150|F|1|Hippopotas|G||3|1|Sand Spray~CCC~90~;Land Crush~FCCC~140~
+sv8pt5-62|Houndour|228|70|D|0||G||1|1|Playful Kick~D~20~
+sv8pt5-66|Bronzor|436|70|M|0||R|G30|1|1|Hammer In~MC~20~
+sv8pt5-68|Heatran|485|130|M|0||R|G30|3|1|Wrack Down~MC~40~;Iron Buster~MMC~130~x
+sv8pt5-76|Snorlax ex|143|260|C|0||F||4|2|Strength~CCC~80~;Toss-and-Turn Press~CCCC~120~m3
+sv8pt5-83|Buneary|427|60|C|0||F||1|1|Smash Kick~C~20~
+sv8pt5-84|Lopunny|428|90|C|1|Buneary|F||1|1|Rear Kick~CC~90~
+sv8pt5-90|Noibat|714|60|C|0||L|F30|1|1|Flap~C~20~
+sv8pt5-91|Noivern ex|715|270|C|1|Noibat|L|F30|1|2|Strafe~C~50~S1;Sonic Blast~CCC~220~s30
+sv9-1|Caterpie|10|50|G|0||R||1|1|Bug Bite~G~20~
+sv9-6|Petilil|548|50|G|0||R||1|1|Leaf Step~GC~30~
+sv9-14|Durant|632|90|G|0||R||1|1|Crunch~GC~50~fo
+sv9-15|Virizion|640|120|G|0||R||1|1|Leaf Drain~GC~30~h30;Slicing Blade~GCC~100~
+sv9-16|Sprigatito|906|60|G|0||R||1|1|Tons of Treading~C~10~m3
+sv9-19|Nymble|919|50|G|0||R||1|1|Rear Kick~C~20~
+sv9-20|Magmar|126|80|R|0||W||2|1|Searing Flame~RC~30~fb
+sv9-22|Torchic|255|60|R|0||W||1|1|Scratch~RC~30~
+sv9-23|Combusken|256|90|R|1|Torchic|W||2|1|Slash~RC~50~
+sv9-25|Torkoal|324|130|R|0||W||3|1|Live Coal~R~20~;Heat Blast~RRC~110~
+sv9-28|Larvesta|636|80|R|0||W||2|1|Will-O-Wisp~C~10~
+sv9-29|Volcarona|637|140|R|1|Larvesta|W||2|1|Smoldering Scales~RC~80~
+sv9-30|Reshiram ex|643|220|R|0||W||2|2|Fire Wing~R~40~;Scorching Fire~RRC~200~e1
+sv9-35|Lotad|270|60|W|0||L||1|1|Water Gun~W~20~
+sv9-36|Lombre|271|90|W|1|Lotad|L||1|1|Aqua Slash~WW~70~x
+sv9-38|Wingull|278|60|W|0||L|F30|1|1|Flap~C~20~
+sv9-39|Pelipper|279|120|W|1|Wingull|L|F30|2|1|Spit Up~C~30~;Speed Dive~WC~70~
+sv9-40|Wailmer|320|130|W|0||L||3|1|Surf~CCC~60~
+sv9-41,sv9-162|Wailord|321|240|W|1|Wailmer|L||4|1|Hydro Pump~CCCC~10~T50W
+sv9-44|Alolan Geodude|74|60|L|0||F||2|1|Knuckle Punch~C~10~;Tiny Charge~LC~30~
+sv9-45|Alolan Graveler|75|100|L|1|Alolan Geodude|F||3|1|Rolling Tackle~C~30~;Electric Punch~LC~50~
+sv9-46|Alolan Golem|76|180|L|2|Alolan Graveler|F||4|1|Electromagnetic Catapult~L~70~m0;Megaton Fall~LC~160~s40
+sv9-50|Togedemaru|777|80|L|0||F||1|1|Toge Spark~LC~40~g
+sv9-61|Beldum|374|60|P|0||D|F30|1|1|Spinning Attack~P~10~;Beam~PP~30~
+sv9-62|Metang|375|100|P|1|Beldum|D|F30|2|1|Psypunch~P~30~;Zen Headbutt~PP~50~
+sv9-66|Lillie's Cutiefly|742|30|P|0||M||0|1|Hold Still~P~0~h10
+sv9-70|Dhelmise|781|130|P|0||D|F30|3|1|Bind Down~PCC~60~r;Anchor Smash~PPCC~130~
+sv9-71|Impidimp|859|70|P|0||M||1|1|Gentle Slap~P~20~
+sv9-72|Morgrem|860|90|P|1|Impidimp|M||1|1|Light Punch~P~30~;Smash Kick~PC~50~
+sv9-74|Milcery|868|50|P|0||M||1|1|Tackle~C~20~
+sv9-76|Cubone|104|70|F|0||G||1|1|Stampede~C~10~;Light Punch~CC~20~
+sv9-78|Piloswine|221|100|F|1|Swinub|G||3|1|Strength~C~20~;Impaling Tusk~FF~50~
+sv9-80|Larvitar|246|70|F|0||G||1|1|Crunch~CC~20~fo
+sv9-81|Pupitar|247|90|F|1|Larvitar|G||1|1|Take Down~CC~60~s20
+sv9-83|Pancham|674|60|F|0||P||1|1|Corkscrew Punch~C~10~;Focus Fist~CCC~50~t
+sv9-88|Toedscool|948|60|F|0||G||1|1|Spray Fluid~C~10~
+sv9-91|Koffing|109|60|D|0||F||1|1|Tackle~C~10~;Suffocating Gas~DC~20~
+sv9-100|Lokix|920|120|D|1|Nymble|G||1|1|Low Sweep~D~60~
+sv9-102|Escavalier|589|120|M|1|Karrablast|R|G30|2|1|Pierce~C~20~;Iron Buster~MC~120~x
+sv9-103|N's Klink|599|60|M|0||R|G30|1|1|Double Spin~C~10~m2
+sv9-105|N's Klinklang|601|160|M|2|N's Klang|R|G30|3|1|Magnetic Blast~C~50~;Triple Smash~MMC~120~m3
+sv9-106|Galarian Stunfisk|618|100|M|0||R|G30|2|1|Mud-Slap~CC~40~;Bounding Bite~CCC~100~s30
+sv9-108|Hop's Corviknight|823|170|M|2|Hop's Corvisquire|L|F30|2|1|Shoot Through~C~50~B50;Steel Wing~MMC~150~w60
+sv9-109|Cufant|878|100|M|0||R|G30|3|1|Rollout~MMC~80~
+sv9-110|Copperajah|879|190|M|1|Cufant|R|G30|4|1|Ram~MMC~100~;Mega Impact~MMCC~160~
+sv9-112|Bagon|371|70|N|0||||2|1|Bite~C~10~;Reckless Charge~RW~50~s10
+sv9-113|Shelgon|372|100|N|1|Bagon|||2|1|Guard Press~CC~30~w30;Heavy Impact~RWC~80~
+sv9-118|Sentret|161|60|C|0||F||1|1|Smack~C~20~
+sv9-168,sv9-119|Furret|162|120|C|1|Sentret|F||1|1|Scratch~C~40~;Jet Headbutt~CC~70~
+sv9-120|Dunsparce|206|70|C|0||F||1|1|Trading Places~C~0~S;Ram~CC~20~
+sv9-122|Kecleon|352|80|C|0||F||1|1|Stealth Attack~CCC~80~g
+sv9-125|Minccino|572|70|C|0||F||1|1|Slap~C~20~
+sv9-126|Cinccino|573|100|C|1|Minccino|F||1|1|Tail Smack~C~50~
+sv9-169,sv9-127|Noibat|714|60|C|0||L|F30|1|1|Rapid Draw~C~10~d1
+sv9-130|Drampa|780|120|C|0||F||2|1|Ram~C~30~;Dragon Claw~CC~50~
+sv9-131|Skwovet|819|60|C|0||F||1|1|Collect~C~0~d1;Gnaw~CC~20~
+sv9-132|Greedent|820|120|C|1|Skwovet|F||2|1|Gluttonous Tail~CC~60~d2
+sv9-134|Hop's Corvisquire|822|90|C|1|Hop's Rookidee|L|F30|1|1|Speed Dive~C~30~;Razor Wing~CCC~80~
+sv9-170,sv9-135|Hop's Wooloo|831|70|C|0||F||1|1|Smash Kick~CCC~50~
+sv9-137|Cramorant|845|110|C|0||L|F30|1|1|Ceaseless Spitting~CC~50~m0
+sv9-139|Lechonk|915|70|C|0||F||1|1|Ram~C~10~
+sv9-141|Squawkabilly|931|70|C|0||L|F30|1|1|Add On~C~0~d2;Hyper Voice~CC~40~
+sv10-4|Pineco|204|70|G|0||R||2|1|Hang Down~C~10~
+sv10-5|Shroomish|285|60|G|0||R||1|1|Rolling Tackle~CC~30~
+sv10-7|Cynthia's Roselia|315|70|G|0||R||1|1|Spike Sting~C~20~
+sv10-13|Fomantis|753|60|G|0||R||1|1|Cut Up~G~20~
+sv10-16|Applin|840|40|G|0||R||1|1|Mini Drain~G~10~h10
+sv10-21|Smoliv|928|60|G|0||R||1|1|Ram~C~10~
+sv10-27|Growlithe|58|80|R|0||W||2|1|Live Coal~R~10~;Dig Claws~CC~20~
+sv10-29|Ponyta|77|70|R|0||W||1|1|Double Headbutt~C~10~m2
+sv10-32|Ethan's Cyndaquil|155|70|R|0||W||1|1|Ember~R~30~e1
+sv10-37|Team Rocket's Houndour|228|70|R|0||W||1|1|Steady Firebreathing~R~20~
+sv10-40|Torchic|255|70|R|0||W||1|1|Collect~C~0~d1;Combustion~R~10~
+sv10-41|Combusken|256|100|R|1|Torchic|W||2|1|Combustion~C~20~;Double Kick~RC~40~m2
+sv10-42,sv10-192|Blaziken|257|170|R|2|Combusken|W||2|1|Heat Blast~CC~70~;Inferno Kick Flurry~RRC~120~e2,B120
+sv10-46|Misty's Staryu|120|70|W|0||L||1|1|Bubble Beam~W~20~fp
+sv10-52|Cynthia's Feebas|349|30|W|0||L||1|1|Undulate~C~10~g
+sv10-54,sv10-195|Clamperl|366|60|W|0||L||2|1|Shell Press~W~10~w10
+sv10-57|Buizel|418|70|W|0||L||1|1|Tail Whap~C~10~;Wave Splash~WCC~30~
+sv10-58|Floatzel|419|120|W|1|Buizel|L||1|1|Whirlpool~CC~30~jo;Aqua Slash~WCC~140~x
+sv10-59|Snover|459|90|W|0||M||3|1|Light Punch~CC~20~;Icicle~WCC~50~
+sv10-62|Arrokuda|846|70|W|0||L||1|1|Reckless Charge~W~30~s10
+sv10-63|Barraskewda|847|130|W|1|Arrokuda|L||1|1|Sharp Fin~W~40~;Dive~WW~60~g
+sv10-64|Cetoddle|974|100|W|0||M||3|1|Gentle Slap~WC~30~;Frost Smash~WWWC~80~
+sv10-68|Electabuzz|125|90|L|0||F||2|1|Electroslug~LC~50~
+sv10-71|Ethan's Pichu|172|30|L|0||F||0|1|Zapping Draw~~30~d1
+sv10-73|Team Rocket's Flaaffy|180|90|L|1|Team Rocket's Mareep|F||2|1|Thunder Shock~LC~50~fp
+sv10-75,sv10-196|Electrike|309|60|L|0||F||1|1|Rear Kick~C~10~;Tiny Bolt~LC~30~
+sv10-90|Mankey|56|70|F|0||P||1|1|Wild Kick~F~30~t
+sv10-97|Nosepass|299|80|F|0||G||3|1|Headbutt~F~20~;Rock Throw~CCC~40~
+sv10-99|Meditite|307|70|F|0||P||1|1|Steady Punch~F~10~u20
+sv10-107|Mudbray|749|90|F|0||G||3|1|Running Charge~FC~40~m0
+sv10-109|Arven's Toedscool|948|70|F|0||G||1|1|Slight Intrusion~C~30~s10
+sv10-112|Team Rocket's Ekans|23|70|D|0||F||1|1|Drag Down~C~0~fp;Gnaw~D~10~
+sv10-114|Team Rocket's Nidoran♀|29|70|D|0||F||1|1|Surprise Attack~D~30~t
+sv10-117|Team Rocket's Nidoran♂|32|70|D|0||F||1|1|Pierce~D~10~;Hammer In~DC~30~
+sv10-118|Team Rocket's Nidorino|33|100|D|1|Team Rocket's Nidoran♂|F||2|1|Hammer In~DC~30~;Horn Rend~DDC~60~H60
+sv10-132|Marnie's Scraggy|559|70|D|0||G||1|1|Crunch~DDC~50~jo
+sv10-133|Marnie's Scrafty|560|120|D|1|Marnie's Scraggy|G||2|1|Rear Kick~D~40~;Wild Tackle~DDC~160~s30
+sv10-134|Marnie's Impidimp|859|70|D|0||G||1|1|Filch~C~0~d1;Corkscrew Punch~D~10~
+sv10-135|Marnie's Morgrem|860|100|D|1|Marnie's Impidimp|G||1|1|Corkscrew Punch~DD~60~
+sv10-137,svp-206|Marnie's Morpeko|877|70|D|0||G||0|1|Spiky Wheel~CCC~20~T40D
+sv10-138|Arven's Maschiff|942|70|D|0||G||2|1|Stampede~C~10~;Confront~CCC~50~
+sv10-143,svp-207|Steven's Beldum|374|70|M|0||R|G30|1|1|Ram~MC~30~
+sv10-144|Steven's Metang|375|100|M|1|Steven's Beldum|R|G30|2|1|Metal Slash~MC~70~x
+sv10-204,sv10-151|Kangaskhan|115|120|C|0||F||2|1|Gentle Slap~CC~50~;Dizzy Punch~CCC~90~m2
+sv10-152|Tauros|128|130|C|0||F||2|1|Horn Attack~C~30~;Clean Hit~CC~50~V50
+sv10-156|Taillow|276|60|C|0||L|F30|1|1|Wing Attack~C~20~
+sv10-157|Swellow|277|100|C|1|Taillow|L|F30|0|1|Add On~C~0~d3;Speed Wing~CC~70~
+svp-180|Dialga ex|483|220|M|0||R|G30|2|2|Time Bellow~M~20~d1;Metal Blast~CCC~100~T20M
+svp-186|Scraggy|559|60|D|0||G||1|1|Kick Shot~D~30~t
+svp-187|Yanmega|469|130|G|1|Yanma|L|F30|1|1|Gyro Shockwave~GGC~110~S
+rsv10pt5-87,rsv10pt5-1|Sewaddle|540|50|G|0||R||1|1|Bug Bite~G~20~
+rsv10pt5-90,rsv10pt5-4|Cottonee|546|60|G|0||R||1|1|Absorb~G~10~h10
+rsv10pt5-91,rsv10pt5-6|Deerling|585|70|G|0||R||1|1|Rear Kick~CC~30~
+rsv10pt5-94,rsv10pt5-9|Accelgor|617|100|G|1|Shelmet|R||1|1|Acid Spray~G~50~fo
+rsv10pt5-96,rsv10pt5-11|Tepig|498|70|R|0||W||1|1|Tackle~R~10~;Rollout~RR~30~
+rsv10pt5-97,rsv10pt5-12|Pignite|499|110|R|1|Tepig|W||3|1|Combustion~R~30~;Heat Crash~RRC~80~
+rsv10pt5-99,rsv10pt5-14|Pansear|513|70|R|0||W||1|1|Collect~C~0~d1;Scratch~CC~30~
+rsv10pt5-15,rsv10pt5-100|Simisear|514|100|R|1|Pansear|W||1|1|Gentle Slap~CC~70~
+rsv10pt5-17,rsv10pt5-102|Lampent|608|80|R|1|Litwick|W||1|1|Fire Blast~R~50~e1
+rsv10pt5-21,rsv10pt5-105|Oshawott|501|70|W|0||L||1|1|Tackle~W~10~;Water Gun~WW~30~
+rsv10pt5-28,rsv10pt5-112|Vanillish|583|90|W|1|Vanillite|M||2|1|Ram~CC~30~;Ice Beam~WCC~50~fp
+rsv10pt5-27,rsv10pt5-111|Vanillite|582|60|W|0||M||1|1|Beat~C~10~;Ice Edge~WC~20~u20
+rsv10pt5-31,rsv10pt5-114|Blitzle|522|60|L|0||F||1|1|Smash Kick~C~10~;Zap Kick~LC~30~
+rsv10pt5-26,rsv10pt5-110|Swanna|581|120|W|1|Ducklett|L|F30|1|1|Flap~C~30~;Air Slash~CCC~120~e1
+rsv10pt5-32,rsv10pt5-115|Zebstrika|523|120|L|1|Blitzle|F||1|1|Smash Kick~C~30~;Electrobullet~LLC~100~B30
+rsv10pt5-33,rsv10pt5-116|Joltik|595|40|L|0||F||1|1|Surprise Attack~L~30~t
+rsv10pt5-36,rsv10pt5-119|Woobat|527|60|P|0||L|F30|1|1|Heart Stamp~C~10~
+rsv10pt5-39,rsv10pt5-122|Yamask|562|70|P|0||D|F30|2|1|Focused Wish~PC~20~u20
+rsv10pt5-41,rsv10pt5-124|Gothita|574|70|P|0||D|F30|1|1|Super Psy Bolt~P~20~
+rsv10pt5-50,rsv10pt5-131|Archen|566|80|F|1|Antiuqe Plume Fossil|G||1|1|Acrobatics~FC~30~n2.30
+rsv10pt5-57,rsv10pt5-138|Scraggy|559|70|D|0||G||1|1|Headbutt~D~10~;Invade~DD~30~
+rsv10pt5-61,rsv10pt5-142|Zorua|570|70|D|0||G||1|1|Take Down~D~30~s10
+rsv10pt5-63,rsv10pt5-144|Vullaby|629|70|D|0||L|F30|1|1|Playful Kick~C~10~
+rsv10pt5-59,rsv10pt5-140|Trubbish|568|70|D|0||F||2|1|Drool~D~10~;Sludge Bomb~DC~20~
+rsv10pt5-71,rsv10pt5-151|Druddigon|621|120|N|0||||2|1|Shred~C~40~G;Ambush~RWC~90~u60
+rsv10pt5-68,rsv10pt5-148|Ferroseed|597|70|M|0||R|G30|2|1|Zzzt~M~10~;Metal Claw~MCC~40~
+rsv10pt5-52,rsv10pt5-133|Mienfoo|619|60|F|0||P||1|1|Kick~F~20~
+rsv10pt5-53,rsv10pt5-134|Mienshao|620|100|F|1|Mienfoo|P||1|1|Low Sweep~F~40~;Smash Uppercut~FF~80~R
+rsv10pt5-65,rsv10pt5-146|Deino|633|80|D|0||G||2|1|Body Slam~CC~20~fp;Darkness Fang~DCC~50~
+rsv10pt5-66,rsv10pt5-147|Zweilous|634|110|D|1|Deino|G||3|1|Double Hit~CC~40~m2;Pitch-Black Fangs~DDCC~100~
+rsv10pt5-74,rsv10pt5-154|Lillipup|506|60|C|0||F||1|1|Play Rough~C~10~u20
+zsv10pt5-87,zsv10pt5-1|Snivy|495|70|G|0||R||1|1|Tackle~G~10~;Vine Whip~GG~30~
+zsv10pt5-88,zsv10pt5-2|Servine|496|100|G|1|Snivy|R||1|1|Wrap~G~20~fp;Vine Whip~GCC~60~
+zsv10pt5-89,zsv10pt5-4|Pansage|511|70|G|0||R||1|1|Collect~C~0~d1;Scratch~CC~30~
+zsv10pt5-90,zsv10pt5-5|Simisage|512|100|G|1|Pansage|R||1|1|Gentle Slap~CC~70~
+zsv10pt5-91,zsv10pt5-6|Petilil|548|60|G|0||R||1|1|Hide~C~0~g;Leafage~G~10~
+zsv10pt5-97,zsv10pt5-13|Darumaka|554|80|R|0||W||2|1|Will-O-Wisp~RC~30~
+zsv10pt5-17,zsv10pt5-101|Panpour|515|70|W|0||L||1|1|Collect~C~0~d1;Scratch~CC~30~
+zsv10pt5-18,zsv10pt5-102|Simipour|516|100|W|1|Panpour|L||1|1|Gentle Slap~CC~70~
+zsv10pt5-32,zsv10pt5-115|Eelektross|604|160|L|2|Eelektrik|F||3|1|Thunder Fang~L~60~fp;Buzz Flip~LLLC~100~m4
+zsv10pt5-37,zsv10pt5-118|Solosis|577|40|P|0||D|F30|1|1|Rollout~C~10~
+zsv10pt5-42,zsv10pt5-122|Golett|622|90|P|0||D|F30|3|1|Best Punch~CC~60~t
+zsv10pt5-43,zsv10pt5-123|Golurk|623|160|P|1|Golett|D|F30|4|1|Double Smash~CCC~80~m2;Golurk Hammer~PPCCC~200~
+zsv10pt5-45,zsv10pt5-124|Drilbur|529|70|F|0||G||1|1|Mud-Slap~F~10~;Corkscrew Punch~FF~30~
+zsv10pt5-41,zsv10pt5-121|Beheeyem|606|90|P|1|Elgyem|D|F30|1|1|Calm Mind~P~0~h40;Psychic~CCC~80~E30
+zsv10pt5-47,zsv10pt5-125|Timburr|532|70|F|0||P||2|1|Low Kick~F~10~;Strength~FCC~50~
+zsv10pt5-64,zsv10pt5-142|Pawniard|624|60|M|0||R|G30|1|1|Corner~M~10~r
+zsv10pt5-60,zsv10pt5-138|Escavalier|589|130|M|1|Karrablast|R|G30|3|1|Wild Lances~M~90~s30
+zsv10pt5-62,zsv10pt5-140|Klang|600|90|M|1|Klink|R|G30|2|1|Hard Gears~MC~50~w20
+zsv10pt5-61,zsv10pt5-139|Klink|599|60|M|0||R|G30|1|1|Hard Gears~M~10~w10
+zsv10pt5-65,zsv10pt5-143|Bisharp|625|120|M|1|Pawniard|R|G30|2|1|Cut Up~M~40~;Finishing Blow~MC~60~H60
+zsv10pt5-73,zsv10pt5-150|Unfezant|521|150|C|2|Tranquill|L|F30|0|1|Add On~C~0~d4;Swift Flight~CC~120~g
+zsv10pt5-78,zsv10pt5-155|Braviary|628|140|C|1|Rufflet|L|F30|1|1|Aerial Ace~C~40~u40;Speed Wing~CCCC~130~
+zsv10pt5-75,zsv10pt5-152|Minccino|572|60|C|0||F||1|1|Tail Slap~C~20~m2
+zsv10pt5-77,zsv10pt5-154|Rufflet|627|70|C|0||L|F30|1|1|Peck~C~10~;Glide~CC~20~
+swsh35-3|Kakuna|14|80|G|1|Weedle|R||3|1|Bug Bite~G~30~
+swsh1-2|Roselia|315|70|G|0||R||1|1|Absorb~G~10~h10
+swsh4-2|Kakuna|14|80|G|1|Weedle|R||3|1|Shed Skin~C~0~h30;Bug Bite~G~20~
+swsh1-5|Cottonee|546|60|G|0||R||1|1|Attach~C~10~
+swsh35-7|Victini|494|70|R|0||W||1|1|Quick Draw~C~0~d1;Combustion~RC~30~
+swsh4-4|Exeggcute|102|60|G|0||R||1|1|Seed Bomb~G~10~
+swsh4-6|Yanma|193|80|G|0||R||1|1|U-turn~C~10~S1;Cutting Wind~CCC~60~
+swsh45sv-SV018,swsh35-9,swsh1-37|Sizzlipede|850|70|R|0||W||1|1|Bite~C~10~;Combustion~RCC~50~
+swsh3-3|Paras|46|60|G|0||R||1|1|Scratch~G~20~
+swsh35-11|Carvanha|318|60|W|0||L||1|1|Bite~W~10~
+swshp-SWSH001|Grookey|810|60|G|0||R||1|1|Branch Poke~GC~30~
+swsh45sv-SV004,swsh45-11,swsh1-10|Grookey|810|60|G|0||R||1|1|Fury Swipes~C~10~m3
+swsh4-7|Yanmega|469|130|G|1|Yanma|R||0|1|U-turn~CC~50~S1;Cutting Wind~CCCC~130~
+swsh35-12|Sharpedo|319|110|W|1|Carvanha|L||1|1|Aqua Jet~W~50~B20
+swsh3-4|Parasect|47|120|G|1|Paras|R||2|1|Mushroom Tackle~G~30~fp;Solar Beam~GGC~110~
+swshp-SWSH002|Scorbunny|813|60|R|0||W||1|1|Super Singe~R~10~fb
+swsh1-11|Grookey|810|70|G|0||R||1|1|Scratch~C~10~;Beat~GC~20~
+swshp-SWSH003|Sobble|816|60|W|0||L||1|1|Bind~WC~20~fp
+swsh4-10|Seedot|273|60|G|0||R||1|1|Ram~G~10~
+swsh3-6|Pansage|511|60|G|0||R||1|1|Seed Bomb~G~10~;Bite~CC~20~
+swshp-SWSH004|Meowth V|52|180|C|0||F||2|2|Pay Day~C~30~d1;Slashing Claw~CCC~130~
+swsh2-7|Lotad|270|60|G|0||R||1|1|Mini Drain~C~10~h10;Ram~GC~20~
+swsh3-7|Simisage|512|100|G|1|Pansage|R||1|1|Seed Bomb~G~30~;Giga Impact~CCC~110~x
+swsh4-11|Nuzleaf|274|80|G|1|Seedot|R||1|1|Razor Leaf~G~40~
+swsh1-13|Thwackey|811|100|G|1|Grookey|R||2|1|Beat~GC~30~;Ambush~GGC~50~u30
+swsh3-8|Karrablast|588|60|G|0||R||1|1|Continuous Headbutt~C~20~m0
+swsh3-9|Shelmet|616|70|G|0||R||3|1|Spray Fluid~C~10~
+swsh45sv-SV007,swsh1-16|Blipbug|824|50|G|0||R||1|1|Gnaw~G~20~
+swsh35-18|Hatenna|856|60|P|0||D|F30|1|1|Stampede~P~10~;Magical Shot~PC~30~
+swsh4-13|Nincada|290|40|G|0||R||1|1|Absorb~G~10~h10
+swsh3-10|Accelgor|617|90|G|1|Shelmet|R||0|1|Jet Headbutt~CC~70~
+swsh35-19|Hattrem|857|90|P|1|Hatenna|D|F30|2|1|Beat~P~20~;Super Psy Bolt~PC~40~
+swsh2-12|Snover|459|90|G|0||R||3|1|Beat~CC~20~;Razor Leaf~GCC~50~
+swsh45sv-SV008,swsh1-18|Dottler|825|70|G|1|Blipbug|R||2|1|Reflect~C~0~w40;Ram~GC~30~
+swsh45sv-SV002,swsh45-7,swsh3-12|Dartrix|723|80|G|1|Rowlet|R||1|1|Razor Leaf~G~40~
+swsh4-16|Genesect|649|120|G|0||R||2|1|Linear Attack~GC~0~a50;Techno Blast~GGC~120~x
+swsh2-15|Trevenant|709|130|G|1|Phantump|R||3|1|Seed Bomb~G~40~;Shadow Cage~GGC~120~r
+swshp-SWSH012|Morpeko|877|80|L|0||F||1|1|Thunder Shock~LCC~60~fp
+swsh4-18|Gogoat|673|130|G|1|Skiddo|R||2|1|Razor Leaf~GC~50~;Take Down~GGC~160~s30
+swsh2-16|Grubbin|736|60|G|0||R||1|1|Gnaw~C~10~
+swsh35-24|Machop|66|70|F|0||P||2|1|Low Kick~F~10~;Steady Punch~FC~20~u40
+swsh1-22|Vulpix|37|70|R|0||W||1|1|Flare~R~20~
+swsh35-25|Machoke|67|110|F|1|Machop|P||3|1|Low Kick~F~30~;Pummel~FFC~50~u70
+swsh11tg-TG12,swsh4-20,swsh4-166,swshp-SWSH078|Orbeetle V|826|180|G|0||R||1|2|Strafe~G~20~S1;Mysterious Wave~GC~50~E30
+swsh3-17|Wimpod|767|70|G|0||R||3|1|Gnaw and Run~G~10~S
+swsh35-79,swsh3-19,swshp-SWSH050|Charizard V|6|220|R|0||W||3|2|Claw Slash~CCC~80~;Fire Spin~RRCC~220~e2
+swsh4-23,swshp-SWSH092|Charmander|4|70|R|0||W||1|1|Collect~R~0~d1;Flare~RR~30~
+swsh1-29|Turtonator|776|130|R|0||W||3|1|Tackle~CC~30~;Fire Spin~RRRC~150~e2
+swsh35-29|Rockruff|744|70|F|0||G||1|1|Collect~C~0~d1;Bite~FC~20~
+swshp-SWSH020|Pikachu|25|70|L|0||F||1|1|Iron Tail~CC~30~m0;Electro Ball~LLC~60~
+swsh45sv-SV015,swsh1-30|Scorbunny|813|60|R|0||W||1|1|Ember~R~30~e1
+swsh45sv-SV067,swsh35-31,swsh2-105|Rolycoly|837|70|F|0||G||2|1|Ram~C~10~
+swsh1-31|Scorbunny|813|70|R|0||W||1|1|Tackle~C~10~;Flare~RC~20~
+swsh4-28|Magcargo|219|130|R|1|Slugma|W||3|1|Heat Blast~RCC~60~;Bright Flame~RRCC~180~e2
+swsh3-26|Pansear|513|60|R|0||W||1|1|Live Coal~R~10~;Bite~CC~20~
+swsh35-33|Ekans|23|70|D|0||F||1|1|Ram~C~10~;Tail Snap~DC~30~
+swsh3-27|Simisear|514|100|R|1|Pansear|W||1|1|Flare~R~30~;Giga Impact~CCC~110~x
+swsh35-34|Arbok|24|120|D|1|Ekans|F||1|1|Sharp Fang~C~30~;Tail Snap~DC~70~
+swsh1-33|Raboot|814|90|R|1|Scorbunny|W||1|1|Kick~C~20~;Heat Blast~RR~50~
+swsh4-31|Wailmer|320|100|W|0||L||3|1|Hydro Pump~CCC~10~T20W
+swsh35-35|Galarian Zigzagoon|263|70|D|0||G||2|1|Pin Missile~C~10~m4
+swsh35-36|Galarian Linoone|264|100|D|1|Galarian Zigzagoon|G||2|1|Double-Edge~CC~60~s20
+swsh2-29|Magmar|126|90|R|0||W||2|1|Punch~C~10~;Heat Breath~RC~20~u30
+swsh4-33|Oshawott|501|70|W|0||L||1|1|Water Gun~W~10~;Seashell Attack~WC~20~
+swsh35-38|Absol|359|100|D|0||G||1|1|Dark Cutter~DD~70~
+swshp-SWSH028|Duraludon|884|130|M|0||R|G30|2|1|Metal Claw~MCC~70~;Steel Beam~MCCC~150~s40
+swsh1-38|Sizzlipede|850|70|R|0||W||1|1|Relentless Flames~RC~40~m0
+swsh35-39,swsh3-106|Purrloin|509|70|D|0||G||1|1|Dig Claws~D~10~;Fake Out~CC~20~fp
+swshp-SWSH029|Rayquaza|384|130|C|0||L|F30|2|1|Jaw Lock~CC~30~r;Power Blast~CCC~120~e1
+swsh2-187,swsh2-136,swshp-SWSH030|Copperajah V|879|220|M|0||R|G30|4|2|Adamantine Press~MMC~90~w30;Wrack Down~MMMC~180~
+swsh35-41|Scraggy|559|70|D|0||G||1|1|Stampede~C~10~;Ram~DC~20~
+swsh45sv-SV020,swsh3-35|Galarian Mr. Mime|122|80|W|0||M||1|1|Reflect~W~0~w30;Icy Snow~CC~30~
+swsh1-40|Shellder|90|70|W|0||L||1|1|Water Splash~WC~20~u20
+swsh4-36,swsh4-169|Galarian Darmanitan V|555|220|W|0||M||2|2|Freezing Headbutt~WC~50~fp;Frozen Slice~WWC~190~s30
+swsh45-36,swsh45-35,swshp-SWSH116,swshp-SWSH031|Morpeko|877|80|L|0||F||1|1|Famished~C~0~d1;Thunder Shock~LC~40~fp
+swsh2-34|Heatmor|631|120|R|0||W||2|1|Lick~C~20~fp;Flamethrower~RRC~120~e1
+swsh1-41|Cloyster|91|130|W|1|Shellder|L||2|1|Shell Grab~C~30~fp;Tidal Wave~WCC~100~
+swsh1-140,swshp-SWSH032|Snorlax|143|150|C|0||F||4|1|Rolling Tackle~CCC~80~;Heavy Impact~CCCC~130~
+swshp-SWSH033|Zacian|888|130|M|0||R|G30|2|1|Crunch~CCC~60~fo;Metal Blade~MMMC~190~e3
+swsh4-38|Chewtle|833|80|W|0||L||2|1|Jaw Lock~WC~40~r
+swsh3-38|Feebas|349|30|W|0||L||1|1|Nap~C~0~h20
+swsh1-45|Goldeen|118|70|W|0||L||1|1|Horn Attack~C~10~
+swsh35-46|Nickit|827|70|D|0||G||1|1|Filch~C~0~d1;Tail Smack~DC~30~
+swsh1-46|Goldeen|118|70|W|0||L||1|1|Collect~C~0~d1;Waterfall~WC~20~
+swsh2-39|Magikarp|129|30|W|0||L||1|1|Leap Out~C~0~S
+swsh3-41|Panpour|515|60|W|0||L||1|1|Water Gun~W~10~;Bite~CC~20~
+swsh35-48|Swablu|333|50|C|0||L|F30|1|1|Peck~C~20~
+swsh2-41|Wingull|278|70|W|0||L|F30|1|1|Collect~C~0~d1;Wave Splash~WC~20~
+swsh3-42|Simipour|516|100|W|1|Panpour|L||1|1|Water Gun~W~30~;Giga Impact~CCC~110~x
+swsh3-43|Galarian Darumaka|554|70|W|0||M||1|1|Tackle~C~10~;Headbutt~WC~20~
+swsh4-45|Voltorb|100|60|L|0||F||1|1|Electro Ball~LL~40~
+swsh3-45|Vanillite|582|60|W|0||M||1|1|Ice Over~W~10~fp
+swsh3-46|Vanillish|583|80|W|1|Vanillite|M||2|1|Freezing Headbutt~W~30~fp
+swsh1-53|Keldeo V|647|210|W|0||L||2|2|Wave Splash~W~40~;Secret Sword~CCC~50~T30W
+swsh45sv-SV025,swsh1-54|Sobble|816|60|W|0||L||1|1|Water Gun~W~20~
+swsh45sv-SV023,swsh2-47|Galarian Darumaka|554|80|W|0||M||2|1|Ice Punch~WC~30~fp
+swsh4-51|Electrike|309|60|L|0||F||1|1|Collect~C~0~d1;Bite~LC~20~
+swsh3-48|Cubchoo|613|70|W|0||M||2|1|Chop~C~10~;Icicle~WC~30~
+swsh1-55|Sobble|816|70|W|0||L||1|1|Pound~C~10~;Water Gun~WC~20~
+swsh3-49|Beartic|614|140|W|1|Cubchoo|M||3|1|Slash~CC~40~;Frozen Slice~WCC~150~s50
+swsh1-57|Drizzile|817|90|W|1|Sobble|L||1|1|Rain Splash~W~30~;Wave Splash~WC~40~
+swsh45sv-SV031,swsh2-52|Arrokuda|846|60|W|0||L||1|1|Rain Splash~W~20~
+swsh4-53|Blitzle|522|60|L|0||F||1|1|Zap Kick~L~20~
+swsh4-54|Zebstrika|523|110|L|1|Blitzle|F||1|1|Low Kick~L~30~;Zap Kick~LC~70~
+swsh4-55|Joltik|595|40|L|0||F||1|1|Bug Bite~L~20~
+swsh45sv-SV028,swsh1-60|Chewtle|833|80|W|0||L||2|1|Bite~CC~30~;Water Gun~WCC~50~
+swsh2-56|Voltorb|100|50|L|0||F||1|1|Continuous Tumble~C~20~m0
+swsh3-55|Mareep|179|60|L|0||F||1|1|Static Shock~L~20~
+swsh3-56|Flaaffy|180|90|L|1|Mareep|F||1|1|Static Shock~L~40~
+swsh1-62|Cramorant|845|110|W|0||L||1|1|Water Arrow~W~0~a20;Water Gun~WW~50~
+swsh2-58|Electabuzz|125|90|L|0||F||2|1|Knuckle Punch~C~10~;Electroslug~LLC~70~
+swsh1-63|Snom|872|50|W|0||M||1|1|Ram~C~10~
+swsh3-58|Electrike|309|60|L|0||F||1|1|Thunderbolt~LC~50~e9
+swsh1-66|Raichu|26|130|L|1|Pikachu|F||1|1|Pain-Full Punch~C~40~;Mach Bolt~LLC~120~
+swsh1-67|Chinchou|170|70|L|0||F||1|1|Gentle Slap~CC~30~
+swsh3-61|Tapu Koko|785|110|L|0||F||0|1|Allure~C~0~d2;Electric Ball~LLC~110~
+swsh2-63|Helioptile|694|70|L|0||F||1|1|Thunder Jolt~L~30~s10
+swsh1-70|Joltik|595|50|L|0||F||1|1|Flop~L~10~
+swsh45sv-SV041,swsh3-62|Toxel|848|70|L|0||F||2|1|Slap~C~10~;Static Shock~LC~20~
+swsh1-71|Galvantula|596|100|L|1|Joltik|F||1|1|Volt Wave~LC~60~fp
+swsh3-64|Pincurchin|871|80|L|0||F||2|1|Double Draw~L~0~d2;Zing Zap~LCC~50~fp
+swsh1-72|Tapu Koko V|785|200|L|0||F||0|2|Spike Draw~L~20~d2;Thunderous Bolt~LLC~200~x
+swsh2-68|Toxel|848|70|L|0||F||2|1|Tight Jaw~L~10~fp
+swsh3-67|Jigglypuff|39|70|P|0||M||1|1|Mumble~C~10~;Moon Kick~PC~20~
+swsh1-74|Yamper|835|70|L|0||F||1|1|Bite~C~10~;Zap Kick~LC~20~
+swshp-SWSH070|Grookey|810|60|G|0||R||1|1|Full On~G~30~t
+swsh3-70|Snubbull|209|80|P|0||M||2|1|Sharp Fang~PC~30~
+swsh1-76|Boltund|836|120|L|1|Yamper|F||0|1|Bite~CC~50~;Electrodash~LLC~160~x
+swsh3-71|Granbull|210|130|P|1|Snubbull|M||2|1|Jaw Lock~PC~50~r;Headbutt Bounce~PPC~130~
+swshp-SWSH071|Scorbunny|813|60|R|0||W||1|1|Me First~C~0~d1;Live Coal~RR~20~
+swsh1-78|Morpeko|877|90|L|0||F||1|1|Attack the Wound~L~10~H50
+swsh4-75|Cottonee|546|60|P|0||M||1|1|Rolling Tackle~P~10~
+swsh2-76|Natu|177|60|P|0||D|F30|1|1|Me First~C~0~d1
+swsh45sv-SV047,swsh1-81|Galarian Ponyta|77|70|P|0||D|F30|1|1|Psy Bolt~P~10~fp
+swsh3-76|Golett|622|90|P|0||D|F30|3|1|Rollout~PC~30~;Hammer In~PCC~50~
+swsh3-77|Golurk|623|150|P|1|Golett|D|F30|4|1|Dynamic Chop~PCC~80~;Golurk Hammer~PCCCC~180~
+swsh1-87|Munna|517|70|P|0||D|F30|1|1|Moonlight~C~0~h30;Psychic Sphere~PC~30~
+swsh4-83|Wooper|194|70|F|0||G||1|1|Mud Shot~F~10~;Beat~CC~20~
+swsh45sv-SV055,swsh2-84|Hattrem|857|80|P|1|Hatenna|D|F30|1|1|Calm Mind~C~0~h30;Brutal Swing~CC~30~u30
+swsh3-84|Diglett|50|50|F|0||G||1|1|Scratch~F~20~
+swsh1-92|Diglett|50|60|F|0||G||1|1|Scratch~F~10~
+swsh3-85|Dugtrio|51|90|F|1|Diglett|G||1|1|Dig~F~30~g;Mud Bomb~FC~70~
+swsh3-86|Larvitar|246|70|F|0||G||1|1|Sand Spray~F~10~;Pierce~CC~20~
+swsh1-93|Dugtrio|51|90|F|1|Diglett|G||1|1|Mud Bomb~F~60~
+swsh4-89|Regirock|377|130|F|0||G||3|1|Rock Tumble~FC~40~R;Megaton Fall~FFC~130~s30
+swsh45sv-SV060,swsh2-89|Dreepy|885|60|P|0||D|F30|1|1|Quick Attack~P~10~u10
+swsh4-90|Riolu|447|70|F|0||P||1|1|Best Punch~C~30~t
+swsh4-91|Drilbur|529|70|F|0||G||2|1|Scratch~C~10~;Focus Fist~CC~50~t
+swsh1-96|Rhyhorn|111|100|F|0||G||3|1|Horn Attack~C~10~;Hammer In~FC~30~
+swsh45sv-SV063,swsh2-94|Galarian Farfetch'd|83|80|F|0||P||1|1|Rock Smash~F~10~u30;Pierce~CC~30~
+swsh4-94|Rockruff|744|70|F|0||G||1|1|Tackle~F~10~;Rear Kick~FC~20~
+swsh2-96|Nosepass|299|80|F|0||G||3|1|Tackle~C~10~;Rolling Tackle~CCC~50~
+swsh4-95|Lycanroc|745|120|F|1|Rockruff|G||2|1|Rock Throw~F~40~;Sharp Mane~FC~70~
+swsh2-97|Meditite|307|70|F|0||P||1|1|Yoga Shock~C~10~fp
+swsh4-96|Mudbray|749|80|F|0||G||2|1|Ram~C~10~;Rear Kick~FFC~60~
+swsh3-93|Hippopotas|449|100|F|0||G||4|1|Tackle~C~10~;Double Stomp~FFFC~70~n2.30
+swsh1-101|Baltoy|343|70|F|0||G||1|1|Beam~C~10~;Sand Spray~FF~30~
+swsh2-99|Barboach|339|70|F|0||G||2|1|Razor Fin~F~10~
+swsh3-94|Hippowdon|450|150|F|1|Hippopotas|G||4|1|Triple Smash~FFC~80~m3;Land Crush~FFFC~150~
+swsh1-102|Baltoy|343|60|F|0||G||1|1|Spinning Attack~F~20~
+swsh1-104|Regirock V|377|220|F|0||G||3|2|Raging Hammer~FC~30~C10;Rocky Tackle~FFC~190~s30
+swsh3-96|Diggersby|660|130|F|1|Bunnelby|G||3|1|Hammer In~FCC~90~;Land Crush~FFCC~140~
+swsh1-105|Mudbray|749|80|F|0||G||2|1|Stampede~C~10~;Rear Kick~FC~30~
+swsh45sv-SV065,swsh2-101|Galarian Yamask|562|70|F|0||G||2|1|Reckless Charge~CC~50~s30
+swsh2-103|Binacle|688|80|F|0||G||2|1|Dual Chop~FCC~50~m2
+swsh4-100|Clobbopus|852|80|F|0||P||2|1|Beat~F~20~;Hammer In~FC~40~
+swsh1-106|Mudsdale|750|150|F|1|Mudbray|G||3|1|Double Impact~FFF~120~m2
+swsh1-108|Silicobra|843|70|F|0||G||1|1|Headbutt~C~10~;Tail Whap~FC~20~
+swsh45sv-SV068,swsh2-106|Carkol|838|100|F|1|Rolycoly|G||3|1|Ram~CC~30~;Heat Crash~FCC~60~
+swsh4-103|Poochyena|261|70|D|0||G||1|1|Bite~D~10~;Rear Kick~CC~20~
+swsh45-43,swsh3-102|Spinarak|167|60|D|0||F||1|1|Hang Down~D~10~;Sting~DC~20~
+swsh45sv-SV072,swsh1-111|Clobbopus|852|60|F|0||P||2|1|Bind~F~20~fp
+swsh1-112|Clobbopus|852|80|F|0||P||2|1|Punch~FF~50~
+swsh2-112|Koffing|109|70|D|0||F||1|1|Suffocating Gas~D~10~
+swsh1-114|Stonjourner|874|120|F|0||G||2|1|Wild Tackle~FF~70~s10
+swsh1-193,swsh1-115|Stonjourner V|874|220|F|0||G||3|2|Guard Press~F~40~w20;Mega Kick~FFF~150~
+swsh4-112|Galarian Meowth|52|70|M|0||R|G30|1|1|Scratch~M~10~;Fury Swipes~MC~20~m3
+swsh3-108|Deino|633|60|D|0||G||1|1|Ram~C~10~
+swsh3-109|Zweilous|634|100|D|1|Deino|G||2|1|Corkscrew Punch~DC~30~;Darkness Fang~DDC~70~
+swsh45sv-SV079,swsh1-118|Galarian Linoone|264|100|D|1|Galarian Zigzagoon|G||2|1|Night Slash~D~20~S;Hammer In~DCC~70~
+swsh4-176,swsh4-115|Steelix V|208|250|M|0||R|G30|4|2|Raging Hammer~MC~30~C10;Iron Tackle~MCCCC~210~s30
+swsh4-117|Metang|375|100|M|1|Beldum|R|G30|3|1|Metal Claw~MC~30~;Magnetic Blast~MCC~60~
+swsh45sv-SV083,swsh2-123|Impidimp|859|70|D|0||G||1|1|Beat~D~10~;Stampede~DC~20~
+swsh4-120|Lucario|448|130|M|1|Riolu|R|G30|2|1|Spike Draw~M~40~d1;Knuckle Impact~MMC~160~x
+swsh45sv-SV084,swsh2-124|Morgrem|860|90|D|1|Impidimp|G||2|1|Bite~D~30~;False Surrender~DCC~60~G
+swsh1-123|Croagunk|453|70|D|0||F||1|1|Stampede~C~10~;Lunge Out~DC~30~
+swsh4-122|Excadrill|530|130|M|1|Drilbur|R|G30|3|1|Drill Run~MC~30~jo;Slashing Claw~MMC~130~
+swsh4-123|Ferroseed|597|60|M|0||R|G30|3|1|Reaction~M~10~S
+swsh2-127|Galarian Perrserker|863|120|M|1|Galarian Meowth|R|G30|2|1|Slash~MC~50~;Claw Dagger~MMC~80~m3
+swsh2-129|Bronzor|436|60|M|0||R|G30|1|1|Ram~M~10~;Speed Dive~MC~20~
+swsh4-177,swsh4-126|Aegislash V|681|210|M|0||R|G30|3|2|Slash~MC~50~;Sonic Edge~MMC~130~G
+swsh3-121|Aron|304|70|M|0||R|G30|2|1|Ram~C~10~;Headbutt~MC~20~
+swsh1-130|Ferroseed|597|70|M|0||R|G30|2|1|Rollout~C~10~
+swsh3-122|Lairon|305|100|M|1|Aron|R|G30|3|1|Knock Away~CC~30~u30;Lunge Out~MCC~50~
+swsh2-133|Honedge|679|60|M|0||R|G30|1|1|Slicing Blade~MC~30~
+swsh1-133|Pawniard|624|70|M|0||R|G30|1|1|Cut Up~C~10~;Metal Claw~MC~20~
+swsh2-134|Doublade|680|90|M|1|Honedge|R|G30|2|1|Slash~MC~30~;Double Slash~MMC~80~m2
+swsh4-129|Duraludon|884|130|M|0||R|G30|2|1|Raging Claws~CC~20~C10;Power Blast~MMC~120~e1
+swsh4-130|Eevee|133|70|C|0||F||1|1|Gnaw~C~10~;Tail Whap~CC~20~
+swsh1-136|Cufant|878|100|M|0||R|G30|3|1|Stomp~MM~20~u20
+swsh4-133|Taillow|276|60|C|0||L|F30|1|1|Double Peck~CC~20~m2
+swsh3-129|Meltan|808|70|M|0||R|G30|1|1|Headbutt~C~10~;Beam~MC~20~
+swsh45sv-SV090,swsh45-49,swsh3-131|Cufant|878|100|M|0||R|G30|3|1|Strength~MCC~60~
+swsh4-135|Whismur|293|60|C|0||F||1|1|Continuous Tumble~CC~40~m0
+swsh2-144|Tranquill|520|80|C|1|Pidove|L|F30|1|1|Razor Wing~CC~40~;Gust~CCC~60~
+swsh3-134|Tauros|128|110|C|0||F||2|1|Horn Attack~CC~60~
+swsh4-178,swsh4-140|Togekiss V|468|200|C|0||L|F30|1|2|White Wind~C~20~V70;Speed Wing~CCC~130~
+swsh3-136|Furret|162|110|C|1|Sentret|F||1|1|Feelin' Fine~C~0~d3;Tail Smash~C~90~t
+swsh2-149|Stufful|759|80|C|0||F||2|1|Tackle~C~10~;Jump On~CCC~40~u40
+swsh3-138|Teddiursa|216|70|C|0||F||2|1|Baby-Doll Eyes~C~0~r;Dig Claws~CC~20~
+swsh1-146|Minccino|572|60|C|0||F||1|1|Tail Whap~C~30~
+swsh4-143|Pikipek|731|60|C|0||L|F30|1|1|Peck~C~10~
+swsh45sv-SV099,swsh2-151|Skwovet|819|70|C|0||F||1|1|Tackle~C~10~;Bite~CC~20~
+swsh45sv-SV101,swsh1-150|Rookidee|821|60|C|0||L|F30|1|1|Flap~C~10~;Glide~CC~30~
+swsh45sv-SV103,swsh1-152|Wooloo|831|70|C|0||F||1|1|Expand~CC~30~w10
+swsh1-153|Wooloo|831|70|C|0||F||1|1|Tackle~C~10~;Headbutt~CCC~50~
+swsh3-146|Staravia|397|80|C|1|Starly|L|F30|1|1|Ambush~C~20~u20;Wing Attack~CC~40~
+swsh45sv-SV104,swsh1-154|Dubwool|832|130|C|1|Wooloo|F||2|1|Cotton Guard~C~30~w30;Double-Edge~CCC~120~s30
+swsh45sv-SV095,swsh3-148|Ducklett|580|50|C|0||L|F30|1|1|Flap~C~20~
+swsh3-151|Fletchling|661|60|C|0||L|F30|1|1|Tackle~C~20~
+swsh3-152|Skwovet|819|70|C|0||F||1|1|Whimsy Tackle~C~40~t
+swsh3-155|Corvisquire|822|80|C|1|Rookidee|L|F30|1|1|Peck~C~30~;Fury Attack~CCC~40~m3
+swsh45-1|Yanma|193|80|G|0||R||1|1|Tackle~G~10~;Wing Attack~GC~30~
+swsh45-2|Yanmega|469|120|G|1|Yanma|R||0|1|Bug Bite~G~30~;Nosedive~GC~120~s30
+swsh45-4|Cacnea|331|70|G|0||R||2|1|Pierce~GG~50~
+swsh45-14|Gossifleur|829|60|G|0||R||1|1|Leafage~C~10~
+swsh45-16|Zarude|893|120|G|0||R||2|1|Suctioning Vines~GC~30~h30;Jungle Blast~GGC~110~
+swsh45-17|Reshiram|643|120|R|0||W||3|1|Amazing Blaze~RLD~270~s60
+swsh45-20|Horsea|116|40|W|0||L||0|1|Water Gun~W~10~
+swsh45-22|Buizel|418|70|W|0||L||1|1|Rain Splash~W~20~
+swsh45-23|Floatzel|419|110|W|1|Buizel|L||1|1|Surf~W~50~
+swsh45-25|Volcanion|721|130|W|0||L||3|1|Hammer In~WC~50~;Dynamite Steam~WWWC~120~m2
+swsh45-26|Chewtle|833|80|W|0||L||2|1|Tackle~W~10~;Bite~WC~30~
+swsh45-28|Cramorant|845|90|W|0||L||1|1|Spit-Out Shot~WW~0~B50
+swsh45-53|Greedent V|820|200|C|0||F||2|2|Crunch~CC~40~jo;Stumbling Press~CCC~180~t
+swshp-SWSH100|Venusaur V|3|220|G|0||R||3|2|Leaf Drain~GC~50~h30;Double-Edge~GGC~190~s30
+swsh5-4|Cacnea|331|70|G|0||R||2|1|Zzzt~C~10~;Beat~GC~20~
+swsh12pt5-11,swsh5-7|Cherubi|420|50|G|0||R||1|1|Leafage~G~10~
+swsh5-9|Carnivine|455|110|G|0||R||2|1|Big Bite~CC~30~r;Triple Whip~GCC~60~m3
+swsh5-11|Scatterbug|664|40|G|0||R||1|1|Surprise Attack~C~30~t
+swsh5-12|Spewpa|665|80|G|1|Scatterbug|R||3|1|Grass Cocooning~C~0~h40;Bug Bite~GCC~40~
+swsh5-14|Fomantis|753|60|G|0||R||1|1|Continuous Slash~G~20~m0
+swsh5-15|Lurantis|754|120|G|1|Fomantis|R||2|1|Leaf Drain~G~30~h30;Solar Cutter~GC~70~
+swsh5-17|Blipbug|824|50|G|0||R||1|1|Stampede~C~10~
+swsh5-23,swshp-SWSH172|Tepig|498|80|R|0||W||2|1|Ram~CC~20~;Combustion~RRC~50~
+swsh5-24|Pignite|499|100|R|1|Tepig|W||3|1|Ram~CC~30~;Combustion~RRC~90~
+swsh5-32|Seadra|117|90|W|1|Horsea|L||1|1|Water Gun~W~40~
+swsh5-36|Remoraid|223|60|W|0||L||1|1|Water Gun~W~10~;Sharp Fin~CC~20~
+swsh5-38|Corphish|341|70|W|0||L||2|1|Bubble Beam~WCC~30~fp
+swsh5-43|Bruxish|779|110|W|0||L||1|1|Bite~C~20~;Surf~WWC~110~
+swsh12pt5-39,swsh5-46|Shinx|403|60|L|0||F||1|1|Rear Kick~L~20~
+swsh12pt5-41,swsh5-47|Luxio|404|80|L|1|Shinx|F||1|1|Jumping Kick~L~0~a30;Head Bolt~LC~50~
+swsh12pt5-43,swsh5-48|Luxray|405|150|L|2|Luxio|F||1|1|Electrostep~L~0~a40,S;Scar Strikes~LC~100~H100
+swsh5-55|Spoink|325|60|P|0||D|F30|1|1|Headbutt Bounce~P~10~;Power Gem~PC~30~
+swsh5-57|Baltoy|343|60|P|0||D|F30|1|1|Self-Destruct~PC~60~s60
+swsh5-60|Espurr|677|60|P|0||D|F30|1|1|Focused Wish~PC~20~u20
+swsh5-66|Mankey|56|60|F|0||P||1|1|Focus Fist~FC~50~t
+swsh5-68|Onix|95|110|F|0||G||4|1|Rock Throw~CCC~60~;Rocky Tackle~FCCCC~170~s60
+swsh5-69|Cubone|104|70|F|0||G||1|1|Beat~F~10~;Headbutt~FC~30~
+swsh5-71|Gligar|207|70|F|0||G||1|1|Slash~CC~30~
+swsh5-72|Gliscor|472|120|F|1|Gligar|G||1|1|Acrobatics~CC~20~n2.40;Guillotine~FCC~90~
+swsh5-73|Timburr|532|80|F|0||P||2|1|Pound~CC~20~
+swsh5-74|Gurdurr|533|100|F|1|Timburr|P||3|1|Pound~CC~30~;Hammer In~FCC~60~
+swsh5-76|Mienfoo|619|60|F|0||P||1|1|Double Stab~FC~30~m2
+swsh5-78|Rolycoly|837|70|F|0||G||2|1|Reckless Charge~F~30~s10
+swsh5-79|Carkol|838|100|F|1|Rolycoly|G||3|1|Tackle~CCC~50~;Wild Tackle~FCCC~100~s10
+swsh5-81|Silicobra|843|80|F|0||G||2|1|Tail Whap~F~10~;Mud Shot~FFC~60~
+swsh9tg-TG20,swsh5-87,swsh5-153,swsh5-152|Rapid Strike Urshifu V|892|220|F|0||P||2|2|Strafe~F~30~S1;Hundred Furious Blows~FFC~150~
+swsh5-89|Zubat|41|50|D|0||F||1|1|Hide in Shadows~C~0~S;Speed Dive~CC~20~
+swsh5-95|Houndour|228|60|D|0||G||1|1|Bite~C~20~
+swsh5-99|Steelix|208|190|M|1|Onix|R|G30|4|1|Steel Swing~CCC~80~m2;Heavy Impact~MMMCC~200~
+swsh5-101|Bronzor|436|60|M|0||R|G30|1|1|Ram~MC~30~
+swsh5-105|Honedge|679|60|M|0||R|G30|2|1|Ambush~M~10~u30
+swsh5-106|Doublade|680|80|M|1|Honedge|R|G30|2|1|Cut Down~MC~40~fo
+swsh5-111|Spearow|21|50|C|0||L|F30|1|1|Peck~C~20~
+swsh5-112|Fearow|22|90|C|1|Spearow|L|F30|0|1|Drill Peck~C~70~
+swsh5-113|Lickitung|108|110|C|0||F||4|1|Tongue Slap~CCC~50~;Hammer In~CCCC~80~
+swsh5-115|Glameow|431|60|C|0||F||1|1|Cat Kick~C~10~;Claw Slash~CCC~40~
+swshp-SWSH095|Eevee|133|60|C|0||F||1|1|First Step~C~0~d1;Tail Whap~CCC~30~
+swshp-SWSH106|Single Strike Urshifu V|892|220|F|0||P||2|2|Low Kick~F~30~;Brawny Knuckle~FFFF~180~R
+swsh6-1|Weedle|13|40|G|0||R||1|1|Pierce~G~20~
+swsh6-2|Kakuna|14|80|G|1|Weedle|R||3|1|Stiffen~G~0~w40
+swsh6-4|Ledyba|165|60|G|0||R||1|1|Collect~C~0~d1;Punch~CC~20~
+swsh6-5|Ledian|166|90|G|1|Ledyba|R||1|1|Rapid Draw~C~20~d2;Air Slash~CCC~100~e1
+swsh6-9|Snover|459|80|G|0||R||2|1|Whap Down~GCC~60~
+swsh6-13|Bounsweet|761|60|G|0||R||1|1|Splash~CC~30~
+swsh6-14|Steenee|762|80|G|1|Bounsweet|R||1|1|Splash~C~20~;Stomp~GCC~50~u30
+swsh6-16|Grookey|810|60|G|0||R||1|1|Hit Twice~GC~30~m2
+swsh12tg-TG14,swsh6-20,swsh6-161|Blaziken V|257|210|R|0||W||2|2|High Jump Kick~CC~50~;Fire Spin~RRCC~210~e2
+swsh6-24|Volcarona|637|130|R|1|Larvesta|W||2|1|Combustion~RC~50~;Fire Spin~RRC~170~e2
+swsh6-26|Scorbunny|813|60|R|0||W||1|1|Headbutt~R~20~
+swsh6-27|Raboot|814|90|R|1|Scorbunny|W||1|1|Volley Kick~RC~60~x
+swsh6-30|Sneasel|215|70|W|0||M||1|1|Cut Down~C~0~fo
+swsh12pt5-34,swsh6-35|Snorunt|361|60|W|0||M||1|1|Headbutt~WC~30~
+swsh6-37|Spheal|363|70|W|0||M||2|1|Ram~C~10~
+swsh6-38|Sealeo|364|110|W|1|Spheal|M||4|1|Ram~CC~30~;Aurora Beam~WWC~70~
+swsh6-42|Drizzile|817|90|W|1|Sobble|L||1|1|Bounce~CC~40~S
+swsh10tg-TG14,swsh6-45,swsh6-164,swsh6-163|Ice Rider Calyrex V|898|210|W|0||M||2|2|Pierce~W~40~;Glacial Lance~WWC~200~e2
+swsh6-48|Flaaffy|180|100|L|1|Mareep|F||2|1|Electro Ball~LC~50~
+swsh6-50,swshp-SWSH173|Blitzle|522|60|L|0||F||1|1|Thunder Spear~L~0~a10
+swsh6-54|Galarian Slowpoke|79|70|P|0||D|F30|2|1|Sharpness~C~10~;Headbutt~CC~20~
+swsh6-55|Gastly|92|50|P|0||D|F30|1|1|Sleep Pulse~P~10~fz
+swsh6-56|Haunter|93|80|P|1|Gastly|D|F30|1|1|Will-O-Wisp~P~30~
+swsh6-62|Shuppet|353|50|P|0||D|F30|1|1|Will-O-Wisp~P~20~
+swsh6-65|Golett|622|90|P|0||D|F30|3|1|Pound~P~10~;Punch~PC~30~
+swsh6-67|Swirlix|684|60|P|0||M||1|1|Draining Kiss~CC~20~h10
+swsh6-69|Inkay|686|50|P|0||D|F30|1|1|Spinning Attack~P~20~
+swsh6-71|Hatenna|856|60|P|0||D|F30|1|1|Psyshot~P~20~
+swsh6-72|Hattrem|857|80|P|1|Hatenna|D|F30|1|1|Spiral Drain~P~30~h30
+swsh6-76|Diglett|50|50|F|0||G||1|1|Dig~F~10~g
+swsh6-78|Galarian Farfetch'd|83|80|F|0||P||1|1|Puncture~F~20~R
+swsh6-82|Galarian Yamask|562|60|F|0||G||2|1|Brutal Swing~CC~10~u30
+swsh6-84|Crabrawler|739|80|F|0||P||3|1|Light Punch~F~20~;Double Lariat~FC~40~m2
+swsh6-85|Crabominable|740|150|F|1|Crabrawler|P||4|1|Double Lariat~FCC~90~m2;Crabhammer~FCCC~130~
+swsh12tg-TG07,swsh6-86|Rockruff|744|70|F|0||G||1|1|Crunch~FF~30~fo
+swsh6-91|Clobbopus|852|70|F|0||P||2|1|Beat~CC~30~
+swsh6-109|Aron|304|70|M|0||R|G30|2|1|Gnaw~CC~20~;Rolling Tackle~MCC~50~
+swsh6-110|Lairon|305|100|M|1|Aron|R|G30|3|1|Tackle~MCC~50~;Metal Claw~MMCC~90~
+swsh6-114|Cobalion|638|120|M|0||R|G30|2|1|Headbang~MC~40~;Metal Slash~MMC~130~x
+swsh6-116|Porygon|137|60|C|0||F||2|1|Sharpen~C~20~
+swsh6-117|Porygon2|233|90|C|1|Porygon|F||2|1|Tri Attack~CC~30~m3
+swshp-SWSH119|Snorlax|143|140|C|0||F||4|1|Slap Push~CC~30~;Single Strike Tackle~CCC~120~s30
+swsh7-2|Hoppip|187|40|G|0||R||0|1|Continuous Spin~G~20~m0
+swsh7-9|Petilil|548|60|G|0||R||1|1|Seed Bomb~GC~20~
+swsh7-12|Crustle|558|130|G|1|Dwebble|R||3|1|X-Scissor~GC~30~u60;Hammer In~GGC~130~
+swsh7-11|Dwebble|557|60|G|0||R||2|1|Ram~G~10~;Sharp Claws~GC~10~u30
+swsh7-44|Bergmite|712|70|W|0||M||2|1|Tackle~C~10~;Spinning Attack~WC~20~
+swsh7-35|Carvanha|318|50|W|0||L||1|1|Ram~C~10~;Razor Fin~WC~20~
+swsh7-42|Tympole|535|70|W|0||L||2|1|Mud-Slap~C~10~
+swsh7-24|Psyduck|54|70|W|0||L||2|1|Rain Splash~C~10~
+swsh7-26|Tentacool|72|60|W|0||L||1|1|Gentle Slap~WC~30~
+swsh7-22|Litleo|667|60|R|0||W||1|1|Live Coal~C~10~
+swsh7-23|Pyroar|668|130|R|1|Litleo|W||2|1|Combustion~C~30~;Rip Claw~RC~70~jo
+swsh7-52|Chinchou|170|70|L|0||F||1|1|Electro Ball~L~10~
+swsh12pt5gg-GG34,swsh7-54|Mareep|179|60|L|0||F||1|1|Rear Kick~C~10~;Electro Ball~LC~30~
+swsh7-17|Applin|840|40|G|0||R||1|1|Rollout~C~10~
+swsh7-37|Feebas|349|30|W|0||L||1|1|Flail Around~W~10~m3
+swsh7-45|Avalugg|713|150|W|1|Bergmite|M||4|1|Frost Barrier~WCC~80~w30;Hammer In~WWCC~140~
+swsh12pt5-47,swsh7-57|Emolga|587|70|L|0||F||0|1|Thunder Shock~L~30~fp
+swsh7-15|Gossifleur|829|50|G|0||R||1|1|Blot~G~10~h10
+swsh7-33|Lombre|271|90|W|1|Lotad|L||1|1|Wave Splash~WC~50~
+swsh7-61|Drowzee|96|70|P|0||D|F30|2|1|Pound~C~10~
+swsh7-68|Woobat|527|60|P|0||L|F30|1|1|Collect~C~0~d1;Gnaw~P~10~
+swsh7-72|Floette|670|70|P|1|Flabébé|M||1|1|Fairy Wind~P~20~;Double Spin~PCC~50~m2
+swsh7-78|Cutiefly|742|30|P|0||M||0|1|Flap~C~10~
+swsh7-81|Hitmonchan|107|110|F|0||P||1|1|Clean Hit~F~20~V50;Bullet Straight Punch~FC~40~R
+swsh7-84|Hippopotas|449|100|F|0||G||4|1|Tackle~FC~30~;Mud Shot~FFC~50~
+swsh7-85|Hippowdon|450|150|F|1|Hippopotas|G||4|1|Hammer In~FFC~120~;Sand Press~FFFC~220~e2
+swsh7-86|Roggenrola|524|70|F|0||G||3|1|Mud-Slap~F~10~;Rolling Tackle~FC~20~
+swsh7-87|Boldore|525|110|F|1|Roggenrola|G||4|1|Protect~F~0~g;Boulder Crush~FCC~60~
+swsh7-89|Palpitoad|536|100|F|1|Tympole|G||3|1|Stampede~F~20~;Tongue Slap~FCC~50~
+swsh7-91,swsh7-187,swshp-SWSH199|Lycanroc V|745|200|F|0||G||1|2|Rock Throw~F~40~;Crashing Fangs~FFC~200~x
+swsh9tg-TG22,swsh7-94,swsh7-189,swsh7-188,swshp-SWSH203|Umbreon V|197|200|D|0||G||2|2|Mean Look~D~30~r;Moonlight Blade~DCC~80~I80
+swsh7-96|Nuzleaf|274|80|D|1|Seedot|G||1|1|Fake Out~D~20~fp
+swsh7-98|Scraggy|559|70|D|0||G||1|1|Hard Head~D~10~w10
+swsh7-102|Zorua|570|70|D|0||G||1|1|Rear Kick~CC~30~
+swsh7-104|Nickit|827|70|D|0||G||1|1|Tail Whap~CC~30~
+swsh7-108|Shelgon|372|90|N|1|Bagon|||3|1|Hard Roll~RW~50~g
+swsh7-107|Bagon|371|70|N|0||||2|1|Gnaw~C~10~;Headbutt~RW~30~
+swsh7-114|Zweilous|634|100|N|1|Deino|||2|1|Bite~PD~40~;Dragon Headbutt~PDCC~100~
+swsh7-126|Teddiursa|216|70|C|0||F||2|1|Scratch~C~10~
+swsh7-127|Ursaring|217|140|C|1|Teddiursa|F||3|1|Slash~C~40~;Whap Down~CCC~110~
+swsh12pt5gg-GG27,swsh7-132|Swablu|333|50|C|0||L|F30|1|1|Surprise Attack~C~30~t
+swsh7-134|Herdier|507|100|C|1|Lillipup|F||2|1|Tackle~CC~30~;Take Down~CCC~80~s20
+swsh7-137|Braviary|628|130|C|1|Rufflet|L|F30|1|1|Valiant Talons~C~30~V60;Brave Bird~CCC~150~s50
+swsh7-139|Fletchinder|662|80|C|1|Fletchling|L|F30|1|1|Quick Attack~C~20~u20
+swsh7-172,swshp-SWSH181,swshp-SWSH150|Vaporeon V|134|210|W|0||L||2|2|Triple Draw~C~0~d3;Splash Jump~WWC~90~S
+swsh7-177,swshp-SWSH183,swshp-SWSH151|Jolteon V|135|190|L|0||F||0|2|Thunder Spear~C~0~a20;Pin Missile~LCC~60~m4
+cel25-1|Ho-Oh|250|130|R|0||L|F30|2|1|Sacred Fire~RC~0~a50;Fire Blast~RRC~120~e1
+cel25-8|Surfing Pikachu V|25|200|L|0||F||1|2|Surf~WWW~150~
+swsh8-4|Shroomish|285|60|G|0||R||1|1|Tackle~G~10~;Seed Bomb~GC~20~
+swsh8-7|Pansage|511|60|G|0||R||1|1|Scratch~G~20~
+swsh8-10|Swadloon|541|80|G|1|Sewaddle|R||2|1|Trip Over~G~10~u20;Seed Bomb~GCC~60~
+swsh8-13|Shelmet|616|70|G|0||R||3|1|Spit Beam~G~20~
+swsh8-17|Trevenant|709|120|G|1|Phantump|R||2|1|Gentle Slap~GC~40~;Wood Hammer~GCC~90~
+swsh8-16|Phantump|708|60|G|0||R||1|1|Tackle~C~10~;Seed Bomb~GC~20~
+swsh8-19|Dewpider|751|50|G|0||R||1|1|Bug Bite~G~20~
+swsh8-22|Rillaboom V|812|220|G|0||R||2|2|Drain Punch~GCC~60~h30;Drum Rush~GCCC~160~
+swsh8-24|Gossifleur|829|50|G|0||R||1|1|Leafage~C~10~
+swsh8-25|Eldegoss|830|90|G|1|Gossifleur|R||1|1|Sunny Wind~C~50~h20
+swsh8-26|Appletun V|842|210|G|0||R||3|2|Headbutt~G~30~;Sweet Impact~GGC~100~h30
+swsh8-27|Zarude|893|110|G|0||R||2|1|Scratch~C~20~;Wild Whip~GC~40~u30
+swsh8-29|Vulpix|37|70|R|0||W||1|1|Smash Kick~C~10~
+swsh8-30|Ninetales|38|110|R|1|Vulpix|W||1|1|Supernatural Flames~RC~70~
+swsh8-28|Vulpix|37|70|R|0||W||1|1|Live Coal~RC~30~
+swsh8-34|Slugma|218|80|R|0||W||3|1|Live Coal~R~10~;Flare~CC~20~
+swsh8-33|Arcanine|59|130|R|1|Growlithe|W||2|1|Fire Claws~R~40~;Heat Tackle~RRC~160~s30
+swsh8-37|Pansear|513|60|R|0||W||1|1|Surprise Attack~R~30~t
+swsh8-44|Cinderace V|815|210|R|0||W||2|2|Flare~CC~50~;All-Out Shot~RCCC~210~x
+swsh8-49|Centiskorch|851|130|R|1|Sizzlipede|W||3|1|Steady Firebreathing~R~30~;Heat Blast~RRC~100~
+swsh8-46|Sizzlipede|850|80|R|0||W||2|1|Gnaw~R~10~;Ember~RC~20~
+swsh8-50|Shellder|90|70|W|0||L||2|1|Tongue Slap~W~10~;Wave Splash~WC~20~
+swsh8-55|Totodile|158|70|W|0||L||1|1|Rain Splash~W~20~
+swsh8-56|Croconaw|159|100|W|1|Totodile|L||2|1|Wave Splash~W~30~;Surf~WCC~60~
+swsh8-61|Mantine|226|110|W|0||L||1|1|Bounce~W~20~S1;Wave Splash~CCC~80~
+swsh8-60|Qwilfish|211|80|W|0||L||1|1|Collect~C~0~d1;Spike Sting~WC~30~
+swsh8-62|Mudkip|258|70|W|0||L||1|1|Mud-Slap~CC~20~;Playful Kick~WCC~30~
+swsh8-65|Clamperl|366|60|W|0||L||2|1|Bursting Bubble~C~10~
+swsh8-70|Basculin|550|80|W|0||L||1|1|Swarm the Wound~WC~30~D10
+swsh8-74|Clauncher|692|70|W|0||L||2|1|Water Gun~W~10~;Vise Grip~WC~20~
+swsh8-73|Greninja V|658|210|W|0||L||2|2|Water Drip~WC~40~;Dancing Shuriken~WWC~80~m3
+swsh8-75|Clawitzer|693|110|W|1|Clauncher|L||2|1|Snipe Shot~W~0~B50;Crabhammer~WWC~110~
+swsh8-78|Inteleon V|818|200|W|0||L||2|2|Surf~WC~40~;Aqua Bullet~WWC~120~B20
+swsh8-82|Arrokuda|846|60|W|0||L||1|1|Peck~W~10~
+swsh8-80|Chewtle|833|80|W|0||L||2|1|Bite~WC~30~
+swsh8-81|Drednaw|834|140|W|1|Chewtle|L||4|1|Hard Bite~WCC~80~u50
+swsh8-83|Barraskewda|847|120|W|1|Arrokuda|L||1|1|Pierce~W~50~
+swsh8-86|Pikachu V|25|200|L|0||F||1|2|Tail Whap~C~20~;Thunderbolt~LCC~100~
+swsh8-87|Voltorb|100|60|L|0||F||1|1|Single Shot Blast~C~30~t
+swsh8-91|Shinx|403|50|L|0||F||1|1|Gnaw~L~10~;Electric Claws~LC~20~
+swsh8-92|Luxio|404|90|L|1|Shinx|F||1|1|Electric Claws~LC~50~
+swsh8-93|Luxray|405|160|L|2|Luxio|F||0|1|Thunder Claws~LC~90~
+swsh8-95|Tynamo|602|40|L|0||F||1|1|Thunder Wave~L~0~fp;Tackle~CC~20~
+swsh8-96|Eelektrik|603|90|L|1|Tynamo|F||2|1|Lightning Ball~L~20~;Thunder~LCC~80~s20
+swsh8-98|Helioptile|694|70|L|0||F||1|1|Gnaw~C~10~;Electro Ball~LC~20~
+swsh8-99|Heliolisk|695|110|L|1|Helioptile|F||1|1|Gnaw~C~20~;Electrobullet~LC~60~B20
+swsh8-100|Charjabug|737|100|L|1|Grubbin|F||3|1|Vise Grip~CC~30~;Head Bolt~LCC~60~
+swsh12pt5-52,swsh8-102|Zeraora|807|120|L|0||F||1|1|Wild Charge~LC~70~s20
+swsh8-249,swsh8-103,swshp-SWSH219|Boltund V|836|200|L|0||F||1|2|Smash Turn~L~30~S1;Electrobullet~LLC~120~B30
+swsh8-105|Toxel|848|70|L|0||F||2|1|Ram~L~20~
+swsh8-109|Morpeko|877|80|L|0||F||1|1|Targeted Spark~LC~0~a30
+swsh8-115|Snubbull|209|70|P|0||M||1|1|Headbutt~C~10~;Bite~CCC~30~
+swsh8-117|Galarian Corsola|222|70|P|0||D|F30|1|1|Tackle~CC~30~
+swsh8-121|Munna|517|80|P|0||D|F30|2|1|Ram~C~10~
+swsh8-125|Sandygast|769|80|P|0||D|F30|3|1|Vibration~P~10~;Spooky Shot~PP~30~
+swsh8-128|Dreepy|885|60|P|0||D|F30|1|1|Infestation~P~10~r
+swsh8-129|Drakloak|886|90|P|1|Dreepy|D|F30|1|1|Spooky Shot~P~20~;U-turn~PC~30~S
+swsh8-133|Mankey|56|60|F|0||P||1|1|Scratch~F~10~
+swsh8-135|Geodude|74|80|F|0||G||3|1|Rollout~F~10~;Light Punch~CC~20~
+swsh12pt5-68,swsh8-136|Graveler|75|110|F|1|Geodude|G||4|1|Tackle~F~30~;Boulder Crush~FCC~70~
+swsh8-138|Onix|95|110|F|0||G||4|1|Guard Press~CC~30~w30;Rock Throw~FFC~90~
+swsh8-142|Makuhita|296|90|F|0||P||3|1|Lunge Out~C~10~;Hammer In~FCC~60~
+swsh12pt5-70,swsh8-144|Baltoy|343|60|F|0||G||1|1|Smack~CC~20~
+swsh8-147|Drilbur|529|60|F|0||G||2|1|Scratch~C~20~
+swsh8-146|Lucario V|448|210|F|0||P||2|2|Aura Sphere~FFC~120~
+swsh8-150|Stufful|759|70|F|0||P||2|1|Beat~C~10~;Rollout~FC~30~
+swsh8-153|Grapploct|853|130|F|1|Clobbopus|P||2|1|Lunge Out~FC~40~;Magnum Punch~FCC~90~
+swsh8-152|Clobbopus|852|80|F|0||P||2|1|Beat~F~10~;Knuckle Punch~FC~20~
+swsh8-155|Falinks|870|90|F|0||P||1|1|Invade~F~30~
+swsh8-160|Galarian Linoone|264|90|D|1|Galarian Zigzagoon|G||1|1|Rear Kick~D~30~
+swsh8-158|Tyranitar V|248|230|D|0||G||4|2|Hammer In~DCC~80~;Land Crush~DDDC~150~
+swsh8-159|Galarian Zigzagoon|263|60|D|0||G||1|1|Lick~D~10~fp
+swsh8-162|Carvanha|318|50|D|0||G||1|1|Bite~C~10~
+swsh8-163|Sharpedo|319|100|D|1|Carvanha|G||1|1|Sharp Fang~DC~70~
+swsh8-165,swshp-SWSH245|Croagunk|453|60|D|0||F||1|1|Corkscrew Punch~D~20~
+swsh8-167|Darkrai|491|110|D|0||G||2|1|Dark Cutter~DCC~90~
+swsh8-170|Zorua|570|60|D|0||G||1|1|Ram~C~10~;Rear Kick~DC~20~
+swsh8-171|Zoroark|571|120|D|1|Zorua|G||2|1|Double Claw~C~40~m2;Night Daze~DDC~100~
+swsh8-172|Vullaby|629|60|D|0||L|F30|1|1|Razor Wing~C~10~;Air Slash~DC~30~e1
+swsh8-177|Morgrem|860|90|D|1|Impidimp|G||2|1|Bite~D~20~;Crushing Blow~DD~40~fo
+swsh8-175|Yveltal|717|130|D|0||L|F30|2|1|Dark Cutter~DD~50~;Single Strike Wings~DDD~110~
+swsh8-176|Impidimp|859|70|D|0||G||1|1|Play Rough~D~10~u30
+swsh8-182|Skarmory|227|120|M|0||R|G30|1|1|Steel Wing~CC~30~w30;Slicing Blade~MMC~110~
+swsh8-183|Excadrill|530|130|M|1|Drilbur|R|G30|2|1|Metal Claw~MC~50~;Rock Tomb~MMC~120~r
+swsh8-186|Klefki|707|70|M|0||R|G30|1|1|Unlock~C~10~d2
+swsh8-188|Meltan|808|70|M|0||R|G30|1|1|Iron Intake~M~0~h30;Headbutt~CC~20~
+swsh8-191|Cufant|878|100|M|0||R|G30|3|1|Rollout~C~10~;High Horsepower~MCC~80~s20
+swsh8-192|Copperajah|879|190|M|1|Cufant|R|G30|4|1|Strength~MCC~90~;High Horsepower~MCCC~160~s30
+swsh8-195|Goomy|704|50|N|0||||1|1|Tackle~C~10~;Melt~WP~20~
+swsh8-196|Sliggoo|705|80|N|1|Goomy|||3|1|Melt~C~20~;Body Slam~WP~50~fp
+swsh8-200|Persian|53|110|C|1|Meowth|F||1|1|Pay Day~C~30~d1;Bite~CC~70~
+swsh8-199|Meowth|52|70|C|0||F||1|1|Pay Day~C~10~d1
+swsh8-202|Chansey|113|110|C|0||F||2|1|Drain Slap~CC~30~h30;Gentle Slap~CCC~70~
+swsh8-204|Kangaskhan|115|120|C|0||F||2|1|Pound~C~30~;Coordinated One-Two Punch~CCC~60~u100
+swsh8-205|Eevee|133|50|C|0||F||1|1|Continuous Steps~C~30~m0
+swsh8-210|Skitty|300|60|C|0||F||1|1|Whimsy Tackle~C~30~t
+swsh12pt5-109,swsh8-206|Snorlax|143|160|C|0||F||3|1|Heavy Impact~CCC~80~
+swsh8-212|Buneary|427|50|C|0||F||1|1|Double Kick~CC~20~m2
+swsh8-213|Lopunny|428|110|C|1|Buneary|F||1|1|Hopping Shot~CC~70~
+swsh8-215|Diggersby|660|140|C|1|Bunnelby|F||4|1|Hammer In~CCC~80~;Take Down~CCCC~150~s30
+swsh8-220|Corvisquire|822|80|C|1|Rookidee|L|F30|1|1|Fury Attack~CC~30~m3
+swsh12pt5-120,swsh8-257,swsh8-256,swsh8-217|Greedent V|820|210|C|0||F||2|2|Body Slam~CC~40~fp;Nom-Nom-Nom Incisors~CCC~120~d3
+swsh8-219|Rookidee|821|60|C|0||L|F30|1|1|Fury Attack~C~10~m3
+swsh8-223|Dubwool|832|130|C|1|Wooloo|F||2|1|Bounce~C~30~S1;Rolling Tackle~CC~70~
+swsh8-222|Wooloo|831|70|C|0||F||1|1|Knock Away~CC~20~u40
+swshp-SWSH133|Lance's Charizard V|6|220|R|0||W||3|2|Flamethrower~RRC~200~e1
+swshp-SWSH145,swshp-SWSH143|Pikachu V|25|190|L|0||F||1|2|Volt Tackle~LLC~210~s30
+swshp-SWSH174|Espeon|196|110|P|1|Eevee|D|F30|1|1|Psy Bolt~P~20~fp;Psychic~PC~10~E40
+swsh9-1|Exeggcute|102|50|G|0||R||1|1|Ram~C~10~;Seed Bomb~GC~20~
+swsh9-2|Exeggutor|103|140|G|1|Exeggcute|R||3|1|Mega Drain~GCC~70~h30;Seed Bomb~GCCC~130~
+swsh9-3|Shroomish|285|50|G|0||R||1|1|Headbutt~G~20~
+swsh12pt5gg-GG31,swsh9-6|Turtwig|387|80|G|0||R||2|1|Bite~G~10~;Headbutt Bounce~GC~20~
+swsh9-9|Burmy|412|60|G|0||R||1|1|Hang Down~CC~20~
+swsh9-15|Karrablast|588|70|G|0||R||1|1|Peck~C~10~
+swsh9-19|Magmar|126|90|R|0||W||2|1|Low Kick~CC~20~;Fiery Punch~RRC~70~
+swsh9-23|Torkoal|324|120|R|0||W||2|1|Firebreathing~CC~30~u30;Guard Press~RCC~90~w30
+swsh9-24|Chimchar|390|50|R|0||W||1|1|Ember~R~30~e1
+swsh9-25|Monferno|391|80|R|1|Chimchar|W||1|1|Flare~R~30~;Flamethrower~RC~50~e1
+swsh9-30|Staryu|120|60|W|0||L||1|1|Double Spin~C~10~m2
+swsh12pt5-33,swsh9-32|Corphish|341|70|W|0||L||2|1|Water Gun~C~10~;Crabhammer~WCC~50~
+swsh9-33|Crawdaunt|342|130|W|1|Corphish|L||3|1|Corkscrew Punch~C~30~;Crab Impact~WCC~150~e2
+swsh9-34|Snorunt|361|60|W|0||M||2|1|Ice Breath~W~0~fp;Icy Snow~WC~20~
+swsh9-35|Piplup|393|60|W|0||L||1|1|Bubble~W~10~fp
+swsh9-36|Prinplup|394|90|W|1|Piplup|L||1|1|Peck~W~30~
+swsh9-38|Buizel|418|60|W|0||L||1|1|Agility~WC~20~g
+swsh9-42|Cubchoo|613|60|W|0||M||1|1|Chilly~W~20~
+swsh9-46|Electabuzz|125|80|L|0||F||2|1|Thunder Wave~L~0~fp;Head Bolt~LC~30~
+swsh9-49|Shinx|403|40|L|0||F||0|1|Gnaw~L~10~
+swsh9-50|Luxio|404|90|L|1|Shinx|F||1|1|Thunder Shock~L~30~fp
+swsh9-53|Clefairy|35|60|P|0||M||1|1|Pound~C~10~;Magical Shot~PC~30~
+swsh9-55|Starmie|121|90|P|1|Staryu|D|F30|0|1|Psychic~P~10~E30;Power Gem~P~60~
+swsh9-56|Mewtwo|150|130|P|0||D|F30|2|1|Life Sucker~P~20~h20;Psyburn~PPC~110~
+swsh9-57,swsh9-159|Granbull V|210|210|P|0||M||2|2|Chomp~CC~30~C10;Bull Dash~PPC~190~s30
+swsh9-58|Baltoy|343|50|P|0||D|F30|1|1|Triple Spin~CC~20~m3
+swsh12pt5gg-GG28,swsh9-60|Duskull|355|60|P|0||D|F30|1|1|Perplex~P~10~fc
+swsh9-72|Hitmontop|237|100|F|0||P||1|1|Spinning Draw~C~20~d1;Cyclone Kick~FFC~100~
+swsh9-73|Nosepass|299|90|F|0||G||4|1|Ram~C~20~
+swsh9-74|Trapinch|328|60|F|0||G||1|1|Rising Lunge~F~10~u10
+swsh9-75|Vibrava|329|90|F|1|Trapinch|G||1|1|Razor Wing~F~30~
+swsh12pt5gg-GG26,swsh12pt5-71,swsh9-78|Riolu|447|60|F|0||P||1|1|Low Kick~FF~50~
+swsh9-80|Throh|538|120|F|0||P||3|1|Lunge Out~CC~30~;Seismic Toss~FFC~110~
+swsh9-81|Sawk|539|90|F|0||P||1|1|Sweep the Leg~F~30~fo
+swsh9-82|Golett|622|100|F|0||G||4|1|Mud-Slap~F~10~;Pound~FC~20~
+swsh9-86|Sneasel|215|70|D|0||G||1|1|Scratch~D~10~;Slash~CC~20~
+swsh9-90|Purrloin|509|60|D|0||G||1|1|Surprise Attack~CC~30~t
+swsh9-93|Morgrem|860|90|D|1|Impidimp|G||1|1|Smash Kick~D~30~;Pierce~DC~50~
+swsh9-102|Klink|599|50|M|0||R|G30|1|1|Vise Grip~M~10~;Spinning Attack~MC~20~
+swsh9-103|Klang|600|90|M|1|Klink|R|G30|2|1|Beam~M~20~;Guard Press~MCC~70~w30
+swsh9-107|Gible|443|70|N|0||||1|1|Gnaw~WF~30~
+swsh9-108|Gabite|444|90|N|1|Gible|||1|1|Dragon Claw~WF~70~
+swsh9-111|Fraxure|611|100|N|1|Axew|||2|1|Sharp Fang~C~30~;Dragon Claw~FM~60~
+swsh9-112|Haxorus|612|170|N|2|Fraxure|||2|1|Slash~C~60~;Wild Axe~FM~160~s30
+swsh9-115|Farfetch'd|83|80|C|0||L|F30|1|1|Leek Lash~CC~20~D10
+swsh12pt5-110,swsh9-117|Starly|396|60|C|0||L|F30|1|1|Claw~C~30~t
+swsh9-118|Staravia|397|90|C|1|Starly|L|F30|1|1|Wing Attack~CC~50~
+swsh9-120|Bidoof|399|70|C|0||F||2|1|Rollout~CC~30~
+swsh9-125|Cinccino|573|90|C|1|Minccino|F||1|1|Slap~C~40~;Triple Axel~CC~50~m3
+swsh10-19,swshp-SWSH220|Rowlet|722|60|G|0||R||1|1|Jump On~C~10~u10
+swsh10-41,swshp-SWSH222|Oshawott|501|70|W|0||L||1|1|Beat~C~10~
+swsh10-3|Hisuian Electrode|101|90|G|1|Hisuian Voltorb|R||1|1|Triple Draw~~0~d3;Irritated Bomb~~50~
+swsh10-4|Scyther|123|90|G|0||R||1|1|Blinding Scythe~C~20~
+swsh10-5|Scyther|123|80|G|0||R||1|1|Quick Blow~CC~30~u30
+swsh10-6|Yanma|193|60|G|0||R||0|1|Speed Dive~G~20~
+swsh12pt5-10,swsh10-9|Kricketot|401|60|G|0||R||1|1|Trip Over~G~10~u20
+swsh10-15|Petilil|548|50|G|0||R||1|1|Spin Turn~G~10~S
+swsh10-20|Dartrix|723|90|G|1|Rowlet|R||1|1|Flap~C~30~;Razor Wing~CCC~60~
+swsh10-21|Ponyta|77|60|R|0||W||1|1|Flame Tail~R~20~
+swsh10-24|Quilava|156|90|R|1|Cyndaquil|W||1|1|Tackle~C~20~;Flare~CC~40~
+swsh10-35|Barboach|339|60|W|0||L||1|1|Rain Splash~WCC~40~
+swsh10-42|Dewott|502|90|W|1|Oshawott|L||1|1|Razor Shell~C~20~u20
+swsh10-47|Bergmite|712|70|W|0||M||2|1|Icicle~WCC~40~
+swsh10-58|Misdreavus|200|60|P|0||D|F30|1|1|Mumble~C~10~
+swsh10-60|Ralts|280|70|P|0||D|F30|1|1|Teleportation Burst~P~10~S
+swsh10-61|Kirlia|281|90|P|1|Ralts|D|F30|1|1|Teleportation Burst~P~30~S
+swsh10-63|Drifloon|425|60|P|0||D|F30|1|1|Triple Spin~P~10~m3
+swsh10-76,swshp-SWSH274|Cranidos|408|90|F|1|Unidentified Fossil|G||2|1|Ram~F~20~;Stone Edge~FF~40~u40
+swsh10-79|Hippopotas|449|100|F|0||G||4|1|Mud-Slap~FC~30~;Rolling Tackle~FCCC~90~
+swsh10-80|Hippowdon|450|150|F|1|Hippopotas|G||4|1|Bite~FCC~80~;Sand Breath~FCCC~180~e2
+swsh10-85|Kleavor|900|140|F|1|Scyther|G||2|1|Rout~CC~10~O30;Rocky Tackle~FCC~150~s50
+swsh10-88|Hisuian Qwilfish|211|80|D|0||F||1|1|Ram~C~10~;Rolling Tackle~DC~30~
+swsh10-89|Hisuian Qwilfish|211|80|D|0||F||2|1|Spiny Rush~~10~m0
+swsh10-92|Hisuian Sneasel|215|70|D|0||F||1|1|Scratch~C~10~;Claw Slash~DC~30~
+swsh12pt5gg-GG33,swsh10-95|Poochyena|261|60|D|0||G||1|1|Gnaw~C~10~;Slight Intrusion~CC~30~s10
+swsh10-103|Nickit|827|60|D|0||G||1|1|Rear Kick~C~10~
+swsh10-109|Shieldon|410|100|M|1|Unidentified Fossil|R|G30|3|1|Hard Headbutt~MC~30~g;Confront~MMC~100~
+swsh10-111|Bronzor|436|60|M|0||R|G30|1|1|Metal Press~MC~20~fp
+swsh12pt5-91,swsh10-115|Pawniard|624|60|M|0||R|G30|1|1|Reckless Charge~M~30~s10
+swsh10tg-TG23,swsh10-178,swsh10-117|Garchomp V|445|200|N|0||||0|2|Dragon Claw~WFC~120~;Sonic Strike~WFFC~0~e3,a220
+swsh10-123|Ursaring|217|130|C|1|Teddiursa|F||3|1|Continuous Slap~C~40~m0;Strength~CCC~100~
+swsh10-125|Stantler|234|100|C|0||F||2|1|Guard Press~CC~30~w30
+swsh10-127|Glameow|431|60|C|0||F||1|1|Fake Out~CC~20~fp
+swsh10-128|Purugly|432|110|C|1|Glameow|F||2|1|Body Slam~C~30~fp;Slashing Claw~CCC~100~
+swsh10-129|Chatot|441|70|C|0||L|F30|1|1|Collect~C~0~d1;Jabber On~C~30~r
+swsh10-131|Rufflet|627|70|C|0||L|F30|1|1|Claw~C~30~t
+pgo-1,swshp-SWSH231|Bulbasaur|1|70|G|0||R||2|1|Vine Whip~G~10~;Razor Leaf~GC~20~
+pgo-6|Spinarak|167|60|G|0||R||1|1|Poison Sting~G~10~fk
+pgo-13|Numel|322|80|R|0||W||3|1|Tackle~RC~20~;Stomp~RRC~50~u50
+pgo-15,swshp-SWSH233|Squirtle|7|70|W|0||L||1|1|Water Gun~W~20~
+pgo-16|Wartortle|8|90|W|1|Squirtle|L||2|1|Water Gun~W~30~;Hydro Pump~CCC~50~T10W
+pgo-23|Lapras|131|120|W|0||L||2|1|Ice Beam~W~20~fp;Surf~WWC~110~
+swsh12pt5-160,pgo-28|Pikachu|25|70|L|0||F||1|1|Wild Charge~LLC~90~s30
+pgo-32|Natu|177|50|P|0||D|F30|1|1|Nap~C~0~h20;Peck~PC~20~
+pgo-37|Larvitar|246|60|F|0||G||1|1|Rock Smash~C~10~u10
+pgo-41|Alolan Rattata|19|40|D|0||G||1|1|Hyper Fang~CC~50~t
+pgo-44|Steelix|208|180|M|1|Onix|R|G30|4|1|Body Slam~CCC~70~fp;Iron Buster~MCCC~170~x
+pgo-45|Meltan|808|70|M|0||R|G30|2|1|Thunder Shock~CC~20~fp
+pgo-46|Melmetal|809|160|M|1|Meltan|R|G30|4|1|Headbutt~CC~60~;Swinging Smash~MCC~30~n2.90
+pgo-76,pgo-49,swshp-SWSH235|Dragonite V|149|230|N|0||||2|2|Hyper Beam~WL~60~jo;Buster Tail~WLC~160~
+pgo-56|Aipom|190|60|C|0||F||1|1|Bustle~C~0~g;Slap~CCC~30~
+pgo-59|Bidoof|399|70|C|0||F||2|1|Take Down~CCC~50~s10
+pgo-62|Tranquill|520|80|C|1|Pidove|L|F30|1|1|Aerial Ace~C~20~u20;Flap~CC~30~
+pgo-63|Unfezant|521|140|C|2|Tranquill|L|F30|1|1|Gust~C~30~;Hurricane Wing~CC~70~m4
+swsh11-1|Oddish|43|50|G|0||R||1|1|Ram~GC~30~
+swsh11-2|Gloom|44|80|G|1|Oddish|R||2|1|Absorb~GC~30~h30
+swsh12pt5gg-GG32,swsh11-4|Paras|46|70|G|0||R||1|1|Absorb~GC~20~h10
+swsh11-11|Seedot|273|50|G|0||R||1|1|Absorb~G~10~h10
+swsh11-16|Phantump|708|70|G|0||R||2|1|Hook~C~10~
+swsh11-18|Blipbug|824|50|G|0||R||1|1|Gnaw~GC~30~
+swsh11-19|Dottler|825|80|G|1|Blipbug|R||2|1|Barrier Attack~GC~30~w30
+swsh11-23|Torkoal|324|110|R|0||W||2|1|Stampede~RC~30~;Flamethrower~RCCC~130~e1
+swsh11-25|Lampent|608|80|R|1|Litwick|W||1|1|Flickering Glow~R~20~fo
+swsh11-30|Poliwag|60|60|W|0||L||1|1|Splashing Dodge~W~10~g
+swsh11-31|Poliwhirl|61|90|W|1|Poliwag|L||2|1|Light Punch~CC~30~;Double Smash~WCC~50~m2
+swsh12pt5-29,swsh11-33|Seel|86|70|W|0||L||1|1|Headbutt~W~10~;Rain Splash~WC~20~
+swsh11-35|Horsea|116|50|W|0||L||1|1|Reverse Thrust~W~10~S
+swsh11-39|Shellos|422|70|W|0||L||2|1|Rain Splash~C~10~;Surf~CCC~30~
+swsh11-41|Lumineon|457|90|W|1|Finneon|L||1|1|Swim Freely~W~10~g;Waterfall~WWC~120~
+swsh11-42|Snover|459|80|W|0||M||3|1|Corkscrew Punch~W~10~;Icicle Missile~WWC~60~
+swsh11-43|Abomasnow|460|140|W|1|Snover|M||4|1|Icicle Punch~WC~50~;Double-Edge~WWC~160~s30
+swsh11-44|Hisuian Basculin|550|50|W|0||L||1|1|Surprise Attack~~40~t
+swsh11-46|Ducklett|580|60|W|0||L|F30|1|1|Rain Splash~W~20~
+swsh11-54|Electrike|309|60|L|0||F||1|1|Zap Kick~L~10~;Thunder Fang~CC~20~fp
+swsh11-72|Shuppet|353|60|P|0||D|F30|1|1|Tongue Slap~PP~30~
+swsh11-75|Hisuian Zorua|570|60|P|0||D|F30|1|1|Collect~~0~d1;Mumble~P~10~
+swsh11-77|Inkay|686|60|P|0||D|F30|1|1|Fickle Attack~P~30~t
+swsh11-86|Machop|66|70|F|0||P||2|1|Punch~F~20~
+swsh11-87|Machoke|67|100|F|1|Machop|P||2|1|Strength~F~30~;Seismic Toss~FF~50~
+swsh11-89|Rhyhorn|111|100|F|0||G||3|1|Take Down~FCC~70~s20
+swsh11-90|Rhydon|112|120|F|1|Rhyhorn|G||3|1|Horn Drill~F~30~;Take Down~FCCC~120~s30
+swsh11-92,swsh11-180,swsh11-179|Aerodactyl V|142|210|F|0||G||1|2|Bite~FC~40~;Rock Crush~FCC~120~jo
+swsh11-95|Gligar|207|60|F|0||G||1|1|Cyclone Pincers~F~10~m4
+swsh11-97|Makuhita|296|80|F|0||P||3|1|Fake Out~FC~20~fp
+swsh11-98|Hariyama|297|140|F|1|Makuhita|P||3|1|Shove~FC~40~fp;Muscular Slap~FCC~100~R
+swsh11-99|Meditite|307|70|F|0||P||1|1|Focus Fist~F~30~t
+swsh11-103|Mienfoo|619|60|F|0||P||1|1|Chop~F~10~;Spiral Kick~FC~30~
+swsh11-104|Mienshao|620|90|F|1|Mienfoo|P||1|1|Pound~F~30~;Double Smash~FC~70~m2
+swsh11-105|Landorus|645|120|F|0||G||1|1|Slap Push~C~20~;Smashing Edge~FFC~130~e2
+swsh11-106|Binacle|688|70|F|0||G||2|1|Mud-Slap~F~10~;Slash~CC~20~
+swsh11-109|Rockruff|744|60|F|0||G||1|1|Double Draw~F~0~d2;Rear Kick~FCC~30~
+swsh11-114|Murkrow|198|60|D|0||L|F30|1|1|Peck~C~10~;Wing Attack~DC~30~
+swsh11-125|Bronzor|436|70|M|0||R|G30|2|1|Spinning Attack~C~10~
+swsh11-132|Goomy|704|60|N|0||||2|1|Tackle~C~10~;Melt~WM~30~
+swsh11-133|Hisuian Sliggoo|705|90|N|1|Goomy|||3|1|Rigidify~~0~w50;Gentle Slap~WM~40~
+swsh11-138|Lickitung|108|110|C|0||F||4|1|Drool~CC~30~
+swsh11-139|Lickilicky|463|140|C|1|Lickitung|F||4|1|Tongue Slap~CC~50~;Heavy Impact~CCCC~130~
+swsh11-150|Skwovet|819|60|C|0||F||1|1|Gnaw~C~20~
+swsh12-1|Venonat|48|60|G|0||R||1|1|Tackle~G~20~
+swsh12-3|Spinarak|167|60|G|0||R||1|1|Bug Bite~GC~30~
+swsh12pt5-7,swsh12-5|Sunkern|191|40|G|0||R||1|1|Seed Bomb~CC~20~
+swsh12-9|Petilil|548|50|G|0||R||1|1|Ram~C~10~;Flop~CC~20~
+swsh12-11|Foongus|590|50|G|0||R||1|1|Ram~C~10~
+swsh12-17|Vulpix|37|70|R|0||W||1|1|Jump On~R~10~u20
+swsh12-19|Growlithe|58|90|R|0||W||3|1|Flare~C~10~;Ram~RC~20~
+swsh12-21|Ponyta|77|70|R|0||W||1|1|Take Down~RC~50~s10
+swsh12-28|Fletchinder|662|80|R|1|Fletchling|W||1|1|Steady Firebreathing~R~30~
+swsh12-29|Talonflame|663|140|R|2|Fletchinder|W||1|1|Quick Dive~R~0~a50;Merciless Strike~R~80~H80
+swsh12-41|Snorunt|361|60|W|0||M||1|1|Collect~C~0~d1;Icy Snow~WC~20~
+swsh12-47|Dewpider|751|60|W|0||L||1|1|Hook~WC~30~
+swsh12-51|Chinchou|170|60|L|0||F||1|1|Lightning Ball~L~10~;Gentle Slap~LL~20~
+swsh12-52|Lanturn|171|120|L|1|Chinchou|F||2|1|Ram~L~30~;Strong Volt~LLC~160~e2
+swsh12-56|Zeraora|807|110|L|0||F||0|1|Battle Claw~L~30~V30;Mach Bolt~LCC~80~
+swsh12-57,swsh12-175,swshp-SWSH280|Regieleki V|894|200|L|0||F||1|2|Switching Bolt~L~30~S;Lightning Wall~LCC~100~w100
+swsh12-63|Misdreavus|200|60|P|0||D|F30|1|1|Confuse Ray~P~10~fc
+swsh12-76|Solosis|577|40|P|0||D|F30|1|1|Ram~CC~20~
+swsh12-79|Elgyem|605|60|P|0||D|F30|1|1|Headbutt~P~20~
+swsh12-81|Espurr|677|60|P|0||D|F30|1|1|Mumble~P~10~;Gentle Slap~CC~20~
+swsh12-83|Swirlix|684|60|P|0||M||1|1|Flop~P~10~;Tackle~CC~20~
+swsh12-84|Slurpuff|685|120|P|1|Swirlix|M||2|1|Draining Kiss~CC~30~h30;Magical Shot~PCC~100~
+swsh12-87|Dreepy|885|60|P|0||D|F30|1|1|Reckless Charge~P~30~s10
+swsh12-88|Drakloak|886|90|P|1|Dreepy|D|F30|1|1|Spooky Shot~P~40~
+swsh12-91|Phanpy|231|80|F|0||G||2|1|Knock Away~F~10~u20
+swsh12-98|Hawlucha|701|80|F|0||L|F30|1|1|Allure~C~0~d2;Acrobatics~FC~30~n2.20
+swsh12-99|Sandygast|769|80|F|0||G||3|1|Corner~F~10~r
+swsh12-103|Zubat|41|40|D|0||F||0|1|Bite~D~10~
+swsh12-104|Golbat|42|70|D|1|Zubat|F||0|1|Bite~D~30~
+swsh12-109|Croagunk|453|80|D|0||F||2|1|Corkscrew Punch~DC~30~
+swsh12-111|Sandile|551|70|D|0||G||2|1|Bite~CC~30~
+swsh12-112|Krokorok|552|100|D|1|Sandile|G||3|1|Crunch~DCC~60~fo
+swsh12pt5-90,swsh12-118|Metang|375|100|M|1|Beldum|R|G30|2|1|Bullet Punch~MC~30~n2.30
+swsh12-121|Ferroseed|597|60|M|0||R|G30|2|1|Tackle~M~10~;Rolling Tackle~MC~20~
+swsh12-122|Ferrothorn|598|130|M|1|Ferroseed|R|G30|2|1|Spinning Attack~MC~50~;Whip Smash~MMC~130~
+swsh12-124|Klang|600|90|M|1|Klink|R|G30|3|1|Gear Grind~MCC~80~m2
+swsh12-129|Dratini|147|70|N|0||||2|1|Slam~CC~30~m2
+swsh12-130|Dragonair|148|100|N|1|Dratini|||2|1|Wrap~CC~30~fp;Surf~WLC~80~
+swsh12-132|Noibat|714|60|N|0||||1|1|Flap~C~10~;Glide~PD~30~
+swsh12-142|Swablu|333|50|C|0||L|F30|1|1|Continuous Spin~C~20~m0
+swsh12-144|Buneary|427|60|C|0||F||1|1|Try Bouncing~C~30~t
+swsh12-145|Lopunny|428|110|C|1|Buneary|F||1|1|Smash Kick~C~30~;Double Kick~CCC~100~m2
+swsh12-146|Archen|566|80|C|1|Unidentified Fossil|L|F30|1|1|Flap~C~30~;Claw Slash~CCC~80~
+swsh12-148|Rufflet|627|70|C|0||L|F30|1|1|Jump On~CC~10~u30
+swsh12-150|Fletchling|661|40|C|0||L|F30|0|1|Peck~C~10~
+swshp-SWSH153|Pikachu|25|60|L|0||F||1|1|Thunder Shock~LL~30~fp
+swshp-SWSH252|Infernape V|392|200|R|0||W||0|2|Meteor Punch~C~30~m0;Bright Flame~RRC~200~e2
+swsh12pt5-53,swshp-SWSH263|Zeraora V|807|210|L|0||F||1|2|Claw Slash~LC~50~;Thunderous Bolt~LLC~190~x
+swshp-SWSH266|Deoxys V|386|210|P|0||D|F30|2|2|Psychic~PC~30~E30;Power Edge~PPC~140~
+swsh12pt5-1|Oddish|43|50|G|0||R||1|1|Leaf Boomerang~C~10~m2
+swsh12pt5-3|Bellossom|182|120|G|2|Gloom|R||1|1|Flower Spin~GC~80~m3,S
+swsh12pt5-4|Tangela|114|80|G|0||R||2|1|Beat~C~10~;Vine Whip~GGC~60~
+swsh12pt5-5|Tangrowth|465|150|G|1|Tangela|R||4|1|Suctioning Vines~GC~50~h30;Hammer In~GGC~130~
+swsh12pt5-9|Yanmega|469|130|G|1|Yanma|R||0|1|Shoot Through~C~20~B20;Jet Wing~GGC~160~x
+swsh12pt5-24|Larvesta|636|80|R|0||W||3|1|Live Coal~R~20~
+swsh12pt5-25|Volcarona|637|130|R|1|Larvesta|W||2|1|Will-O-Wisp~R~40~;Volcanic Heat~RC~120~x
+swsh12pt5-31|Wailmer|320|120|W|0||L||3|1|Nap~C~0~h30;Water Gun~CCC~70~
+swsh12pt5-32|Wailord|321|220|W|1|Wailmer|L||4|1|Bubble Drain~CCC~80~h30;Heavy Impact~WWCCC~180~
+swsh12pt5-40|Shinx|403|60|L|0||F||1|1|Thunder Jolt~L~30~s10
+swsh12pt5-49|Helioptile|694|70|L|0||F||1|1|Static Shock~L~10~;Rear Kick~CC~20~
+swsh12pt5-50|Heliolisk|695|120|L|1|Helioptile|F||1|1|Static Shock~L~30~;Wild Charge~LCC~150~s50
+swsh12pt5-57|Exeggcute|102|60|P|0||D|F30|1|1|Psy Bolt~PC~20~fp
+swsh12pt5-72|Pancham|674|70|F|0||P||2|1|Chop~CC~30~
+swsh12pt5-77|Purrloin|509|60|D|0||G||1|1|Fury Swipes~C~10~m3
+swsh12pt5-78|Liepard|510|100|D|1|Purrloin|G||1|1|Fury Swipes~CC~40~m3;Claw Slash~DDC~110~
+swsh12pt5-80|Pangoro|675|140|D|1|Pancham|G||3|1|Corkscrew Punch~DC~60~;Wild Tackle~DDC~160~s30
+swsh12pt5-81|Skrelp|690|60|D|0||F||1|1|Tackle~D~10~;Melt~DC~20~
+swsh12pt5-84|Galarian Meowth|52|70|M|0||R|G30|1|1|Fasten Claws~M~10~u20
+swsh12pt5-85|Galarian Perrserker|863|120|M|1|Galarian Meowth|R|G30|2|1|Sharp Claws~MC~30~u60;Slash~MCC~90~
+swsh12pt5-87|Aron|304|70|M|0||R|G30|2|1|Ram~M~10~;Slight Intrusion~CC~30~s10
+swsh12pt5-92|Pawniard|624|70|M|0||R|G30|1|1|Pierce~M~20~
+swsh12pt5-93|Bisharp|625|110|M|1|Pawniard|R|G30|1|1|Spike Draw~C~20~d2;Power Edge~MC~70~
+swsh12pt5-117|Yungoos|734|70|C|0||F||1|1|Sharp Fang~C~20~
+swsh12pt5-121|Wooloo|831|70|C|0||F||1|1|Rolling Rollout~C~30~m0
+swshp-SWSH285|Pikachu V|25|200|L|0||F||1|2|Pika Drive~LLC~200~x
+swshp-SWSH304|Arcanine|59|130|R|1|Growlithe|W||3|1|Sun-Drenched Tackle~RRC~160~x
+sm115-1|Caterpie|10|60|G|0||R||1|1|Tackle~G~10~
+sm3-1|Caterpie|10|50|G|0||R||1|1|Surprise Attack~G~20~t
+sm1-1|Caterpie|10|50|G|0||R||1|1|Nap~C~0~h20;Gnaw~CC~20~
+sm9-3|Weedle|13|50|G|0||R||1|1|Reckless Charge~C~20~s10
+sm115-2|Metapod|11|90|G|1|Caterpie|R||2|1|Tackle~GC~30~
+sm2-1|Bellsprout|69|60|G|0||R||1|1|Vine Whip~GC~30~
+sm5-1|Exeggcute|102|50|G|0||R||1|1|Continuous Eggsplosion~G~20~m0
+sm8-1|Tangela|114|80|G|0||R||2|1|Gentle Slap~CC~20~;Bind~GCC~40~fp
+sm115-3|Butterfree|12|130|G|2|Metapod|R||1|1|Gust~GC~80~
+det1-4|Charmander|4|60|R|0||W||1|1|Reckless Charge~C~20~s10
+sm2-2|Weepinbell|70|80|G|1|Bellsprout|R||2|1|Muddy Acid~GC~40~fo
+sm3-2|Metapod|11|80|G|1|Caterpie|R||2|1|Ram~G~20~;Shed Skin~CC~0~h40
+sm5-2|Yanma|193|70|G|0||L|F20|1|1|Super Speed~CC~20~g
+sm115-4,sm9-6|Paras|46|70|G|0||R||1|1|Scratch~C~10~;Slash~GC~20~
+det1-5|Charizard|6|180|R|2|Charmeleon|W||3|1|Slash~RCC~70~;Wild Tackle~RCCC~180~s50
+sm115-5|Scyther|123|100|G|0||R||1|1|Slash~G~10~;Sharp Scythe~GC~30~
+sm8-4|Pinsir|127|110|G|0||R||2|1|Grip and Squeeze~G~20~r;Hammer In~CCC~70~
+sm2-4|Petilil|548|50|G|0||R||1|1|Blot~C~10~h10
+sm75-4|Torchic|255|60|R|0||W||1|1|Singe~C~0~fb
+sm1-4|Paras|46|60|G|0||R||1|1|Scratch~GC~30~
+sm115-7|Charmander|4|70|R|0||W||1|1|Gnaw~R~10~;Flare~RC~20~
+det1-8|Magikarp|129|30|W|0||L||1|1|Hold Still~W~0~h10
+sm115-8|Charmeleon|5|100|R|1|Charmander|W||1|1|Slash~RC~30~;Flamethrower~RRC~80~
+sm5-7|Turtwig|387|80|G|0||R||2|1|Tackle~CC~20~;Razor Leaf~GGC~50~
+sm7-1|Bellsprout|69|60|G|0||R||1|1|Blot~GC~20~h10
+sma-SV2,smp-SM22,sm1-9|Rowlet|722|60|G|0||R||1|1|Tackle~C~10~;Leafage~GC~20~
+sm3-7|Tangela|114|80|G|0||R||2|1|Bind Down~G~10~r
+sm8-6|Chikorita|152|70|G|0||R||1|1|Mini Drain~G~10~h10
+sm9-8|Exeggcute|102|50|G|0||R||1|1|Bullet Seed~G~10~m4
+sm12-7|Sunkern|191|50|G|0||R||1|1|Leech Seed~G~10~h10
+sm5-8|Grotle|388|110|G|1|Turtwig|R||4|1|Mega Drain~GC~30~h30;Razor Leaf~GGGC~80~
+smp-SM01|Rowlet|722|50|G|0||R||1|1|Fury Attack~G~10~m3
+sm11-2|Yanma|193|70|G|0||R||1|1|Tackle~C~10~;Cutting Wind~CC~20~
+sm1-7|Surskit|283|50|G|0||R||1|1|Quick Attack~C~10~u10
+sm115-10|Magmar|126|90|R|0||W||2|1|Fire Punch~RR~50~
+sm35-1|Bulbasaur|1|70|G|0||R||2|1|Razor Leaf~GC~30~
+smp-SM02|Litten|725|60|R|0||W||1|1|Combustion~RC~30~
+sm115-11|Psyduck|54|60|W|0||G||1|1|Headache~W~20~
+sm11-3|Yanmega|469|120|G|1|Yanma|R||1|1|Tackle~CC~50~;Air Slash~CCC~100~e1
+sma-SV3,sm1-10|Dartrix|723|80|G|1|Rowlet|R||1|1|Sharp Blade Quill~C~0~a20;Leaf Blade~GCC~50~u20
+sm3-9|Ledyba|165|60|G|0||R||1|1|Agility~G~10~g
+sm5-10|Cherubi|420|50|G|0||R||1|1|Surprise Attack~G~30~t
+smp-SM81,smp-SM76,smp-SM04|Pikachu|25|70|L|0||F|M20|1|1|Thunder Wave~L~0~fp;Electro Ball~LCC~50~
+sm115-13,sm9-28|Staryu|120|50|W|0||G||1|1|Numbing Water~C~10~fp
+sm9-12|Charmander|4|70|R|0||W||1|1|Ember~R~30~e1
+smp-SM55,sm1-11|Decidueye|724|140|G|2|Dartrix|R||1|1|Leaf Blade~G~30~u30;Brave Bird~GCC~120~s20
+sm35-4|Shroomish|285|60|G|0||R||1|1|Absorb~CC~20~h20
+sm10-5|Oddish|43|50|G|0||R||1|1|Stun Spore~C~0~fp;Seed Bomb~GC~20~
+sm2-12|Lampent|608|80|R|1|Litwick|W||1|1|Will-O-Wisp~R~30~
+sm75-12|Litten|725|60|R|0||W||1|1|Fury Swipes~R~10~m3
+smp-SM06|Rockruff|744|60|F|0||G||1|1|Tackle~C~10~;Rock Throw~FC~20~
+sm115-15|Magikarp|129|30|W|0||L||1|1|Splash~C~10~
+sm6-7|Spewpa|665|70|G|1|Scatterbug|R||2|1|String Shot~G~20~fp
+sm7-8|Treecko|252|70|G|0||R||1|1|Smack~G~10~;Tail Whap~GC~20~
+sm10-6|Oddish|43|60|G|0||R||1|1|Hook~G~10~
+sm12-13|Kricketot|401|60|G|0||R||1|1|Collect~C~0~d1;Bug Bite~G~10~
+sm8-12|Hoppip|187|40|G|0||L|F20|1|1|Tackle~G~20~
+sm3-12|Pansage|511|70|G|0||R||1|1|Vine Whip~G~10~
+det1-15|Snubbull|209|70|Y|0||M|D20|2|1|Play Rough~CC~10~u30
+sm1-13|Grubbin|736|70|G|0||R||2|1|Vice Grip~CC~20~
+smp-SM07|Pikipek|731|60|C|0||L|F20|1|1|Nosedive~CC~40~s20
+sm5-16|Dewpider|751|60|G|0||R||1|1|Bubble~G~10~fp
+sm7-9|Grovyle|253|80|G|1|Treecko|R||1|1|Leaf Blade~G~20~u40
+sm115-17|Lapras|131|120|W|0||G||2|1|Aqua Wave~WWC~80~
+smp-SM08|Litten|725|60|R|0||W||1|1|Collect~C~0~d1;Scratch~RC~20~
+sm12-15|Deerling|585|60|G|0||R||1|1|Tackle~G~20~
+det1-16|Lickitung|108|100|C|0||F||3|1|Continuous Lick~CC~20~m0
+sm4-8|Shelmet|616|60|G|0||R||3|1|Absorb~G~10~h10
+sm9-17|Ponyta|77|70|R|0||W||1|1|Live Coal~R~10~;Stomp~RR~10~u30
+sm115-18|Vaporeon|134|120|W|1|Eevee|G||3|1|Water Gun~WC~30~;Bubble Drain~WWC~80~h30
+sm75-15|Horsea|116|40|W|0||G||1|1|Splatter~W~0~a20
+sm3-14|Dewpider|751|60|G|0||R||1|1|Ambush~G~10~u10
+sma-SV9,sm75-25|Wooper|194|70|W|0||G||1|1|Ram~C~10~;Rain Splash~WC~20~
+sm4-10|Skiddo|672|70|G|0||R||1|1|Seed Bomb~CC~20~
+sm2-17|Turtonator|776|110|R|0||W||3|1|Body Slam~CC~30~fp;Heat Blast~RRC~90~
+sm12-17|Rowlet|722|50|G|0||R||1|1|Hide and Seek~G~0~g;Tackle~CC~30~
+sm7-12|Seedot|273|60|G|0||R||2|1|Stampede~CC~30~
+sm8-15|Pineco|204|60|G|0||R||2|1|Continuous Headbutt~C~20~m0
+sm115-19|Pikachu|25|70|L|0||F|M20|1|1|Quick Attack~L~10~;Electro Ball~LLC~60~
+sm5-20|Chimchar|390|40|R|0||W||0|1|Flare~R~20~
+sm11-10|Dwebble|557|70|G|0||R||2|1|Dig Claws~C~10~
+sm12-18|Rowlet|722|60|G|0||R||1|1|Skill Dive~G~0~a10
+sm9-20|Litten|725|60|R|0||W||1|1|Fasten Claws~C~10~u10
+sm5-21|Chimchar|390|60|R|0||W||1|1|Fury Swipes~C~10~m3
+sm6-13|Heatran|485|130|R|0||W||3|1|Guard Press~RC~30~w30;Boiling Impact~RRC~130~e2
+sm115-21|Voltorb|100|50|L|0||F|M20|1|1|Lightning Ball~L~20~
+sm4-13|Numel|322|80|R|0||W||3|1|Continuous Headbutt~RC~30~m0
+sm6-14|Fennekin|653|60|R|0||W||1|1|Ember~R~30~e1
+sm11-12|Karrablast|588|70|G|0||R||2|1|Take Down~C~20~s10
+sm10-13|Bellsprout|69|50|G|0||R||1|1|Razor Leaf~G~20~
+sm3-18a,sm3-18|Charmander|4|70|R|0||W||1|1|Scratch~C~10~;Flame Tail~RC~20~
+sm7-15|Surskit|283|50|G|0||R||1|1|Bubble~C~0~fp
+sm115-22|Electrode|101|100|L|1|Voltorb|F|M20|1|1|Lightning Ball~L~30~;Electroblast~LCC~60~n2.30
+sm6-15|Fennekin|653|70|R|0||W||1|1|Live Coal~R~10~;Rear Kick~RC~20~
+sm1-21|Growlithe|58|80|R|0||W||2|1|Take Down~RCC~60~s20
+sm75-19|Magikarp|129|30|W|0||L||1|1|Water Splash~W~10~u10
+sm6-16|Braixen|654|90|R|1|Fennekin|W||2|1|Flare~R~20~;Flamethrower~RRC~80~e1
+sm9-23|Squirtle|7|70|W|0||G||1|1|Tackle~C~10~;Rain Splash~WC~20~
+sm3-19|Charmeleon|5|90|R|1|Charmander|W||2|1|Claw Slash~CC~30~;Heat Blast~RRC~70~
+sm4-15|Staryu|120|60|W|0||G||1|1|Spinning Attack~C~10~
+smp-SM15|Zygarde|718|130|F|0||G||3|1|Pulse Blast~FCC~60~;Land's Wrath~FFFC~130~
+sm35-12|Larvesta|636|80|R|0||W||3|1|Flare~RC~30~
+sm9-24|Wartortle|8|90|W|1|Squirtle|G||2|1|Tackle~CC~30~;Waterfall~WWC~70~
+sm5-25|Salandit|757|70|R|0||W||1|1|Live Coal~R~10~;Combustion~RC~30~
+smp-SM23,sm1-24|Litten|725|70|R|0||W||1|1|Bite~R~10~;Flare~RC~20~
+sm6-18|Litleo|667|70|R|0||W||2|1|Headbutt~CC~20~
+sm12-24|Rapidash|78|100|R|1|Ponyta|W||0|1|Overrun~R~30~B30;Flame Tail~RC~60~
+sm115-25|Ekans|23|60|P|0||P||1|1|Wrap~P~10~fo
+sm35-14|Reshiram|643|130|R|0||W||3|1|Outrage~CC~20~C10;Scorching Breath~RRC~130~x
+sm3-22|Pansear|513|70|R|0||W||1|1|Flare~R~10~
+sma-SV16,sm7-63|Shuppet|353|60|P|0||D|F20|1|1|Headbutt~C~10~;Will-O-Wisp~PC~20~
+sm1-25|Torracat|726|90|R|1|Litten|W||2|1|Fury Swipes~R~20~m3;Flamethrower~RRC~90~e1
+sm75-22|Totodile|158|60|W|0||G||1|1|Leer~C~0~fp;Fury Swipes~W~10~m3
+sm35-15|Litten|725|60|R|0||W||1|1|Live Coal~R~20~
+sm8-23|Wurmple|265|60|G|0||R||1|1|Ram~C~10~
+sm115-26|Ekans|23|60|P|0||P||1|1|Tail Whap~CC~30~
+sm11-17|Bounsweet|761|60|G|0||R||1|1|Splash~G~10~;Spinning Attack~CC~20~
+sm4-19|Swinub|220|60|W|0||M||3|1|Gnaw~CC~30~
+sm11-18|Steenee|762|90|G|1|Bounsweet|R||2|1|Double Slap~CC~30~m2;Leaf Step~GCC~60~
+sm7-23|Slugma|218|70|R|0||W||2|1|Magma Ring~C~10~r;Flare~RC~20~
+sm35-16|Torracat|726|90|R|1|Litten|W||1|1|Swagger~C~0~fo;Fire Claws~RC~30~
+sm10-21|Growlithe|58|80|R|0||W||2|1|Live Coal~R~10~;Combustion~RR~30~
+sm5-28|Alolan Sandshrew|27|60|W|0||M||1|1|Fury Swipes~~10~m3
+sm6-22|Froakie|656|70|W|0||G||1|1|Rain Splash~W~10~;Wave Splash~WC~20~
+sm115-28|Koffing|109|60|P|0||P||1|1|Tackle~C~20~
+sm2-27|Carvanha|318|50|W|0||G||1|1|Bite~W~10~
+sm7-25|Torchic|255|50|R|0||W||1|1|Ember~R~30~e1
+sm35-18|Totodile|158|70|W|0||G||1|1|Water Gun~W~10~;Bite~WC~20~
+sm2-28|Sharpedo|319|90|W|1|Carvanha|G||0|1|Jet Headbutt~WC~70~
+sm115-30|Jynx|124|100|P|0||P||1|1|Slap~P~10~;Lovely Kiss~PC~30~
+sm12-31|Tepig|498|80|R|0||W||2|1|Live Coal~R~10~;Rollout~RCC~40~
+sm7-26|Torchic|255|70|R|0||W||1|1|Peck~R~10~;Live Coal~RC~20~
+sm4-22|Remoraid|223|60|W|0||G||1|1|Water Gun~WC~30~
+sma-SV21,sm5-66|Riolu|447|70|F|0||P||1|1|Detect~C~0~g;Jab~F~10~
+sm7-27|Combusken|256|80|R|1|Torchic|W||1|1|Double Kick~CC~30~m2;Flamethrower~RRC~80~e1
+sm2-29|Wailmer|320|120|W|0||G||3|1|Splash~WC~20~;Surf~WWWC~70~
+sm12-32|Pignite|499|110|R|1|Tepig|W||4|1|Tackle~RC~30~;Heat Crash~RCC~60~
+sm35-20|Feraligatr|160|160|W|2|Croconaw|G||3|1|Crunch~WCC~80~jo;Hydro Splash~WCCC~130~
+sm6-25|Clauncher|692|60|W|0||G||1|1|Water Gun~W~10~
+sm11-23|Numel|322|90|R|0||W||4|1|Tackle~C~10~;Flamethrower~RCCC~80~e1
+sm8-29|Nincada|290|40|G|0||R||1|1|Fury Swipes~C~10~m3
+sm5-31|Piplup|393|60|W|0||L||1|1|Splatter~W~0~a20
+sma-SV23,sm6-75|Rockruff|744|70|F|0||G||1|1|Surprise Attack~FC~50~t
+sm3-27|Alolan Vulpix|37|60|W|0||M||1|1|Powder Snow~~0~fz;Icy Snow~WW~30~
+sm35-22|Buizel|418|60|W|0||G||1|1|Razor Fin~C~10~;Water Gun~WCC~40~
+sm2-31|Snorunt|361|60|W|0||M||2|1|Chilly~W~10~;Frost Breath~WW~20~
+sm5-32|Piplup|393|70|W|0||L||1|1|Peck~C~10~;Wave Splash~WC~20~
+sm12-34|Larvesta|636|80|R|0||W||3|1|Ram~C~10~;Combustion~RRC~50~
+sm11-24|Camerupt|323|140|R|1|Numel|W||4|1|Tackle~CC~50~;Strong Flare~RCCC~150~e2
+sm115-32|Mew|151|80|P|0||P||1|1|Psyshot~PP~50~
+sm1-31|Poliwhirl|61|90|W|1|Poliwag|G||2|1|Double Slap~CC~30~m2;Wave Splash~WCC~60~
+sm2-32|Glalie|362|120|W|1|Snorunt|M||3|1|Crunch~WW~40~fo;Raging Floe~WWW~70~I80
+sm4-24|Corphish|341|70|W|0||G||2|1|Crabhammer~WW~30~
+sma-SV25,sm35-52,smp-SM83|Zorua|570|60|D|0||F|P20|1|1|Stampede~D~10~;Ram~CC~20~
+sm115-33|Geodude|74|70|F|0||G||2|1|Tackle~C~10~
+sm35-23|Floatzel|419|100|W|1|Buizel|G||1|1|Razor Fin~C~20~;Aqua Bomb~WCC~120~s30
+smp-SM24,sm1-39|Popplio|728|70|W|0||G||1|1|Pound~W~10~;Water Gun~WC~20~
+sm9-34|Alolan Geodude|74|60|L|0||F|M20|2|1|Self-Destruct~LC~60~s60
+sm12-36|Litleo|667|70|R|0||W||2|1|Tackle~R~10~;Flame Tail~RC~20~
+sm2-33|Vanillite|582|50|W|0||M||1|1|Triple Spin~W~10~m3
+sm35-24|Palkia|484|130|W|0||G||2|1|Spiral Drain~CC~30~h30;Aqua Blade~WWC~100~
+sm3-29|Horsea|116|60|W|0||G||1|1|Water Arrow~W~0~a10
+sm5-33|Prinplup|394|90|W|1|Piplup|L||2|1|Bubble Beam~W~20~fp;Wave Splash~WC~40~
+sm1-33|Shellder|90|60|W|0||G||2|1|Tackle~C~10~
+sm4-26|Feebas|349|30|W|0||G||1|1|Splashing Dodge~W~10~g
+sm3-30|Seadra|117|80|W|1|Horsea|G||1|1|Water Arrow~W~0~a30
+sm9-36|Alolan Graveler|75|100|L|1|Alolan Geodude|F|M20|4|1|Rollout~~30~;Electroslug~LCCC~100~
+sm75-34|Dratini|147|60|N|0||Y||2|1|Wrap~L~10~fp
+sm7-33|Mudkip|258|70|W|0||G||1|1|Tackle~W~10~;Wave Splash~WC~20~
+sm5-35|Buizel|418|70|W|0||G||1|1|Water Gun~WC~30~
+sm7-34|Marshtomp|259|90|W|1|Mudkip|G||3|1|Muddy Water~WC~20~B20;Surf~WWC~70~
+sm11-29|Lampent|608|80|R|1|Litwick|W||1|1|Fireworks~R~40~e1
+sm75-35|Dratini|147|70|N|0||Y||2|1|Tail Whap~WC~30~
+sm115-37|Cubone|104|60|F|0||G||2|1|Sharpshooting~CC~0~a20
+sm8-35|Skiddo|672|70|G|0||R||1|1|Collect~C~0~d1;Vine Whip~GC~20~
+sm3-32|Magikarp|129|30|W|0||L||1|1|Splashing Dodge~W~10~g
+sm9-38|Voltorb|100|50|L|0||F|M20|1|1|Tackle~C~20~
+sm35-28|Pikachu|25|60|L|0||F|M20|1|1|Iron Tail~L~20~m0
+sm6-32|Dewpider|751|60|W|0||G||1|1|Gnaw~C~10~;Spider Web~W~0~r
+sm75-36|Dragonair|148|100|N|1|Dratini|Y||2|1|Dragon Tail~CCC~60~m2;Waterfall~WLCC~80~
+sm3-34|Marill|183|60|W|0||G||1|1|Bubble~W~0~fp;Rollout~CC~20~
+sm115-39|Clefairy|35|60|Y|0||M|D20|1|1|Pound~Y~10~;Moon Dance~YC~30~
+sm35-30|Voltorb|100|60|L|0||F|M20|1|1|Electro Ball~L~10~
+sm4-29|Shellos|422|60|W|0||G||1|1|Regeneration~C~0~h30;Mud-Slap~C~10~
+sm4-30|Pikachu|25|60|L|0||F|M20|1|1|Pika Draw~C~0~d1;Quick Attack~CC~20~u20
+sm115-40|Clefable|36|120|Y|1|Clefairy|M|D20|2|1|Pound~YC~40~;Moon Impact~YYC~90~
+sm11-33|Salandit|757|70|R|0||W||1|1|Live Coal~R~10~
+sm75-38|Vibrava|329|80|N|1|Trapinch|Y||1|1|Sonic Edge~FC~50~G
+sm115-41|Jigglypuff|39|70|Y|0||M|D20|1|1|Singing Voice~Y~10~;Rollout~YC~30~
+sm11-34|Salazzle|758|100|R|1|Salandit|W||1|1|Fire Claws~RR~70~
+sm3-36|Panpour|515|70|W|0||G||1|1|Water Gun~W~10~
+sm8-40|Cyndaquil|155|70|R|0||W||1|1|Hammer In~CC~30~
+sma-SV34,sm3-91|Ralts|280|60|Y|0||M|D20|1|1|Draining Kiss~Y~10~h10
+sm12-43|Sneasel|215|70|W|0||M||1|1|Agility~D~10~g
+sm10-33|Squirtle|7|60|W|0||G||1|1|Bubble~W~10~fp
+sm4-33|Alolan Graveler|75|100|L|1|Alolan Geodude|F|M20|3|1|Corkscrew Punch~CC~30~;Self-Destruct~LLC~100~s100
+sm6-37|Helioptile|694|60|L|0||F|M20|1|1|Gnaw~C~10~;Tail Whap~CC~20~
+sma-SV35,sm3-92a,sm3-92|Kirlia|281|80|Y|1|Ralts|M|D20|1|1|Smack~C~20~;Magical Shot~YC~30~
+sm12-45|Wailmer|320|120|W|0||G||3|1|Wave Splash~CC~30~
+sm6-38|Heliolisk|695|100|L|1|Helioptile|F|M20|1|1|Gnaw~C~20~;Volt Wave~CCC~80~fp
+sm11-37|Snorunt|361|50|W|0||M||1|1|Icicle~W~20~
+sm35-34|Minun|312|70|L|0||F|M20|1|1|Collect~C~0~d1;Spark~L~20~B20
+sm8-43|Slugma|218|80|R|0||W||3|1|Stampede~CC~20~;Flamethrower~RRC~60~e1
+sm35-35|Zekrom|644|130|L|0||F|M20|3|1|Outrage~CC~20~C10;Storm Blade~LLC~130~e2
+sm12-46|Wailord|321|200|W|1|Wailmer|G||4|1|Heavy Impact~WCC~90~;Hydro Splash~WWCC~140~
+sm2-43|Helioptile|694|60|L|0||F|M20|1|1|Thunder Shock~L~10~fp
+sm115-45|Farfetch'd|83|80|C|0||L|F20|1|1|Leek Slap~CC~30~
+sm35-36|Ekans|23|70|P|0||P||2|1|Poison Sting~C~10~fk
+sm3-40,smp-SM98|Pikachu|25|60|L|0||F|M20|1|1|Tail Whap~C~10~;Thunder Shock~LC~20~fp
+sm5-43|Electabuzz|125|80|L|0||F|M20|2|1|Low Kick~LC~30~;Thunder~LLC~90~s30
+sm11-39|Finneon|456|50|W|0||G||1|1|Gust~C~10~
+sm115-46|Chansey|113|130|C|0||F||2|1|Double-Edge~CCC~80~s20
+sm12-47|Snorunt|361|60|W|0||M||2|1|Continuous Headbutt~W~20~m0
+sm115-47|Kangaskhan|115|120|C|0||F||2|1|Parental Fury~CC~40~m0
+sm3-42|Electabuzz|125|80|L|0||F|M20|2|1|Punch~CC~20~;Thunder Shock~LCC~40~fp
+sm10-38|Poliwhirl|61|90|W|1|Poliwag|G||2|1|Bubble~W~20~fp;Knuckle Punch~CC~40~
+sm12-49|Spheal|363|60|W|0||M||2|1|Rollout~W~10~;Icy Snow~WC~20~
+sm9-49|Helioptile|694|60|L|0||F|M20|1|1|Pound~C~10~;Static Shock~LCC~40~
+sm12-50|Spheal|363|70|W|0||M||2|1|Body Slam~WCC~30~fp
+sm1-45|Dewpider|751|60|W|0||G||1|1|Bubble~W~10~fp
+sm115-49,sm8-155,sm5-104|Eevee|133|60|C|0||F||1|1|Gnaw~C~20~
+sm2-48|Slowpoke|79|70|P|0||P||3|1|Headbutt~C~10~;Whimsy Tackle~PCC~60~t
+sm115-50|Snorlax|143|150|C|0||F||3|1|Incredible Snore~CCCC~100~
+sm12-51|Sealeo|364|100|W|1|Spheal|M||3|1|Rollout~W~20~;Ice Ball~WCCC~90~
+sma-SV42,sm75-56|Swablu|333|50|C|0||L|F20|1|1|Collect~C~0~d1;Peck~CC~20~
+sm4-41|Spoink|325|50|P|0||P||1|1|Splash~C~10~
+sm75-47,smp-SM142|Kyurem|646|130|N|0||Y||2|1|Outrage~CC~20~C10;Frost Spear~WWC~100~B20
+sma-SV43,sm3-109|Noibat|714|50|C|0||L|F20|1|1|Agility~C~10~g
+sm11-44|Tirtouga|564|100|W|1|Unidentified Fossil|G||3|1|Shell Attack~F~20~;Boulder Crush~FCC~60~
+sm35-41,smp-SM88|Latios|381|110|P|0||P||1|1|Break Through~CC~30~B30;Lagoon Flight~PCC~70~
+sm9-52|Zeraora|807|120|L|0||F|M20|1|1|Slash~C~20~;Wild Charge~LLC~120~s20
+sm7-51|Electrike|309|50|L|0||F|M20|1|1|Zap Kick~L~20~
+sm3-47|Togedemaru|777|80|L|0||F|M20|1|1|Rollout~L~20~;Electrosmash~LC~40~u20
+smp-SM42,sm1-64|Cosmog|789|60|P|0||P||1|1|Dust Gathering~C~0~d1
+sm75-49|Zygarde|718|130|N|0||Y||3|1|Rumble~F~20~r;Raging Blade~FCC~60~I60
+sma-SV45,sm4-89|Type: Null|772|110|C|0||F||2|1|Armor Press~CC~30~w30;Slashing Claw~CCC~70~
+sm10-44|Seel|86|80|W|0||G||2|1|Horn Attack~CC~30~
+sm12-55|Prinplup|394|80|W|1|Piplup|L||2|1|Water Drip~W~20~;Direct Dive~WWW~0~e9,B100
+smp-SM43|Alolan Meowth|52|60|D|0||F|P20|1|1|Scratch~~10~;Fake Out~DD~20~fp
+sm8-51|Pyroar|668|130|R|1|Litleo|W||2|1|Crunch~CC~30~jo;Heat Blast~RCC~90~
+smp-SM44|Togedemaru|777|70|L|0||F|M20|1|1|Nuzzle~L~0~fp;Rollout~CCC~50~
+sm11-48|Dewpider|751|60|W|0||G||1|1|Rain Splash~W~10~;Bite~CC~20~
+sm35-43|Golett|622|90|P|0||D|F20|3|1|Mega Punch~PCC~60~
+sm75-52|Jangmo-o|782|60|N|0||Y||1|1|Rigidify~L~0~w20;Dragon Claw~FC~20~
+sm35-44|Golurk|623|140|P|1|Golett|D|F20|4|1|Triple Smash~PCC~10~n3.60;Golurk Hammer~PCCC~120~
+sm9-57|Nidoran ♂|32|60|P|0||P||1|1|Peck~C~10~;Horn Attack~PC~20~
+sm1-51|Charjabug|737|90|L|1|Grubbin|F|M20|3|1|Shocking Jaws~LC~20~fp;Electric Ball~LCC~50~
+sm9-58|Nidorino|33|90|P|1|Nidoran ♂|P||2|1|Peck~C~20~;Horn Drill~PCC~60~
+sm75-53|Hakamo-o|783|90|N|1|Jangmo-o|Y||2|1|Guard Press~CC~30~w30;Dragon Claw~LFC~70~
+sm12-58|Tympole|535|60|W|0||G||1|1|Flail Around~C~10~m3
+sm10-46|Krabby|98|70|W|0||G||1|1|Stampede~C~10~;Vice Grip~WC~20~
+sm35-46|Stunfisk|618|110|F|0||G||3|1|Thunder Shock~LC~30~fp;Head Bolt~LCC~70~
+sm12-59|Ducklett|580|60|W|0||L|F20|1|1|Aerial Ace~CC~10~u30
+sm10-47|Kingler|99|130|W|1|Krabby|G||4|1|Bubble Beam~WCC~80~fp;Massive Rend~WCCC~130~
+sm5-56|Croagunk|453|60|P|0||P||1|1|Swagger~P~10~fo
+sm6-52|Skrelp|690|60|P|0||P||1|1|Hook~P~10~
+sm11-52|Pyukumuku|771|80|W|0||G||1|1|Collect~C~0~d1;Rain Splash~WC~30~
+sm75-55|Kangaskhan|115|120|C|0||F||2|1|Fetch~C~0~d1;Headbutt~CC~30~;One-Two Punch~CCC~60~u30
+sm3-54|Croagunk|453|60|P|0||P||1|1|Corkscrew Punch~C~10~;Frog Hop~PC~20~u20
+sm9-60|Tentacool|72|60|P|0||P||1|1|Wrap~C~10~fp
+sm35-48|Purrloin|509|60|D|0||F|P20|1|1|Scratch~C~10~;Tail Rap~DC~20~m2
+sm10-48|Goldeen|118|60|W|0||G||1|1|Elegant Swim~W~10~g
+sm4-50|Mankey|56|60|F|0||P||1|1|Three-Step Strike~F~10~m3
+sm7-59|Spoink|325|60|P|0||P||1|1|Bounce~C~0~S
+sm9-62|Grimer|88|80|P|0||P||2|1|Pound~C~10~
+sm1-57|Alolan Grimer|88|80|P|0||P||3|1|Super Poison Breath~~0~fk;Pound~PCC~40~
+sm3-57|Whirlipede|544|90|P|1|Venipede|P||3|1|Spin Turn~PC~30~S;Rollout~PPC~60~
+sm4-52|Cubone|104|70|F|0||G||2|1|Leer~C~0~fp;Headbutt~CC~20~
+sm10-51|Froakie|656|60|W|0||G||1|1|Quick Attack~C~10~u20
+sm5-60|Cosmog|789|60|P|0||P||1|1|Teleport~C~0~S
+sm11-56|Pikachu|25|70|L|0||F|M20|1|1|Tail Whap~C~10~;Electric Ball~LCC~50~
+sm12-64|Dewpider|751|60|W|0||G||1|1|Ram~CC~20~;Wave Splash~WCC~40~
+sm5-61,sm1-65|Cosmoem|790|90|P|1|Cosmog|P||3|1|Teleport~C~0~S
+sm6-57|Cubone|104|60|F|0||G||2|1|Burdensome Bone~CC~40~x
+sm4-55|Stufful|759|70|F|0||P||2|1|Flop~CC~30~
+sm10-54|Pikachu|25|70|L|0||F|M20|1|1|Pika Ball~LC~30~
+sm12-66,sm12-241|Pikachu|25|70|L|0||F|M20|1|1|Nuzzle~L~0~fp;Volt Tackle~LLC~70~s10
+sm11-59|Magneton|82|90|L|1|Magnemite|F|M20|2|1|Lightning Ball~L~20~;Tri Attack~CCC~40~m3
+sm5-64|Cranidos|408|90|F|1|Unidentified Fossil|G||1|1|Corkscrew Punch~F~30~;Headstrike~FF~50~
+sm3-61|Sandygast|769|80|P|0||D|F20|3|1|Absorb Life~P~10~h10
+sm2-62|Machop|66|70|F|0||P||2|1|Dual Chop~FF~30~m2
+sm11-61|Joltik|595|40|L|0||F|M20|1|1|Jolt~C~0~fp
+sm4-58|Houndour|228|60|D|0||F|P20|1|1|Rear Kick~D~10~;Darkness Fang~DC~20~
+sm9-70|Cosmoem|790|100|P|1|Cosmog|P||3|1|Nap~C~0~h20
+sm8-64|Popplio|728|60|W|0||G||1|1|Disarming Voice~WC~20~fc
+sm2-63|Machop|66|60|F|0||P||2|1|Dynamic Chop~FC~50~
+sm3-65|Rhyhorn|111|80|F|0||G||3|1|Lunge Out~CC~20~;Horn Drill~FFC~60~
+sm11-63|Tynamo|602|30|L|0||F|M20|1|1|Wild River~C~0~S
+sm8-65|Popplio|728|70|W|0||G||1|1|Blot~W~10~h10
+sm4-60|Deino|633|70|D|0||F|P20|2|1|Headbutt~DC~20~;Surprise Attack~DDC~60~t
+sm7-68|Deoxys|386|130|P|0||P||3|1|Reflect~C~0~w40;Psychic Corkscrew~PCC~80~R
+sm6-63|Croagunk|453|60|F|0||P||1|1|Swagger~F~10~fo
+sm4-61|Zweilous|634|90|D|1|Deino|F|P20|2|1|Headbutt~DC~30~;Double Hit~DDC~60~m2
+sm3-66|Rhydon|112|110|F|1|Rhyhorn|G||4|1|Rock Tumble~FFC~80~R;Megahorn~FFFC~120~t
+sm1-67|Makuhita|296|80|F|0||P||2|1|Surprise Attack~F~20~t;Strength~FC~40~
+sm10-62|Ekans|23|70|P|0||P||2|1|Glare~C~0~fp;Tail Smack~PC~20~
+sm9-74|Hitmonchan|107|90|F|0||P||1|1|Hit and Run~F~30~S1;Magnum Punch~FCC~70~
+sm8-68|Mareanie|747|50|W|0||G||1|1|Spike Cannon~W~30~m2
+sm6-66|Binacle|688|70|F|0||G||3|1|Allotment~F~10~d1
+sm5-71|Murkrow|198|70|D|0||L|F20|1|1|Mean Look~D~10~r
+sm9-75|Omanyte|138|90|F|1|Unidentified Fossil|G||1|1|Tickle~C~30~fp
+sm1-70|Boldore|525|110|F|1|Roggenrola|G||4|1|Headbutt~FC~30~;Rock Hurl~FCC~50~R
+smp-SM65|Alolan Raichu|26|110|L|1|Pikachu|F|M20|1|1|Quick Attack~L~10~u30;Electric Surfer~LCC~70~
+sm12-74|Togedemaru|777|70|L|0||F|M20|1|1|Thunder Shock~LC~30~fp
+sm6-68|Tyrunt|696|90|F|1|Unidentified Fossil|G||2|1|Crunch~F~20~fo;Hammer In~FC~40~
+sm3-70|Riolu|447|70|F|0||P||1|1|Punch~F~10~;Low Kick~FF~30~
+sm9-77|Kabuto|140|90|F|1|Unidentified Fossil|G||1|1|Ramming Shell~F~40~w20
+sm8-71|Electabuzz|125|80|L|0||F|M20|2|1|Thunder Shock~LC~30~fp
+sm7-74|Larvitar|246|60|F|0||G||1|1|Leer~C~0~fp;Rock Throw~FC~20~
+sm2-69|Nosepass|299|80|F|0||G||3|1|Ram~CC~20~;Rising Lunge~FCC~30~u30
+sm4-65|Aron|304|60|M|0||R|P20|1|1|Tackle~M~10~;Metal Claw~MCC~30~
+sm2-70|Barboach|339|60|F|0||G||2|1|Hook~C~10~;Mud-Slap~FC~20~
+sm1-72|Crabrawler|739|80|F|0||P||2|1|Punch~CC~20~;Crabhammer~FCC~40~
+sm9-79|Larvitar|246|70|F|0||G||2|1|Chip Away~CC~30~G
+sm4-66|Lairon|305|100|M|1|Aron|R|P20|3|1|Metal Claw~M~20~;Hammer In~MMCC~80~
+sm3-73|Crabrawler|739|80|F|0||P||2|1|Light Punch~FF~40~
+sm8-73|Chinchou|170|60|L|0||F|M20|1|1|Thunder Wave~C~0~fp;Lightning Ball~LC~20~
+sm2-73|Rockruff|744|60|F|0||G||1|1|Corner~F~0~r;Wild Kick~CC~30~t
+sm7-78|Baltoy|343|60|F|0||G||1|1|Psy Bolt~CC~20~fp
+sm11-73|Exeggcute|102|50|P|0||P||1|1|Leech Seed~C~10~h10
+sm4-69|Escavalier|589|120|M|1|Karrablast|R|P20|2|1|Fury Attack~M~30~m3;Iron Tackle~MMC~130~s30
+sm2-75|Mudbray|749|80|F|0||G||2|1|Double Kick~FF~30~m2
+sm5-78|Alolan Diglett|50|50|M|0||R|P20|1|1|Iron Head~~10~m0
+sm3-76|Lycanroc|745|110|F|1|Rockruff|G||2|1|Rock Throw~FC~30~;Accelerock~FFC~100~
+sm1-76|Alolan Rattata|19|40|D|0||F|P20|0|1|Gnaw~~20~
+sm8-76|Mareep|179|60|L|0||F|M20|1|1|Thunder Shock~L~10~fp
+sm12-80|Ralts|280|60|P|0||P||1|1|Teleport~C~0~S;Ram~C~10~
+sm4-71|Jigglypuff|39|60|Y|0||M|D20|1|1|Rollout~C~10~;Double Slap~YC~20~m2
+sm3-77|Mudbray|749|80|F|0||G||2|1|Stomp~FC~20~u20
+sm1-78|Alolan Meowth|52|70|D|0||F|P20|1|1|Fury Swipes~~10~m3
+sm6-76,smp-SM118|Lycanroc|745|120|F|1|Rockruff|G||2|1|Dangerous Rogue~FC~20~O20;Accelerock~FFC~100~
+sm5-84|Shieldon|410|100|M|1|Unidentified Fossil|R|P20|2|1|Take Down~MC~50~s10;Confront~MMC~80~
+sm4-75|Jangmo-o|782|60|N|0||Y||1|1|Headbutt~C~10~;Gentle Slap~LF~20~
+sm11-80|Drifloon|425|70|P|0||D|F20|1|1|Ram~C~10~
+sm2-82|Pangoro|675|130|D|1|Pancham|F|P20|3|1|Sky Uppercut~DCC~70~R;Magnum Punch~DCCC~130~
+sm8-81|Blitzle|522|70|L|0||F|M20|1|1|Flop~L~10~;Zap Kick~LC~20~
+sm12-87|Woobat|527|60|P|0||L|F20|1|1|Nasal Suction~C~0~r;Air Cutter~P~30~t
+sm1-83|Sandile|551|70|D|0||F|P20|2|1|Gnaw~CC~20~;Crunch~DDC~30~fo
+sm4-79|Swablu|333|50|C|0||L|F20|1|1|Peck~C~10~
+sm5-88,smp-SM96|Heatran|485|130|M|0||R|P20|3|1|Guard Press~MC~30~w30;Boiling Impact~MMC~130~e2
+sm9-90|Zorua|570|60|D|0||F|P20|1|1|Hide in Shadows~D~0~S
+sm7-89|Steelix|208|190|M|1|Onix|R|P20|4|1|Tackle~CC~30~;Tail Crush~MCC~80~u40
+sm12-93|Phantump|708|60|P|0||D|F20|1|1|Mumble~C~10~;Spooky Shot~PC~20~
+sm9-92|Vullaby|629|60|D|0||L|F20|1|1|Collect~C~0~d1;Corkscrew Punch~D~10~
+sm4-82|Staravia|397|80|C|1|Starly|L|F20|1|1|Flap~C~20~;Wing Attack~CCC~60~
+smp-SM86|Pikachu|25|60|L|0||F|M20|1|1|Tail Whap~C~10~;Spark~LC~20~B10
+sm10-83|Sandshrew|27|70|F|0||G||1|1|Collect~C~0~d1;Rolling Tackle~FCC~30~
+sm2-90|Cottonee|546|50|Y|0||M|D20|1|1|Continuous Tumble~C~10~m0
+sm3-89|Inkay|686|60|D|0||F|P20|1|1|Constrict~D~0~fp;Tackle~CC~20~
+sm10-84|Sandslash|28|110|F|1|Sandshrew|G||1|1|Continuous Scratch~C~30~m4;Sand Tomb~FCC~90~r
+sm1-91|Granbull|210|110|Y|1|Snubbull|M|D20|2|1|Dark Clamp~Y~30~r;Fight Back~YCC~50~I80
+sm7-93|Beldum|374|70|M|0||R|P20|3|1|Single Smash~CC~50~t
+sm7-94|Metang|375|90|M|1|Beldum|R|P20|3|1|Bullet Punch~M~20~n2.20
+sm4-85|Minccino|572|60|C|0||F||1|1|Tickle~C~10~fp
+sm10-88|Graveler|75|110|F|1|Geodude|G||4|1|Rolling Rocks~CCC~50~;Double-Edge~FCCC~90~s30
+sm12-101|Cosmoem|790|90|P|1|Cosmog|P||3|1|Stiffen~C~0~w40
+sm4-87|Bunnelby|659|70|C|0||F||2|1|Mud Shot~CC~30~
+sm3-95|Cutiefly|742|30|Y|0||M|D20|0|1|Fairy Wind~C~10~
+sm1-99|Kangaskhan|115|130|C|0||F||3|1|Cross-Cut~C~30~V30;Hurricane Punch~CCCC~50~m4
+sm9-102|Ferroseed|597|60|M|0||R|P20|3|1|Continuous Tumble~M~20~m0
+sm3-97|Morelull|755|60|Y|0||M|D20|1|1|Ram~C~10~
+sm9-104|Pawniard|624|60|M|0||R|P20|1|1|Rigidify~M~0~w30;Scratch~CC~20~
+sm2-99|Hakamo-o|783|90|N|1|Jangmo-o|Y||2|1|Headbutt~C~30~;Dragon Claw~LFC~80~
+sm11-96|Mareanie|747|70|P|0||P||2|1|Peck~P~10~
+sm6-93|Sliggoo|705|80|N|1|Goomy|Y||2|1|Absorb~WC~30~h30;Hammer In~WYC~50~
+sm11-97|Toxapex|748|110|P|1|Mareanie|P||2|1|Spike Shot~PP~70~
+sm11-98|Salandit|757|70|P|0||P||1|1|Suffocating Gas~P~10~;Gnaw~PC~30~
+sm10-93|Rhyhorn|111|90|F|0||G||4|1|Horn Attack~CC~30~;Boulder Crush~FCCC~80~
+sm9-107|Honedge|679|60|M|0||R|P20|2|1|Cut Down~M~0~fo
+sm11-99|Salazzle|758|110|P|1|Salandit|P||1|1|Smack~P~40~;Slashing Claw~PCC~90~
+sm5-102|Lickitung|108|100|C|0||F||2|1|Lap Up~CC~0~d3;Slam~CCC~50~m2
+sm7-103|Bagon|371|60|N|0||Y||1|1|Rock Head~W~10~w10
+sm11-100|Cosmog|789|40|P|0||P||0|1|Splash~C~10~
+sm2-103|Taillow|276|60|C|0||L|F20|1|1|Reckless Charge~C~20~s10
+sm3-101|Meowth|52|60|C|0||F||1|1|Fake Out~C~10~fp
+sm12-108|Trapinch|328|60|F|0||G||1|1|Dig~FC~30~g
+sm10-96|Wooper|194|70|F|0||G||1|1|Mud Bomb~WW~30~
+sm6-97|Bunnelby|659|70|C|0||F||2|1|Collect~C~0~d1;Gnaw~CC~20~
+sm7-104|Bagon|371|70|N|0||Y||2|1|Reckless Charge~RC~40~s10
+sm10-97|Quagsire|195|120|F|1|Wooper|G||2|1|Water Gun~W~20~;Surf~WWW~120~
+sm7-105|Shelgon|372|90|N|1|Bagon|Y||3|1|Raging Blade~RW~30~I50
+sm1-106|Pikipek|731|50|C|0||L|F20|1|1|Rock Smash~C~10~u10
+smp-SM105|Lycanroc|745|120|F|1|Rockruff|G||2|1|Bite~CC~30~;Stone Edge~FFC~90~u30
+sm11-103|Onix|95|110|F|0||G||4|1|Bedrock Press~F~20~w20
+sm8-105|Mareanie|747|60|P|0||P||1|1|Peck~C~10~;Pin Missile~PC~10~m4
+sm1-107|Trumbeak|732|80|C|1|Pikipek|L|F20|1|1|Bullet Seed~C~20~m4
+sm10-102|Riolu|447|70|F|0||P||1|1|Feint~C~10~R
+sm12-111|Anorith|347|90|F|1|Unidentified Fossil|G||1|1|Bug Bite~CC~40~;Claw Slash~FCC~80~
+sm2-110|Fletchinder|662|70|C|1|Fletchling|L|F20|1|1|Flap~C~20~;Razor Wind~CC~40~t
+sm1-109|Yungoos|734|70|C|0||F||1|1|Tackle~C~10~;Bite~CC~20~
+sm8-109|Onix|95|120|F|0||G||4|1|Land Crush~CCCC~120~
+sm7-111|Wingull|278|60|C|0||L|F20|1|1|Glide~C~10~
+sm2-112|Stufful|759|70|C|0||F||2|1|Tackle~C~10~;Hammer In~CCC~60~
+smp-SM111|Ash's Pikachu|25|70|L|0||F|M20|1|1|Quick Attack~C~10~u10;Volt Tackle~LCC~60~s10
+sm8-111|Phanpy|231|80|F|0||G||2|1|Last Resort~FC~50~t
+sm3-110|Stufful|759|70|C|0||F||2|1|Baby-Doll Eyes~C~0~r;Tackle~CC~20~
+sm1-111|Stufful|759|70|C|0||F||2|1|Tackle~CC~30~
+smp-SM112|Ash's Pikachu|25|70|L|0||F|M20|1|1|Quick Attack~C~10~u10;Electro Ball~LCC~50~
+smp-SM113|Ash's Pikachu|25|70|L|0||F|M20|1|1|Iron Tail~C~20~m0;Electro Ball~LCC~50~
+smp-SM114|Ash's Pikachu|25|70|L|0||F|M20|1|1|Iron Tail~C~20~m0;Thunderbolt~LLL~100~e9
+sm9-121|Pidgey|16|50|C|0||L|F20|1|1|Collect~C~0~d1;Gust~CC~20~
+sm10-110|Carvanha|318|60|D|0||F|P20|1|1|Gnaw~D~10~
+sm7-114|Vigoroth|288|80|C|1|Slakoth|F||1|1|Fury Swipes~CC~20~m3;Rage~CCC~20~C10
+sm9-122|Pidgey|16|60|C|0||L|F20|1|1|Quick Attack~C~10~u10
+sm5-115|Type: Null|772|110|C|0||F||2|1|Merciless Strike~CC~30~H30;Headbang~CCC~70~
+sm11-112|Gible|443|60|F|0||G||1|1|Stampede~F~10~;Headbutt Bounce~FC~30~
+sm11-113|Gabite|444|90|F|1|Gible|G||1|1|Corkscrew Punch~F~20~;Sharp Scythe~FC~40~
+sm12-119|Pancham|674|70|F|0||P||2|1|Punch~C~10~
+sm12-120|Pangoro|675|130|F|1|Pancham|P||2|1|Light Punch~C~40~;Magnum Punch~CCC~90~
+sm11-115|Riolu|447|60|F|0||P||1|1|Kick~F~20~
+sm9-125|Meowth|52|70|C|0||F||1|1|Scratch~C~10~;Bite~CC~20~
+smp-SM119|Exeggcute|102|50|G|0||R||1|1|Psy Bolt~CC~10~fp
+sm12-121|Crabrawler|739|80|F|0||P||2|1|Jab~C~10~;Confront~FC~30~
+sm11-116|Riolu|447|70|F|0||P||1|1|Kick~F~20~
+sm10-115|Krokorok|552|90|D|1|Sandile|F|P20|2|1|Bite~D~20~;Corner~CCC~50~r
+smp-SM120|Rockruff|744|50|F|0||G||1|1|Bite~CC~30~
+sm7-120|Skitty|300|60|C|0||F||1|1|Fake Out~C~10~fp
+sm11-118|Drilbur|529|70|F|0||G||2|1|Dig Claws~F~20~
+sm12-125|Passimian|766|110|F|0||P||1|1|Spike Draw~F~20~d2;Seismic Toss~FCC~70~
+sm11-120|Archen|566|80|F|1|Unidentified Fossil|L|F20|1|1|Endeavor~C~20~n2.20
+sm11-121|Archeops|567|130|F|2|Archen|L|F20|1|1|U-turn~C~40~S;Hyper Beam~C~80~jo
+sm12-128|Alolan Meowth|52|70|D|0||F|P20|1|1|Swagger~D~0~fo;Hook~CC~20~
+smp-SM127|Alolan Sandslash|28|120|M|1|Alolan Sandshrew|R|P20|2|1|Metal Claw~M~20~;Tumbling Attack~MMC~80~u40
+sm8-125|Steelix|208|180|M|1|Onix|R|P20|4|1|Hammer In~MCC~90~;Iron Tackle~MCCC~170~s50
+sm10-121|Alolan Diglett|50|50|M|0||R|P20|1|1|Ram~~10~
+sm12-130|Alolan Grimer|88|80|D|0||F|P20|2|1|Melt~C~10~;Nasty Goo~DC~20~fp
+smp-SM128|Alolan Ninetales|38|110|Y|1|Alolan Vulpix|M|D20|1|1|Smash Kick~CC~30~;Spiral Drain~YYC~80~h30
+sm12-132|Carvanha|318|50|D|0||F|P20|1|1|Agility~D~10~g
+sm10-123|Aron|304|60|M|0||R|P20|1|1|Rigidify~M~0~w30;Metal Claw~MC~20~
+sm10-124|Lairon|305|90|M|1|Aron|R|P20|3|1|Rigidify~M~0~w30;Headbutt~MMC~70~
+sm11-127|Alolan Grimer|88|80|D|0||F|P20|2|1|Collect~~0~d2;Sludge Bomb~CCC~30~
+sm11-129|Murkrow|198|70|D|0||L|F20|1|1|Peck~C~10~
+sm12-137|Alolan Sandshrew|27|60|M|0||R|P20|1|1|Run Around~~0~S;Metal Claw~CC~20~
+sm11-130|Honchkrow|430|110|D|1|Murkrow|L|F20|1|1|Sharpshooting~C~0~a30;Dark Cutter~D~60~
+sm11-131|Sneasel|215|70|D|0||F|P20|1|1|Slash~DC~30~
+sm8-135|Marill|183|70|Y|0||M|D20|2|1|Magical Shot~YC~30~
+sm12-141|Probopass|476|130|M|1|Nosepass|R|P20|3|1|Hard Press~CCC~60~fp;Triple Nose~MCCC~80~n3.40
+sm10-132|Clefairy|35|60|Y|0||M|D20|1|1|Double Slap~C~10~m2
+smp-SM143|Moltres|146|120|R|0||L|F20|1|1|Wing Attack~RCC~70~;Sky Attack~RCCC~150~t
+sm10-134|Jigglypuff|39|70|Y|0||M|D20|2|1|Ball Roll~CC~20~m0
+sm11-137|Scraggy|559|70|D|0||F|P20|2|1|Swagger~C~0~fo;Whap Down~DCC~50~
+smp-SM145|Zapdos|145|120|L|0||L|F20|1|1|Thunder Shock~L~20~fp;Drill Peck~CCCC~120~
+sm10-139|Cottonee|546|50|Y|0||M|D20|1|1|Expand~Y~10~w10
+sm10-141|Spritzee|682|60|Y|0||M|D20|1|1|Nap~C~0~h20;Fairy Wind~Y~10~
+sm11-143|Cottonee|546|60|Y|0||M|D20|1|1|Dust Gathering~C~0~d1
+sm10-143|Rattata|19|30|C|0||F||1|1|Gnaw~C~30~
+smp-SM153|Rowlet|722|60|G|0||R||1|1|Leaf Blade~GC~10~u30
+sm12-153|Swirlix|684|60|Y|0||M|D20|1|1|Cotton Guard~Y~10~w10
+smp-SM154|Salandit|757|60|R|0||W||1|1|Smog~R~0~fk;Ember~RC~30~e1
+sm10-145|Spearow|21|60|C|0||L|F20|1|1|Glide~C~10~;Speed Dive~CC~20~
+sm11-147|Dratini|147|60|N|0||Y||2|1|Agility~L~10~g
+sm12-160|Jangmo-o|782|60|N|0||Y||1|1|Raging Claws~LF~20~C10
+sm11-150|Dragonair|148|100|N|1|Dratini|Y||2|1|Tail Whap~C~20~;Destructive Whirlpool~WLCC~70~jo
+sm12-161|Jangmo-o|782|70|N|0||Y||2|1|Gnaw~F~10~;Dragon Headbutt~LFC~50~
+sm10-150|Doduo|84|70|C|0||L|F20|1|1|Peck~C~10~;Double Peck~CC~20~m2
+smp-SM162|Pikachu|25|60|L|0||F|M20|1|1|Nuzzle~C~0~fp;Thunder Jolt~LC~30~s10
+sm10-152|Lickitung|108|90|C|0||F||2|1|Lick~CC~30~fp
+sm11-155|Fraxure|611|90|N|1|Axew|Y||2|1|Guard Press~CC~30~w30;Guillotine~RMC~70~
+sm10-155|Porygon|137|60|C|0||F||1|1|Quick Draw~C~0~d1;Ram~CC~20~
+sm10-156|Porygon2|233|80|C|1|Porygon|F||2|1|Double Draw~C~0~d2;Spinning Attack~CC~30~
+sm11-158|Noibat|714|60|N|0||Y||1|1|Air Slash~PD~50~e1
+sm12-171|Teddiursa|216|60|C|0||F||1|1|Scratch~C~10~;Slash~CC~20~
+sm12-173|Zangoose|335|100|C|0||F||1|1|Corkscrew Punch~C~10~;Brutal Edge~CC~20~D10
+sm12-174|Lillipup|506|60|C|0||F||1|1|Baby-Doll Eyes~C~0~r;Tackle~CCC~40~
+sm11-165|Hoothoot|163|60|C|0||L|F20|1|1|Air Slash~CC~30~e1
+sm12-177|Rufflet|627|60|C|0||L|F20|1|1|Fury Attack~C~10~m3
+sm12-178|Braviary|628|130|C|1|Rufflet|L|F20|1|1|Clutch~C~30~r;Aero Fall~CCCC~140~e2
+sm11-168|Slakoth|287|70|C|0||F||3|1|Scratch~CC~30~;Boundless Power~CCC~60~x
+smp-SM183|Pikachu|25|70|L|0||F|M20|1|1|Thunder Jolt~LC~40~s20
+sm11-171|Bidoof|399|70|C|0||F||2|1|Tackle~C~10~;Hyper Fang~CCC~60~t
+sm12-183|Type: Null|772|110|C|0||F||2|1|Air Slash~CC~50~e1
+sm11-174|Pidove|519|60|C|0||L|F20|1|1|Glide~C~10~;Flap~CC~20~
+sm11-175|Tranquill|520|80|C|1|Pidove|L|F20|1|1|Glide~C~20~;Air Slash~CC~40~e1
+smp-SM190|Detective Pikachu|25|90|L|0||F|M20|2|1|Coffee Break~C~0~h30;Corkscrew Punch~CC~20~
+sm11-179|Fletchling|661|60|C|0||L|F20|1|1|Flap~C~10~
+sm11-180|Yungoos|734|70|C|0||F||1|1|Cavernous Chomp~CC~30~
+sm11-183|Type: Null|772|100|C|0||F||1|1|Smash Kick~C~20~;Quick Blow~CC~30~u30
+smp-SM198|Bulbasaur|1|70|G|0||R||2|1|Ram~C~10~;Vine Whip~GGC~50~
+smp-SM199|Psyduck|54|70|W|0||G||2|1|Scratch~WC~30~
+smp-SM200|Snubbull|209|60|Y|0||M|D20|1|1|Bite~Y~10~;Paralyzing Gaze~CC~0~fp
+smp-SM206|Pikachu|25|60|L|0||F|M20|1|1|Thunder Shock~LCC~40~fp
+smp-SM227|Pikachu|25|60|L|0||F|M20|1|1|Quick Attack~C~10~u10;Thunderbolt~LLC~80~e9
+smp-SM228|Armored Mewtwo|150|120|P|0||P||3|1|Psychic Raid~PPP~130~x
+smp-SM235|Eevee|133|60|C|0||F||1|1|Running Charge~CC~30~m0
