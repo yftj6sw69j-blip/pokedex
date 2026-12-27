@@ -1,0 +1,34 @@
+/* news.css: "What's new" (news.js). No loops in this file. */
+/* the big pages. --st is the stage: 40% of the screen, less on a small phone so the words fit under it */
+.sheet:not([hidden]):has(.nw){display:flex;flex-direction:column;overflow:hidden;padding:0}
+.sheet:has(.nw)>*{width:100%}.sheet:has(.nw)>.sh-top{flex:none;padding-left:16px;padding-right:16px}.sheet:has(.nw)>.sh-body{flex:1;min-height:0}
+.nw{--st:clamp(160px,40vh,430px);position:relative;display:flex;flex-direction:column;height:100%}
+.nw-stage{--c:#3f6bff;--k:#101f5c;position:absolute;left:0;right:0;top:0;height:var(--st);overflow:hidden;background:radial-gradient(75% 85% at 50% 42%,var(--c),transparent),linear-gradient(var(--k),var(--stage))}
+.nw-stage::before{content:"";position:absolute;left:50%;top:46%;width:520px;height:520px;margin:-260px;border-radius:50%;background:radial-gradient(circle,transparent 0 118px,#ffffff1c 119px 128px,transparent 129px 178px,#ffffff12 179px 250px,transparent 251px)}
+.nw-stage::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,var(--stage))}
+.nw-rise{position:absolute;left:50%;top:18px;width:calc(var(--st)*.72);margin-left:calc(var(--st)*-.36)}
+.nw-ph{overflow:hidden;border-radius:26px;border:5px solid #05070d;box-shadow:0 0 0 1.5px #ffffff40,0 24px 50px #000a;background:#0b1524;transform-origin:50% 90%}
+.nw-strip{display:flex;width:max-content}.nw-strip span{display:block;flex:none;width:calc(var(--st)*.72 - 10px);aspect-ratio:468/600}
+.nw-strip img{display:block;width:100%;height:100%;object-fit:cover}.nw-strip .nw-big{padding:12%}.nw-big img{object-fit:contain}
+.nw-mon{position:absolute;z-index:2;right:max(4px,calc(50% - var(--st)*.66));bottom:4px;width:calc(var(--st)*.42);height:calc(var(--st)*.42);object-fit:contain}
+.nw-deck{position:relative;z-index:3;flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;outline:0}.nw-deck::-webkit-scrollbar{display:none}
+.nw-pg{flex:none;width:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;padding-top:calc(var(--st) + 6px)}
+.nw-tx{flex:1;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;padding:0 22px 10px} /* long words on a small phone scroll here, under the picture */
+.nw-pg small{display:block;font:600 13.5px/1.2 var(--display);color:var(--gold1)}
+.nw-pg h3{margin:4px 0 0;font:700 32px/1.08 var(--display);letter-spacing:-.03em}.nw-pg .mask{padding:.12em 0 .28em;margin:-.12em 0 -.18em}
+.nw-pg p{margin:4px 0 12px;font-size:17px;line-height:1.4;color:#dfe4f2}
+.nw-pg ul{display:grid;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.nw-pg li{position:relative;padding-left:28px;font-size:15.5px;line-height:1.35;color:#c6cde0}
+.nw-pg li::before{content:"";position:absolute;left:1px;top:2px;width:16px;height:16px;border-radius:50%;background:linear-gradient(#ff5a68 0 42%,#05070d 42% 58%,#fff 58%)}
+.nw-pg li::after{content:"";position:absolute;left:6.5px;top:7.5px;width:5px;height:5px;border-radius:50%;background:#fff}
+.nw-at{font-size:14.5px;line-height:1.35;color:var(--muted)}.nw-at b{color:var(--fg);font-weight:600}
+.nw-foot{position:relative;z-index:4;flex:none;padding:6px 16px calc(8px + env(safe-area-inset-bottom,0px))}
+.nw-dots{position:relative;display:flex;gap:8px;width:max-content;margin:4px auto 10px}.nw-dots i,.nw-dots b{width:8px;height:8px;border-radius:50%;background:#ffffff38}.nw-dots b{position:absolute;left:0;top:0;background:#fff}
+.nw-btns{display:flex;gap:10px}.nw-btns .cta{flex:1.3;width:auto;margin:0}
+.nw-try{flex:1;border-radius:18px;font:600 18px var(--display);letter-spacing:-.02em;color:#12172a;background:#fff}.nw-try:active{transform:scale(.97)}.nw-try[hidden]{display:none}
+.nw-old{display:block;width:100%;min-height:44px;font:600 14.5px var(--display);color:var(--muted)}
+@media (max-height:640px){.nw{--st:30vh}.nw-pg h3{font-size:26px}.nw-pg p{font-size:16px;margin-bottom:8px}.nw-old{min-height:36px}}
+/* everything so far: the Trainer page's wide tiles */
+.nw-l{display:grid;gap:12px}
+.pcard.nw-t{width:100%;text-align:left}.pcard.nw-t>span{font-size:14.5px;line-height:1.35;opacity:1}
+.dic-news{background:linear-gradient(160deg,#ffe27a,#e9a800)!important}.dic-news::before{content:"✨"}
