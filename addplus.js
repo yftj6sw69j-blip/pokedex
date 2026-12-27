@@ -61,7 +61,7 @@ function pileAdd(c){const card=toEntry(c),p=byNo(card.no);if(!p)return;const cn=
   (own[p.no]=own[p.no]||[]).push(card);(card.also||[]).forEach(n=>{if(byNo(n)&&!(own[n]||[]).some(x=>x.id===card.id))(own[n]=own[n]||[]).push({...card,no:n,also:[]})});
   delete wish[p.no];card.wasNew=isNew;save();if(pack){pack.cards.push(card.id);save2();renderPackBar()}
   const xp=(isNew?100:20)+(card.tier==='r'?150:card.tier==='u'?400:0);pileList.push({card,p,isNew,xp});if(typeof sfx==='function')sfx(card.tier==='c'?'pop':'catch');
-  const cnt=$('#scanner .pl-count');cnt.hidden=false;cnt.innerHTML=`<b>${pileList.length}</b> added · +${pileList.reduce((s,x)=>s+x.xp,0)} XP`;cnt.classList.remove('bump');void cnt.offsetWidth;cnt.classList.add('bump')}
+  const cnt=$('#scanner .pl-count');if(!cnt)return;cnt.hidden=false;cnt.innerHTML=`<b>${pileList.length}</b> added · +${pileList.reduce((s,x)=>s+x.xp,0)} XP`;cnt.classList.remove('bump');void cnt.offsetWidth;cnt.classList.add('bump')}
 function pileSummary(){const L=pileList.slice();pileList=[];const lb=pileLb||1;renderHome();renderGrid();
   const xp=L.reduce((s,x)=>s+x.xp,0),nw=L.filter(x=>x.isNew).length;
   openSheet('Pile added!',body=>{body.innerHTML=`<div class="dp-sum"><b>${L.length}</b><span>card${L.length===1?'':'s'} added</span><b>${nw}</b><span>new Pokémon</span><b>+${xp}</b><span>XP</span></div>

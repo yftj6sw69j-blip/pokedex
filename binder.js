@@ -2,7 +2,7 @@
 /* binder.js: where each Pokémon lives in the real card binder.
    Search a Pokémon (or the name off a card) → binder, page, pocket and side, shown on the open binder
    with the same artwork / silhouettes as the Pokédex. Counts pages to flick from the last lookup,
-   sorts a pile of new cards into binder order, and keeps the binder's layout settings.
+   and keeps the binder's layout settings. Cards waiting to go in are in sortpile.js.
    Saved on this device only (key pokedex.binder.v1). Motion: house curves, wipes and slides, no fades. */
 const BINDER_KEY='pokedex.binder.v1';
 const BD={pockets:9,ppb:0,gb:false,p1r:true,pile:[],hist:[],cur:0};
@@ -53,6 +53,8 @@ function bFace(n){const o=topCard(n),im=o&&(o.photo||o.img);return im?`<img clas
 document.addEventListener('error',e=>{const im=e.target;if(im.classList?.contains('bd-cd')){im.className='art';im.src=ART(+im.dataset.no)}},true);
 const bOff=b=>(b-1)*(BD.ppb>0?BD.ppb:0);
 const bNos=(b,p)=>(BPAGES[bOff(b)+p-1]||[]).filter(Boolean);
+// really in the binder: he has it and it isn't waiting in the sorting pile. bStamp changes whenever the pile does
+let bStamp=0;const bIn=n=>has(n)&&!(typeof fpWaiting==='function'&&fpWaiting(n));
 let bTap=null,bView=null,bHits=[],bSel=0;
 
 const B_IC={bnScan:'<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/>',bnPhoto:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 17l5-5 4 4 3-3 4 4"/>',bnType:'<path d="M5 6h14M12 6v13M9 19h6"/>'};
@@ -63,11 +65,9 @@ function bRender(body){if(!body)return;body.innerHTML=`<div class="b5">
   <div class="b5-tabs" id="b5Tabs" role="tablist" aria-label="Binders"></div>
   <div class="b5-stage" id="b5Stage"><div class="b5-bk" id="b5Bk"><div class="bd-spread" id="bdSpread"></div></div></div>
   <div class="b5-nav"><button id="bdPv" aria-label="Previous pages">‹</button><div class="b5-mid"><span id="bdLbl"></span><div class="b5-map" id="b5Map" data-noswipe role="slider" tabindex="0" aria-label="Flick to a page"></div></div><button id="bdNx" aria-label="Next pages">›</button></div>
-  <p class="b5-key">Slide along the pages to flick through. Gold pages are full.</p>
+  <p class="b5-key">Slide along the pages to flick through. Gold pages are full. A card marked Pile isn't in the real binder yet.</p>
   <div class="bd-flick" id="bdFlick" hidden></div><div class="bd-recent" id="bdRecent"></div>
-  <div class="sec">Cards to put away</div>
-  <p class="hint" style="margin-top:0"></p>
-  <ul class="bd-pile" id="bdPile"></ul><div class="bd-prow" id="bdPileBtns"></div>
+  <div id="bdPile"></div>
   <details class="bd-set"><summary>Binder settings</summary>
    <div class="bd-sg">
     <div><b>Pockets per page</b><div class="bd-seg" id="bdSegP"><button data-p="4">4</button><button data-p="9">9</button><button data-p="12">12</button></div></div>
@@ -87,14 +87,14 @@ function bPick(n,keep){BD.cur=n;$('#bdList')&&($('#bdList').innerHTML='');
 function bMark(){document.querySelectorAll('#bdSpread .bd-pk[data-bn]').forEach(x=>x.classList.toggle('hit',+x.dataset.bn===BD.cur))}
 function bHero(){const h=$('#bdHero');if(!h)return;const n=BD.cur;
   if(!n){h.innerHTML='<div class="bd-empty"><b>Pick up a card</b>Type its name and it flies to the right pocket.</div>';$('#bdFlick').hidden=true;bRecent();return}
-  const p=byNo(n),w=bWhere(n),got=has(n),bx=bBinders()>1,inPile=BD.pile.some(x=>x.n===n);
+  const p=byNo(n),w=bWhere(n),got=has(n),bx=bBinders()>1,inPile=fpHas(n);
   h.innerHTML=`<div class="b5-slip" style="${bVars(n)}"><div class="b5-th ${got?'':'missing'}" style="${bVars(n)}">${bFace(n)}</div>
    <div><div class="b5-nm">${esc(p.name)}</div><div class="b5-w">${bx?`<span><b>${w.b}</b><small>Binder</small></span>`:''}<span><b>${w.p}</b><small>Page</small></span><span><b>${w.slot}</b><small>Pocket</small></span>
      <span class="b5-dg" style="--n:${w.cols}" aria-hidden="true">${Array.from({length:BD.pockets},(_,i)=>`<i class="${i===w.slot-1?'on':''}"></i>`).join('')}</span></div>
-    <p class="b5-say">${bSide(w.p)==='left'?'Left':'Right'}-hand page, ${bSpot(w)}.${got?'':' Not caught yet.'}</p></div></div>
+    <p class="b5-say">${bSide(w.p)==='left'?'Left':'Right'}-hand page, ${bSpot(w)}.${got?inPile?' Waiting in your sorting pile.':'':' Not caught yet.'}</p></div></div>
    <div class="b5-acts"><button class="cta bd-addbtn" id="bdAddCard">${got?'Add another':'Add my card'}</button>
-   <button class="bd-pilebtn" id="bdPileAdd">${inPile?'In the pile ✓':'+ Add to pile'}</button></div>`;
-  $('#bdPileAdd').onclick=()=>{if(!BD.pile.some(x=>x.n===n)){BD.pile.push({n,done:false});bSave();bHero();bPile()}else $('#bdPile').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})};
+   ${got?`<button class="bd-pilebtn" id="bdPileAdd">${inPile?'In the pile ✓':'+ Sorting pile'}</button>`:''}</div>`;
+  if(got)$('#bdPileAdd').onclick=()=>{if(fpHas(n)){openSorted();return}own[n].forEach(c=>fpAdd(c));bHero();bPile();bSpreadDraw()};
   // straight from the binder to adding the real card: close the sheet, open Add and find his cards
   $('#bdAddCard').onclick=async()=>{if(typeof sfx==='function')sfx('tap');await closeSheet(true);await go(2);
     const s=$('#search');if(s)s.value=p.name;find(p.name)};
@@ -116,17 +116,7 @@ function bStep(dir){}
 function bNames(){if(!$('#bdSpread'))return;const {b,p}=bView,total=bBinders(),np=bPagesIn(b),i=bSpread(p),shown=bSpreadPages(i).filter(p=>p>=1&&p<=np);bView.g=bOff(b)+p-1;
   $('#bdLbl').textContent=(total>1?`Binder ${b} · `:'')+(shown.length===2?`Pages ${shown[0]}–${shown[1]}`:`Page ${shown[0]}`);
   $('#bdPv').disabled=i===0&&b===1;$('#bdNx').disabled=i===bSpread(np)&&b===total;b5Mark(i)}
-function bPile(){const ul=$('#bdPile');if(!ul)return;const bx=bBinders()>1;
-  const L=BD.pile.map(x=>({...x,w:bWhere(x.n)})).sort((a,b)=>a.w.g-b.w.g||a.w.slot-b.w.slot);
-  if(!L.length){ul.innerHTML='<li class="bd-none">No cards in the pile yet.</li>';$('#bdPileBtns').innerHTML='';return}
-  let prev=null;ul.innerHTML=L.map(x=>{let note='';
-    if(prev&&!x.done){if(prev.b!==x.w.b)note=`swap to binder ${x.w.b}`;else{const t=bSpread(x.w.p)-bSpread(prev.p);note=t===0?'same open pages':`turn ${t} more`}}
-    if(!x.done)prev=x.w;const p=byNo(x.n);
-    return`<li class="${x.done?'done':''}"><span class="bd-pos">${bx?'B'+x.w.b+' ':''}p${x.w.p}<small>pocket ${x.w.slot}</small></span>
-     <button class="bd-ptx" data-bn="${x.n}"><span class="bd-pa ${has(x.n)?'':'missing'}" style="${bVars(x.n)}"><img class="art" src="${ART(x.n)}" alt="" loading="lazy"></span><span><span class="t1">${esc(p.name)}</span><span class="t2">${bSide(x.w.p)} page, ${bSpot(x.w)}${note?' · '+note:''}</span></span></button>
-     <button class="bd-tick" data-bt="${x.n}" aria-label="${x.done?'Undo':'Done'}: ${esc(p.name)}"><span class="ball"></span></button></li>`}).join('');
-  const left=BD.pile.filter(x=>!x.done).length;
-  $('#bdPileBtns').innerHTML=`<span class="muted">${left} to put away</span><button class="ghost" id="bdClrDone">Remove done</button><button class="ghost" id="bdClrAll">Empty pile</button>`}
+function bPile(){const e=$('#bdPile');if(e&&typeof fpDoor==='function')e.innerHTML=fpDoor()} // the pile itself is sortpile.js
 function bSettings(){document.querySelectorAll('#bdSegP button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===BD.pockets));
   const pp=$('#bdPpb');if(pp&&document.activeElement!==pp)pp.value=BD.ppb;if($('#bdGb'))$('#bdGb').checked=BD.gb;if($('#bdP1r'))$('#bdP1r').checked=BD.p1r}
 function bShowList(){const l=$('#bdList');if(!l)return;
@@ -141,9 +131,6 @@ function bWire(body){const q=body.querySelector('#bdQ');
   if(bTap)body.removeEventListener('click',bTap);
   bTap=e=>{if(!body.querySelector('#bdSpread'))return;
     if(!e.target.closest('.bd-find'))$('#bdList').innerHTML='';
-    const t=e.target.closest('[data-bt]');if(t){const it=BD.pile.find(x=>x.n===+t.dataset.bt);if(it){it.done=!it.done;bSave();bPile()}return}
-    if(e.target.closest('#bdClrDone')){BD.pile=BD.pile.filter(x=>!x.done);bSave();bHero();bPile();return}
-    if(e.target.closest('#bdClrAll')){BD.pile=[];bSave();bHero();bPile();return}
     if(e.target.closest('#bdPv')){bStep(-1);return}if(e.target.closest('#bdNx')){bStep(1);return}
     const sp=e.target.closest('#bdSegP button');if(sp){BD.pockets=+sp.dataset.p;bLayout();bView=null;bSave();bAll();return}
     const b=e.target.closest('[data-bn]');if(b){const inSp=!!b.closest('#bdSpread');bPick(+b.dataset.bn,inSp);if(!inSp){q.value='';$('#sheet').scrollTo({top:0,behavior:RM?'auto':'smooth'})}}};
