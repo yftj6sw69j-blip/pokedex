@@ -321,7 +321,7 @@ async function openTile(el){if(open||busy)return;busy=true;const p=byNo(+el.data
     const pt=arcPoint(a,C,clamp01(p1),.18);setHero(pt.x,pt.y,lerp(r.width,C.w,p1),lerp(r.height,C.h,p1),lerp(16,14,clamp01(p1)),1,0,flipTo*springX(Math.max(0,s-F0/1000),SP.settle.T,0))});
   open.side=flipTo;const h=$('#closeHint');h.textContent='Tap the card to turn it over · tap outside to put it back';h.hidden=false;busy=false}
 async function turnCard(){if(!open||busy)return;if(!has(open.p.no)){mystery();return}busy=true;const C=cardRect(),from=open.side,to=from?0:180;
-  await play(560,t=>{setHero(C.x,C.y,C.w,C.h,14,1,0,lerp(from,to,springX(t/1000,SP.settle.T,0)))});open.side=to;busy=false}
+  await play(560,t=>{setHero(C.x,C.y,C.w,C.h,14,1,0,lerp(from,to,springX(t/1000,SP.settle.T,0)))});setHero(C.x,C.y,C.w,C.h,14,1,0,to);open.side=to;busy=false}
 function mystery(){const h=$('#closeHint');h.textContent='Catch this Pokémon to turn its card over!';h.hidden=false;
   if(!RM)hero.animate([{translate:'0 0'},{translate:'-12px 0'},{translate:'9px 0'},{translate:'-4px 0'},{translate:'0 0'}],{duration:380,easing:'cubic-bezier(0.2,0,0,1)'})}
 async function closeTile(){if(!open||busy)return;busy=true;$('#closeHint').hidden=true;const {a,w,h,side,p}=open,C=cardRect();
