@@ -125,6 +125,7 @@ function tpBuild(){const B=$('#trainerBody'),card=B.querySelector('.tcard');if(!
     const r=html(`<div class="tp-in" data-in="${k}" hidden></div>`);
     if(k==='mine'&&tm)r.append(tm);if(k==='award')r.append(html(tpBadges(lv)));r.append(grid(G[k]));
     if(k==='award'&&near){nt.className='tp-h nearT';r.append(nt,near)}page.append(r)}
+  if(typeof nwRow==='function')sets.push(html(nwRow()));
   if(typeof updRow==='function')sets.push(html(updRow()));
   if(sets.length){const g=html('<div class="near doors tp-set"></div>');g.append(...sets);page.append(head('Settings'),g)}
   B.replaceChildren(page);B.classList.add('tp');
