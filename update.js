@@ -7,7 +7,7 @@ const UPD={at:0,back:Date.now(),touched:false,want:''};
 const updList=a=>a.filter(s=>s&&/\?v=\d+$/.test(s)&&!s.startsWith('vendor/')).sort().join(' ');
 // listed at the first check, not here: files that load after this one count too, or every check would look like a new version
 const updMine=()=>UPD.mine||(UPD.mine=updList([...document.querySelectorAll('script[src],link[href]')].map(e=>e.getAttribute('src')||e.getAttribute('href'))));
-const updBusy=()=>!!(document.querySelector('.sheet:not([hidden])')||(typeof open!=='undefined'&&open&&open.p)||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')||[...document.querySelectorAll('video')].some(v=>v.srcObject)||(typeof calmTop==='function'&&calmTop()));
+const updBusy=()=>!!(document.querySelector('.sheet:not([hidden])')||(typeof open!=='undefined'&&open&&open.p)||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')||[...document.querySelectorAll('video')].some(v=>v.srcObject)||(typeof calmTop==='function'&&(t=>t&&t.id!=='splash')(calmTop()))); // the opening screen isn't something he is busy with
 async function updCheck(asked){if(document.readyState==='loading')return null;updMine();if(!asked&&Date.now()-UPD.at<120000)return null;UPD.at=Date.now();
   try{const r=await fetch(window.FRIEND?'./':location.pathname,{cache:'reload'});if(!r.ok)return null;const html=await r.text();
     const now=updList([...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>m[1]));if(!now)return null;if(now===UPD.mine)return false;UPD.want=now}catch(e){return null} // offline: try next time

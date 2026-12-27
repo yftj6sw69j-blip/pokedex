@@ -1,0 +1,34 @@
+/* splash.css: the opening screen (splash.js). Class names start sp-.
+   Everything sits at 0,0 with its middle on the corner, and splash.js moves it with transforms only. */
+.sp{--d:132px;position:fixed;inset:0;z-index:2000;overflow:hidden;background:#0a0c13;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;contain:strict;
+  animation:sp-gone 1ms 9s both} /* the safety net: gone after 9 seconds even if the script never runs */
+.sp:empty{display:none}
+@keyframes sp-gone{to{visibility:hidden;pointer-events:none}}
+/* the ball is hidden in the app until this one lands on it */
+.sp-on .tab.add .ballbtn,.sp-on .wl-ball .ballbtn{visibility:hidden}
+.sp-bg{position:absolute;inset:0;background:radial-gradient(90% 58% at 50% 46%,#2b3a86 0,#1a2154 38%,#0a0c13),#0a0c13}
+.sp-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 46%,transparent 55%,#0006)}
+.sp-rays{position:absolute;left:0;top:0;width:calc(var(--w)*2.3);height:calc(var(--w)*2.3);margin:calc(var(--w)*-1.15) 0 0 calc(var(--w)*-1.15);border-radius:50%;
+  background:radial-gradient(circle,#fff6e0 0,#ffe7a0b0 9%,#ffd23f3d 26%,transparent 62%),repeating-conic-gradient(from 0deg,#ffe9b01f 0 7deg,transparent 11deg 19deg,#ffe9b01f 24deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 66%);mask:radial-gradient(circle,#000 20%,transparent 66%)}
+.sp-half{position:absolute;left:0;top:0;width:0;height:0}
+.sp-half .ballbtn{position:absolute;zoom:var(--z);left:-31px;top:-31px;margin:0;box-shadow:inset 0 -6px 10px #0002,inset 0 4px 8px #fff5}
+.sp-half .ballbtn::after{animation:none;content:none}
+.sp-half .bb-btn::after{transform:scale(var(--plus,0))}
+/* each half is the whole ball, cut along the middle of its black band. The button stays on the top half */
+.sp-half.t .ballbtn{clip-path:path("M0 0H62V31H46A15 15 0 0 1 16 31H0Z")}
+.sp-half.b .ballbtn{clip-path:path("M0 31H16A15 15 0 0 0 46 31H62V62H0Z")}.sp-half.b .bb-btn{display:none}
+.sp-half.b{filter:drop-shadow(0 12px 18px #0008)}
+.sp-card{position:absolute;left:0;top:0;width:var(--cw);aspect-ratio:63/88;margin:calc(var(--cw)*-.698) 0 0 calc(var(--cw)*-.5);border-radius:calc(var(--cw)*.055);overflow:hidden;visibility:hidden;will-change:transform;background:#10142a;box-shadow:0 14px 26px -6px #000a}
+.sp-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* a card back of our own, for a new Pokédex or no internet: foil in one colour with the ball's ring in the middle */
+.sp-card b{position:absolute;inset:4%;border-radius:calc(var(--cw)*.035);background:radial-gradient(circle at 50% 50%,#fff 0 8%,#10142a 9% 13%,transparent 14%),linear-gradient(transparent 48.4%,#10142a 48.5% 51.5%,transparent 51.6%),radial-gradient(circle at 50% 50%,transparent 30%,#ffffffb0 31% 33%,transparent 34%),radial-gradient(120% 90% at 20% 8%,#ffffff9c,transparent 46%),linear-gradient(160deg,var(--c),color-mix(in oklab,var(--c) 42%,#10142a))}
+.sp-card i{position:absolute;z-index:1;left:20%;top:-30%;width:60%;height:160%;background:linear-gradient(90deg,transparent,#fff0 10%,#ffffff8c 50%,#fff0 90%,transparent);mix-blend-mode:screen;transform:translateX(-190%)}
+.sp-dot{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#fff3c4;box-shadow:0 0 8px 1px #ffd23f;transform:scale(0)}
+.sp-txt{position:absolute;left:0;right:0;top:var(--ty);text-align:center;font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600}
+.sp-m{overflow:hidden;padding:.12em .1em .28em;margin:-.12em 0 -.28em;font-size:calc(var(--w)*.075);line-height:1.1;letter-spacing:-.03em;color:#dfe3ee}
+.sp-m span{display:inline-block;transform:translateY(145%);padding-bottom:.12em}
+.sp-m.big{font-size:calc(var(--w)*.185);line-height:1.05}
+.sp-m.big span{background:linear-gradient(#fff 20%,#b9bcc6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sp-m.sm{font-size:max(15px,calc(var(--w)*.04));letter-spacing:-.01em;margin-top:.2em;color:#ffe27a}
+/* the ball on the welcome page is the same ball */
+.wl-ball .ballbtn{zoom:1.935;margin:0;box-shadow:inset 0 -6px 10px #0002,inset 0 4px 8px #fff5}.wl-ball .ballbtn::after,.wl-ball .bb-btn::after{content:none}
