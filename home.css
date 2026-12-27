@@ -48,7 +48,7 @@ header.top::before{content:"";position:absolute;inset:0;z-index:-1;background:li
 .hm-pal{position:absolute;right:calc(-14*var(--u));bottom:calc(84*var(--u));width:calc(172*var(--u));height:calc(172*var(--u));translate:calc(var(--tx)*7px) 0}
 .hm-pal img{position:relative;display:block;width:100%;height:100%;object-fit:contain;transform-origin:50% 100%}.hm-pal:not(.none) img{animation:hmBreathe calc(var(--L)/2) ease-in-out infinite alternate}
 @keyframes hmBreathe{from{transform:scale(1)}to{transform:scale(.992,1.018)}}
-.hm-sh{position:absolute;left:12%;right:12%;bottom:-7px;height:20px;border-radius:50%;background:radial-gradient(closest-side,#0007,transparent)}
+.hm-sh{position:absolute;left:12%;right:12%;bottom:0;height:16px;border-radius:50%;background:radial-gradient(closest-side,#0007,transparent)}
 .hm-pal.none{right:calc(8*var(--u));width:calc(96*var(--u));height:auto;display:grid;justify-items:center;gap:8px}
 .hm-pal.none img{width:62px;height:62px}.hm-pal em{font:600 13px/1.15 var(--display);padding:7px 10px;border-radius:14px;background:#0b1026d9;font-style:normal}
 /* the campfire: 16 real flame pictures in a row, shown one after another */
