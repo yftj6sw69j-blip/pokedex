@@ -13,6 +13,7 @@ A private family Pokédex for real Pokémon trading cards. Open it in a browser,
 - **Opening screen**: `splash.js`. The full one plays at most once every 30 minutes; a tap skips it.
 - **Trainer → Play and make → Number Clash**: a game for two people sharing one phone, dealt from the real collection (`clash.js` has the rules).
 - **Finish line** (Trainer → My collection, or any set's album): how close a set is, the chance the next pack has a card he needs, and when single cards beat packs. The maths and its sources are at the top of `finish.js`.
+- **Card comes alive** (`ar/`, a preview, not linked from the app): point the camera at a real card and it rises out of the table on a 3D stand. It reads the saved collection and never writes to it. Camera tracking is [8th Wall's engine](https://github.com/8thwall/engine), © Niantic Spatial, loaded from its own package.
 - The collection is saved on the device only. Use **Albums → Save a backup file** now and then.
 - **Friend links** (`links/`, needs a private key): one link per friend, each opening its own empty Pokédex at `friend/`. Database setup: `links/setup.sql`.
 

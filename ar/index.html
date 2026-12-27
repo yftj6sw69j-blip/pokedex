@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05060b">
+<title>Card comes alive</title>
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="ar.css?v=1">
+<link rel="modulepreload" href="stage.js?v=3">
+</head>
+<body>
+<!-- This product includes the XR Engine software developed by Niantic Spatial, Inc. Copyright © 2026 Niantic Spatial, Inc. All rights reserved. License: https://github.com/8thwall/engine/blob/main/LICENSE -->
+<div id="view"></div>
+<main id="home">
+  <header><small>Pokédex preview</small><h1>Your card,<br>alive.</h1></header>
+  <div class="foot">
+    <div class="looks" id="looks" role="group" aria-label="See each type"></div>
+    <button class="cta" id="go">Try it on a real card</button>
+    <p class="fine">Tap the card to set it off. Nothing here changes a collection. Camera tracking by <a href="https://github.com/8thwall/engine/blob/main/LICENSE">8th Wall, © Niantic Spatial</a>.</p>
+  </div>
+</main>
+<section id="pick" hidden aria-label="Pick your cards">
+  <div class="bar"><h2>Which card have you got?</h2><button id="pickX" aria-label="Close">✕</button></div>
+  <input id="q" type="search" placeholder="Pokémon name, or name and number" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <p id="qn" aria-live="polite"></p>
+  <div id="grid"></div>
+  <div class="dock"><button class="cta" id="cam" disabled>Pick a card first</button></div>
+</section>
+<section id="ar" hidden aria-label="Camera">
+  <button id="arX" aria-label="Close the camera">✕</button>
+  <div id="msg" aria-live="polite"></div>
+  <div class="acts"><button id="again">Play again</button><button id="snap" aria-label="Take a photo"><i></i></button><button id="other">Other cards</button></div>
+</section>
+<pre id="dbg" hidden></pre>
+<script type="module" src="main.js?v=3"></script>
+</body>
+</html>
