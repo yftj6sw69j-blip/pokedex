@@ -118,17 +118,14 @@ function openXmas(){openSheet('Christmas presents',body=>{const y=xmYear(),s=XM(
   body.onclick=e=>{const d=e.target.closest('[data-xday]');if(d){const i=+d.dataset.xday;xmOpenGift(i,body.querySelector(`.xm-day[data-xday="${i}"] span`));return}
     const w=e.target.closest('.xm-sw');if(w){xmSet(v=>{v.noSnow=!v.noSnow});w.setAttribute('aria-checked',!XM().noSnow);sfx?.('tap');xmDress()}}})}
 
-/* ---------- home: snow on his land, the tree, and the door to his presents ---------- */
-const _hlXm=hmLand;hmLand=function(home,ph){if(!xmSnow())return _hlXm(home,ph);const L=HM_LAND[home]||HM_LAND[''],{c,near}=L;
-  L.c=[hmMix(c[0],'#dfeaf8',.5),hmMix(c[1],'#e8f1fc',home==='forest'?.42:.78),'#f2f7ff'];
-  L.near=(k,l)=>[232,234,238].reduce((h,y)=>h.replace(hmTent(196,y,l),''),near(k,l)); // the tree goes where the tent was
-  try{return _hlXm(home,ph)}finally{L.c=c;L.near=near}};
+/* ---------- home: snow on his land (home.js draws winter while HM.xm is on), the tree, and the door to his presents ---------- */
 const xmHello=(d=new Date())=>({'11-24':"It's Christmas Eve!",'11-25':'Merry Christmas!','11-26':'Merry Christmas!','11-31':"It's New Year's Eve!",'0-1':'Happy New Year!'})[d.getMonth()+'-'+d.getDate()];
-const _hdXm=hmDraw;hmDraw=function(){const on=xmSnow();if(HM.xm!==on){HM.xm=on;HM.key='';document.documentElement.classList.toggle('xmas',on)}_hdXm();const s=$('#hmScene');if(!s)return;
-  let x=s.querySelector('.xm-tree');if(on&&!x){s.querySelector('.hm-land').insertAdjacentHTML('afterend',`<span class="xm-sn s3" aria-hidden="true"></span><span class="xm-sn s2" aria-hidden="true"></span><button class="xm-tree" data-fn="openXmas" aria-label="Christmas presents">${xmTree()}<span class="xm-pile">${[0,1,2].map(i=>`<i>${xmGift(...XM_WRAP[i])}</i>`).join('')}</span></button>`);
+const xmGreet=()=>xmOn()&&xmHello()||'';
+const _hdXm=hmDraw;hmDraw=function(){const on=xmSnow();if(HM.xm!==on){HM.xm=on;document.documentElement.classList.toggle('xmas',on)}_hdXm();const s=$('#hmScene');if(!s)return;
+  const x=s.querySelector('.xm-tree'),pic=(n,c)=>`<img class="${c}" src="${hmSrc(n)}" alt="">`;if(on&&!x){s.querySelector('.hm-land').insertAdjacentHTML('afterend',`<span class="xm-sn s3" aria-hidden="true"></span><span class="xm-sn s2" aria-hidden="true"></span><button class="xm-tree" data-fn="openXmas" aria-label="Christmas presents">${pic('tree','xm-tp')}${pic('tree-l0','xm-li')}${pic('tree-l1','xm-li b')}</button>`);
     s.insertAdjacentHTML('beforeend','<span class="xm-sn s1" aria-hidden="true"></span>')}
   else if(!on&&x)s.querySelectorAll('.xm-tree,.xm-sn').forEach(e=>e.remove());
-  const h=xmOn()&&xmHello();if(h)s.querySelector('.hm-hi').textContent=h;xmDoor()};
+  xmDoor()};
 function xmDress(){HM.key='';hmDraw()}
 function xmDoor(){let d=$('#xmDoor');const show=DEX.length&&(xmOn()||(xmLate()&&xmReady().length));if(!show){d?.remove();return}
   if(!d){d=document.createElement('button');d.id='xmDoor';d.className='xm-door';d.dataset.fn='openXmas';$('#v-home .trainer').after(d);if(typeof siWatch==='function')setTimeout(()=>siWatch($('#v-home'),'#xmDoor'));}

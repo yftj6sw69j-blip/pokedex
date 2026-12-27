@@ -37,7 +37,8 @@ export const TYPES={
 
 /* ---------- files, loaded once ---------- */
 const AT='assets/';let _files=null;
-const pic=u=>new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=()=>no(new Error('picture '+u));i.src=u});
+// the phone may have kept a copy of this picture that a page can show but not read (from an ordinary <img>). Asking under a new address gets a readable one
+const pic1=u=>new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=()=>no(new Error('picture '+u));i.src=u}),pic=u=>pic1(u).catch(e=>{if(!/^https/.test(u))throw e;return pic1(u+(u.includes('?')?'&':'?')+'read=1')});
 export const picture=pic;
 export function files(){return _files=_files||Promise.all([new T.GLTFLoader().loadAsync(AT+'ar.glb?v=1'),pic(AT+'ao.webp?v=1'),pic(AT+'flame.webp?v=1'),pic(AT+'shadow.webp?v=1')]).then(([g,ao,fl,sh])=>({g:g.scene,ao,fl,sh})).catch(e=>{_files=null;throw e})}
 

@@ -3,7 +3,7 @@
    Tracking: 8th Wall's engine finds the card's picture in the camera view and holds the 3D in place as he moves round it.
    It normally wants its target files made in advance. A target is only a grey 480 × 640 picture plus its size, so it is made
    here, on the phone, from the card library's own picture: any card can be used, up to 32 at a time (the engine's limit). */
-import {Stage,files,picture,TYPES,CH,T} from './stage.js?v=3';
+import {Stage,files,picture,TYPES,CH,T} from './stage.js?v=4';
 const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),DBG=Q.has('debug'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ENGINE='https://cdn.jsdelivr.net/npm/@8thwall/engine-binary@1.0.0/dist/xr.js',MAX=32,TDX='https://api.tcgdex.net/v2/en/';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -17,13 +17,15 @@ function gbp(p){const ok=v=>typeof v==='number'&&v>0,cm=p?.cardmarket,tp=p?.tcgp
   const us=tp&&['normal','holofoil','unlimited-holofoil','unlimited','reverse-holofoil'].map(k=>tp[k]).map(x=>x&&[x.marketPrice,x.midPrice].find(ok)).find(ok);
   if(e&&!(us&&e*EUR>5&&e*EUR>us*USD*20))return Math.round(e*EUR*100)/100;return us?Math.round(us*USD*100)/100:null}
 const KIND={fire:'Fire',water:'Water',ice:'Water',grass:'Grass',bug:'Grass',electric:'Lightning',psychic:'Psychic',ghost:'Psychic',fighting:'Fighting',rock:'Fighting',ground:'Fighting',dark:'Darkness',poison:'Darkness',steel:'Metal',dragon:'Dragon',fairy:'Fairy',normal:'Colorless',flying:'Colorless'};
+// opened from the app's home screen (../home.js): it hands over the card on his stand, and hears back what is happening here
+const UP=Q.has('in')&&parent!==window?(()=>{try{const c=parent.arCard();return c&&{...c,type:KIND[c.kind]||'Colorless'}}catch(e){return null}})():null,tell=m=>{if(UP)parent.postMessage('ar:'+m,location.origin)};
 let MINE=[];
 async function loadMine(){const dex=await fetch('../dex.txt?v=1').then(r=>r.ok?r.text():'').catch(()=>''),D=dex.split('\n').map(l=>l.split('|')[1]?.split('.')[0]),seen=new Set(),out=[];
   for(const pre of['','kid:']){const own=store(pre+'pokedex.v1').own||{},P=store(pre+'pokedex.price.v1'),hide=store(pre+'pokedex.extra.v1').prof?.showPrice===false;
     for(const no in own)for(const c of own[no]||[]){if(!c?.id||seen.has(c.id)||!/^https/.test(c.imgL||c.img||''))continue;seen.add(c.id);const p=P[c.id];
       out.push({id:c.id,name:c.name,rarity:c.rarity,set:c.set,number:c.total?`${c.number}/${c.total}`:c.number,type:KIND[D[no-1]]||'Colorless',img:c.imgL||c.img,small:c.img||c.imgL,g:p?.g??null,est:!!p?.e,hide,mine:1})}}
   MINE=out.sort((a,b)=>(b.g||0)-(a.g||0))}
-const full=new Map();
+const full=new Map();if(UP)full.set(UP.id,UP);
 async function tdx(id){if(full.has(id))return full.get(id);const d=await get(TDX+'cards/'+encodeURIComponent(id));if(!d?.image)return null;
   const c={id,name:d.name,rarity:d.rarity&&d.rarity!=='None'?d.rarity:'Promo',set:d.set?.name,number:d.set?.cardCount?.official?`${d.localId}/${d.set.cardCount.official}`:d.localId,type:TYPES[d.types?.[0]]?d.types[0]:'Colorless',img:d.image+'/high.webp',small:d.image+'/low.webp',g:gbp(d.pricing),est:false};full.set(id,c);return c}
 
@@ -43,7 +45,7 @@ async function heroOn(id){if(hero){hero.show(id);return}
   const loop=n=>{raf=requestAnimationFrame(loop);const dt=Math.min(.05,(n-last)/1000||0);last=n;if(!document.hidden&&$('#pick').hidden)H.frame(n/1000,dt)};raf=requestAnimationFrame(loop);
   const mv=e=>{if(!down)return;const dx=(e.clientX-down.x)/innerWidth*3.2;drag-=dx;vel=-dx/Math.max(.008,(e.timeStamp-down.t)/1000);down.m+=Math.abs(dx);down.x=e.clientX;down.t=e.timeStamp};
   cv.style.touchAction='none';cv.addEventListener('pointerdown',e=>{down={x:e.clientX,t:e.timeStamp,m:0};vel=0});addEventListener('pointermove',mv);const upf=()=>{if(down&&down.m<.03)S.tap();down=null};addEventListener('pointerup',upf);addEventListener('pointercancel',()=>down=null);
-  H.S=S;H.show=async id=>{cur=id;const c=await tdx(id);const im=c&&await picture(c.img).catch(()=>null);if(cur!==id||!hero||!im)return;const go=()=>{S.setCard(c,im);S.start();if(RM)S.t=4};if(S.t>=0){S.leave();const w=()=>{if(cur!==id)return;S.done?go():requestAnimationFrame(w)};w()}else go()};
+  H.S=S;H.show=async id=>{cur=id;const c=await tdx(id);const im=c&&await picture(c.img).catch(()=>c.small&&c.small!==c.img?picture(c.small).catch(()=>null):null);if(cur!==id||!hero)return;if(!im){tell('fail');return}const go=()=>{S.setCard(c,im);S.start();tell('up');if(RM)S.t=4};if(S.t>=0){S.leave();const w=()=>{if(cur!==id)return;S.done?go():requestAnimationFrame(w)};w()}else go()};
   H.off=()=>{cancelAnimationFrame(raf);removeEventListener('resize',size);removeEventListener('pointermove',mv);removeEventListener('pointerup',upf);gl.dispose();gl.forceContextLoss();cv.remove();hero=null};
   hero=H;window.__ar={S,H,stop:()=>cancelAnimationFrame(raf)};H.show(id)}
 let look=0;$('#looks').innerHTML=LOOKS.map(([t],i)=>`<button data-i="${i}" aria-label="${t==='Colorless'?'Colourless':t}" aria-pressed="${i===0}" style="--a2:${TYPES[t].a};--b2:${TYPES[t].b}"></button>`).join('');
@@ -66,7 +68,7 @@ $('#q').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
 $('#grid').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const c=shown[+b.dataset.i];if(chosen.has(c.id)){chosen.delete(c.id);b.setAttribute('aria-pressed',false);dock();return}
   if(chosen.size>=MAX){$('#qn').textContent=`That's the most it can look for at once: ${MAX}.`;return}
   b.setAttribute('aria-pressed',true);chosen.set(c.id,c);dock();if(c.look){const d=await tdx(c.id);if(d&&chosen.has(c.id))chosen.set(c.id,d);else if(!d){chosen.delete(c.id);b.setAttribute('aria-pressed',false);$('#qn').textContent='That card didn\'t load. Try it again.';dock()}}});
-$('#go').addEventListener('click',openPick);$('#pickX').addEventListener('click',()=>{$('#pick').hidden=true;if(!hero)heroOn(LOOKS[look][1])});
+$('#go').addEventListener('click',UP?()=>{chosen.clear();chosen.set(UP.id,UP);openAR()}:openPick);$('#pickX').addEventListener('click',()=>{$('#pick').hidden=true;if(!hero)heroOn(LOOKS[look][1])});
 
 /* ---------- the camera ---------- */
 let _eng=null;
@@ -79,14 +81,14 @@ async function target(c){const im=await picture(c.img),w=im.naturalWidth,h=im.na
   return {name:c.id,type:'PLANAR',imagePath:cv.toDataURL('image/jpeg',.9),metadata:null,properties:{left:0,top,width:w,height:ch,originalWidth:w,originalHeight:h,isRotated:false}}}
 const say=s=>{$('#msg').innerHTML=s?`<span>${esc(s)}</span>`:''};
 let A=null;
-async function openAR(){const L=[...chosen.values(),...(chosen.size?[]:MINE)].filter(c=>c.img).slice(0,MAX);if(!L.length)return;const b=$('#cam');b.disabled=true;b.textContent='Getting ready…';
+async function openAR(){const L=[...chosen.values(),...(chosen.size?[]:MINE)].filter(c=>c.img).slice(0,MAX);if(!L.length)return;const b=$('#cam'),g=$('#go'),g0=g.textContent,note=t=>{$('#qn').textContent=t;if(UP){$('#msg0').textContent=t;g.disabled=false;g.textContent=g0}};b.disabled=true;b.textContent='Getting ready…';if(UP){g.disabled=true;g.textContent='Getting ready…'}
   // iPhone only gives out the motion sensors when asked during a tap, so this comes first
   let motion=true;try{const D=window.DeviceMotionEvent;if(D?.requestPermission)motion=await D.requestPermission()==='granted'}catch(e){motion=false}
   let XR8,f,tg;try{[XR8,f,tg]=await Promise.all([loadEngine(),files(),(async()=>{const o=[];for(let i=0;i<L.length;i+=6)o.push(...await Promise.all(L.slice(i,i+6).map(c=>target(c).catch(()=>null))));return o.filter(Boolean)})()]);await XR8.loadChunk?.('slam')}
-  catch(e){$('#qn').textContent='It couldn\'t load everything it needs. Check the internet connection, then try again.';dock();return}
-  if(!tg.length){$('#qn').textContent='Those card pictures didn\'t load. Try another card.';dock();return}
+  catch(e){note('It couldn\'t load everything it needs. Check the internet connection, then try again.');dock();return}
+  if(!tg.length){note(UP?'The picture of this card didn\'t load. Try again in a moment.':'Those card pictures didn\'t load. Try another card.');dock();return}
   const world=Q.has('world')||motion&&!Q.has('noworld')&&/iPhone|iPad|Android|Macintosh.*Mobile/.test(navigator.userAgent+(navigator.maxTouchPoints>1?'Macintosh Mobile':''));
-  hero?.off();$('#pick').hidden=true;$('#home').hidden=true;$('#ar').hidden=false;const byId=new Map(L.map(c=>[c.id,c]));A=begin(XR8,f,tg,byId,world);dock()}
+  hero?.off();$('#pick').hidden=true;$('#home').hidden=true;$('#ar').hidden=false;if(UP){g.disabled=false;g.textContent=g0;tell('cam')}const byId=new Map(L.map(c=>[c.id,c]));A=begin(XR8,f,tg,byId,world);dock()}
 $('#cam').addEventListener('click',openAR);
 
 function begin(XR8,f,tg,byId,world){
@@ -135,9 +137,10 @@ function begin(XR8,f,tg,byId,world){
   XR8.addCameraPipelineModules([XR8.GlTextureRenderer.pipelineModule(),XR8.XrController.pipelineModule(),mod]);
   XR8.run({canvas:cv,allowedDevices:XR8.XrConfig.device().ANY,cameraConfig:{direction:XR8.XrConfig.camera().BACK},glContextConfig:{alpha:false,antialias:true}});
   cv.style.touchAction='none';cv.addEventListener('pointerdown',()=>S?.tap());
-  function close(){if(!alive)return;alive=false;removeEventListener('resize',size);try{XR8.stop();XR8.clearCameraPipelineModules()}catch(e){}gl?.dispose();cv.remove();$('#ar').hidden=true;$('#home').hidden=false;A=null;heroOn(LOOKS[look][1])}
+  function close(){if(!alive)return;alive=false;removeEventListener('resize',size);try{XR8.stop();XR8.clearCameraPipelineModules()}catch(e){}gl?.dispose();cv.remove();$('#ar').hidden=true;$('#home').hidden=false;A=null;tell('home');heroOn(LOOKS[look][1])}
   return {close,again(){if(cur&&S.t>0){S.leave();const c=cur;const w=()=>{if(cur!==c||!alive)return;if(S.done){modeNow();S.start()}else requestAnimationFrame(w)};w()}},photo:()=>new Promise(r=>shot=r)}}
 $('#arX').addEventListener('click',()=>A?.close());$('#again').addEventListener('click',()=>A?.again());$('#other').addEventListener('click',()=>{A?.close();openPick()});
 $('#snap').addEventListener('click',async()=>{const b=await A?.photo();if(!b)return;const f=new File([b],'card-comes-alive.jpg',{type:'image/jpeg'});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}}else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}});
 
-heroOn(LOOKS[0][1]).catch(()=>{});loadMine().then(()=>{if(!$('#pick').hidden){list();dock()}});
+if(UP){LOOKS[look]=[UP.type,UP.id];document.body.classList.add('in');$('#home small').textContent='From your stand';$('#home h1').textContent=UP.name;$('#go').textContent='See it on my real card';$('#msg0').textContent='Put your card on a table, tap the button and point the phone at it.';loadEngine().catch(()=>{})}
+heroOn(LOOKS[look][1]).catch(()=>tell('fail'));loadMine().then(()=>{if(!$('#pick').hidden){list();dock()}});

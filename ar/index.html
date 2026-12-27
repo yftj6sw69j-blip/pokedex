@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#05060b">
 <title>Card comes alive</title>
 <link rel="icon" href="../icon.svg">
-<link rel="stylesheet" href="ar.css?v=1">
-<link rel="modulepreload" href="stage.js?v=3">
+<link rel="stylesheet" href="ar.css?v=2">
+<link rel="modulepreload" href="stage.js?v=4">
 </head>
 <body>
 <!-- This product includes the XR Engine software developed by Niantic Spatial, Inc. Copyright © 2026 Niantic Spatial, Inc. All rights reserved. License: https://github.com/8thwall/engine/blob/main/LICENSE -->
@@ -17,8 +17,9 @@
   <header><small>Pokédex preview</small><h1>Your card,<br>alive.</h1></header>
   <div class="foot">
     <div class="looks" id="looks" role="group" aria-label="See each type"></div>
+    <p class="how" id="msg0"></p>
     <button class="cta" id="go">Try it on a real card</button>
-    <p class="fine">Tap the card to set it off. Nothing here changes a collection. Camera tracking by <a href="https://github.com/8thwall/engine/blob/main/LICENSE">8th Wall, © Niantic Spatial</a>.</p>
+    <p class="fine">Tap the card to set it off. Nothing here changes a collection. Camera tracking by <a target="_blank" rel="noopener" href="https://github.com/8thwall/engine/blob/main/LICENSE">8th Wall, © Niantic Spatial</a>.</p>
   </div>
 </main>
 <section id="pick" hidden aria-label="Pick your cards">
@@ -34,6 +35,6 @@
   <div class="acts"><button id="again">Play again</button><button id="snap" aria-label="Take a photo"><i></i></button><button id="other">Other cards</button></div>
 </section>
 <pre id="dbg" hidden></pre>
-<script type="module" src="main.js?v=3"></script>
+<script type="module" src="main.js?v=4"></script>
 </body>
 </html>
