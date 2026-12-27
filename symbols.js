@@ -57,7 +57,7 @@ const ksTile=(k,n)=>`<button class="ks-t rl-${KSYM[k][5]}" data-ks="${k}" aria-p
 const ksLens=k=>`<span class="ks-z">${ksSym(k)}<i style="background-image:url('${ksImg(k)}')"></i></span>`;
 function ksSay(k,mine){const [nm,look,what,,ex]=KSYM[k],odds=ksOdds(k),L=mine[k]||[];
   return `<div class="mask"><span class="ks-n"><span class="ks-p">${ksSym(k)}</span>${nm}</span></div><p><b>${look}.</b> ${what}</p>
-   <div class="ks-f">${odds?`<span>${odds}</span>`:''}<span class="${L.length?'y':''}">${L.length?`You have ${nmN(L.length)}`:'Still to find'}</span></div>`}
+   <div class="ks-f">${odds?`<span>${odds}</span>`:''}<button class="${L.length?'y':''}" data-ksc="${k}">${L.length?`See my ${L.length>1?nmN(L.length)+' cards':'card'}`:'See the ones to find'}<i aria-hidden="true">›</i></button></div>`}
 // what he has, sorted by symbol
 function ksMine(){const M={};nmMine().forEach(c=>{const k=ksOf(c.rarity,c.setId);if(k)(M[k]=M[k]||[]).push(c)});return M}
 const KSYM_BOX=[['n','#15161c','Black box','The normal card','No shine. This is the main one to collect.'],['h','#d2263c','Red box','The shiny card','This card only comes shiny, like every Pokémon ex.'],['r','#2b62d9','Blue box','The reverse holo','A second version of the same card. Everything shines except the picture.']];
@@ -67,7 +67,7 @@ function openSymbols(k){ksNow=KSYM[k]?k:'com';openSheet('Card symbols',body=>{co
      <span class="ks-c"><img alt="" src="${ksImg(ksNow)}"></span><span class="ks-l"><span class="ks-r">${ksLens(ksNow)}</span></span></div>
      <div class="ks-say">${ksSay(ksNow,M)}</div></div>
    <div class="ks-g main">${KSYM_MAIN.map(k=>ksTile(k,M[k]?.length)).join('')}</div>
-   <p class="hint">Green numbers are how many you have. The pack numbers are for Pitch Black, counted by people who opened thousands of packs.</p>
+   <p class="hint">Green numbers are how many you have. Tap a symbol, then the button, to see them. The pack numbers are for Pitch Black, counted by people who opened thousands of packs.</p>
    <h3 class="ks-h">The boxes on the paper list</h3><p class="ks-i">The card list that comes with your cards has little boxes to tick. The colour tells you which version it means.</p>
    <div class="ks-b">${KSYM_BOX.map(([v,c,b,t,s])=>`<div><span class="ks-p"><i style="border-color:${c}"></i></span><span class="ks-m ${v}" aria-hidden="true"><i></i></span><span><small>${b}</small><b>${t}</b>${s}</span></div>`).join('')}</div>
    <h3 class="ks-h">Special symbols</h3><p class="ks-i">These are only in some sets. Tap one to see it.</p>
@@ -76,7 +76,7 @@ function openSymbols(k){ksNow=KSYM[k]?k:'com';openSheet('Card symbols',body=>{co
    <div class="ks-b tips"><div><span class="ks-num"><b>116</b>/084</span><span><b>A secret extra card</b>If the first number is bigger than the second, it’s an extra card, and usually a rare one.</span></div>
    <div><span class="ks-num old">${ksSym('com')}${ksSym('unc')}${ksSym('rare')}</span><span><b>Older cards</b>Most cards from before 2023 only use a circle, a diamond or a star. Sometimes the star is white.</span></div></div>`;
   const im=body.querySelector('.ks-c img');im.onerror=()=>im.remove();riseIn(body.querySelector('.ks-say'));
-  body.onclick=e=>{const b=e.target.closest('[data-ks]');if(b)ksGo(body,b.dataset.ks,M)}})}
+  body.onclick=e=>{const b=e.target.closest('[data-ks]'),c=e.target.closest('[data-ksc]');if(c)openSymbolCards(c.dataset.ksc);else if(b)ksGo(body,b.dataset.ks,M)}})}
 async function ksGo(body,k,M){const top=body.querySelector('.ks-top'),sh=$('#sheet');
   // a special symbol is tapped further down the page, so go up to the card it changes
   if(top.getBoundingClientRect().bottom<200)sh.scrollTo({top:0,behavior:RM?'auto':'smooth'});
@@ -92,6 +92,51 @@ async function ksGo(body,k,M){const top=body.querySelector('.ks-top'),sh=$('#she
   await play(620,t=>{if(id!==ksRun)return;const d=180*HAND(clamp01(t/580)),q=HAND(clamp01((t-33)/580));if(d>=90)swap();
     c.style.transform=`perspective(900px) rotateY(${d<90?d:d-180}deg)`;a.style.transform=`translateX(${-100*q}%)`;b.style.transform=`translateX(${100-100*q}%)`});
   if(id!==ksRun)return;swap();c.style.transform='';a.remove();b.style.transform=''}
+
+/* ---------- every card with one symbol: the ones he has, or a whole set with the gaps showing ---------- */
+const KSYM_SORT=[['new','Newest'],['az','A to Z'],['set','By set']];
+const KSYM_SET={me5:'Pitch Black',sv8:'Surging Sparks',sv5:'Temporal Forces',me2pt5:'Ascended Heroes',sv4pt5:'Paldean Fates',zsv10pt5:'Black Bolt',svp:'Scarlet & Violet promos'};
+let ksTab='mine',ksSort='new',ksSet='';
+// one tile per different card, with how many copies. A tag-team card is saved under both Pokémon but is one card
+function ksOwned(k){const G=new Map(),seen=new Set();for(const n in own)own[n].forEach((c,i)=>{const u=c.id+'~'+(c.copy||0);if(seen.has(u)||ksOf(c.rarity,c.setId)!==k)return;seen.add(u);
+  const g=G.get(c.id);if(g){g.n++;if((c.date||'')>(g.c.date||''))Object.assign(g,{c,no:+n,i})}else G.set(c.id,{c,no:+n,i,n:1})});return [...G.values()].sort((a,b)=>(b.c.date||'').localeCompare(a.c.date||''))}
+const ksPic=(src,no)=>src?`<img src="${esc(src)}" alt="" loading="lazy" decoding="async">`:no?`<img class="partart" src="${ART(no)}" alt="" loading="lazy">`:'';
+const ksCard=({c,no,i,n},set=true)=>`<button class="ks-k opencard" data-no="${no}" data-ksi="${i}" aria-label="${esc(c.name)}, ${esc(c.set||'')}${n>1?', you have '+n:''}"><span class="mv-im">${ksPic(c.photo||c.img,no)}</span>${n>1?`<em>×${n}</em>`:''}<b>${esc(c.name)}</b>${set?`<small>${esc(c.set||'')}</small>`:''}</button>`;
+// blocks of 30 so the phone only draws what is on screen
+const ksGrid=(L,f)=>{let h='';for(let i=0;i<L.length;i+=30)h+=`<div class="ks-cg">${L.slice(i,i+30).map(f).join('')}</div>`;return h};
+function ksMineHTML(L){if(!L.length)return '<p class="hint">You don’t have one of these yet. Tap “Whole set” to see the ones to find.</p>';const chips=L.length>3?`<div class="filters">${KSYM_SORT.map(([v,l])=>`<button class="chip" data-kso="${v}" aria-pressed="${ksSort===v}">${l}</button>`).join('')}</div>`:'';
+  if(ksSort==='set'&&chips){const S=new Map();L.forEach(x=>{const s=cardSet(x.c.setId);if(!S.has(s))S.set(s,[]);S.get(s).push(x)});
+    const num=x=>parseInt(String(x.c.number).replace(/\D/g,''),10)||0;return chips+[...S.values()].sort((a,b)=>b.length-a.length).map(G=>`<h3 class="ks-sh">${esc(G[0].c.set||'Other cards')}<span>${G.length}</span></h3>${ksGrid(G.sort((a,b)=>num(a)-num(b)),x=>ksCard(x,false))}`).join('')}
+  return chips+ksGrid(ksSort==='az'?[...L].sort((a,b)=>a.c.name.localeCompare(b.c.name,'en')):L,x=>ksCard(x))}
+// the sets he has started that hold this symbol, newest first, and always the set of the example card
+function ksSets(k){const ex=cardSet('tdx-en-'+KSYM[k][3].split('/')[1]),A=new Map(albums().set.map(a=>[a.setId,a.name]));if(!A.has(ex))A.set(ex,KSYM_SET[ex]||'');
+  return [...A].filter(([s])=>mvCan(s)&&(s===ex||Object.keys(NMS.get(s)?.rar||{}).some(r=>ksOf(r,s)===k))).sort((a,b)=>(NMS.get(b[0])?.date||'').localeCompare(NMS.get(a[0])?.date||''))}
+async function ksSetDraw(box,k,run){box.innerHTML='<div class="loading"><span class="ball"></span></div>';await nmLoad();const S=ksSets(k);if(!S.some(x=>x[0]===ksSet))ksSet=S[0][0];const sid=ksSet;let d=null;try{d=await mvLoad(sid)}catch(e){}
+  if(!box.isConnected||!run())return;const nm=S.find(x=>x[0]===sid)[1]||d?.name||'';
+  const pick=S.length>1?`<select class="ks-sel" aria-label="Choose a set">${S.map(([s,n])=>`<option value="${esc(s)}" ${s===sid?'selected':''}>${esc(n||(s===sid?nm:'')||mvMem.get(s)?.d?.name||'Another set')}</option>`).join('')}</select>`:`<h3 class="ks-sh">${esc(nm)}</h3>`;
+  if(!d){box.innerHTML=pick+'<p class="hint">I couldn’t reach the card library just now. Check the internet and try again.</p><button class="ghost" data-ksr>Try again</button>';return}
+  const M=mvCopies(sid),L=d.L.filter(x=>ksOf(x.r,sid)===k),ids=typeof OC!=='undefined'?new Set(OC.cards.map(c=>c.id)):new Set();
+  const mine=x=>x.m?(M[x.k]||[]).length:[...x.v].some(v=>mvTick(sid,x,v))||ids.has(sid+'-'+x.k)?1:0,got=L.filter(mine).length;
+  box.innerHTML=pick+(L.length?`<p class="ks-got"><b>${got}</b> of ${L.length} found</p>`+ksGrid(L,x=>{const h=x.m&&M[x.k]?.[0],n=mine(x);
+    if(h)return ksCard({c:{...h.c,name:x.n},no:h.no,i:own[h.no].indexOf(h.c),n},false).replace('</b>',`</b><small>${esc(x.l)}</small>`);
+    return `<button class="ks-k ${n?'':'no'}" data-ksb2="${x.i?esc(x.i)+'/high.webp':''}" aria-label="${esc(x.n)}, number ${esc(x.l)}, ${n?'you have it':'still to find'}"><span class="mv-im">${ksPic(x.i&&x.i+'/low.webp',x.m&&x.m[0])}</span><b>${esc(x.n)}</b><small>${esc(x.l)}</small></button>`}):'<p class="hint">No cards with this symbol are listed for this set yet.</p>')}
+function openSymbolCards(k){ksTab=ksOwned(k).length?'mine':'set';ksSet='';openSheet(KSYM[k][0]+' cards',body=>{const L=ksOwned(k),tot=L.reduce((s,x)=>s+x.n,0);let run=0;
+  body.innerHTML=`<div class="ks-hd rl-${KSYM[k][5]}"><span class="ks-p">${ksSym(k)}</span><div><div class="mask"><span class="ks-ct">${tot?`${nmN(tot)} card${tot===1?'':'s'}`:'None yet'}</span></div><small>${KSYM[k][1]}${tot>L.length?`. ${nmN(L.length)} different ones`:''}</small></div></div>
+   <div class="ks-seg"><button data-kst="mine">Mine</button><button data-kst="set">Whole set</button></div><div id="ksList"></div>`;
+  const box=body.querySelector('#ksList'),draw=()=>{const id=++run;body.querySelectorAll('[data-kst]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kst===ksTab));if(ksTab==='mine')box.innerHTML=ksMineHTML(L);else return ksSetDraw(box,k,()=>id===run)};
+  const wipe=()=>{if(!RM)box.animate([{clipPath:'inset(0 100% 0 0)',transform:'translateX(24px)'},{clipPath:'inset(0 0 0 0)',transform:'none'}],{duration:420,easing:'cubic-bezier(.2,0,0,1)'})};
+  draw();riseIn(body.querySelector('.ks-hd'));
+  body.onchange=e=>{if(e.target.matches('.ks-sel')){ksSet=e.target.value;draw()}};
+  body.onclick=e=>{const q=s=>e.target.closest(s);let b;
+    if(b=q('[data-kst]')){if(ksTab===b.dataset.kst)return;ksTab=b.dataset.kst;sfx?.('tap');draw();wipe()}else if(b=q('[data-kso]')){ksSort=b.dataset.kso;sfx?.('tap');draw();wipe()}else if(q('[data-ksr]'))draw();
+    else if(b=q('[data-ksi]'))ksPin(+b.dataset.no,+b.dataset.ksi);else if((b=q('[data-ksb2]'))&&b.dataset.ksb2)vaultZoom(b.dataset.ksb2)}})}
+// A Pokémon normally opens on his favourite card of it. From this page it opens on the card he tapped, and his favourite
+// goes back when the card is put down, unless he picked another one while it was open.
+let ksHeld=null;
+function ksPin(no,i){if(open||busy)return;const L=own[no]||[];ksHeld={no,i,had:no in fav,was:L[Math.min(fav[no]||0,L.length-1)],s:SAVES};fav[no]=i}
+const _ctKs=closeTile;closeTile=async function(){const r=await _ctKs();if(open||!ksHeld)return r;const H=ksHeld;ksHeld=null;
+  if(fav[H.no]===H.i){if(H.had)fav[H.no]=Math.max(0,(own[H.no]||[]).indexOf(H.was));else delete fav[H.no]}
+  if(SAVES!==H.s){save();if($('#ksList'))refreshSheet()}return r};
 
 /* ---------- ways in: Trainer > Explore, the Add page, and the rarity on the back of any card ---------- */
 TP_TILES['pc-symbols']=['more',561,'#e0a52a','#4a2b06',1];
