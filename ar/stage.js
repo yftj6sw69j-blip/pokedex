@@ -167,11 +167,11 @@ export class Stage{
     if(S.pm){const D=S.dummy,n=y.n;for(let i=0;i<n;i++){const r1=(i*.618034)%1,r2=(i*.754878)%1,r3=(i*.569840)%1,g=spring(t-1.45-r2*.3,.75,.12),a=i/n*TAU+w*TAU/(L0*(r3>.5?5:2.5))*1+r1*.6,R=(.72+r1*.34)*(bk<0?1:1+Math.sin(Math.PI*bk)*.38),hh=.22+r2*1.45;
         D.position.set(Math.cos(a)*mix(.45,R,g),mix(.05,hh+Math.sin(w*TAU/L0*2+i)*.03,g),Math.sin(a)*mix(.35,R*.72,g)-(up?.12:-.05));const s=Math.max(.0001,g)*({leaf:.17,petal:.14,drop:.10,bolt:.24,star:.15,rock:.14,shard:.22,crystal:.24}[y.prop])*(.7+r3*.6);
         // pieces shrink away as they pass the price, so it can always be read
-        const nx=(D.position.x-.93)/.56,ny=(D.position.y-(up?SEAT+.62:CH/2-.12))/.44,cl=D.position.z>-.25&&t>1.9?c01((Math.hypot(nx,ny)-.95)/.45):1;D.scale.setScalar(Math.max(.0001,s*cl*cl*(3-2*cl)));
+        const nx=(D.position.x-(up?.93:.1))/.56,ny=(D.position.y-(up?SEAT+.62:.2))/.44,cl=D.position.z>-.25&&t>1.9?c01((Math.hypot(nx,ny)-.95)/.45):1;D.scale.setScalar(Math.max(.0001,s*cl*cl*(3-2*cl)));
         const f=w*TAU/L0;y.prop==='drop'?D.rotation.set(0,a,Math.sin(f+i)*.12):D.rotation.set(f*(r1>.5?1:-1)+i,f*(r2>.5?1:.5)+i*2,Math.sin(f+i)*.6);D.updateMatrix();S.pm.setMatrixAt(i,D.matrix)}S.pm.instanceMatrix.needsUpdate=true}
     const K=S.sparks.material.uniforms;K.k.value=c01((t-1.5)/.12);K.go.value=y.sp*c01((t-1.5)/1);K.bst.value=bk>=0?b:t-1.5<.95?Math.max(0,t-1.5):9;K.px.value=S.gl.domElement.height*S.cam.projectionMatrix.elements[5]*.5*S.scaleNow();
     // the value slides out from behind the card, to his right
-    const pl=S.plate,pe=spring(t-2,.62,.08);pl.visible=t>2;if(pl.visible){const x=mix(.12,.93,pe),z=mix(-.06,.16,pe);pl.position.set(x,(up?SEAT+.62:CH/2-.12)+Math.sin(w*TAU/L0+2)*.014*idle,z+(up?0:.3));pl.rotation.set(up?-.1:0,-.30*pe,0);pl.scale.setScalar(mix(.7,1,c01(pe)));pl.material.uniforms.sw.value=((t-2)%L0)/1.1;pl.renderOrder=pe<.5?0:7;S.drawPlate(GLIDE(seg(t,2.15,1)))}}
+    const pl=S.plate,pe=spring(t-2,.62,.08);pl.visible=t>2;if(pl.visible){const x=mix(.12,up?.93:.1,pe),z=mix(-.06,.16,pe);pl.position.set(x,(up?SEAT+.62:mix(.5,.2,pe))+Math.sin(w*TAU/L0+2)*.014*idle,z+(up?0:.26));pl.rotation.set(up?-.1:0,up?-.30*pe:0,0);pl.scale.setScalar(mix(.7,1,c01(pe))*(up?1:.82));pl.material.uniforms.sw.value=((t-2)%L0)/1.1;pl.renderOrder=pe<.5?0:7;S.drawPlate(GLIDE(seg(t,2.15,1)))}}
   scaleNow(){return this.anchor.scale.x}
   // turn a flat effect to the camera, about its own upright axis
   face(m){const v=this._v=this._v||new T.Vector3();v.setFromMatrixPosition(this.cam.matrixWorld);this.body.worldToLocal(v);m.rotation.y=Math.atan2(v.x-m.position.x,v.z-m.position.z)}

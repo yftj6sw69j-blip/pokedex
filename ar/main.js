@@ -3,7 +3,7 @@
    Tracking: 8th Wall's engine finds the card's picture in the camera view and holds the 3D in place as he moves round it.
    It normally wants its target files made in advance. A target is only a grey 480 × 640 picture plus its size, so it is made
    here, on the phone, from the card library's own picture: any card can be used, up to 32 at a time (the engine's limit). */
-import {Stage,files,picture,TYPES,CH,T} from './stage.js?v=1';
+import {Stage,files,picture,TYPES,CH,T} from './stage.js?v=2';
 const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),DBG=Q.has('debug'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ENGINE='https://cdn.jsdelivr.net/npm/@8thwall/engine-binary@1.0.0/dist/xr.js',MAX=32,TDX='https://api.tcgdex.net/v2/en/';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -72,9 +72,10 @@ $('#go').addEventListener('click',openPick);$('#pickX').addEventListener('click'
 let _eng=null;
 function loadEngine(){return _eng=_eng||new Promise((ok,no)=>{const s=document.createElement('script');s.src=ENGINE;s.async=true;s.crossOrigin='anonymous';s.dataset.preloadChunks='slam';s.onerror=()=>{_eng=null;no(new Error('engine'))};
   const r=()=>ok(window.XR8);window.XR8?r():addEventListener('xrloaded',r,{once:true});document.head.append(s)})}
+const TW=30,TH=40;
 // one card → what the engine looks for: the middle 3:4 of its picture, grey, 480 × 640
 async function target(c){const im=await picture(c.img),w=im.naturalWidth,h=im.naturalHeight,ch=Math.min(h,Math.round(w*4/3)),top=Math.round((h-ch)/2),cv=document.createElement('canvas');cv.width=480;cv.height=640;const g=cv.getContext('2d',{willReadFrequently:true});g.fillStyle='#888';g.fillRect(0,0,480,640);g.drawImage(im,0,top,w,ch,0,0,480,640);
-  const d=g.getImageData(0,0,480,640),p=d.data;for(let i=0;i<p.length;i+=4)p[i]=p[i+1]=p[i+2]=p[i]*.299+p[i+1]*.587+p[i+2]*.114;g.putImageData(d,0,0);
+  const d=g.getImageData(0,0,480,640),p=d.data;for(let i=0;i<p.length;i+=4)p[i]=p[i+1]=p[i+2]=p[i]*.299+p[i+1]*.587+p[i+2]*.114;g.putImageData(d,0,0);const k=document.createElement('canvas');k.width=TW;k.height=TH;const kg=k.getContext('2d',{willReadFrequently:true});kg.imageSmoothingQuality='high';kg.drawImage(cv,0,0,TW,TH);const kd=kg.getImageData(0,0,TW,TH).data;c.tpl=Float32Array.from({length:TW*TH},(_,i)=>kd[i*4]);
   return {name:c.id,type:'PLANAR',imagePath:cv.toDataURL('image/jpeg',.9),metadata:null,properties:{left:0,top,width:w,height:ch,originalWidth:w,originalHeight:h,isRotated:false}}}
 const say=s=>{$('#msg').innerHTML=s?`<span>${esc(s)}</span>`:''};
 let A=null;
@@ -90,19 +91,29 @@ $('#cam').addEventListener('click',openAR);
 
 function begin(XR8,f,tg,byId,world){
   const cv=document.createElement('canvas');$('#view').replaceChildren(cv);let q=1;const size=()=>{const r=Math.min(devicePixelRatio,2)*q;cv.width=Math.round(innerWidth*r);cv.height=Math.round(innerHeight*r)};size();
-  let S,gl,sc,cam,cur=null,seenAt=0,first=true,tp=new T.Vector3(),tq=new T.Quaternion(),NN=new T.Vector3(),MM=new T.Vector3(),VV=new T.Vector3(),QQ=new T.Quaternion(),ts=1,wait=null,shot=null,last=0,start=performance.now(),slow=0,nF=0,sum=0,fps=0,loaded=false,alive=true,err=0;
+  let S,gl,sc,cam,cur=null,seenAt=0,first=true,tp=new T.Vector3(),tq=new T.Quaternion(),NN=new T.Vector3(),MM=new T.Vector3(),VV=new T.Vector3(),QQ=new T.Quaternion(),QB=new T.Quaternion(),LL=new T.Vector3(),PP=new T.Vector3(),tc=document.createElement('canvas'),tg2=tc.getContext('2d',{willReadFrequently:true}),tiltAt=0,votes=0,lead=0,ts=1,wait=null,shot=null,last=0,start=performance.now(),slow=0,nF=0,sum=0,fps=0,loaded=false,alive=true,err=0;
   say('Getting the camera ready…');addEventListener('resize',size);
   const nameOf=()=>byId.size===1?[...byId.values()][0].name:'one of your cards';
   const pose=d=>{tp.set(d.position.x,d.position.y,d.position.z);tq.set(d.rotation.x,d.rotation.y,d.rotation.z,d.rotation.w);ts=d.scale*.75;
-    // a flat picture seen small has two possible tilts, mirrored about the line of sight, and the wrong one can win (seen in testing: the stand
-    // hung upside down). With the motion sensors we know which way is up, so if the other tilt is the one lying level, use that
-    if(world){NN.set(0,0,1).applyQuaternion(tq);VV.copy(cam.position).sub(tp).normalize();MM.copy(VV).multiplyScalar(2*NN.dot(VV)).sub(NN);if(MM.y>.93&&MM.y>NN.y+.08)tq.premultiply(QQ.setFromUnitVectors(NN,MM))}}; // scale = the height of the 3:4 crop, so the card's width is three quarters of it
+    // a flat picture seen from a distance has two possible tilts, mirrored about the line of sight, and the engine often settles on the wrong
+    // one (in testing the stand hung upside down). keep to the tilt chosen last; tilt() below checks that choice against the camera picture
+    NN.set(0,0,1).applyQuaternion(tq);VV.copy(cam.position).sub(tp).normalize();MM.copy(VV).multiplyScalar(2*NN.dot(VV)).sub(NN);
+    const other=LL.lengthSq()?MM.dot(LL)>NN.dot(LL):world&&MM.y>.93&&MM.y>NN.y+.08;if(other){tq.premultiply(QQ.setFromUnitVectors(NN,MM));LL.copy(MM)}else LL.copy(NN)};
+  // how well the camera picture matches the card's own picture, if the card lay with turn q (1 = perfect)
+  const match=(q,px,w,h,tpl)=>{let sa=0,sb=0,aa=0,bb=0,ab=0,n=0;for(let y=0;y<TH;y++)for(let x=0;x<TW;x++){PP.set((x+.5)/TW-.5,(.5-(y+.5)/TH)*4/3,0).multiplyScalar(ts).applyQuaternion(q).add(tp).project(cam);const X=(PP.x*.5+.5)*w-.5,Y=(.5-PP.y*.5)*h-.5,i=Math.floor(X),j=Math.floor(Y);if(i<0||j<0||i>w-2||j>h-2)continue;
+      const f=X-i,g=Y-j,o=(j*w+i)*4,L=k=>px[k]*.3+px[k+1]*.59+px[k+2]*.11,a=(L(o)*(1-f)+L(o+4)*f)*(1-g)+(L(o+w*4)*(1-f)+L(o+w*4+4)*f)*g,b=tpl[y*TW+x];sa+=a;sb+=b;aa+=a*a;bb+=b*b;ab+=a*b;n++}
+    return n<TW*TH*.5?null:(ab-sa*sb/n)/Math.sqrt(Math.max(1,(aa-sa*sa/n)*(bb-sb*sb/n)))};
+  // called while the canvas holds only the camera picture. Ten looks a second until it is sure, then one every second and a half
+  const tilt=()=>{const n=performance.now(),id=wait||cur;if(!id||n-seenAt>250||n-tiltAt<(votes<4?100:1500))return;const tpl=byId.get(id)?.tpl;if(!tpl)return;tiltAt=n;
+    NN.set(0,0,1).applyQuaternion(tq);VV.copy(cam.position).sub(tp).normalize();MM.copy(VV).multiplyScalar(2*NN.dot(VV)).sub(NN);votes++;if(NN.dot(MM)>.985)return; // looking straight at it: both tilts are the same
+    const w=Math.min(420,cv.width),h=Math.round(w*cv.height/cv.width);if(tc.width!==w||tc.height!==h){tc.width=w;tc.height=h}tg2.drawImage(cv,0,0,w,h);const px=tg2.getImageData(0,0,w,h).data;QB.setFromUnitVectors(NN,MM).multiply(tq);
+    const a=match(tq,px,w,h,tpl),b=match(QB,px,w,h,tpl);if(a==null||b==null)return;lead=lead*.6+(b-a);if(DBG)(window.__tilt=window.__tilt||[]).push([+a.toFixed(3),+b.toFixed(3)]);if(lead>.03){tq.copy(QB);LL.copy(MM);lead=0;if(cur&&!wait&&S.up&&S.t<1.2)modeNow()}};
   const snapTo=()=>{const a=S.anchor;a.position.copy(tp);a.quaternion.copy(tq);a.scale.setScalar(ts);a.updateMatrixWorld(true)};
   // lying flat (a stand grows out of it), or held up / in a binder (it floats out)? The engine's "up" is real up when it has the motion sensors
   const modeNow=()=>{snapTo();const n=new T.Vector3(0,0,1).applyQuaternion(tq),v=cam.position.clone().sub(tp).normalize(),up=world?n.y>.72:n.dot(v)<.9;
     const l=S.anchor.worldToLocal(cam.position.clone()),dn=new T.Vector3(0,-1,0).applyQuaternion(cam.quaternion).applyQuaternion(tq.clone().invert()),h=l.length()||1;S.setMode(up,Math.atan2(l.x/h+dn.x*.4,-(l.y/h+dn.y*.4)))};
-  async function found(d){if(DBG)(window.__log=window.__log||[]).push(d);pose(d);seenAt=performance.now();if(cur===d.name||wait===d.name)return;wait=d.name;const c=byId.get(d.name),im=await picture(c.img).catch(()=>null);
-    if(c.g==null&&!c.asked){c.asked=1}if(!alive||wait!==d.name||!im)return;const go=()=>{if(!alive||wait!==c.id)return;if(!S.done){requestAnimationFrame(go);return}wait=null;cur=c.id;S.setCard(c,im);modeNow();S.start();if(RM)S.t=2.6;say('');navigator.vibrate?.(30)};if(!S.done)S.leave();go()}
+  async function found(d){if(wait!==d.name&&cur!==d.name){LL.set(0,0,0);votes=0;lead=0}if(DBG)(window.__log=window.__log||[]).push(d);pose(d);seenAt=performance.now();if(cur===d.name||wait===d.name)return;wait=d.name;const t0=performance.now(),c=byId.get(d.name),im=await picture(c.img).catch(()=>null);
+    if(c.g==null&&!c.asked){c.asked=1}if(!alive||wait!==d.name||!im)return;const go=()=>{if(!alive||wait!==c.id)return;if(!S.done||votes<4&&performance.now()-t0<1500){requestAnimationFrame(go);return}wait=null;cur=c.id;S.setCard(c,im);modeNow();S.start();if(RM)S.t=2.6;say('');navigator.vibrate?.(30)};if(!S.done)S.leave();go()}
   const mod={name:'alive',
     onStart:({canvas,GLctx,canvasWidth,canvasHeight})=>{gl=new T.WebGLRenderer({canvas,context:GLctx,alpha:false,antialias:true});gl.autoClear=false;gl.setPixelRatio(1);gl.setSize(canvasWidth,canvasHeight,false);sc=new T.Scene();cam=new T.PerspectiveCamera(60,canvasWidth/canvasHeight,.01,1000);cam.position.set(0,2,0);S=new Stage(gl,sc,cam,f);gl.resetState();
       XR8.XrController.updateCameraProjectionMatrix({origin:cam.position,facing:cam.quaternion});window.__ar={S,cam,gl,get cur(){return cur},get fps(){return fps}}},
@@ -116,10 +127,10 @@ function begin(XR8,f,tg,byId,world){
         if(!Q.has('hq')&&n-start>5000&&fps<26&&q>.55&&++slow>=3){q*=.78;slow=0;size()} // a phone that is struggling draws fewer dots
         if(DBG){$('#dbg').hidden=false;$('#dbg').textContent=`${fps} fps  ${cv.width}×${cv.height}\n${world?'world':'card only'} ${r.trackingStatus||''} ${r.trackingReason||''}\n${cur||'-'}  up ${S.up}  size ${ts.toFixed(3)}\ncalls ${gl.info.render.calls} tris ${gl.info.render.triangles}`}}
       if(!cur&&!wait&&loaded&&n-Math.max(start,seenAt)>90000)close()}, // nothing to look at for a minute and a half: rest the battery
-    onRender:()=>{if(!gl)return;gl.resetState();gl.clearDepth();gl.render(sc,cam);gl.resetState();if(shot){const s=shot;shot=null;cv.toBlob(s,'image/jpeg',.92)}},
+    onRender:()=>{if(!gl)return;tilt();gl.resetState();gl.clearDepth();gl.render(sc,cam);gl.resetState();if(shot){const s=shot;shot=null;cv.toBlob(s,'image/jpeg',.92)}},
     onCameraStatusChange:({status})=>{if(status==='failed'){say('');close();$('#pick').hidden=false;$('#qn').textContent='The camera is switched off for this page. Allow it in Safari: tap the button by the address, then Website Settings, Camera, Allow.'}},
     onException:e=>{console.error('xr',e);if(!err++)say('Something went wrong with the camera. Close this and try again.')},
-    listeners:[{event:'reality.imagescanning',process:()=>{loaded=true;if(!cur)say(`Point at ${nameOf()}`)}},{event:'reality.imagefound',process:({detail})=>found(detail)},{event:'reality.imageupdated',process:({detail})=>{if(DBG)(window.__log=window.__log||[]).push(detail);if(detail.name===cur){pose(detail);seenAt=performance.now()}else if(!cur||performance.now()-seenAt>400)found(detail)}}]};
+    listeners:[{event:'reality.imagescanning',process:()=>{loaded=true;if(!cur)say(`Point at ${nameOf()}`)}},{event:'reality.imagefound',process:({detail})=>found(detail)},{event:'reality.imageupdated',process:({detail})=>{if(DBG)(window.__log=window.__log||[]).push(detail);if(detail.name===(wait||cur)){pose(detail);seenAt=performance.now()}else if(!cur||performance.now()-seenAt>400)found(detail)}}]};
   XR8.XrController.configure({disableWorldTracking:!world,imageTargetData:tg});
   XR8.addCameraPipelineModules([XR8.GlTextureRenderer.pipelineModule(),XR8.XrController.pipelineModule(),mod]);
   XR8.run({canvas:cv,allowedDevices:XR8.XrConfig.device().ANY,cameraConfig:{direction:XR8.XrConfig.camera().BACK},glContextConfig:{alpha:false,antialias:true}});
