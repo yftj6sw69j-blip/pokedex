@@ -9,7 +9,12 @@ html{background:var(--bg)}body{margin:0;min-height:100dvh;background:radial-grad
 .fr h1{font:600 30px/1.12 var(--display);letter-spacing:-.03em;margin:22px 0 8px;text-wrap:balance}
 .fr p{margin:0 0 16px;color:var(--muted);text-wrap:pretty}.fr p b,.fr li b{color:var(--fg);font-weight:600}
 .fr-lens{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bfe6ff,#2f8bff 45%,#0b2d6b 80%);box-shadow:0 0 0 4px #fff2,0 0 26px #2f8bff88}
-.fr-wait .fr-lens{animation:frb 2.4s linear infinite}@keyframes frb{50%{box-shadow:0 0 0 7px #fff2,0 0 34px #2f8bffbb}}
+/* the same ball as the opening screen (splash.js), in the same place, so the two run on as one */
+.fr-ball{position:relative;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,#fff 0 17%,#151515 18% 24%,transparent 25%),linear-gradient(180deg,#ff5866 0,#e3283a 46%,#151515 46% 54%,#f4f5f8 54%,#d9dbe3);box-shadow:0 10px 26px #0007}
+body:has(.fr-wait){background:radial-gradient(90% 58% at 50% 46%,#2b3a86 0,#1a2154 38%,#0a0c13),#0a0c13}
+.fr-wait .fr-ball{--d:min(34vw,156px,21.08vh);position:fixed;left:50%;top:50%;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);animation:frb 1.2s linear infinite}
+@keyframes frb{0%,60%,to{transform:none}10%{transform:rotate(9deg)}20%{transform:rotate(-12deg)}30%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}50%{transform:rotate(7deg)}}
+.fr.fr-wait h1{position:fixed;left:20px;right:20px;top:calc(50% + 21vw);margin:0;text-align:center;font-size:22px}
 .fr button,.fr .btn{font:600 16px/1 var(--display);min-height:50px;padding:0 20px;border-radius:15px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);cursor:pointer;transition:transform 340ms var(--glide)}
 .fr button:active{transform:scale(.96)}.fr button:disabled{opacity:.5}
 .fr button.main{background:linear-gradient(100deg,var(--dex),var(--dex2));border:0;color:#1c0507}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Connect Pokédexes</title>
+<meta name="theme-color" content="#0a0c13">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../friend/friend.css?v=2">
+</head>
+<body>
+<main class="fr" id="fr"><div class="fr-ball" aria-hidden="true"></div><h1 id="t">Connect your Pokédexes</h1>
+<div id="ok" hidden><p>Then you can see each other’s cards, find swaps, battle, and send dream packs.</p>
+<button class="main wide" id="copy">Copy the invitation</button><p class="msg" id="m" role="status"></p>
+<ol><li><span>Tap <b>Copy the invitation</b>.</span></li><li><span>Open <b>your</b> Pokédex the way you always do, from your home screen.</span></li><li><span>Tap <b>Trainer</b>, <b>Friends and shop</b>, then <b>Connect</b>.</span></li><li><span>Tap <b>I’ve been invited</b>.</span></li></ol>
+<p class="note">Don’t have a Pokédex yet? Ask the person who sent this. The invitation works once.</p></div>
+<p id="no" hidden>This link is missing its last part. Go back to the message, copy all of it, then open your Pokédex and tap Trainer, Friends and shop, Connect.</p>
+</main>
+<script>
+/* Where an invitation lands (tgSendPage in together.js makes it). The code is after the #, so it is never sent to the web host.
+   An app on an iPhone's home screen keeps its own storage, so this page can't hand the code over by itself: it copies it. */
+(()=>{const $=i=>document.getElementById(i),m=/^#([0-9a-f]{24})$/.exec(location.hash);if(!m){$('no').hidden=false;return}$('ok').hidden=false;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText('PKDXL'+m[1]);$('m').textContent='Copied. Now open your Pokédex.'}catch(e){$('m').textContent='This phone wouldn’t copy it. Go back and copy the whole message instead.'}}})();
+</script>
+</body>
+</html>

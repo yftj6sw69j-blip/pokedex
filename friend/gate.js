@@ -19,7 +19,7 @@ let code=find(location.hash)||find(LS.get('friend.code'));
 async function ask(c){const stop=new AbortController(),t=setTimeout(()=>stop.abort(),10000);
   try{const r=await fetch(URL_+'/rest/v1/rpc/friend_open',{method:'POST',signal:stop.signal,headers:{'content-type':'application/json',apikey:KEY},body:JSON.stringify({p_code:c})});
     if(!r.ok)return null;const v=await r.json();return typeof v==='boolean'?v:null}catch(e){return null}finally{clearTimeout(t)}}
-function show(html){box.className='fr';box.innerHTML='<div class="fr-lens" aria-hidden="true"></div>'+html}
+function show(html){box.className='fr';box.innerHTML='<div class="fr-ball" aria-hidden="true"></div>'+html}
 function askForLink(){show(`<h1>Open this with your own link</h1><p>Tap the link you were sent, or paste it here.</p>
   <form><input aria-label="Your link" placeholder="Paste your link" autocapitalize="off" autocomplete="off" spellcheck="false"><button class="main">Open</button></form><p class="msg" role="status"></p>`);
   box.querySelector('form').onsubmit=e=>{e.preventDefault();const c=find(box.querySelector('input').value);if(!c){box.querySelector('.msg').textContent='That doesn\'t look like the whole link. Copy it again and paste it here.';return}
@@ -33,7 +33,7 @@ function homeFirst(){show(`<h1>Put your Pokédex on your home screen first</h1><
   <ol><li><span>Tap <b>Share</b>, the square with an arrow. If you can't see it, open this link in <b>Safari</b>.</span></li><li><span>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</span></li><li><span>Close this page and open <b>My Pokédex</b> from your home screen.</span></li></ol>
   <button class="wide" id="here">Use it in this browser instead</button><p class="note" style="margin-top:14px">If you use it here, cards you add stay in this browser.</p>`);
   box.querySelector('#here').onclick=()=>{LS.set('friend.here.'+code,'1');run()}}
-function wait(){box.className='fr fr-wait';box.innerHTML='<div class="fr-lens" aria-hidden="true"></div><h1>Opening your Pokédex</h1>'}
+function wait(){box.className='fr fr-wait';box.innerHTML='<div class="fr-ball" aria-hidden="true"></div><h1>Opening your Pokédex</h1>'}
 async function begin(){if(!code){askForLink();return}wait();
   if(LS.get('friend.ok.'+code)==='1'){ // opened before: start now, even offline, and check while it loads
     go();return}

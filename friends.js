@@ -182,7 +182,7 @@ function fbOpen(id){const f0=FB.list.find(x=>x.id===id);if(!f0)return;openSheet(
    <h3 class="tp-h">Your cards together</h3><div class="fb-sum"><span><b>${nmN(me.cards)}</b><small>You</small></span><i>+</i><span><b>${nmN(f.cards)}</b><small>${nm}</small></span><i>=</i><span class="tot"><b>${nmN(me.cards+f.cards)}</b><small>cards</small></span></div>
    <p class="fb-say">Laid end to end they would stretch ${fbLen(me.cards+f.cards)}. ${team}</p>
    <h3 class="tp-h">Side by side</h3><table class="fb-vs"><thead><tr><th scope="col">You</th><td></td><th scope="col">${nm}</th></tr></thead><tbody>${A.map(([k,v],i)=>`<tr><td>${v}</td><th scope="row">${k}</th><td>${B[i][1]}</td></tr>`).join('')}</tbody></table>
-   <button class="fb-swap" data-fn="openMatch"><b>Got spares to swap?</b><span>The matchmaker finds cards you can both use</span></button>
+   <button class="fb-swap" data-fn="openMatch"><b>Got spares to swap?</b><span>The Swap finder finds cards you can both use</span></button>
    <p class="hint">You met on ${fbSay(f.met)}.${f.seen!==f.met?` Last scanned on ${fbSay(f.seen)}.`:''} Scan ${nm}’s phone again to update this card.</p><button class="ghost danger fb-out">Take ${nm}’s card out of my book</button>`;
   const H=fbHold(body.querySelector('.fb-stage'),fbFront(f),fbBack(f,'cf-'+f.look.frame));H.E.sweep(1700,500);
   body.querySelector('.fb-out').onclick=e=>{const b=e.currentTarget;if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent=`Tap again to take ${f.name}’s card out`;return}FB.list=FB.list.filter(x=>x.id!==id);fbSave();toast(`${f.name}’s card is out of your book`);closeSheet()}})}
