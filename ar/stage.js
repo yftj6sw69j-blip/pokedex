@@ -154,6 +154,8 @@ export class Stage{
     else{A.p0.set(0,CH/2,-.044);A.q0.identity();A.p1.set(0,CH/2+.04,.34);A.q1.identity()}
     const land=up?(spring(t-1.45,.5,.12)-1)*(t>1.45?.0:0):0;c.position.lerpVectors(A.p0,A.p1,e);const arc=4*e*(1-e);if(up){c.position.y+=arc*.42;c.position.z+=arc*.16}else c.position.z+=arc*.22;c.position.y+=-dip+hop+(up?0:bob);if(!up)c.position.z+=bob*.8;
     c.quaternion.copy(A.q0).slerp(A.q1,HAND(c01(lift*1.15)));const spin=TAU*HAND(seg(t,.62,1.05))+TAU*be;c.quaternion.multiply(A.s.setFromAxisAngle(A.Y,spin+(up?0:sway)));if(!up)c.quaternion.multiply(A.s.setFromAxisAngle(new T.Vector3(1,0,0),Math.cos(w*TAU/L0)*.04*idle));
+    // the glow stays on the far side of the card, whichever face is showing
+    c.updateWorldMatrix(true,false);S.halo.position.z=c.worldToLocal((S._h=S._h||new T.Vector3()).setFromMatrixPosition(S.cam.matrixWorld)).z>0?-.03:.03;
     S.card.visible=t>.4;S.front.material.uniforms.sw.value=bk>=0?bk*1.2:t>1.5?((t-1.5)%L0)/1.1:-1;
     // the stand climbs out of the opening. Nothing below the table is drawn
     S.rig.visible=up&&t>.6;if(S.rig.visible){const r=spring(t-.62,.8,.08);S.rig.position.y=-.92*(1-r);S.rig.rotation.y=(1-HAND(seg(t,.62,1.0)))*-1.6;S.body.updateWorldMatrix(true,false);S.clip.setFromNormalAndCoplanarPoint(new T.Vector3(0,1,0).transformDirection(S.body.matrixWorld),new T.Vector3().setFromMatrixPosition(S.body.matrixWorld))}

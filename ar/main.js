@@ -3,7 +3,7 @@
    Tracking: 8th Wall's engine finds the card's picture in the camera view and holds the 3D in place as he moves round it.
    It normally wants its target files made in advance. A target is only a grey 480 × 640 picture plus its size, so it is made
    here, on the phone, from the card library's own picture: any card can be used, up to 32 at a time (the engine's limit). */
-import {Stage,files,picture,TYPES,CH,T} from './stage.js?v=2';
+import {Stage,files,picture,TYPES,CH,T} from './stage.js?v=3';
 const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),DBG=Q.has('debug'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ENGINE='https://cdn.jsdelivr.net/npm/@8thwall/engine-binary@1.0.0/dist/xr.js',MAX=32,TDX='https://api.tcgdex.net/v2/en/';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
