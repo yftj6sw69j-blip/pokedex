@@ -1,0 +1,103 @@
+/* symbols.js: "Card symbols", the key to the little marks printed on real cards and on the paper card list in the box.
+   A real card sits on the stage with a magnifier on its bottom corner. Tap any symbol and the card turns over into one
+   that has it, so he sees the symbol, where it is and what kind of card it means, all at once.
+   JOURNEY (MeFit: one object, no fades): the card spins once, changing while it is edge-on, and the strip inside the
+   magnifier slides along with it. BATTERY: nothing here loops.
+   FACTS: every symbol was checked against the printed corner of the example card it shows (December 2026). Pack odds are the
+   counted ones in nums.js for Pitch Black, never a guess. What each mark is called comes from Pokémon's own card list.
+   Loads after nums.js and other.js. Names start ks, classes ks-. */
+
+/* ---------- the symbols, drawn the way they are printed ---------- */
+const ksPts=(x,y,R,r,n)=>Array.from({length:n*2},(_,i)=>{const a=-Math.PI/2+i*Math.PI/n,q=i%2?r:R;return (x+Math.cos(a)*q).toFixed(2)+','+(y+Math.sin(a)*q).toFixed(2)}).join(' ');
+const ksStar=(x,y,R,f,s,w=1.4)=>`<polygon points="${ksPts(x,y,R,R*.45,5)}" fill="${f}" ${s?`stroke="${s}" stroke-width="${w}" stroke-linejoin="round"`:''}/>`;
+// two stars sit on a slope and three in a pyramid, just like on the card
+const ksTwo=(a,b)=>ksStar(8.4,9,6.6,...a)+ksStar(20.6,14,6.6,...b);
+const KS_INK='#15161c',KS_GOLD=['#f6ae1e','#b87400',.8],KS_SILVER=['#b9c0cc','#6b7382',.9];
+const KS_ART={
+  com:[`<circle cx="12" cy="12" r="7.4" fill="${KS_INK}"/>`],unc:[`<path d="M12 2.6 20.4 12 12 21.4 3.6 12z" fill="${KS_INK}"/>`],rare:[ksStar(12,12.8,10,KS_INK)],
+  dbl:[ksTwo([KS_INK],[KS_INK]),29],ultra:[ksTwo(KS_SILVER,KS_SILVER),29],art:[ksStar(12,12.8,10,...KS_GOLD)],sir:[ksTwo(KS_GOLD,KS_GOLD),29],
+  mega:[`<polygon points="${ksPts(12,12,11,4.4,4)}" fill="#ffd21f" stroke="${KS_INK}" stroke-width="1.6" stroke-linejoin="round"/><polygon points="${ksPts(12,12,5,2,4)}" fill="${KS_INK}"/>`],
+  hyper:[ksStar(14.5,6.6,5.6,...KS_GOLD)+ksStar(8,17,5.6,...KS_GOLD)+ksStar(21,17,5.6,...KS_GOLD),29],ace:[ksStar(12,12.8,10,'#f0409a','#a3125e',.8)],
+  attack:[ksTwo(['#ff9ccb','#e0218a'],['#8fdcae','#0f9a5c']),29],shiny:[ksStar(12,12.8,8.8,'#fff','#f6a500',2.6)],shinyu:[ksTwo(['#fff','#f6a500',2.2],['#fff','#f6a500',2.2]),29],
+  bw:[ksTwo(['#e2333c','#e2333c',1],['#fff','#e2333c',1.4]),29],
+  promo:[ksStar(12,12.8,11,KS_INK)+`<rect x="1" y="10" width="22" height="6.4" rx="1.4" fill="#fff" stroke="${KS_INK}" stroke-width="1"/><text x="12" y="15" text-anchor="middle" font-size="5.6" font-weight="800" font-family="Inter Tight,Arial,sans-serif" fill="${KS_INK}">PROMO</text>`]};
+const ksSym=k=>{const [a,w=24]=KS_ART[k];return `<svg class="ks-s" viewBox="0 0 ${w} 24" style="aspect-ratio:${w}/24" aria-hidden="true">${a}</svg>`};
+
+/* ---------- what each one means ----------
+   [name, how it looks, what it is, example card (TCGdex), its name, colour class in rarity.css, how often] */
+const KS={
+  com:['Common','One black circle','The cards you see the most.','me/me05/001','Tropius','com','4 in every pack'],
+  unc:['Uncommon','One black diamond','A bit harder to find than a common.','me/me05/024','Manectric','unc','3 in every pack'],
+  rare:['Rare','One black star','The picture is shiny.','me/me05/028','Miraidon','rare','A rare or better in every pack'],
+  dbl:['Double rare','Two black stars','A powerful Pokémon ex.','me/me05/048','Mega Darkrai ex','dbl','double rare'],
+  ultra:['Ultra rare','Two silver or white stars','An ex or a Trainer that fills the card.','me/me05/101','Mega Darkrai ex','ultra','ultra rare'],
+  art:['Illustration rare','One gold star','A painting that covers the whole card.','me/me05/085','Fomantis','art','illustration rare'],
+  sir:['Special illustration rare','Two gold stars','An ex or a Trainer in its own amazing painting.','me/me05/116','Mega Darkrai ex','sir','special illustration rare'],
+  mega:['Mega hyper rare','A gold star with four points','Gold all over! Most sets only have one.','me/me05/120','Mega Darkrai ex','gold','mega hyper rare'],
+  hyper:['Hyper rare','Three gold stars','The gold cards from before the Mega Evolution sets.','sv/sv08/247','Pikachu ex','gold'],
+  ace:['ACE SPEC','One pink star','A super strong Trainer or Energy card. A deck can only have one.','sv/sv05/153','Master Ball','ultra'],
+  attack:['Mega attack rare','One pink and one green star','A Mega Pokémon with giant Japanese writing.','me/me02.5/269','Mega Gengar ex','ultra'],
+  shiny:['Shiny rare','One hollow gold star','A Pokémon in its rare shiny colours.','sv/sv04.5/092','Oddish','rad'],
+  shinyu:['Shiny ultra rare','Two hollow gold stars','A shiny Pokémon ex that fills the whole card.','sv/sv04.5/217','Gardevoir ex','gold'],
+  bw:['Black White rare','One full star and one hollow star','All one colour! Only in Black Bolt and White Flare.','sv/sv10.5b/171','Victini','ultra'],
+  promo:['Promo','A star that says PROMO','From a box, tin or event, not a normal pack.','sv/svp/001','Sprigatito','promo']};
+const KS_MAIN=['com','unc','rare','dbl','ultra','art','sir','mega'],KS_MORE=Object.keys(KS).filter(k=>!KS_MAIN.includes(k));
+const ksImg=k=>`https://assets.tcgdex.net/en/${KS[k][3]}/high.webp`;
+// the symbol on one of his cards. '' = an older card whose rarity has no symbol of its own
+const KS_RAR={common:'com',uncommon:'unc',rare:'rare','rare holo':'rare','holo rare':'rare','double rare':'dbl','ultra rare':'ultra','illustration rare':'art','special illustration rare':'sir','mega hyper rare':'mega','hyper rare':'hyper','ace spec rare':'ace','mega attack rare':'attack','shiny rare':'shiny','shiny ultra rare':'shinyu','black white rare':'bw'};
+function ksOf(r,setId){const sid=cardSet(setId||''),k=KS_RAR[nmRar(r)];if(nmRar(r)==='promo')return /^(svp|mep)$/.test(sid)?'promo':'';
+  return k&&(['com','unc','rare'].includes(k)||/^(sv|me|zsv|rsv)/.test(sid))?k:''}
+// the "What is my card?" page shows the same drawing
+rarSym=function(r,setId){const k=ksOf(r,setId);return k?`<span class="ks-p">${ksSym(k)}</span>`:''};
+function ksOdds(k){const v=KS[k][6];if(!v)return '';const p=NM_ODDS.me5.r[v];return p?`About 1 in ${nmIn(p)} packs`:v}
+
+/* ---------- the page ---------- */
+let ksNow='com',ksRun=0;
+const ksTile=(k,n)=>`<button class="ks-t rl-${KS[k][5]}" data-ks="${k}" aria-pressed="${k===ksNow}"><span class="ks-p">${ksSym(k)}</span><b>${KS[k][0]}</b>${n?`<em aria-label="you have ${n}">${n}</em>`:''}</button>`;
+const ksLens=k=>`<span class="ks-z">${ksSym(k)}<i style="background-image:url('${ksImg(k)}')"></i></span>`;
+function ksSay(k,mine){const [nm,look,what,,ex]=KS[k],odds=ksOdds(k),L=mine[k]||[];
+  return `<div class="mask"><span class="ks-n"><span class="ks-p">${ksSym(k)}</span>${nm}</span></div><p><b>${look}.</b> ${what}</p>
+   <div class="ks-f">${odds?`<span>${odds}</span>`:''}<span class="${L.length?'y':''}">${L.length?`You have ${nmN(L.length)}`:'Still to find'}</span></div>`}
+// what he has, sorted by symbol
+function ksMine(){const M={};nmMine().forEach(c=>{const k=ksOf(c.rarity,c.setId);if(k)(M[k]=M[k]||[]).push(c)});return M}
+const KS_BOX=[['n','#15161c','Black box','The normal card','No shine. This is the main one to collect.'],['h','#d2263c','Red box','The shiny card','This card only comes shiny, like every Pokémon ex.'],['r','#2b62d9','Blue box','The reverse holo','A second version of the same card. Everything shines except the picture.']];
+function openSymbols(k){ksNow=KS[k]?k:'com';openSheet('Card symbols',body=>{const M=ksMine();
+  body.innerHTML=`<div class="ks-top rl-${KS[ksNow][5]}"><div class="ks-st" role="img" aria-label="A real card with its symbol made bigger">
+     <svg class="ks-beam" viewBox="0 0 340 226" aria-hidden="true"><path d="M44.5 192.4 196.5 41.1 278.6 178.6 50.3 212.3z"/><circle cx="49" cy="202" r="11"/></svg>
+     <span class="ks-c"><img alt="" src="${ksImg(ksNow)}"></span><span class="ks-l"><span class="ks-r">${ksLens(ksNow)}</span></span></div>
+     <div class="ks-say">${ksSay(ksNow,M)}</div></div>
+   <div class="ks-g main">${KS_MAIN.map(k=>ksTile(k,M[k]?.length)).join('')}</div>
+   <p class="hint">Green numbers are how many you have. The pack numbers are for Pitch Black, counted by people who opened thousands of packs.</p>
+   <h3 class="ks-h">The boxes on the paper list</h3><p class="ks-i">The card list that comes with your cards has little boxes to tick. The colour tells you which version it means.</p>
+   <div class="ks-b">${KS_BOX.map(([v,c,b,t,s])=>`<div><span class="ks-p"><i style="border-color:${c}"></i></span><span class="ks-m ${v}" aria-hidden="true"><i></i></span><span><small>${b}</small><b>${t}</b>${s}</span></div>`).join('')}</div>
+   <h3 class="ks-h">Special symbols</h3><p class="ks-i">These are only in some sets. Tap one to see it.</p>
+   <div class="ks-g">${KS_MORE.map(k=>ksTile(k,M[k]?.length)).join('')}</div>
+   <h3 class="ks-h">Two more clues</h3>
+   <div class="ks-b tips"><div><span class="ks-num"><b>116</b>/084</span><span><b>A secret extra card</b>If the first number is bigger than the second, it’s an extra card, and usually a rare one.</span></div>
+   <div><span class="ks-num old">${ksSym('com')}${ksSym('unc')}${ksSym('rare')}</span><span><b>Older cards</b>Most cards from before 2023 only use a circle, a diamond or a star. Sometimes the star is white.</span></div></div>`;
+  const im=body.querySelector('.ks-c img');im.onerror=()=>im.remove();riseIn(body.querySelector('.ks-say'));
+  body.onclick=e=>{const b=e.target.closest('[data-ks]');if(b)ksGo(body,b.dataset.ks,M)}})}
+async function ksGo(body,k,M){const top=body.querySelector('.ks-top'),sh=$('#sheet');
+  // a special symbol is tapped further down the page, so go up to the card it changes
+  if(top.getBoundingClientRect().bottom<200)sh.scrollTo({top:0,behavior:RM?'auto':'smooth'});
+  if(k===ksNow)return;const id=++ksRun;ksNow=k;sfx?.('tap');
+  body.querySelectorAll('[data-ks]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ks===k));
+  const say=body.querySelector('.ks-say');say.innerHTML=ksSay(k,M);riseIn(say);
+  const c=body.querySelector('.ks-c'),r=body.querySelector('.ks-r'),im=new Image();im.alt='';im.src=ksImg(k);
+  await Promise.race([im.decode().catch(()=>{}),wait(1200)]); // have the picture ready before the turn starts
+  if(id!==ksRun||!body.isConnected)return;
+  while(r.children.length>1)r.firstElementChild.remove();r.insertAdjacentHTML('beforeend',ksLens(k));const [a,b]=r.children;let done=false;
+  const swap=()=>{if(done)return;done=true;im.onerror=()=>im.remove();c.replaceChildren(...(im.complete&&!im.naturalWidth?[]:[im]));top.className='ks-top rl-'+KS[k][5]};
+  // half a turn on one Hand-off curve: the card changes at 90°, when it is edge-on. The lens strip follows 2 frames (33 ms) behind
+  await play(620,t=>{if(id!==ksRun)return;const d=180*HAND(clamp01(t/580)),q=HAND(clamp01((t-33)/580));if(d>=90)swap();
+    c.style.transform=`perspective(900px) rotateY(${d<90?d:d-180}deg)`;a.style.transform=`translateX(${-100*q}%)`;b.style.transform=`translateX(${100-100*q}%)`});
+  if(id!==ksRun)return;swap();c.style.transform='';a.remove();b.style.transform=''}
+
+/* ---------- ways in: Trainer > Explore, the Add page, and the rarity on the back of any card ---------- */
+TP_TILES['pc-symbols']=['more',561,'#e0a52a','#4a2b06',1];
+const _tbKs=tpBuild;tpBuild=function(){const g=$('#trainerBody .play-grid');if(g&&!g.querySelector('.pc-symbols'))g.insertAdjacentHTML('beforeend','<button class="pcard pc-symbols" data-fn="openSymbols"><b>Card symbols</b><span>What the stars and shapes mean</span></button>');_tbKs()};
+$('#v-add .howto')?.insertAdjacentHTML('afterend',`<button class="ks-door" data-fn="openSymbols"><span class="ks-p">${ksSym('com')}${ksSym('unc')}${ksSym('rare')}</span><b>What do the symbols mean?</b><span class="chev" aria-hidden="true">›</span></button>`);
+const _bhKs=backHTML;backHTML=function(p){const h=_bhKs(p),o=(own[p.no]||[]).length&&topCard(p.no),k=o&&ksOf(o.rarity,o.setId);
+  return k?h.replace(/<span class="(rl-chip [^"]*in-back)">(.*?)<\/span>/,(m,c,t)=>`<button class="${c} ks-back" data-ksb="${k}" aria-label="${esc(o.rarity)}. What does the symbol mean?">${t}<u>What’s this?</u></button>`):h};
+$('#stage').addEventListener('click',e=>{const b=e.target.closest('[data-ksb]');if(!b)return;e.stopPropagation();const k=b.dataset.ksb;
+  if(typeof open!=='undefined'&&open){closeTile();setTimeout(()=>openSymbols(k),380)}else openSymbols(k)},true); // put the card down first

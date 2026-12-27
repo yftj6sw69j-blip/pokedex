@@ -1,0 +1,39 @@
+/* symbols.css: the key to the symbols on real cards (symbols.js). No loops in this file. */
+.ks-s{display:block;height:24px;width:auto}
+/* symbols are printed in black ink, so they always sit on a bit of card */
+.ks-p{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:44px;height:38px;padding:0 6px;border-radius:10px;background:#f4efe1}
+.ci-fi .ks-p{min-width:40px;height:32px;padding:0 4px}.ci-fi .ks-s{height:20px}
+/* the stage: 340 × 226, card 150 wide, its symbol at 27% / 95.5% of the card, lens 150 across centred on 253, 98 */
+.ks-top{padding:12px 0 14px;border-radius:24px;border:1.5px solid color-mix(in srgb,var(--rl) 45%,transparent);background:radial-gradient(90% 60% at 72% 26%,color-mix(in srgb,var(--rl) 34%,#0d1020),#0d1020 78%)}
+.ks-st{position:relative;width:340px;height:226px;margin:0 auto}
+.ks-beam{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}.ks-beam path{fill:#ffffff24}.ks-beam circle{fill:none;stroke:#fff;stroke-width:3}
+.ks-c{position:absolute;left:8px;top:6px;width:150px;height:206px;border-radius:8px;background:linear-gradient(160deg,#2b3350,#161b2e);box-shadow:0 12px 26px #0009}
+.ks-c img{display:block;width:100%;height:100%;border-radius:8px}
+.ks-l{position:absolute;left:178px;top:23px;z-index:3;width:150px;height:150px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #fff,0 0 0 8px var(--rl),0 14px 30px #000a}
+.ks-r{position:absolute;inset:0;overflow:hidden;border-radius:50%;clip-path:circle(50%)}
+.ks-z{position:absolute;inset:0;display:grid;place-items:center;background:#f4efe1}.ks-z .ks-s{height:64px}
+/* the lens shows 17% of the card's width: 150 ÷ .17 = 882 px wide and 1213 tall, moved so the symbol (27.5%, 95.6%) is just below the middle and the card's edge meets the rim */
+.ks-z i{position:absolute;inset:0;background-size:882px 1213px;background-position:-168px -1065px;background-repeat:no-repeat}
+.ks-say{padding:2px 16px 0;min-height:142px}
+.ks-say .mask{padding:.12em 0 .28em;margin:-.12em 0 -.2em}
+.ks-n{display:flex!important;align-items:center;gap:10px;font:700 24px/1.12 var(--display);letter-spacing:-.03em}
+.ks-say p{margin:9px 0 10px;font-size:16px;line-height:1.4;color:#d5dbea}.ks-say p b{color:var(--fg)}
+.ks-f{display:flex;flex-wrap:wrap;gap:8px}.ks-f span{padding:6px 11px;border-radius:99px;font:600 14px/1.2 var(--display);background:#ffffff17}.ks-f .y{background:#3ddc84;color:#032}
+/* every symbol at a glance. Reads down the left, then down the right, from common to rarest */
+.ks-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.ks-g.main{grid-template-rows:repeat(4,auto);grid-auto-flow:column}
+.ks-t{position:relative;display:flex;align-items:center;gap:9px;min-width:0;min-height:56px;padding:8px 9px;border-radius:16px;text-align:left;color:var(--fg);background:var(--panel);border:1.5px solid var(--line)}
+.ks-t b{flex:1;min-width:0;font:600 14.5px/1.15 var(--display)}.ks-t em{flex:none;font:700 13px/1 var(--display);font-style:normal;color:#5be79c}
+.ks-t[aria-pressed=true]{border-color:var(--rl);background:color-mix(in srgb,var(--rl) 20%,var(--panel))}
+.ks-t:active .ks-p{transform:scale(.94)}.ks-t .ks-p{transition:transform var(--sp-snap-ms) var(--sp-snap)}
+
+.ks-h{margin:22px 0 6px;font:700 22px/1.15 var(--display);letter-spacing:-.03em}.ks-i{margin:0 0 12px;font-size:15px;line-height:1.45;color:var(--muted)}
+.ks-b{display:grid;gap:8px}.ks-b>div{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.ks-b>div>span:last-child{flex:1;min-width:0;font-size:14.5px;line-height:1.4;color:#c6cddd}.ks-b>div>span:last-child b{display:block;margin-bottom:2px;font:700 17px/1.2 var(--display);color:var(--fg)}.ks-b small{display:block;font-size:13px;color:var(--muted)}
+.ks-b .ks-p i{width:21px;height:21px;border:3px solid;border-radius:3px}
+/* tiny cards: which part of them shines */
+.ks-m{--sh:linear-gradient(118deg,#ff9de0,#9df3ff 30%,#fff59d 52%,#b9a2ff 76%,#ff9de0);flex:none;position:relative;width:44px;height:61px;border-radius:5px;background:#dcc76a;box-shadow:inset 0 0 0 2.5px #f6eab2}
+.ks-m i{position:absolute;left:6px;right:6px;top:9px;height:22px;border-radius:2px;background:#64748f}.ks-m.h i,.ks-m.r{background:var(--sh)}
+.ks-num{flex:none;display:flex;align-items:center;justify-content:center;gap:3px;width:92px;height:44px;border-radius:10px;background:#f4efe1;color:#15161c;font:italic 600 17px var(--display)}.ks-num b{font-weight:800;color:#c4133a}.ks-num .ks-s{height:20px}
+.ks-door{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:9px 14px 9px 10px;border-radius:16px;text-align:left;color:var(--fg);background:var(--panel);border:1px solid var(--line)}.ks-door b{flex:1;font:600 15px var(--display)}.ks-door .ks-s{height:17px}
+.ks-back{border:0;min-height:36px;cursor:pointer}.ks-back u{margin-left:4px;font-weight:600}
+@media (max-width:374px){.ks-st{zoom:.82}.ks-t{gap:6px;padding:8px 6px}.ks-t .ks-p{min-width:36px;padding:0 3px}.ks-t b{font-size:13px;letter-spacing:-.02em}}

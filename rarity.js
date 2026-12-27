@@ -5,6 +5,7 @@
 // n = how grand the moment is (0 to 6). Order matters: the first match wins.
 const RL=[
   {k:'sir', re:/special illustration/i,                                   s:'★★', c:'#ff8ad8',c2:'#ffe27a',n:6},
+  {k:'gold',re:/mega.hyper/i,                                             s:'✦',  c:'#ffcf3a',c2:'#fff3b0',n:6},
   {k:'gold',re:/hyper|secret|rainbow|gold|crown/i,                        s:'★★★',c:'#ffcf3a',c2:'#fff3b0',n:6},
   {k:'art', re:/illustration|trainer gallery/i,                           s:'★',  c:'#ff9d6b',c2:'#8ac6ff',n:5},
   {k:'rad', re:/radiant|amazing|shiny|ace spec/i,                         s:'✦',  c:'#6ff0e4',c2:'#c9a2ff',n:4},
