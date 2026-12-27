@@ -7,14 +7,14 @@ const b5Color=b=>typeof bnCol==='function'?bnCol(b):'#ff5a5f';
 
 /* ---------- colour, tabs, page edges, page finder ---------- */
 // runs when the book is at rest; counts are only redone when his cards or the layout changed
-function b5Dress(){const st=$('#b5Stage'),bk=$('#b5Bk'),map=$('#b5Map'),tabs=$('#b5Tabs');if(!bk||!bView)return;const {b,p}=bView,B=bBinders(),np=bPagesIn(b),k=bSpread(np)?bSpread(p)/bSpread(np):0,own_=Object.keys(own).length;
+function b5Dress(){const st=$('#b5Stage'),bk=$('#b5Bk'),map=$('#b5Map'),tabs=$('#b5Tabs');if(!bk||!bView)return;const {b,p}=bView,B=bBinders(),np=bPagesIn(b),k=bSpread(np)?bSpread(p)/bSpread(np):0,own_=Object.keys(own).length+'.'+bStamp;
   st.style.setProperty('--bc',b5Color(b));bk.style.setProperty('--el',.25+k*.75);bk.style.setProperty('--er',1-k*.75);
   st.classList.toggle('solo',B<2);tabs.hidden=B<2;const tk=[B,BD.pockets,BD.ppb,BD.gb,own_].join();
-  if(B>1&&tabs.dataset.key!==tk){tabs.dataset.key=tk;tabs.innerHTML=Array.from({length:B},(_,j)=>{let h=0,t=0;for(let q=1;q<=bPagesIn(j+1);q++){const N=bNos(j+1,q);t+=N.length;h+=N.filter(has).length}
+  if(B>1&&tabs.dataset.key!==tk){tabs.dataset.key=tk;tabs.innerHTML=Array.from({length:B},(_,j)=>{let h=0,t=0;for(let q=1;q<=bPagesIn(j+1);q++){const N=bNos(j+1,q);t+=N.length;h+=N.filter(n=>bIn(n)).length}
     return `<button role="tab" data-b5="${j+1}" style="--bc:${b5Color(j+1)}">Binder ${j+1}<small>${h} of ${t}</small></button>`}).join('')}
   tabs.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-selected',j+1===b));
   const key=[b,np,BD.pockets,BD.gb,own_].join();
-  if(map.dataset.key!==key){map.dataset.key=key;map.style.setProperty('--bc',b5Color(b));map.innerHTML='<span>'+Array.from({length:np},(_,q)=>{const N=bNos(b,q+1),f=N.length?N.filter(has).length/N.length:0;return `<i class="${f===1?'full':''}" style="--f:${f}"></i>`}).join('')+'</span><u></u>';b5Mark(bSpread(p))}}
+  if(map.dataset.key!==key){map.dataset.key=key;map.style.setProperty('--bc',b5Color(b));map.innerHTML='<span>'+Array.from({length:np},(_,q)=>{const N=bNos(b,q+1),f=N.length?N.filter(n=>bIn(n)).length/N.length:0;return `<i class="${f===1?'full':''}" style="--f:${f}"></i>`}).join('')+'</span><u></u>';b5Mark(bSpread(p))}}
 // the frame on the strip. While he drags, the drag code moves it with his finger instead.
 let b5W=0;
 function b5Mark(i){const m=$('#b5Map'),u=m?.querySelector('u');if(!u)return;const np=bPagesIn(bView.b),P=bSpreadPages(i).filter(p=>p>=1&&p<=np);if(!P.length)return;

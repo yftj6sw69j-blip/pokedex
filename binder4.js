@@ -26,6 +26,7 @@ function pgPocket(pg,i){const n=pg.N[i],G=PG.g,x=pg.x,[a,b]=G.pos[i],{w,h}=G;if(
   // the clear plastic: a lit top edge and two bars of glare
   x.globalAlpha=f.k==='m'?.4:1;x.fillStyle=pgLin(x,0,b,0,b+h*.07,[[0,'#ffffff59'],[1,'#ffffff00']]);x.fillRect(a,b,w,h*.07);
   const bar=(p,q,k)=>{x.fillStyle=k;x.beginPath();x.moveTo(a+p*w*1.5,b);x.lineTo(a+q*w*1.5,b);x.lineTo(a+q*w*1.5-h*.53,b+h);x.lineTo(a+p*w*1.5-h*.53,b+h);x.fill()};bar(-.3,.27,'#ffffff2e');bar(.45,.57,'#ffffff1c');x.globalAlpha=1;
+  if(f.k!=='m'&&!bIn(n)){x.fillStyle='#070a14a8';x.fillRect(a,b,w,h);x.font=`800 11px ${PG.font}`;const q=x.measureText('Pile').width+12;pgRR(x,a+w/2-q/2,b+h/2-10,q,18,9);x.fillStyle='#ffd23f';x.fill();x.fillStyle='#3a2800';x.textAlign='center';x.textBaseline='middle';x.fillText('Pile',a+w/2,b+h/2)}
   const s=String(n),fs=12;x.font=`700 ${fs}px ${PG.font}`;const tw=x.measureText(s).width+10;
   if(f.k!=='m'){pgRR(x,a+w/2-tw/2,b+h-19,tw,17,5);x.fillStyle='#05060bd0';x.fill()}
   x.fillStyle=f.k==='m'?'#98a2bd':'#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(s,a+w/2,b+h-10);x.restore()}
@@ -39,7 +40,7 @@ function pgPaint(pg){const G=PG.g,x=pg.x,{W,H}=G,left=bSide(pg.p)==='left';x.set
 function pgGet(p){const b=PT.b,key=b+':'+p;let pg=PG.pages.get(key);
   if(pg){PG.pages.delete(key);PG.pages.set(key,pg)}
   else{const np=bPagesIn(b),blank=p<1||p>np,N=blank?[]:(BPAGES[bOff(b)+p-1]||[]),G=PG.g,el=document.createElement('div'),cv=document.createElement('canvas');
-    const real=N.filter(Boolean);pg={key,p,N,blank,full:!blank&&real.length>0&&real.every(has),el,cv,i:bSpread(p)};
+    const real=N.filter(Boolean);pg={key,p,N,blank,full:!blank&&real.length>0&&real.every(n=>bIn(n)),el,cv,i:bSpread(p)};
     cv.width=Math.round(G.W*G.k);cv.height=Math.round(G.H*G.k);pg.x=cv.getContext('2d');el.className='bd-pg'+(pg.full?' full':'')+(blank?' blank':'');el.style.height=G.H+'px';
     el.innerHTML=N.map((n,i)=>n?`<button class="bd-pk ${has(n)?'opencard':'missing'}" data-bn="${n}" ${has(n)?`data-no="${n}"`:''} style="left:${G.pos[i][0]}px;top:${G.pos[i][1]}px;width:${G.w}px;height:${G.h}px" aria-label="${has(n)?esc(byNo(n).name):'Not caught yet'}, number ${n}"></button>`:'').join('');
     el.prepend(cv);pgPaint(pg);PG.pages.set(key,pg);
