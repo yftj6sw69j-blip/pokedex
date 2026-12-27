@@ -1,7 +1,7 @@
 'use strict';
-/* home.js: the home screen as his own camp, with his best card on a gold stand in the middle of it.
-   Journey: the land rises layer by layer → his card rises out of the stand → his buddy trots in on the left and his
-   partner comes up behind the stand → the trainer card sits below, then Today → further down each picture slides in
+/* home.js: the home screen as his own camp, with his own player card on a gold stand in the middle of it.
+   Journey: the land rises layer by layer → his card rises out of the stand with his partner in it → his buddy comes in on
+   the left and his best card swings up on the right → his numbers sit below, then Today → further down each picture slides in
    from its own edge. The slide-in replays every time a part comes back into view, scrolling up or down. Only pictures
    move, never the tiles or the words, so a quick scroll never shows an empty page.
    THE LAND: pictures made in Blender (home/), three see-through layers per place, season and time of day:
@@ -42,9 +42,14 @@ function hmLand(home,ph,xmas){const L=HM_LAND[home]||HM_LAND[''],own=!!L.sky,sn=
 const HM={key:'',seen:false,xm:false};
 (function(){const v=$('#v-home'),cta=v.querySelector('.cta'),bd=v.querySelector('.bd-home');v.classList.add('hm');
   const s=document.createElement('div');s.id='hmScene';s.className='hm-scene';
-  s.innerHTML=`<i class="hm-top0"></i><i class="hm-hill"></i><div class="hm-land"></div><p class="hm-hi"><b></b><small></small></p><button class="hm-pal"></button><span class="hm-fire" aria-hidden="true"><i style="background-image:url(${hmSrc('fire')})"></i></span>
-   <div class="hm-show"><img class="hm-sb" src="${hmSrc('stand-back')}" alt=""><i class="hm-led" style="--gl:url(${new URL(hmSrc('stand-glow'),document.baseURI)})"></i><span class="hm-cw"><button class="hm-card"></button></span><img class="hm-sf" src="${hmSrc('stand-front')}" alt=""><button class="hm-plq"></button></div><span class="hm-ground"></span>`;v.prepend(s);
+  s.innerHTML=`<i class="hm-top0"></i><i class="hm-hill"></i><div class="hm-land"></div><p class="hm-hi"><b></b><small></small></p><span class="hm-fire" aria-hidden="true"><i style="background-image:url(${hmSrc('fire')})"></i></span>
+   <div class="hm-show"><img class="hm-sb" src="${hmSrc('stand-back')}" alt=""><i class="hm-led" style="--gl:url(${new URL(hmSrc('stand-glow'),document.baseURI)})"></i><img class="hm-sf" src="${hmSrc('stand-front')}" alt=""></div>
+   <div class="hc-up"><div class="hc"><span class="hc-in"></span><button class="hc-win"></button><button class="hc-bot" aria-label="Pick up my player card"><span class="hc-nm"></span><small></small><span class="hc-xp"><i></i></span></button><span class="hc-sts"></span><i class="hc-sheen"></i></div><button class="hm-pal"></button></div><div class="hc-up md"><b class="hc-lv"></b></div>
+   <div class="hm-ez"><span class="hm-cw"><button class="hm-card"></button></span><button class="hm-plq"></button></div><span class="hm-ground"></span>`;v.prepend(s);
+  s.querySelector('.hc-nm').append($('#tname')); // his name, in the style he chose, moves on to the card
   s.querySelector('.hm-pal').addEventListener('click',()=>{if(!prof.partner){openProfile();return}hmHop();if(typeof cry==='function')cry(prof.partner)});
+  s.querySelector('.hc-win').addEventListener('click',()=>{const P=typeof PL!=='undefined'&&PL.list.find(P=>P.role==='partner'&&P.ok);if(!prof.partner)openProfile();else if(P&&P.out&&!P.jump){P.hunt=0;plHome(P);plWake()}}); // tap the empty picture and he comes home
+  s.querySelector('.hc-bot').addEventListener('click',()=>csHold(s.querySelector('.hc')));
   s.querySelector('.hm-card').addEventListener('click',e=>{e.stopPropagation();HM.card?hmOpenAR(HM.card,e.currentTarget):go(2)});
   s.querySelector('.hm-plq').addEventListener('click',()=>HM.card?openShowPick():go(2));
   // the two big buttons
@@ -57,7 +62,16 @@ const HM={key:'',seen:false,xm:false};
   // the header is see-through while the sky is behind it
   const hd=()=>$('#app').style.setProperty('--hd',document.querySelector('.top').offsetHeight+parseFloat(getComputedStyle($('#app')).paddingTop)+'px');hd();addEventListener('resize',hd);document.fonts?.ready.then(hd)})();
 
-/* ---------- the card on the stand: the one he picked, or his most valuable ---------- */
+/* ---------- his player card on the stand: the one he makes in the studio, with the same picture, foil, frame and stickers ---------- */
+function hcDraw(){const s=$('#hmScene'),h=s.querySelector('.hc'),c=csCfg(),lv=levelNow(),t=csTier(Math.max(lv,keepLv()),c.frame),col=tpCol(),xp=HM.xp=xpOf(albums()),X=xpInto(xp),k=[prof.partner,c.style,c.foil,c.scene,t[1],col.join(),MT().onCard.join(),JSON.stringify(csC().st||0)].join('|');
+  if(h._k!==k){h._k=k;h.className=`hc mf-${t[1]} ${col[1]?'tp-rb':''} hc-${c.style}`;const md=s.querySelector('.md');md.className='hc-up md hc-m mf-'+t[1];[h,md].forEach(e=>e.style.setProperty('--tc',col[0]));s.style.setProperty('--pc',col[0]);const tr=$('#v-home .trainer');tr.className=tr.className.replace(/\bcf-\w+/g,'').trim()+' cf-'+t[1];h.querySelector('.hc-in').innerHTML=c.style==='reverse'?csFoil(c.foil):'';h.querySelector('.hc-win').innerHTML=`<span class="cs-win" aria-hidden="true">${csScene(c.scene)}${c.style==='holo'||c.style==='full'?csFoil(c.foil):''}</span>${prof.partner?`<span class="hc-gw"><img class="hc-gone" src="${ARTS(prof.partner,!!(prof.card&&prof.card.shiny))}" alt=""></span>`:''}<em>Out playing!</em>`;h.querySelector('.hc-sts').innerHTML=csStickers()}
+  h.querySelector('.hc-win').setAttribute('aria-label',prof.partner?'My partner\'s home. Tap to call it back':'Pick my partner Pokémon');
+  h.querySelector('small').textContent=rankOf(lv);s.querySelector('.hc-lv').innerHTML=`<span><em>Level</em>${lv}</span>`;h.querySelector('.hc-xp i').style.setProperty('--p',X.p);HM.foil=[...h.querySelectorAll('.cs-foil')];hcLight()}
+// the light on the foil follows the phone, and moves across when he scrolls
+function hcLight(){if(RM||!HM.foil)return;const v=(HM.lx||0)+Math.sin(scrollY/90)*.5;HM.foil.forEach(f=>{if(f._w)csPaint(f,v)})}
+function hcSweep(){if(RM)return;clearTimeout(HM.sw);HM.sw=setTimeout(()=>play(1700,t=>{const u=t/1700;HM.lx=Math.sin(2*Math.PI*HAND(u))*.8;hcLight()}),700)}
+
+/* ---------- his best card on its own small stand: the one he picked, or his most valuable ---------- */
 const hmWorth=c=>{const v=cardGBP(c.id,c);if(v.g!=null)return v;const g=estOf(c.rarity,c.setId);return {g,est:g!=null}};
 function hmCards(){const seen=new Set(),L=[];for(const n in own)own[n].forEach(c=>{if(seen.has(c.id))return;seen.add(c.id);L.push({...c,no:+n,w:hmWorth(c)})});
   const k=c=>(c.w.g||0)+(c.photo||c.img?.01:0);return L.sort((a,b)=>k(b)-k(a)||(b.date||'').localeCompare(a.date||''))}
@@ -68,12 +82,12 @@ function hmShow(){const s=$('#hmScene'),L=hmCards(),c=L.find(x=>x.id===prof.show
     b.innerHTML=c?`${cardImg({...c,photo:c.photo||''},c.no)}<i class="hm-sheen"></i>`:'<span>+</span>';const im=b.querySelector('img');
     if(im){im.loading='eager';im.onerror=()=>{im.onerror=null;im.className='partart';im.src=ART(c.no)};
       if(!c.photo&&c.imgL&&c.imgL!==c.img){const big=new Image();big.src=c.imgL;big.decode?.().then(()=>{if(b._k===k&&im.isConnected&&!im.classList.contains('partart'))im.src=c.imgL}).catch(()=>{})}}}
-  const h=c?`<b>${esc(c.name)}</b><small>${hmPrice(c)||esc(c.set||'My card')}${c.w.est&&c.w.g!=null&&showGBP()?' <em>estimate</em>':''}</small>`:'<b>Your best card</b><small>goes on this stand</small>';
-  if(q._h!==h){q._h=h;q.innerHTML=h;q.setAttribute('aria-label',c?`${c.name}, ${hmPrice(c)}. Change the card on show`:'Add my first card')}}
+  const h=c?`<b>${esc(c.name)}</b><small>${hmPrice(c)||esc(c.set||'My card')}${c.w.est&&c.w.g!=null&&showGBP()?' <em>estimate</em>':''}</small>`:'<b>Best card</b><small>goes here</small>';
+  if(q._h!==h){q._h=h;q.innerHTML=h;q.setAttribute('aria-label',c?`${c.name}, ${hmPrice(c)}. Change my best card`:'Add my first card')}}
 // real prices for the dozen that might be the best one, once each time the app opens
 setTimeout(()=>{if(document.hidden||!DEX.length)return;const L=hmCards().slice(0,12).map(c=>c.id);if(L.length&&L.some(id=>!priceFresh(id)))fetchPrices(L).then(()=>{hmShow()}).catch(()=>{})},5000);
 function openShowPick(){openSheet('Card on show',body=>{const L=hmCards(),on=L.some(c=>c.id===prof.show)?prof.show:'',tile=(c,auto)=>`<button class="hm-pk" data-show="${auto?'':esc(c.id)}" aria-pressed="${auto?!on:on===c.id}">${cardImg(c,c.no)}<b>${auto?'My most valuable':esc(c.name)}</b><small>${auto?'Changes by itself':hmPrice(c)||esc(c.set||'')}</small></button>`;let n=60;
-  const draw=()=>{body.innerHTML=`<p class="hint">Which card goes on the gold stand on your home screen?</p><div class="hm-pks">${L.length?tile(L[0],1):''}${L.slice(0,n).map(c=>tile(c)).join('')}</div>${L.length>n?'<button class="cta hm-more">Show more cards</button>':''}`};draw();
+  const draw=()=>{body.innerHTML=`<p class="hint">Which card goes next to your player card on the home screen?</p><div class="hm-pks">${L.length?tile(L[0],1):''}${L.slice(0,n).map(c=>tile(c)).join('')}</div>${L.length>n?'<button class="cta hm-more">Show more cards</button>':''}`};draw();
   body.onclick=e=>{if(e.target.closest('.hm-more')){n+=90;draw();return}const b=e.target.closest('[data-show]');if(!b)return;if(b.dataset.show)prof.show=b.dataset.show;else delete prof.show;save2();sfx?.('pop');closeSheet(true).then(()=>{const s=$('#hmScene');s.classList.remove('in');hmShow();void s.offsetWidth;requestAnimationFrame(()=>s.classList.add('in'))})}})}
 
 /* ---------- his card in 3D and through the camera: the AR page, opened over the app ----------
@@ -104,7 +118,7 @@ function hmDraw(){const s=$('#hmScene');if(!s)return;let home='';try{home=MT().h
     p.innerHTML=no?`<i class="hm-sh"></i><img src="${ART(no)}" alt="">`:`<img class="hm-pb" src="${hmSrc('ball')}" alt=""><em>Pick your partner</em>`;
     if(no)hmFeet(p);
     if(L.next){clearTimeout(HM.pre);HM.pre=setTimeout(()=>{if(document.hidden)return;const o=['dawn','day','dusk','night'],q=o[(o.indexOf(ph)+1)%4];s.querySelectorAll('.hm-l img').forEach(i=>{new Image().src=i.getAttribute('src').replace(`-${ph}-`,`-${q}-`)})},9000)}} // the next part of the day is ready before it comes, even with no internet
-  hmGlow();hmShow();const h=s.querySelector('.hm-hi');h.firstChild.textContent=(typeof xmGreet==='function'&&xmGreet())||HM_HELLO[ph];h.lastChild.textContent=HM.rare?`${HM.rare} lit up the sky!`:'';
+  hmGlow();hcDraw();hmShow();if(typeof plSync==='function')plSync();const h=s.querySelector('.hm-hi');h.firstChild.textContent=(typeof xmGreet==='function'&&xmGreet())||HM_HELLO[ph];h.lastChild.textContent=HM.rare?`${HM.rare} lit up the sky!`:'';
   const b=$('#buddy');if(b&&b.parentElement!==s)s.append(b);if(b)b.classList.toggle('egg',!!b.querySelector('.bd-pickme'));
   const o=$('#otd'),a=$('#v-home .hm-acts');if(o&&o.parentElement===a)a.after(o)}
 // feet on the ground: how much empty space the picture has under him (its lowest solid row, read from a 40 px copy)
@@ -114,6 +128,7 @@ function hmFeet(p){const im=new Image(),k=HM.key;im.crossOrigin='anonymous';im.o
 function hmHop(){const im=$('#hmScene .hm-pal img');if(!im||RM||im._hop)return;im._hop=1;const H=im.offsetHeight*.14;
   play(620,t=>{const u=t/620,c=u<.25?Math.sin(Math.PI*u/.25)**2:u>.75?Math.sin(Math.PI*(u-.75)/.25)**2:0,a=clamp01((u-.25)/.5),sy=1-.07*c;im.style.translate=`0 ${-H*4*a*(1-a)}px`;im.style.scale=`${1/sy} ${sy}`}).then(()=>{im._hop=0;im.style.translate=im.style.scale=''})}
 const _rhHm=renderHome;renderHome=function(){_rhHm();if(DEX.length)hmDraw()};
+setTimeout(()=>{if(DEX.length&&HM.xp!==undefined&&xpOf(albums())!==HM.xp)renderHome()},1800); // album points can arrive just after the first drawing
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DEX.length)hmDraw()}); // back later in the day: a new sky
 
 /* ---------- slide in, every time ----------
@@ -121,7 +136,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DEX.lengt
    ever rewinds while he can see it. The watched boxes themselves never move, so the watching stays steady. */
 (function(){const parts=[...document.querySelectorAll('#hmScene,#v-home .trainer,#v-home .hm-acts,#tdTrack,#latest')],s=$('#hmScene');
   if(RM||!('IntersectionObserver' in window)){parts.forEach(e=>e.classList.add('in'))}
-  else{const io=new IntersectionObserver(es=>es.forEach(e=>{const c=e.target.classList;if(!e.isIntersecting)c.remove('in');else if(e.intersectionRatio>=.3)c.add('in')}),{threshold:[0,.3]});parts.forEach(e=>io.observe(e))}
+  else{const io=new IntersectionObserver(es=>es.forEach(e=>{const c=e.target.classList;if(!e.isIntersecting)c.remove('in');else if(e.intersectionRatio>=.3){if(e.target===s&&!c.contains('in'))hcSweep();c.add('in')}}),{threshold:[0,.3]});parts.forEach(e=>io.observe(e))}
   const top=()=>$('#app').classList.toggle('hm-top',HM.sky&&cur===0);
   if('IntersectionObserver' in window)new IntersectionObserver(es=>{HM.sky=es[es.length-1].isIntersecting;top()}).observe($('#hmScene .hm-top0'));
   const _otHm=onTab;onTab=function(i,prev){_otHm(i,prev);setTimeout(top,i===0?0:260);setTimeout(top,700)};
@@ -131,7 +146,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DEX.lengt
      12° of tilt is the full shift. Drawn only while something is still moving. */
   const calm=()=>typeof CALM!=='undefined'&&CALM.idle,onHome=()=>HM.vis&&cur===0&&!document.hidden&&!document.body.classList.contains('sheet-open')&&!$('.hm-ar');
   let b0=null,g0=0,tx=0,ty=0,x=0,y=0,raf=0;
-  const step=()=>{raf=0;x+=(tx-x)*.12;y+=(ty-y)*.12;s.style.setProperty('--tx',x.toFixed(3));s.style.setProperty('--ty',y.toFixed(3));if(Math.abs(tx-x)+Math.abs(ty-y)>.004)raf=requestAnimationFrame(step)};
+  const step=()=>{raf=0;x+=(tx-x)*.12;y+=(ty-y)*.12;s.style.setProperty('--tx',x.toFixed(3));s.style.setProperty('--ty',y.toFixed(3));HM.lx=x*.9;hcLight();if(Math.abs(tx-x)+Math.abs(ty-y)>.004)raf=requestAnimationFrame(step)};
   const tilt=e=>{if(e.gamma==null||!onHome()||calm())return;const lim=v=>Math.max(-1,Math.min(1,v));if(b0===null||Math.abs(e.gamma-g0)>60){b0=e.beta;g0=e.gamma}b0+=(e.beta-b0)*.02;g0+=(e.gamma-g0)*.02;
     const nx=lim((e.gamma-g0)/12),ny=lim((e.beta-b0)/12);if(Math.abs(nx-tx)+Math.abs(ny-ty)<.03)return;tx=nx;ty=ny;if(!raf)raf=requestAnimationFrame(step)};
   let on=false;const listen=()=>{const w=!RM&&HM.vis&&cur===0&&!document.hidden&&(tiltOn||HM.free);if(w===on)return;on=w;b0=null;(w?addEventListener:removeEventListener)('deviceorientation',tilt)};
@@ -147,6 +162,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DEX.lengt
   if('IntersectionObserver' in window)new IntersectionObserver(es=>{HM.vis=es[es.length-1].isIntersecting;listen();star()}).observe(s);
   document.addEventListener('visibilitychange',()=>{listen();if(document.hidden)clearTimeout(HM.st);else star()});
 
+  if(!RM)addEventListener('scroll',()=>{if(HM.vis&&cur===0&&!HM.lf)HM.lf=requestAnimationFrame(()=>{HM.lf=0;hcLight()})},{passive:true});
   /* ---------- scroll depth for phones that can't do it in CSS (iPhones before iOS 26) ---------- */
   if(!RM&&!(window.CSS&&CSS.supports('animation-timeline:scroll()'))){let f=0;addEventListener('scroll',()=>{if(f||!HM.vis||cur!==0)return;f=requestAnimationFrame(()=>{f=0;const k=Math.max(0,Math.min(1,scrollY/300));s.querySelectorAll('.hm-l').forEach(l=>{const d=l.classList.contains('s')?120:l.classList.contains('f')?70:l.classList.contains('m')?34:0;if(d)l.style.transform=`translateY(${(d*k).toFixed(1)}px)`})})},{passive:true})}})();
 if(DEX.length)renderHome();

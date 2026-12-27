@@ -230,7 +230,7 @@ async function csHold(from){if(csBig||busy)return;const x=csData(),W=Math.min(35
     if(g.far<8&&e.type==='pointerup'){E.tr=Math.round(E.ry/180)*180+180;sfx?.('flip');buzz(8)}else{const n=Math.round((E.ry+v*.16)/180)*180;if(Math.abs(n-g.r)>90)sfx?.('flip');E.tr=n;E.vr=v}E.wake()};
   air2.addEventListener('pointerup',up);air2.addEventListener('pointercancel',up);
   const home=csBig.home=async()=>{if(!csBig||csBig.busy)return;csBig.busy=true;csSensor(null);E.held=false;E.auto=null;const n=Math.round(E.ry/360)*360,s0=E.ry-n;ov.classList.add('out');
-    const t=$('#trainerBody .tp-hero')||from,q=t.getBoundingClientRect(),B={x:q.left+q.width/2,y:q.top+q.height/2};E.x=E.y=E.tx=E.ty=E.sx=E.sy=0;
+    const t=from.closest('#v-trainer')&&$('#trainerBody .tp-hero')||from,q=t.getBoundingClientRect(),B={x:q.left+q.width/2,y:q.top+q.height/2};E.x=E.y=E.tx=E.ty=E.sx=E.sy=0;
     await play(460,t=>{const u=HAND(t/460),p=arcPoint(C,B,u,-.18);air.style.transform=`translate(${p.x-W/2}px,${p.y-H/2}px) scale(${lerp(Z,z0,u)})`;E.ry=E.tr=s0*(1-u);E.draw()});t.style.visibility=from.style.visibility='';ov.remove();csBig=null};
   ov.querySelector('.cs-x').onclick=home;ov.querySelector('.cs-edit').onclick=async()=>{await home();openProfile()}}
 const _abCs=appBack;appBack=function(){if(csBig){csBig.home();return}_abCs()};
