@@ -94,11 +94,11 @@ const BUDDY_AT=[1,8,20]; // levels for each stage
 const buddyLv=()=>{try{return lvOf(xpOf(albums()))}catch(e){return 1}};
 const buddyStage=lv=>lv>=BUDDY_AT[2]?2:lv>=BUDDY_AT[1]?1:0;
 const BUDDY_SAY=['You\'ve got {c} cards! 🤩','Let\'s find a new one!','Level {l}! Keep going!','I love your binder!','Shiny hunting today?','{left} more levels and I evolve!'];
+function buddyLine(){const lv=buddyLv(),next=BUDDY_AT[buddyStage(lv)+1],say=BUDDY_SAY[Math.floor(Math.random()*BUDDY_SAY.length)].replace('{c}',mtCards()).replace('{l}',lv).replace('{left}',next?next-lv:0);
+  return next||!/evolve/.test(say)?say:'I\'m all grown up! 💪'}
 function buddyRender(){const home=$('#v-home'),tr=home?.querySelector('.trainer');if(!tr)return;let el=$('#buddy');const m=MT();
   if(!el){el=document.createElement('div');el.id='buddy';el.className='buddy';tr.after(el);
-    el.addEventListener('click',e=>{if(e.target.closest('.bd-pickme')){openBuddyPick();return}if(!MT().buddy)return;const lv=buddyLv(),st=buddyStage(lv),next=BUDDY_AT[st+1];
-      const say=BUDDY_SAY[Math.floor(Math.random()*BUDDY_SAY.length)].replace('{c}',mtCards()).replace('{l}',lv).replace('{left}',next?next-lv:0);
-      buddyCheer(next||!/evolve/.test(say)?say:'I\'m all grown up! 💪')})}
+    el.addEventListener('click',e=>{if(e.target.closest('.bd-pickme')){openBuddyPick();return}if(!MT().buddy)return;buddyCheer(buddyLine())})}
   if(!m.buddy){el.innerHTML=`<button class="bd-pickme"><span class="bdy-egg"></span><span><b>Choose your buddy!</b><small>A Pokémon that grows up with you</small></span><span class="chev">›</span></button>`;return}
   const lv=buddyLv(),st=buddyStage(lv),no=m.buddy.line[st],next=BUDDY_AT[st+1],p=byNo(no);
   const sh=!!(m.owned.xshiny&&m.shinyOn!==false);el.dataset.home=m.home||'';

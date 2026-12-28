@@ -40,3 +40,5 @@ h1,h2{font-family:"Inter Tight","SF Pro Display",system-ui,sans-serif;font-weigh
 #dbg{position:fixed;left:8px;top:calc(var(--t) + 70px);font:11px/1.35 ui-monospace,monospace;color:#9f9;background:#000a;padding:6px;margin:0;pointer-events:none;white-space:pre-wrap;max-width:75vw}
 @media (min-width:700px){#home header{padding-left:7vw}.foot{padding-left:7vw;padding-right:7vw}.foot .cta{max-width:420px}.fine{text-align:left}.looks{margin:0 0 16px;padding-left:4px;max-width:420px;flex-wrap:wrap}}
 @media (prefers-reduced-motion:reduce){#pick{animation:none}*{transition:none!important}}
+/* opened from the app's home screen: one card, his, so no row of types */
+.how{margin:0 4px 14px;color:#c8cede;font-size:15px;text-align:center}.how:empty,.in #looks{display:none}.in #home header{padding-right:76px}.in #home h1{font-size:clamp(34px,10vw,54px)}

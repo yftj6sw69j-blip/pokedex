@@ -56,18 +56,19 @@ function openWorth(){openSheet('My collection\'s worth',async body=>{body.innerH
   if(L.length>1)W.querySelector('.wo-top').innerHTML=`<div class="sec">Top 5</div><div class="vt-list">${L.slice(0,5).map((x,i)=>`<div class="vt-row"><span class="vt-rank">${i+1}</span><button class="vt-th opencard" data-no="${x.c.no}"><img src="${esc(x.c.photo||x.c.img||ART(x.c.no))}" alt=""></button><span class="vt-tx"><b>${esc(x.c.name)}</b><small>${esc(x.c.set||'')}</small>${valueHTML(x.c.rarity,x.c.id,x.g)}</span></div>`).join('')}</div>`})}
 
 /* ================= 4 · Daily gift ================= */
-const GIFT_SEG=[10,25,10,50,15,25,10,100],GIFT_COL=['#ff4656','#3fa8ff','#ffd23f','#4fd16b','#ff5fa8','#9b7bff','#ff7a3d','#ffcf3a'];
+const GIFT_SEG=[10,25,10,50,15,25,10,100]; // the colours are in the picture home/wheel-disc.webp, eight equal slices, this order, from the top
 const _xpG=xpOf;xpOf=function(A){return _xpG(A)+(prof.giftXP||0)};
 (function(){const tr=$('#tdTrack');if(!tr)return;const sl=document.createElement('div');sl.className='td-slide';sl.dataset.for='giftBox';sl.setAttribute('aria-label','Daily gift');sl.innerHTML='<div id="giftBox"></div>';tr.appendChild(sl)})();
 function giftHTML(){const done=prof.giftDay===today(),seg=360/GIFT_SEG.length;
-  const wheel=`<div class="gf-wheel-wrap"><span class="gf-pin" aria-hidden="true"></span><div class="gf-wheel" style="--rot:${done?prof.giftRot||0:0}deg;background:conic-gradient(${GIFT_SEG.map((_,i)=>`${GIFT_COL[i]} ${i*seg}deg ${(i+1)*seg}deg`).join(',')})">${GIFT_SEG.map((v,i)=>`<span style="--a:${i*seg+seg/2}deg">${v}</span>`).join('')}<i class="gf-hub">🎁</i></div></div>`;
+  const pic=(n,c)=>`<img class="${c}" src="${hmSrc(n)}" alt="">`,wheel=`<div class="gf-wheel-wrap"><div class="gf-wheel" style="--rot:${done?prof.giftRot||0:0}deg;background-image:url(${hmSrc('wheel-disc')})">${GIFT_SEG.map((v,i)=>`<span style="--a:${i*seg+seg/2}deg">${v}</span>`).join('')}</div>${pic('wheel-rim','gf-rim')}${pic('wheel-pin','gf-pin')}${pic('gift','gf-hub')}</div>`;
   return `<div class="gift ${done?'done':''}">${wheel}<div class="gf-tx">${done?`<b>You won +${prof.giftLast||0} XP today!</b><p class="gf-fact">${prof.giftFact||''}</p><small>Next gift tomorrow</small>`:
     `<b>Your daily gift!</b><p>Spin the wheel for free XP and a Pokémon fact.</p><button class="cta gf-go">Spin!</button>`}</div></div>`}
-function renderGift(){const g=$('#giftBox');if(!g)return;g.innerHTML=DEX.length&&Object.keys(own).length?giftHTML():''}
+function renderGift(){const g=$('#giftBox');if(!g)return;g.innerHTML=DEX.length&&Object.keys(own).length&&typeof hmSrc==='function'?giftHTML():''}
 const _rhG=renderHomeExtra;renderHomeExtra=function(A,xp,lv){renderGift();_rhG(A,xp,lv);
   if(prof.giftDay!==today()&&!renderGift._fronted&&typeof tdDeckFront==='function'){const s=$('.td-slide[data-for="giftBox"]');if(s&&!s.classList.contains('empty')){renderGift._fronted=1;tdDeckFront(s)}}};
 document.addEventListener('click',async e=>{const b=e.target.closest('.gf-go');if(!b)return;e.stopPropagation();if(prof.giftDay===today())return;b.disabled=true;
-  const lb=lvOf(xpOf(albums())),i=Math.floor(Math.random()*GIFT_SEG.length),seg=360/GIFT_SEG.length,rot=360*5+(360-(i*seg+seg/2))+((Math.random()-.5)*seg*.6);
+  // the pin is on the right, a quarter turn round from the top
+  const lb=lvOf(xpOf(albums())),i=Math.floor(Math.random()*GIFT_SEG.length),seg=360/GIFT_SEG.length,rot=360*5+90+(360-(i*seg+seg/2))+((Math.random()-.5)*seg*.6);
   const wh=b.closest('.gift').querySelector('.gf-wheel');if(typeof sfx==='function')sfx('ball');wh.style.setProperty('--rot',rot+'deg');wh.classList.add('spin');
   const p=DEX[Math.floor(Math.random()*DEX.length)],fact=`Did you know? ${esc(p.name)}: ${esc(FLAV[p.no-1]||'is a '+T[p.types[0]][3]+'-type Pokémon.')}`;
   await wait(RM?0:3300);prof.giftDay=today();prof.giftXP=(prof.giftXP||0)+GIFT_SEG[i];prof.giftLast=GIFT_SEG[i];prof.giftRot=rot%360;prof.giftFact=fact;save2();
