@@ -192,6 +192,17 @@ function cmSheet(src){const k=Math.min(1,320/Math.max(src.width,src.height)),w=M
     const Z=cmAreas(w,h,i=>B[i]);for(let i=0;i<N;i++)if(B[i]){const a=Z.A[Z.id[i]];if(Math.max(a.x1-a.x0,a.y1-a.y0)<Math.max(w,h)*.2)B[i]=0}
     let go=true;while(go){go=false;for(let i=0;i<N;i++)if(M[i]&&B[i]){const x=i%w,y=(i/w)|0;if((x&&!M[i-1])||(x<w-1&&!M[i+1])||(y&&!M[i-w])||(y<h-1&&!M[i+w])){M[i]=0;go=true}}}}
   return {M,w,h,all:!best}}
+// pencil lines in a page's brightness (0 to 1), however faint, as a mask. Faint ones count only when they belong to a long line
+function cmLines(lw,rim,w,h){const N=w*h,U=Math.max(w,h),v=cmBlur(lw,w,h,1,1),r=Math.max(4,Math.round(U/200)),s=Math.round(r*.71),O=new Float32Array(N),D=[[r,0],[0,r],[s,s],[s,-s]];
+  for(let y=r;y<h-r;y++)for(let x=r;x<w-r;x++){const i=y*w+x;if(rim[i])continue;let b=0;for(const [p,q] of D){const j=q*w+p,m=Math.min(v[i-j],v[i+j]);if(m-v[i]>b*m)b=(m-v[i])/m}O[i]=b}
+  const Z=cmAreas(w,h,i=>O[i]>.075),st=new Uint32Array(Z.A.length),M=new Uint8Array(N);for(let i=0;i<N;i++)if(O[i]>.18)st[Z.id[i]]++;
+  // the printed lines of a lined page: many long, straight, faint ones, all running the same way
+  // (looked for on every third pixel, which is plenty for lines this long)
+  {const q=3,W=(w/q)|0,H=(h/q)|0,F=new Uint8Array(W*H);for(let y=0;y<H*q;y++)for(let x=0;x<W*q;x++)if(O[y*w+x]>.03)F[((y/q)|0)*W+((x/q)|0)]=1;
+    for(const V of [0,1]){const a=V?H:W,b=V?W:H,L=Math.round(U/q*.3),R=new Uint8Array(W*H),hit=new Uint8Array(b);for(let t=-5;t<=5;t++)for(let y=0;y<b;y++){let c=0;const at=x=>{const Y=y+Math.round((x-a/2)*t/40);return Y<0||Y>=b?-1:V?x*W+Y:Y*W+x},on=x=>{const i=at(x);return i<0?0:F[i]};
+        for(let x=0;x<a;x++){c+=on(x);if(x>=L)c-=on(x-L);if(x>=L-1&&c>L*.85){hit[y]=1;for(let u=x-L+1;u<=x;u++){const i=at(u);if(i>=0)R[i]=1}}}}
+      let n=0;for(let y=1;y<b;y++)if(hit[y]&&!hit[y-1])n++;if(n>=5){const g=cmGrow(R,W,H,1);for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(g[Math.min(H-1,(y/q)|0)*W+Math.min(W-1,(x/q)|0)])Z.id[y*w+x]=0}}}
+  for(let i=0;i<N;i++){const k=Z.id[i],a=Z.A[k];if(k&&st[k]>6&&Math.max(a.x1-a.x0,a.y1-a.y0)>U/45)M[i]=1}return M}
 // clean: the picture is finished art on plain white, not a photo of paper. Its colours are left exactly as they are
 function cmCut(src,clean){const w=src.width,h=src.height,N=w*h,g=src.getContext('2d',{willReadFrequently:true}),D=g.getImageData(0,0,w,h),d=D.data,n=16,bw=w/n,bh=h/n,G=[],S=clean?{all:true}:cmSheet(src),own=clean?new Uint8ClampedArray(d):d;
   // the sheet at full size, a hair inside its real edge
@@ -211,9 +222,19 @@ function cmCut(src,clean){const w=src.width,h=src.height,N=w*h,g=src.getContext(
       for(let k=0;k<3;k++){const p=(a[k]*(1-tx)+b[k]*tx)*(1-ty)+(c[k]*(1-tx)+e[k]*tx)*ty;v[k]=d[j+k]/(p||1);if(v[k]<lo)lo=v[k]}if(lo<.82)ink[i]=Math.max(...v)-Math.min(...v)>.22||lo<.4?1:2;lw[i]=lo;
       // paper goes to pure white, pencil gets deeper and brighter
       const l=v[0]*.3+v[1]*.59+v[2]*.11;const u=up(l)**1.3,q=Math.max(...v)-Math.min(...v),s=(1.6+1.4*clamp01(1-q*4))*clamp01((q-.012)/.025);for(let k=0;k<3;k++)d[j+k]=255*clamp01(u+(v[k]-l)*s)}}
+  // finished art: start at the plain white edge and walk in. A soft shadow on the floor is walked over too, the creature's edge is a step
+  if(clean){const v=new Float32Array(N);for(let i=0;i<N;i++)v[i]=own[i*4]*.3+own[i*4+1]*.59+own[i*4+2]*.11;const B=cmBlur(v,w,h,1,1),r=Math.max(2,Math.round(Math.max(w,h)/400)),wall=new Uint8Array(N);
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,j=i*4,a=x<w-3?i+3:i,b=y<h-3?i+3*w:i;if(Math.max(own[j],own[j+1],own[j+2])-Math.min(own[j],own[j+1],own[j+2])>18||B[i]<130||Math.abs(B[a]-B[i])>5||Math.abs(B[b]-B[i])>5)wall[i]=1}
+    // the walls are thickened first, so it can't slip through a faint spot in an edge, and it steps back up to them afterwards
+    const fat=cmGrow(wall,w,h,r),Z=cmAreas(w,h,i=>!fat[i]),E=new Uint8Array(Z.A.length),R=new Uint8Array(N);Z.A.forEach((a,k)=>{if(a&&a.edge)E[k]=1});for(let i=0;i<N;i++)R[i]=E[Z.id[i]];const G2=cmGrow(R,w,h,r);for(let i=0;i<N;i++)ink[i]=G2[i]&&!wall[i]?0:1}
   // a soft grey shadow, where the paper curls, isn't pencil: pencil is darker than what's next to it
-  {const r=Math.round(Math.max(w,h)/45),I2=new Float64Array((w+1)*(h+1)),I3=new Float64Array((w+1)*(h+1)),sum=(A,a,b,c,e)=>A[e*(w+1)+b]-A[c*(w+1)+b]-A[e*(w+1)+a]+A[c*(w+1)+a];for(let y=0;y<h;y++){let a=0,n=0;for(let x=0;x<w;x++){if(!rim[y*w+x]){a+=lw[y*w+x];n++}I3[(y+1)*(w+1)+x+1]=I3[y*(w+1)+x+1]+n;I2[(y+1)*(w+1)+x+1]=I2[y*(w+1)+x+1]+a}}
+  if(!clean){const r=Math.round(Math.max(w,h)/45),I2=new Float64Array((w+1)*(h+1)),I3=new Float64Array((w+1)*(h+1)),sum=(A,a,b,c,e)=>A[e*(w+1)+b]-A[c*(w+1)+b]-A[e*(w+1)+a]+A[c*(w+1)+a];for(let y=0;y<h;y++){let a=0,n=0;for(let x=0;x<w;x++){if(!rim[y*w+x]){a+=lw[y*w+x];n++}I3[(y+1)*(w+1)+x+1]=I3[y*(w+1)+x+1]+n;I2[(y+1)*(w+1)+x+1]=I2[y*(w+1)+x+1]+a}}
     for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(ink[i]!==2)continue;const a=Math.max(0,x-r),b=Math.min(w,x+r+1),c=Math.max(0,y-r),e=Math.min(h,y+r+1),q=sum(I2,a,b,c,e)/sum(I3,a,b,c,e);ink[i]=lw[i]<q*.9?1:0}}
+  // thin pale pencil: a line is darker than the paper on both sides of it. The edge of a shadow is only darker than one
+  const line=clean?new Uint8Array(N):cmLines(lw,rim,w,h);for(let i=0;i<N;i++)if(line[i])ink[i]=1;
+  // a grey patch with hardly a line in it is the shadow of a hand or the phone
+  if(!clean){const Z=cmAreas(w,h,i=>ink[i]),n=new Uint32Array(Z.A.length),c=new Uint32Array(Z.A.length);for(let i=0;i<N;i++){const k=Z.id[i];if(!k)continue;if(line[i])n[k]++;const j=i*4;if(Math.max(d[j],d[j+1],d[j+2])-Math.min(d[j],d[j+1],d[j+2])>70)c[k]++}
+    for(let i=0;i<N;i++){const k=Z.id[i],a=Z.A[k];if(k&&a.n>N*.0004&&n[k]<a.n*.12&&c[k]<a.n*.12){ink[i]=0;d[i*4]=d[i*4+1]=d[i*4+2]=255}}}
   // other doodles that the photo or the scissors cut in half, and their neighbours, are rubbed out. Little things beside him stay
   {const fat=cmGrow(ink,w,h,1),Z=cmAreas(w,h,i=>fat[i]),A=Z.A,cut=new Uint8Array(A.length);let b=1;A.forEach((a,k)=>{if(a&&a.n>A[b].n)b=k});if(A.length>1){const m=A[b],tx=w*.03,ty=h*.03;
     for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,k=Z.id[i];if(k&&(!x||!y||x===w-1||y===h-1||rim[i-1]||rim[i+1]||rim[i-w]||rim[i+w]))cut[k]=1}
@@ -223,7 +244,7 @@ function cmCut(src,clean){const w=src.width,h=src.height,N=w*h,g=src.getContext(
   // his drawing: everything that open paper at the sheet's edge can't reach. A wider join is used when a line has gaps
   const solid=R=>{const fat=cmGrow(ink,w,h,R),P=cmAreas(w,h,i=>!fat[i]),E=new Uint8Array(P.A.length);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(P.id[i]&&(rim[i]||!x||!y||x===w-1||y===h-1))E[P.id[i]]=1}let o=new Uint8Array(N),t=0;for(let i=0;i<N;i++)if(P.id[i]&&E[P.id[i]])o[i]=1;o=cmGrow(o,w,h,R);for(let i=0;i<N;i++)if(!o[i])t++;return {o,t}};
   const U=Math.max(w,h);let A=solid(Math.max(2,Math.round(U/260)));const B=solid(Math.round(U/95));if(B.t>A.t*1.18)A=B;
-  const O=cmAreas(w,h,i=>!A.o[i]);if(O.A.length<2)return null;let big=1;O.A.forEach((a,k)=>{if(a&&a.n>O.A[big].n)big=k});const a0=O.A[big],keep=O.A.map((a,k)=>!!a&&(k===big||a.n>N*.0004));
+  const O=cmAreas(w,h,i=>!A.o[i]);if(O.A.length<2)return null;let big=1;O.A.forEach((a,k)=>{if(a&&a.n>O.A[big].n)big=k});const a0=O.A[big],mk=new Uint32Array(O.A.length);for(let i=0;i<N;i++)if(O.id[i]){const j=i*4;if(clean||line[i]||Math.max(d[j],d[j+1],d[j+2])-Math.min(d[j],d[j+1],d[j+2])>70)mk[O.id[i]]++}const keep=O.A.map((a,k)=>!!a&&(k===big||a.n>N*.0004&&mk[k]>a.n*.12));
   let x0=w,y0=h,x1=0,y1=0;O.A.forEach((a,k)=>{if(keep[k]){x0=Math.min(x0,a.x0);y0=Math.min(y0,a.y0);x1=Math.max(x1,a.x1);y1=Math.max(y1,a.y1)}});if(a0.n<N*.004)return null;
   // a smooth white edge all round, like a sticker cut with scissors
   const e=Math.round(Math.max(x1-x0,y1-y0)/42),pd=e*4,cw=x1-x0+1+2*pd,ch=y1-y0+1+2*pd,t=cmCanvas(cw,ch),q=t.getContext('2d'),T=q.createImageData(cw,ch);

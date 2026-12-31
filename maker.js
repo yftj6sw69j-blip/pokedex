@@ -117,17 +117,18 @@ Show the whole creature in the middle, on a plain pure white background. No shad
 function cmPlain(im){const w=im.width,h=im.height,d=im.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data,P=[],m=3,st=Math.max(1,Math.round((w+h)/400));for(let x=m;x<w-m;x+=st)P.push([x,m],[x,h-1-m]);for(let y=m;y<h-m;y+=st)P.push([m,y],[w-1-m,y]);
   return P.filter(([x,y])=>{const j=(y*w+x)*4;return Math.min(d[j],d[j+1],d[j+2])>222}).length>P.length*.8}
 function cmRedo(c,S){cmAsk('Redraw with a grown-up',body=>{let k='toon';
-  body.innerHTML=`<p class="sub">Use the AI picture tool you already have, on your own account. Only this drawing goes to it: no name and nothing else from the card.</p>
-    <div class="cm-redo"><canvas aria-label="The drawing that will be saved"></canvas><ol><li>Save the drawing</li><li>Copy the words</li><li>Give both to your picture tool</li><li>Add the new picture here</li></ol></div>
+  body.innerHTML=`<p class="sub">This app can't redraw by itself. An AI picture app on your phone does that part, such as ChatGPT or Gemini, on your own account.</p>
+    <div class="cm-redo"><canvas aria-label="The drawing that will be saved"></canvas><ol><li>Save the drawing</li><li>Copy the words</li><li>Give both to your AI app</li><li>Add its picture here</li></ol></div>
     <h3 class="cs-h">Style</h3><div class="cs-row pills cm-rs">${CM_REDO.map(([id,n])=>`<button data-rs="${id}" aria-pressed="${id===k}">${n}</button>`).join('')}</div>
     <button class="ghost cm-r1">1. Save or share the drawing</button><button class="ghost cm-r2">2. Copy the words</button><textarea class="search cm-rw" readonly rows="6" aria-label="The words to copy"></textarea>
+    <p class="cm-r0"><b>3. Now open your AI app</b>Start a new chat, add the drawing, paste the words and send. Save the picture it makes to your phone, then come back here.</p>
     <label class="cta cm-r3"><span>4. Add the new picture</span><input type="file" accept="image/*"></label>
-    <p class="hint">Your tool keeps what you send it under its own rules, so check those first. The new picture is saved on this device, next to the drawing it came from.</p>`;
+    <p class="hint">Only the drawing and these words leave this app: no name and nothing else from the card. The AI app keeps what you send it under its own rules, so check those first. The new picture is saved on this device, next to the drawing it came from.</p>`;
   const cv=body.querySelector('canvas'),im=S.src,pd=Math.round(Math.max(im.width,im.height)*.06),g=cv.getContext('2d'),tx=body.querySelector('textarea');cv.width=im.width+pd*2;cv.height=im.height+pd*2;g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,pd,pd);
   tx.value=cmWords(k);body.querySelector('.cm-rs').onclick=e=>{const b=e.target.closest('[data-rs]');if(!b)return;k=b.dataset.rs;sfx?.('tap');body.querySelectorAll('[data-rs]').forEach(o=>o.setAttribute('aria-pressed',o===b));tx.value=cmWords(k)};
   let file=null;cmToBlob(cv).then(b=>{file=new File([b],'drawing.png',{type:'image/png'})}); // made now, because iPhone only shares straight from the tap
   body.querySelector('.cm-r1').onclick=()=>{if(!file)return;sfx?.('tap');cmGive(file)};
-  body.querySelector('.cm-r2').onclick=async()=>{sfx?.('tap');try{await navigator.clipboard.writeText(tx.value)}catch(e){tx.focus();tx.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}if(!ok){toast('Hold the words below to copy them');return}}toast('Words copied')};
+  body.querySelector('.cm-r2').onclick=async()=>{sfx?.('tap');try{await navigator.clipboard.writeText(tx.value)}catch(e){tx.focus();tx.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}if(!ok){toast('Hold the words below to copy them');return}}toast('Copied. Paste them in your AI app')};
   body.querySelector('input[type=file]').onchange=async e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;const lab=body.querySelector('.cm-r3');if(lab.classList.contains('busy'))return;lab.classList.add('busy');
     try{const raw=await cmImg(f);if(!raw){toast('That picture could not be opened');return}const z=Math.min(1,1400/Math.max(raw.width,raw.height)),s=cmCanvas(Math.round(raw.width*z),Math.round(raw.height*z)),q=s.getContext('2d',{willReadFrequently:true});q.fillStyle='#fff';q.fillRect(0,0,s.width,s.height);q.imageSmoothingQuality='high';q.drawImage(raw,0,0,s.width,s.height);
       await wait(30);const cut=cmPlain(s)?cmCut(s,true):null,pic=cut||s,was={redraw:c.redraw,full:c.full,look:c.look,pos:c.pos,red:S.red};
