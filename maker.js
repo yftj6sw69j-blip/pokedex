@@ -105,18 +105,20 @@ async function cmOutBody(body,c){body.innerHTML='<div class="cm-outp"></div><but
 /* ---------- redraw with a grown-up ----------
    The app never talks to an AI service. A grown-up takes the clean drawing and the words to the picture tool they use
    themselves, and brings the new picture back. Only the drawing goes: no name, no words from the card */
-const CM_REDO=[['toon','Cartoon','a polished modern cartoon: clean bold outlines, bright flat colours and simple soft shading'],['film','3D film','a character from a 3D animated family film: soft light, rounded shapes and gentle detail'],['paint','Painted','a richly painted storybook illustration: visible brush strokes, warm light and deep colour'],['clay','Clay','a handmade clay model: rounded shapes, small fingerprints and soft studio light']];
-const cmWords=k=>`Redraw the creature in this picture as finished artwork. Style: ${CM_REDO.find(r=>r[0]===k)[2]}.
+const CM_REDO=[['game','Game art','polished character artwork for a new monster collecting video game: clean dark outlines that get thicker and thinner, bright flat colours, one crisp soft-blue shadow and small white highlights'],['water','Watercolour','the watercolour artwork in a monster collecting game guide: thin dark ink lines, soft washes of colour that pool at the edges, and a little paper grain'],
+  ['scene','Card scene','the picture on a collectable trading card: clean dark outlines, rich colours, glowing light and a few sparkles','Show the whole creature large and in the middle, in a place that suits it, such as the sea for a fish or a forest for an animal with fur. Fill the whole picture with that place. Make it wide, about 5 by 4. No words, no frame, no border.'],
+  ['pixel','Pixel','a sprite from an old handheld video game: big square pixels, about 100 across, a dark outline one pixel wide and only a few colours'],['toon','Cartoon','a polished modern cartoon: clean bold outlines, bright flat colours and simple soft shading'],['film','3D film','a character from a 3D animated family film: soft light, rounded shapes and gentle detail'],['paint','Painted','a richly painted storybook illustration: visible brush strokes, warm light and deep colour'],['clay','Clay','a handmade clay model: rounded shapes, small fingerprints and soft studio light']];
+const cmWords=k=>`Redraw the creature in this picture as finished artwork. Style: ${(k=CM_REDO.find(r=>r[0]===k))[2]}.
 
 Keep it the same creature: the same body shape, the same number of arms, legs, ears, wings and tails, the same face, the same pose and the same colours in the same places. Bring it to life and tidy the lines, but don't add anything that isn't in the drawing.
 
 It is an original creature, so don't make it look like any existing character or brand.
 
-Show the whole creature in the middle, on a plain pure white background. No shadow on the floor, no words, no frame.`;
+${k[3]||'Show the whole creature in the middle, on a plain pure white background. No shadow on the floor, no words, no frame.'}`;
 // plain white (or see-through, which is made white first) all round the edge: the creature can be lifted off it
 function cmPlain(im){const w=im.width,h=im.height,d=im.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data,P=[],m=3,st=Math.max(1,Math.round((w+h)/400));for(let x=m;x<w-m;x+=st)P.push([x,m],[x,h-1-m]);for(let y=m;y<h-m;y+=st)P.push([m,y],[w-1-m,y]);
   return P.filter(([x,y])=>{const j=(y*w+x)*4;return Math.min(d[j],d[j+1],d[j+2])>222}).length>P.length*.8}
-function cmRedo(c,S){cmAsk('Redraw with a grown-up',body=>{let k='toon';
+function cmRedo(c,S){cmAsk('Redraw with a grown-up',body=>{let k=CM_REDO[0][0];
   body.innerHTML=`<p class="sub">This app can't redraw by itself. An AI picture app on your phone does that part, such as ChatGPT or Gemini, on your own account.</p>
     <div class="cm-redo"><canvas aria-label="The drawing that will be saved"></canvas><ol><li>Save the drawing</li><li>Copy the words</li><li>Give both to your AI app</li><li>Add its picture here</li></ol></div>
     <h3 class="cs-h">Style</h3><div class="cs-row pills cm-rs">${CM_REDO.map(([id,n])=>`<button data-rs="${id}" aria-pressed="${id===k}">${n}</button>`).join('')}</div>
